@@ -1,0 +1,2763 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="figure">
+  <title>Chlorophyll Lab — Signature spectrale (Slides 58–67)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/katex.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+      --background: #F5F8F6;
+      --surface: #FFFFFF;
+      --surface-container-low: #EDF3EF;
+      --surface-container: #E3ECE6;
+      --surface-container-high: #D6E3DB;
+      --on-surface: #0F172A;
+      --on-surface-variant: #475569;
+      --outline: #8DA598;
+      --outline-variant: #D9E4DD;
+      --primary: #15803D;
+      --on-primary: #FFFFFF;
+      --primary-container: #DCFCE7;
+      --on-primary-container: #14532D;
+      --secondary: #0369A1;
+      --secondary-container: #E0F2FE;
+      --on-secondary-container: #0C4A6E;
+      --tertiary: #B45309;
+      --tertiary-container: #FEF3C7;
+      --on-tertiary-container: #78350F;
+      --error: #B91C1C;
+      --error-container: #FEE2E2;
+      --on-error: #FFFFFF;
+      --positive: #15803D;
+      --warning: #B45309;
+      --focus: #15803D;
+
+      --data-1: #15803D;
+      --data-2: #0369A1;
+      --data-3: #B45309;
+      --data-4: #6D28D9;
+      --data-5: #0F766E;
+      --data-6: #64748B;
+      --data-context: #94A3B8;
+
+      --band-blue: #3B82F6;
+      --band-green: #22C55E;
+      --band-red: #EF4444;
+      --band-water: #0284C7;
+      --band-pir: #0369A1;
+      --band-mir: #B45309;
+
+      --font-headline: 'Inter', system-ui, sans-serif;
+      --font-body: 'Inter', system-ui, sans-serif;
+      --font-label: 'JetBrains Mono', monospace;
+
+      --display-size: clamp(1.5rem, 1.25rem + 1vw, 2rem);
+      --headline-size: clamp(1.1875rem, 1.05rem + 0.45vw, 1.4375rem);
+      --subhead-size: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.25rem;
+
+      --rounded: 0.5rem;
+      --rounded-lg: 0.75rem;
+      --rounded-full: 9999px;
+
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 400ms;
+
+      --ink-rule: 2px solid var(--on-surface);
+      --hairline: 1px solid var(--outline-variant);
+      --shadow-card: 0 1px 3px rgb(15 23 42 / 0.05);
+      --grid-dash: 3 3;
+    }
+
+    html[data-theme="dark"] {
+      color-scheme: dark;
+      --background: #09110D;
+      --surface: #101C16;
+      --surface-container-low: #14231B;
+      --surface-container: #1A2C23;
+      --surface-container-high: #22382D;
+      --on-surface: #ECFDF5;
+      --on-surface-variant: #9CB5A6;
+      --outline: #4B6B59;
+      --outline-variant: #24382D;
+      --primary: #22C55E;
+      --on-primary: #052E16;
+      --primary-container: #14532D;
+      --on-primary-container: #DCFCE7;
+      --secondary: #38BDF8;
+      --secondary-container: #0C4A6E;
+      --on-secondary-container: #E0F2FE;
+      --tertiary: #F59E0B;
+      --tertiary-container: #78350F;
+      --on-tertiary-container: #FEF3C7;
+      --error: #F87171;
+      --error-container: #7F1D1D;
+      --on-error: #450A0A;
+      --positive: #22C55E;
+      --warning: #F59E0B;
+      --focus: #22C55E;
+
+      --data-1: #4ADE80;
+      --data-2: #38BDF8;
+      --data-3: #FBBF24;
+      --data-4: #C084FC;
+      --data-5: #2DD4BF;
+      --data-6: #94A3B8;
+      --data-context: #64748B;
+      --shadow-card: 0 2px 6px rgb(0 0 0 / 0.35);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { overflow-x: clip; margin: 0; padding: 0; }
+    body {
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.58;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; color: inherit; }
+    :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+    .lab-header {
+      background: var(--surface);
+      border-bottom: var(--hairline);
+      padding: var(--space-md) var(--space-lg) var(--space-sm);
+    }
+    .header-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .brand-block { display: grid; gap: 2px; }
+    .brand-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--primary);
+    }
+    .brand-title {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.1;
+    }
+    .brand-sub {
+      margin: 0;
+      font-size: var(--label-size);
+      font-family: var(--font-label);
+      color: var(--on-surface-variant);
+    }
+    .header-tools {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 0.375rem 0.625rem;
+      border-radius: var(--rounded);
+      border: var(--hairline);
+      background: var(--surface-container-low);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+    .status-pill.is-ok {
+      border-color: var(--primary);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .status-pill.is-err {
+      border-color: var(--error);
+      background: var(--error-container);
+      color: var(--error);
+    }
+    .header-nav-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding-top: var(--space-xs);
+      border-top: var(--hairline);
+    }
+    .tab-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .tab-btn {
+      min-height: 44px;
+      padding: 0.5rem 0.875rem;
+      border: 1px solid transparent;
+      border-radius: var(--rounded);
+      background: transparent;
+      color: var(--on-surface-variant);
+      font-weight: 600;
+      font-size: 0.875rem;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .tab-btn:hover { background: var(--surface-container-low); color: var(--on-surface); }
+    .tab-btn[aria-selected="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .progress-wrap {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-width: 210px;
+      flex: 0 1 280px;
+    }
+    .progress-track {
+      flex: 1;
+      height: 6px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--primary);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+    .progress-text {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface-variant);
+      white-space: nowrap;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1180px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    .tab-panel[hidden] { display: none; }
+
+    .quick-jump {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      align-items: center;
+    }
+    .jump-btn {
+      min-height: 36px;
+      padding: 0.35rem 0.7rem;
+      border-radius: var(--rounded);
+      border: var(--hairline);
+      background: var(--surface);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      cursor: pointer;
+      color: var(--on-surface-variant);
+    }
+    .jump-btn:hover { border-color: var(--primary); color: var(--primary); }
+
+    .module-card {
+      background: var(--surface);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-card);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .module-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-sm);
+    }
+    .module-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .module-title {
+      margin: 2px 0 0;
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 700;
+      letter-spacing: -0.015em;
+    }
+    .mastered-btn {
+      min-height: 44px;
+      padding: 0.4rem 0.85rem;
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline);
+      background: var(--surface-container-low);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .mastered-btn[aria-pressed="true"] {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      color: var(--on-primary-container);
+    }
+
+    .course-trio {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .trio-box {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+    .trio-label {
+      margin: 0 0 var(--space-xs);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--primary);
+    }
+    .trio-label.is-amber { color: var(--tertiary); }
+    .trio-label.is-blue { color: var(--secondary); }
+    .trio-box p, .trio-box ul { margin: 0; max-width: 65ch; }
+    .trio-box ul { padding-left: 1.15rem; display: grid; gap: 4px; }
+
+    .mono-chip {
+      display: inline-block;
+      padding: 1px 6px;
+      border-radius: 4px;
+      background: var(--surface-container);
+      font-family: var(--font-label);
+      font-size: 0.82em;
+      font-weight: 600;
+    }
+    .hl-vis { color: var(--tertiary); font-weight: 600; }
+    .hl-pir { color: var(--secondary); font-weight: 600; }
+    .hl-veg { color: var(--primary); font-weight: 600; }
+
+    details.explain-box {
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      background: var(--surface);
+      padding: var(--space-sm) var(--space-md);
+    }
+    details.explain-box summary {
+      cursor: pointer;
+      font-weight: 600;
+      min-height: 36px;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      color: var(--on-surface);
+    }
+    details.explain-box[open] summary {
+      margin-bottom: var(--space-sm);
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-xs);
+    }
+    .explain-content { display: grid; gap: var(--space-xs); max-width: 72ch; color: var(--on-surface-variant); }
+
+    .schema-shell {
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .schema-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      gap: var(--space-md);
+    }
+    .ctrl-group {
+      display: grid;
+      gap: 4px;
+      min-width: 165px;
+      flex: 1 1 180px;
+    }
+    .ctrl-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      display: flex;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+      cursor: pointer;
+      min-height: 32px;
+    }
+    input[type="number"], select, textarea {
+      background: var(--surface);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      padding: 0.45rem 0.65rem;
+      font-size: 0.9375rem;
+    }
+    input[type="number"] {
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+      width: 96px;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .toggle-chip {
+      min-height: 38px;
+      padding: 0.35rem 0.7rem;
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline);
+      background: var(--surface);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .toggle-chip[aria-pressed="true"] {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      color: var(--on-primary-container);
+    }
+    .chip-swatch {
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+      display: inline-block;
+    }
+
+    .schema-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 2.2fr) minmax(240px, 1fr);
+      gap: var(--space-md);
+      align-items: start;
+    }
+    .svg-stage {
+      background: var(--surface);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+      min-height: 300px;
+    }
+    .svg-stage svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      cursor: crosshair;
+      touch-action: manipulation;
+    }
+    .inspect-panel {
+      background: var(--surface);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+      border-top: var(--ink-rule);
+    }
+    .inspect-title {
+      margin: 0;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface-variant);
+    }
+    .inspect-lambda {
+      font-family: var(--font-label);
+      font-size: 1.25rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--primary);
+    }
+    .inspect-list {
+      display: grid;
+      gap: 6px;
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      font-variant-numeric: tabular-nums;
+    }
+    .inspect-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 4px;
+      border-bottom: var(--hairline);
+    }
+    .inspect-note {
+      margin: 0;
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      line-height: 1.45;
+    }
+
+    .btn-primary {
+      min-height: 44px;
+      padding: 0.5rem 1rem;
+      border-radius: var(--rounded);
+      border: 1px solid var(--primary);
+      background: var(--primary);
+      color: var(--on-primary);
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-secondary {
+      min-height: 44px;
+      padding: 0.5rem 1rem;
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline);
+      background: var(--surface);
+      color: var(--on-surface);
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-secondary:hover { background: var(--surface-container-low); }
+
+    .ndvi-readout {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: var(--space-sm);
+    }
+    .stat-tile {
+      background: var(--surface);
+      border: var(--hairline);
+      border-top: var(--ink-rule);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+    }
+    .stat-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+    }
+    .stat-val {
+      font-family: var(--font-label);
+      font-size: 1.375rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      margin-top: 2px;
+    }
+    .katex-box {
+      background: var(--surface);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      overflow-x: auto;
+      font-family: var(--font-label);
+    }
+
+    .eval-grid { display: grid; gap: var(--space-md); }
+    .exo-card, .qcm-card, .exam-card {
+      background: var(--surface);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .exo-steps { display: grid; gap: var(--space-sm); margin-top: var(--space-xs); }
+    .exo-step {
+      padding: var(--space-sm) var(--space-md);
+      border-left: 3px solid var(--primary);
+      background: var(--surface-container-low);
+      border-radius: 0 var(--rounded) var(--rounded) 0;
+    }
+    .qcm-toolbar {
+      background: var(--surface);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .qcm-options { display: grid; gap: var(--space-xs); }
+    .qcm-opt {
+      min-height: 44px;
+      text-align: left;
+      padding: 0.55rem 0.85rem;
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .qcm-opt:hover { border-color: var(--primary); }
+    .qcm-opt.is-correct {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      color: var(--on-primary-container);
+      font-weight: 600;
+    }
+    .qcm-opt.is-wrong {
+      background: var(--error-container);
+      border-color: var(--error);
+      color: var(--error);
+    }
+    .qcm-feedback {
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      border-left: 3px solid var(--secondary);
+      font-size: 0.9rem;
+    }
+    .exam-textarea {
+      width: 100%;
+      min-height: 110px;
+      resize: vertical;
+      line-height: 1.5;
+    }
+    .exam-sol-box {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border: 1px solid var(--primary);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .inline-msg {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+      font-weight: 600;
+    }
+
+    /* SVG styling via tokens */
+    .svg-axis { stroke: var(--on-surface); stroke-width: 1.2; }
+    .svg-grid { stroke: var(--outline-variant); stroke-width: 1; stroke-dasharray: var(--grid-dash); }
+    .svg-tick { fill: var(--on-surface-variant); font-family: var(--font-label); font-size: 11px; }
+    .svg-axis-title { fill: var(--on-surface); font-family: var(--font-label); font-size: 11px; font-weight: 600; }
+    .svg-label { font-family: var(--font-label); font-size: 11px; font-weight: 600; }
+    .svg-curve { fill: none; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+    .svg-curve-ref { fill: none; stroke: var(--data-context); stroke-width: 1.8; stroke-dasharray: 5 4; }
+    .svg-crosshair { stroke: var(--on-surface-variant); stroke-width: 1; stroke-dasharray: 3 3; }
+
+    .footer-note {
+      padding: var(--space-md) 0 var(--space-xl);
+      border-top: var(--hairline);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    @media (max-width: 820px) {
+      .schema-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .page-grid { padding: var(--space-sm); gap: var(--space-md); }
+      .module-card, .exo-card, .qcm-card, .exam-card { padding: var(--space-md); }
+      .lab-header { padding: var(--space-sm) var(--space-md); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="lab-header">
+    <div class="header-inner">
+      <div class="header-top">
+        <div class="brand-block">
+          <span class="brand-kicker">Chlorophyll Lab · Télédétection Spatiale</span>
+          <h1 class="brand-title">Notion de signature spectrale — Introduction &amp; Végétation</h1>
+          <p class="brand-sub">Module SIE / EEIA · Slides 58 à 67 · Pr. Z. El Morjani, FSA Taroudant</p>
+        </div>
+        <div class="header-tools">
+          <span id="svg-status-badge" class="status-pill" aria-live="polite">0/6 SVG</span>
+          <button type="button" id="theme-toggle" class="btn-secondary" onclick="toggleTheme()" aria-pressed="false">Mode Nuit</button>
+        </div>
+      </div>
+      <div class="header-nav-row">
+        <nav class="tab-bar" role="tablist" aria-label="Sections de révision">
+          <button type="button" class="tab-btn" role="tab" id="tab-cours" aria-selected="true" onclick="switchTab('cours')">Cours &amp; 6 Schémas</button>
+          <button type="button" class="tab-btn" role="tab" id="tab-exos" aria-selected="false" onclick="switchTab('exos')">4 Exercices</button>
+          <button type="button" class="tab-btn" role="tab" id="tab-qcm" aria-selected="false" onclick="switchTab('qcm')">QCM (30)</button>
+          <button type="button" class="tab-btn" role="tab" id="tab-examens" aria-selected="false" onclick="switchTab('examens')">Examens Blancs (2)</button>
+        </nav>
+        <div class="progress-wrap" aria-label="Progression de révision">
+          <div class="progress-track"><div id="progress-fill" class="progress-fill"></div></div>
+          <span id="progress-text" class="progress-text">0 % révisé</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-grid">
+    <!-- TAB 1: COURS & 6 SCHEMAS -->
+    <section id="panel-cours" class="tab-panel" role="tabpanel" aria-labelledby="tab-cours">
+      <div class="quick-jump" aria-label="Accès rapide aux 6 blocs">
+        <button type="button" class="jump-btn" onclick="jumpToBlock('bloc-1')">1. Multi-cibles (58–59)</button>
+        <button type="button" class="jump-btn" onclick="jumpToBlock('bloc-2')">2. Feuille type (60–63)</button>
+        <button type="button" class="jump-btn" onclick="jumpToBlock('bloc-3')">3. Phénologie &amp; Sénescence (64–65)</button>
+        <button type="button" class="jump-btn" onclick="jumpToBlock('bloc-4')">4. Sol nu vs Végétation (61)</button>
+        <button type="button" class="jump-btn" onclick="jumpToBlock('bloc-5')">5. Indice foliaire LAI (66)</button>
+        <button type="button" class="jump-btn" onclick="jumpToBlock('bloc-6')">6. Indice NDVI (67)</button>
+      </div>
+
+      <!-- BLOC 1 -->
+      <article id="bloc-1" class="module-card">
+        <div class="module-head">
+          <div>
+            <span class="module-kicker">Bloc 1 · Slides 58–59</span>
+            <h2 class="module-title">Signature spectrale &amp; comparaison multi-cibles</h2>
+          </div>
+          <button type="button" class="mastered-btn" id="mast-b1" aria-pressed="false" onclick="toggleMastered('b1')">Marquer révisé</button>
+        </div>
+        <div class="course-trio">
+          <div class="trio-box">
+            <h3 class="trio-label">Définition</h3>
+            <p>Tous les objets terrestres présentent un comportement spectral qui leur est propre vis-à-vis du rayonnement électromagnétique : c’est leur <strong>signature spectrale</strong>, représentée par la réflectance en ordonnée en fonction de la longueur d’onde en abscisse.</p>
+          </div>
+          <div class="trio-box">
+            <h3 class="trio-label is-blue">Repères du cours</h3>
+            <ul>
+              <li>Une seule longueur d’onde ne suffit souvent pas à séparer deux cibles.</li>
+              <li>Terrain / laboratoire : mesure directe nette.</li>
+              <li>Satellite : l’atmosphère absorbe, diffuse et réfléchit partiellement (parasites et bandes masquées).</li>
+            </ul>
+          </div>
+        </div>
+        <details class="explain-box">
+          <summary>Explications détaillées : piège du gazon artificiel et écart terrain/satellite</summary>
+          <div class="explain-content">
+            <p>En comparant des cibles sur plusieurs longueurs d’onde, on lève les ambiguïtés du visible : le <strong>gazon artificiel</strong> et l’<strong>herbe</strong> se ressemblent autour de <span class="mono-chip">0,55 µm</span> (vert), mais l’herbe présente une forte montée dans le proche infrarouge (&gt; 0,7 µm) absente chez les matériaux synthétiques.</p>
+            <p>Entre la cible et le capteur satellitaire, l’atmosphère introduit une diffusion supplémentaire (notamment aux courtes longueurs d’onde) et de fortes absorptions (vapeur d’eau vers <span class="mono-chip">1,4 µm</span> et <span class="mono-chip">1,9 µm</span>), expliquant l’écart avec une mesure de laboratoire ou de terrain.</p>
+          </div>
+        </details>
+        <div class="schema-shell">
+          <div class="schema-controls">
+            <div class="ctrl-group" style="flex: 2 1 320px;">
+              <span class="ctrl-label">Cibles affichées</span>
+              <div class="pill-row" id="s1-targets">
+                <button type="button" class="toggle-chip" aria-pressed="true" onclick="toggleS1Target('herbe')"><span class="chip-swatch" style="background: var(--data-1);"></span>Herbe</button>
+                <button type="button" class="toggle-chip" aria-pressed="true" onclick="toggleS1Target('beton')"><span class="chip-swatch" style="background: var(--data-6);"></span>Béton</button>
+                <button type="button" class="toggle-chip" aria-pressed="true" onclick="toggleS1Target('eau')"><span class="chip-swatch" style="background: var(--data-2);"></span>Eau</button>
+                <button type="button" class="toggle-chip" aria-pressed="true" onclick="toggleS1Target('sable')"><span class="chip-swatch" style="background: var(--data-3);"></span>Sol sablonneux</button>
+                <button type="button" class="toggle-chip" aria-pressed="false" onclick="toggleS1Target('asphalte')"><span class="chip-swatch" style="background: var(--data-4);"></span>Asphalte</button>
+                <button type="button" class="toggle-chip" aria-pressed="true" onclick="toggleS1Target('gazon_art')"><span class="chip-swatch" style="background: var(--data-5);"></span>Gazon artificiel</button>
+              </div>
+            </div>
+            <div class="ctrl-group">
+              <label class="ctrl-label" for="s1-mode">Acquisition</label>
+              <select id="s1-mode" onchange="setS1Mode(this.value)">
+                <option value="terrain">Terrain / Laboratoire (réflectance nette)</option>
+                <option value="satellite">Capteur satellitaire (avec effet atmosphérique)</option>
+              </select>
+            </div>
+          </div>
+          <div class="schema-grid">
+            <div class="svg-stage">
+              <svg id="svg-schema-1" data-schema="1" viewBox="0 0 760 360" role="img" aria-label="Signatures spectrales multi-cibles"></svg>
+            </div>
+            <aside class="inspect-panel" id="inspect-1">
+              <p class="inspect-title">Inspection spectrale (clic ou survol)</p>
+              <div class="inspect-lambda" id="inspect-1-lambda">λ = 0,85 µm</div>
+              <div class="inspect-list" id="inspect-1-list"></div>
+              <p class="inspect-note" id="inspect-1-note"></p>
+            </aside>
+          </div>
+        </div>
+      </article>
+
+      <!-- BLOC 2 -->
+      <article id="bloc-2" class="module-card">
+        <div class="module-head">
+          <div>
+            <span class="module-kicker">Bloc 2 · Slides 60–63</span>
+            <h2 class="module-title">Courbe type d’une feuille (Visible, PIR, MIR)</h2>
+          </div>
+          <button type="button" class="mastered-btn" id="mast-b2" aria-pressed="false" onclick="toggleMastered('b2')">Marquer révisé</button>
+        </div>
+        <div class="course-trio">
+          <div class="trio-box">
+            <h3 class="trio-label">Définition</h3>
+            <p>La réponse spectrale d’une feuille verte saine (ex. feuille de blé) s’organise en <strong>trois domaines spectraux</strong> gouvernés respectivement par les pigments foliaires, la structure cellulaire interne et la teneur en eau.</p>
+          </div>
+          <div class="trio-box">
+            <h3 class="trio-label is-blue">Repères du cours</h3>
+            <ul>
+              <li><span class="hl-vis">Visible (0,4–0,7 µm)</span> : chlorophylles a et b (65 % des pigments), absorption bleu &amp; rouge, pic jaune-vert à <span class="mono-chip">~0,55 µm</span>.</li>
+              <li><span class="hl-pir">PIR (0,7–1,3 µm)</span> : pigments &amp; cellulose transparents, plateau élevé (<span class="mono-chip">~50 %</span>) dû au parenchyme lacuneux.</li>
+              <li><span class="hl-veg">MIR (1,3–2,5 µm)</span> : absorption eau libre à <span class="mono-chip">1,45 · 1,95 · 2,5 µm</span> ; maxima relatifs à <span class="mono-chip">1,65 · 2,2 µm</span>.</li>
+            </ul>
+          </div>
+        </div>
+        <details class="explain-box">
+          <summary>Explications détaillées : bilan radiométrique (Réflectance, Transmittance, Absorptance)</summary>
+          <div class="explain-content">
+            <p>À chaque longueur d’onde, le rayonnement incident se partage entre énergie réfléchie (<strong>réflectance R</strong>), énergie transmise à travers la feuille (<strong>transmittance T</strong>) et énergie absorbée (<strong>absorptance A</strong>).</p>
+            <p>Dans le visible, l’absorptance domine grâce aux pigments (chlorophylles a/b, carotène, xanthophylle, anthocyanes). Dans le PIR, l’absorptance chute fortement car ni les pigments ni la cellulose des parois cellulaires n’absorbent : les multiples réflexions internes dans le <strong>parenchyme lacuneux</strong> produisent à la fois une forte réflectance et une forte transmittance.</p>
+          </div>
+        </details>
+        <div class="schema-shell">
+          <div class="schema-controls">
+            <div class="ctrl-group">
+              <span class="ctrl-label">Grandeurs affichées (feuille saine)</span>
+              <div class="pill-row">
+                <button type="button" class="toggle-chip" id="s2-btn-r" aria-pressed="true" onclick="toggleS2Curve('R')"><span class="chip-swatch" style="background: var(--data-1);"></span>Réflectance (%)</button>
+                <button type="button" class="toggle-chip" id="s2-btn-t" aria-pressed="true" onclick="toggleS2Curve('T')"><span class="chip-swatch" style="background: var(--data-2);"></span>Transmittance (%)</button>
+                <button type="button" class="toggle-chip" id="s2-btn-a" aria-pressed="true" onclick="toggleS2Curve('A')"><span class="chip-swatch" style="background: var(--data-3);"></span>Absorptance (%)</button>
+              </div>
+            </div>
+          </div>
+          <div class="schema-grid">
+            <div class="svg-stage">
+              <svg id="svg-schema-2" data-schema="2" viewBox="0 0 760 360" role="img" aria-label="Courbe type d'une feuille : réflectance, transmittance et absorptance"></svg>
+            </div>
+            <aside class="inspect-panel" id="inspect-2">
+              <p class="inspect-title">Inspection feuille type</p>
+              <div class="inspect-lambda" id="inspect-2-lambda">λ = 0,55 µm</div>
+              <div class="inspect-list" id="inspect-2-list"></div>
+              <p class="inspect-note" id="inspect-2-note"></p>
+            </aside>
+          </div>
+        </div>
+      </article>
+
+      <!-- BLOC 3 -->
+      <article id="bloc-3" class="module-card">
+        <div class="module-head">
+          <div>
+            <span class="module-kicker">Bloc 3 · Slides 60, 64–65</span>
+            <h2 class="module-title">Phénologie, stress &amp; sénescence foliaire</h2>
+          </div>
+          <button type="button" class="mastered-btn" id="mast-b3" aria-pressed="false" onclick="toggleMastered('b3')">Marquer révisé</button>
+        </div>
+        <div class="course-trio">
+          <div class="trio-box">
+            <h3 class="trio-label">Définition</h3>
+            <p>Les propriétés optiques des feuilles évoluent avec leur âge (stades juvéniles et sénescence) et leur état physiologique : dégradation des chlorophylles, variation de la teneur en eau et désorganisation structurale.</p>
+          </div>
+          <div class="trio-box">
+            <h3 class="trio-label is-amber">Repères du cours</h3>
+            <ul>
+              <li>Disparition des pigments chlorophylliens et remplacement par des pigments bruns → <strong>fort accroissement</strong> de la réflectance dans le <strong>jaune-vert et le rouge</strong>.</li>
+              <li>Dans le <strong>PIR</strong>, la réflectance n’évolue <strong>qu’à un stade tardif</strong>, lorsque la structure interne est désorganisée par le dessèchement.</li>
+              <li>En TD, on utilise l’infrarouge pour évaluer l’état de santé de la végétation.</li>
+            </ul>
+          </div>
+        </div>
+        <details class="explain-box">
+          <summary>Explications détaillées : pourquoi la feuille jaunit et comment distinguer les stress</summary>
+          <div class="explain-content">
+            <p>Lorsque la chlorophylle disparaît, les bandes d’absorption bleue et rouge s’affaiblissent : la feuille réfléchit fortement à la fois le vert et le rouge (en synthèse additive des couleurs, vert + rouge = <strong>jaune</strong>).</p>
+            <p>Un stress pigmentaire se manifeste donc d’abord dans le visible (0,4–0,7 µm). Un stress hydrique augmente la réflectance dans le MIR (1,45–2,5 µm, notamment à 1,65 et 2,2 µm). Enfin, la chute du plateau PIR signale une altération profonde de l’architecture cellulaire (parenchyme lacuneux).</p>
+          </div>
+        </details>
+        <div class="schema-shell">
+          <div class="schema-controls">
+            <div class="ctrl-group" style="flex: 2 1 300px;">
+              <span class="ctrl-label">Stades phénologiques prédéfinis</span>
+              <div class="pill-row">
+                <button type="button" class="toggle-chip" id="stage-juvenile" aria-pressed="false" onclick="setPhenologyStage('juvenile')">Juvénile</button>
+                <button type="button" class="toggle-chip" id="stage-sain" aria-pressed="true" onclick="setPhenologyStage('sain')">Sain (mature)</button>
+                <button type="button" class="toggle-chip" id="stage-demi" aria-pressed="false" onclick="setPhenologyStage('demi')">Demi-sénescent</button>
+                <button type="button" class="toggle-chip" id="stage-senescent" aria-pressed="false" onclick="setPhenologyStage('senescent')">Sénescent</button>
+              </div>
+            </div>
+            <div class="ctrl-group">
+              <label class="ctrl-label" for="s3-chl">Chlorophylle a/b <span id="s3-chl-val">90 %</span></label>
+              <input type="range" id="s3-chl" min="5" max="100" value="90" oninput="updatePhenologySliders()">
+            </div>
+            <div class="ctrl-group">
+              <label class="ctrl-label" for="s3-struct">Structure cellulaire (PIR) <span id="s3-struct-val">95 %</span></label>
+              <input type="range" id="s3-struct" min="20" max="100" value="95" oninput="updatePhenologySliders()">
+            </div>
+            <div class="ctrl-group">
+              <label class="ctrl-label" for="s3-water">Teneur en eau (MIR) <span id="s3-water-val">85 %</span></label>
+              <input type="range" id="s3-water" min="10" max="100" value="85" oninput="updatePhenologySliders()">
+            </div>
+          </div>
+          <div class="schema-grid">
+            <div class="svg-stage">
+              <svg id="svg-schema-3" data-schema="3" viewBox="0 0 760 360" role="img" aria-label="Simulateur de phénologie et sénescence"></svg>
+            </div>
+            <aside class="inspect-panel" id="inspect-3">
+              <p class="inspect-title">Diagnostic foliaire</p>
+              <div class="inspect-lambda" id="inspect-3-lambda">Stade : Sain</div>
+              <div class="inspect-list" id="inspect-3-list"></div>
+              <p class="inspect-note" id="inspect-3-note"></p>
+            </aside>
+          </div>
+        </div>
+      </article>
+
+      <!-- BLOC 4 -->
+      <article id="bloc-4" class="module-card">
+        <div class="module-head">
+          <div>
+            <span class="module-kicker">Bloc 4 · Slide 61</span>
+            <h2 class="module-title">Comparatif Sol nu vs Végétation verte</h2>
+          </div>
+          <button type="button" class="mastered-btn" id="mast-b4" aria-pressed="false" onclick="toggleMastered('b4')">Marquer révisé</button>
+        </div>
+        <div class="course-trio">
+          <div class="trio-box">
+            <h3 class="trio-label">Définition</h3>
+            <p>La séparation radiométrique entre un couvert végétal actif et un sol nu repose sur l’opposition entre une bande d’absorption chlorophyllienne (<strong>Rouge</strong>) et un plateau de diffusion cellulaire (<strong>PIR</strong>).</p>
+          </div>
+          <div class="trio-box">
+            <h3 class="trio-label is-blue">Repères du cours</h3>
+            <ul>
+              <li><strong>Végétation verte</strong> : faible réflectance dans le Rouge, forte réflectance dans le PIR (<span class="mono-chip">PIR ≫ R</span>).</li>
+              <li><strong>Sol nu</strong> : progression régulière et réflectances du même ordre dans le Rouge et le PIR (<span class="mono-chip">PIR ≈ R</span>).</li>
+              <li>Cette asymétrie fonde les indices de végétation.</li>
+            </ul>
+          </div>
+        </div>
+        <details class="explain-box">
+          <summary>Explications détaillées : pourquoi le couple (Rouge, PIR) sépare les deux cibles</summary>
+          <div class="explain-content">
+            <p>Sur un sol nu sec ou humide, la réflectance croît doucement du bleu vers le proche infrarouge sans saut brutal : l’écart entre Rouge et PIR reste modéré. À l’inverse, la végétation saine présente une chute nette dans le Rouge (absorption par les chlorophylles) suivie d’une montée brutale vers 0,7 µm (« red edge ») jusqu’au plateau PIR.</p>
+          </div>
+        </details>
+        <div class="schema-shell">
+          <div class="schema-controls">
+            <div class="ctrl-group">
+              <label class="ctrl-label" for="s4-soil">Type de sol nu comparé</label>
+              <select id="s4-soil" onchange="renderSchema4()">
+                <option value="sec">Sol nu clair / sec</option>
+                <option value="humide">Sol nu sombre / humide</option>
+              </select>
+            </div>
+            <div class="ctrl-group">
+              <label class="ctrl-label" for="s4-cover">Couvert végétal <span id="s4-cover-val">Dense (100 %)</span></label>
+              <input type="range" id="s4-cover" min="20" max="100" step="10" value="100" oninput="renderSchema4()">
+            </div>
+          </div>
+          <div class="schema-grid">
+            <div class="svg-stage">
+              <svg id="svg-schema-4" data-schema="4" viewBox="0 0 760 350" role="img" aria-label="Comparatif Sol nu versus Végétation verte dans le Rouge et le PIR"></svg>
+            </div>
+            <aside class="inspect-panel" id="inspect-4">
+              <p class="inspect-title">Contraste R vs PIR</p>
+              <div class="inspect-lambda" id="inspect-4-lambda">Séparation spectrale</div>
+              <div class="inspect-list" id="inspect-4-list"></div>
+              <p class="inspect-note" id="inspect-4-note"></p>
+            </aside>
+          </div>
+        </div>
+      </article>
+
+      <!-- BLOC 5 -->
+      <article id="bloc-5" class="module-card">
+        <div class="module-head">
+          <div>
+            <span class="module-kicker">Bloc 5 · Slide 66</span>
+            <h2 class="module-title">Densité du feuillage &amp; Indice foliaire (LAI)</h2>
+          </div>
+          <button type="button" class="mastered-btn" id="mast-b5" aria-pressed="false" onclick="toggleMastered('b5')">Marquer révisé</button>
+        </div>
+        <div class="course-trio">
+          <div class="trio-box">
+            <h3 class="trio-label">Définition</h3>
+            <p>L’<strong>indice foliaire (LAI — Leaf Area Index)</strong> caractérise la densité du feuillage d’un couvert végétal : il se définit comme le <strong>rapport entre la surface de feuilles et la surface du sol</strong>.</p>
+          </div>
+          <div class="trio-box">
+            <h3 class="trio-label is-blue">Repères du cours</h3>
+            <ul>
+              <li>La densité du feuillage est l’élément déterminant du comportement radiométrique d’un couvert.</li>
+              <li>Quand le <strong>LAI augmente</strong> : la réflectance dans le <strong>PIR (ex. 870 nm) augmente</strong> et la réflectance dans le <strong>Rouge (ex. 670 nm) diminue</strong>.</li>
+            </ul>
+          </div>
+        </div>
+        <details class="explain-box">
+          <summary>Explications détaillées : mécanisme optique de l’empilement des strates foliaires</summary>
+          <div class="explain-content">
+            <p>Pour un faible LAI (couvert clairsemé), le capteur voit une part importante de sol nu entre les feuilles : le Rouge reste relativement élevé et le PIR modéré. Lorsque plusieurs couches de feuilles se superposent (LAI élevé), les feuilles absorbent presque tout le Rouge (baisse à <span class="mono-chip">670 nm</span>) tandis que le rayonnement PIR traversant les feuilles supérieures est renvoyé vers le haut par les couches sous-jacentes (hausse à <span class="mono-chip">870 nm</span>).</p>
+          </div>
+        </details>
+        <div class="schema-shell">
+          <div class="schema-controls">
+            <div class="ctrl-group">
+              <label class="ctrl-label" for="s5-lai">Indice foliaire LAI (m² feuilles / m² sol) <span id="s5-lai-val">3,0</span></label>
+              <input type="range" id="s5-lai" min="0" max="8" step="0.2" value="3.0" oninput="renderSchema5()">
+            </div>
+          </div>
+          <div class="schema-grid">
+            <div class="svg-stage">
+              <svg id="svg-schema-5" data-schema="5" viewBox="0 0 760 350" role="img" aria-label="Évolution des réflectances à 870 nm et 670 nm selon le LAI"></svg>
+            </div>
+            <aside class="inspect-panel" id="inspect-5">
+              <p class="inspect-title">Lecture à 870 nm &amp; 670 nm</p>
+              <div class="inspect-lambda" id="inspect-5-lambda">LAI = 3,0</div>
+              <div class="inspect-list" id="inspect-5-list"></div>
+              <p class="inspect-note" id="inspect-5-note"></p>
+            </aside>
+          </div>
+        </div>
+      </article>
+
+      <!-- BLOC 6 -->
+      <article id="bloc-6" class="module-card">
+        <div class="module-head">
+          <div>
+            <span class="module-kicker">Bloc 6 · Slide 67</span>
+            <h2 class="module-title">Indice de végétation par différence normalisée (NDVI)</h2>
+          </div>
+          <button type="button" class="mastered-btn" id="mast-b6" aria-pressed="false" onclick="toggleMastered('b6')">Marquer révisé</button>
+        </div>
+        <div class="course-trio">
+          <div class="trio-box">
+            <h3 class="trio-label">Définition</h3>
+            <p>Le <strong>NDVI</strong> mesure le contraste normalisé entre le Proche Infrarouge (forte réflectance végétale) et le Rouge (faible réflectance due à la photosynthèse) pour distinguer surfaces végétalisées et surfaces minérales.</p>
+          </div>
+          <div class="trio-box">
+            <h3 class="trio-label is-blue">Repères du cours</h3>
+            <ul>
+              <li>Plage théorique : <strong>[-1 ; +1]</strong>.</li>
+              <li><strong>Valeurs négatives (&lt; 0)</strong> : neige, eau ou nuages (<span class="mono-chip">R &gt; PIR</span>).</li>
+              <li><strong>Valeurs proches de 0 (~0)</strong> : sols nus (<span class="mono-chip">PIR ≈ R</span>).</li>
+              <li><strong>Valeurs positives (~0,1 à 0,7)</strong> : formations végétales, plus élevées pour couverts denses.</li>
+            </ul>
+          </div>
+        </div>
+        <div id="ndvi-formula-static" class="katex-box">NDVI = (PIR - R) / (PIR + R)</div>
+        <details class="explain-box">
+          <summary>Explications détaillées : normalisation, bornes [-1, +1] et cas limite</summary>
+          <div class="explain-content">
+            <p>La division par <span class="mono-chip">(PIR + R)</span> normalise l’indice vis-à-vis des variations globales d’éclairement. Si <span class="mono-chip">PIR = 0</span> et <span class="mono-chip">R = 0</span> simultanément, le dénominateur s’annule : l’indice est mathématiquement indéfini (garde anti-division par zéro obligatoire).</p>
+          </div>
+        </details>
+        <div class="schema-shell">
+          <div class="schema-controls">
+            <div class="ctrl-group" style="flex: 2 1 320px;">
+              <span class="ctrl-label">Cas du cours &amp; cas limites</span>
+              <div class="pill-row">
+                <button type="button" class="toggle-chip" onclick="setNdviPreset(10, 4)">Eau claire</button>
+                <button type="button" class="toggle-chip" onclick="setNdviPreset(75, 65)">Neige / Nuage</button>
+                <button type="button" class="toggle-chip" onclick="setNdviPreset(28, 29)">Sol nu</button>
+                <button type="button" class="toggle-chip" onclick="setNdviPreset(18, 30)">Végétation éparse</button>
+                <button type="button" class="toggle-chip" onclick="setNdviPreset(8, 48)">Couvert dense</button>
+                <button type="button" class="toggle-chip" onclick="setNdviPreset(0, 0)">Limite (0 / 0)</button>
+              </div>
+            </div>
+            <div class="ctrl-group">
+              <label class="ctrl-label" for="s6-r-range">Réflectance Rouge R (%)</label>
+              <div style="display:flex; gap:8px; align-items:center;">
+                <input type="range" id="s6-r-range" min="0" max="100" step="1" value="8" oninput="syncNdviRFromSlider(this.value)">
+                <input type="number" id="s6-r-num" min="0" max="100" step="1" value="8" oninput="syncNdviRFromNum(this.value)">
+              </div>
+            </div>
+            <div class="ctrl-group">
+              <label class="ctrl-label" for="s6-pir-range">Réflectance PIR (%)</label>
+              <div style="display:flex; gap:8px; align-items:center;">
+                <input type="range" id="s6-pir-range" min="0" max="100" step="1" value="48" oninput="syncNdviPirFromSlider(this.value)">
+                <input type="number" id="s6-pir-num" min="0" max="100" step="1" value="48" oninput="syncNdviPirFromNum(this.value)">
+              </div>
+            </div>
+          </div>
+          <div class="ndvi-readout">
+            <div class="stat-tile">
+              <div class="stat-label">NDVI calculé</div>
+              <div class="stat-val" id="ndvi-val-display">+0,71</div>
+            </div>
+            <div class="stat-tile">
+              <div class="stat-label">Classe probable</div>
+              <div class="stat-val" id="ndvi-class-display" style="font-size:1rem;">Couvert végétal dense</div>
+            </div>
+            <div class="stat-tile" style="grid-column: span 2;">
+              <div class="stat-label">Substitution numérique</div>
+              <div id="ndvi-calc-katex" style="margin-top:4px; font-family:var(--font-label); font-size:0.9rem;"></div>
+            </div>
+          </div>
+          <div class="schema-grid">
+            <div class="svg-stage" style="min-height: 220px;">
+              <svg id="svg-schema-6" data-schema="6" viewBox="0 0 760 220" role="img" aria-label="Jauge NDVI de -1 à +1"></svg>
+            </div>
+            <aside class="inspect-panel" id="inspect-6">
+              <p class="inspect-title">Interprétation NDVI</p>
+              <div class="inspect-lambda" id="inspect-6-lambda">NDVI = +0,71</div>
+              <p class="inspect-note" id="inspect-6-note"></p>
+            </aside>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- TAB 2: 4 EXERCICES -->
+    <section id="panel-exos" class="tab-panel" role="tabpanel" aria-labelledby="tab-exos" hidden>
+      <div class="module-card">
+        <div class="module-head">
+          <div>
+            <span class="module-kicker">Entraînement guidé · Slides 58–67</span>
+            <h2 class="module-title">4 Exercices corrigés pas à pas</h2>
+          </div>
+          <button type="button" class="mastered-btn" id="mast-exos" aria-pressed="false" onclick="toggleMastered('exos')">Marquer révisé</button>
+        </div>
+        <p style="margin:0; color:var(--on-surface-variant);">Résolvez chaque exercice au brouillon, puis dépliez les étapes de correction pour vérifier votre raisonnement.</p>
+      </div>
+      <div id="exos-container" class="eval-grid"></div>
+    </section>
+
+    <!-- TAB 3: QCM 30 QUESTIONS -->
+    <section id="panel-qcm" class="tab-panel" role="tabpanel" aria-labelledby="tab-qcm" hidden>
+      <div class="qcm-toolbar">
+        <div>
+          <span class="module-kicker">Évaluation formative · 30 questions</span>
+          <h2 class="module-title" style="margin-top:2px;">QCM — Signature spectrale &amp; Végétation (Slides 58–67)</h2>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:var(--space-sm);">
+          <span class="status-pill is-ok" id="qcm-score-pill">Score : 0 / 30</span>
+          <select id="qcm-filter" aria-label="Filtrer les questions" onchange="renderQcm()">
+            <option value="all">Toutes (30)</option>
+            <option value="unanswered">Non répondues</option>
+            <option value="wrong">Erreurs à revoir</option>
+          </select>
+          <button type="button" class="btn-secondary" id="qcm-reset-btn" onclick="resetQcm(this)">Réinitialiser</button>
+        </div>
+      </div>
+      <div id="qcm-container" class="eval-grid"></div>
+    </section>
+
+    <!-- TAB 4: EXAMENS BLANCS -->
+    <section id="panel-examens" class="tab-panel" role="tabpanel" aria-labelledby="tab-examens" hidden>
+      <div class="module-card">
+        <div class="module-head">
+          <div>
+            <span class="module-kicker">Épreuves écrites · Zéro QCM</span>
+            <h2 class="module-title">Examens Blancs 1 (DS) et 2 (Final)</h2>
+          </div>
+          <span class="status-pill">Corrigés verrouillés avant soumission</span>
+        </div>
+        <p style="margin:0; color:var(--on-surface-variant);">Rédigez vos réponses aux 4 questions de chaque épreuve. Les corrigés détaillés restent strictement masqués et ne sont générés qu’après soumission de votre copie.</p>
+      </div>
+      <div id="exams-container" class="eval-grid"></div>
+    </section>
+
+    <footer class="footer-note">
+      <span>Source : Support de cours SIE / EEIA « Télédétection Spatiale » (slides 58–67), Pr. Z. El Morjani, FSA Taroudant.</span>
+      <span>Relation unique : NDVI = (PIR - R) / (PIR + R). Courbes illustratives calées sur les repères du support.</span>
+    </footer>
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    const SVG_NS = 'http://www.w3.org/2000/svg';
+
+    const APP_STATE = {
+      theme: 'light',
+      activeTab: 'cours',
+      mastered: {},
+      s1Targets: { herbe: true, beton: true, eau: true, sable: true, asphalte: false, gazon_art: true },
+      s1Mode: 'terrain',
+      s1Lambda: 0.85,
+      s2Curves: { R: true, T: true, A: true },
+      s2Lambda: 0.55,
+      s3Stage: 'sain',
+      s3Chl: 90,
+      s3Struct: 95,
+      s3Water: 85,
+      s3Lambda: 0.70,
+      s4Soil: 'sec',
+      s4Cover: 100,
+      s5Lai: 3.0,
+      s6R: 8,
+      s6Pir: 48,
+      qcmAnswers: {},
+      exam1: { drafts: ['', '', '', ''], submitted: false },
+      exam2: { drafts: ['', '', '', ''], submitted: false }
+    };
+
+    const S1_CURVES = {
+      herbe: {
+        label: `Herbe (végétation)`,
+        color: `var(--data-1)`,
+        pts: [[0.4,5],[0.45,4],[0.55,14],[0.67,5],[0.72,32],[0.85,50],[1.1,49],[1.3,44],[1.45,16],[1.65,30],[1.95,8],[2.2,20],[2.45,9]]
+      },
+      beton: {
+        label: `Béton`,
+        color: `var(--data-6)`,
+        pts: [[0.4,20],[0.55,28],[0.67,33],[0.85,36],[1.1,39],[1.3,41],[1.45,38],[1.65,42],[1.95,35],[2.2,40],[2.45,37]]
+      },
+      eau: {
+        label: `Eau claire`,
+        color: `var(--data-2)`,
+        pts: [[0.4,5],[0.5,6],[0.6,3],[0.67,2],[0.75,1],[0.9,0.5],[1.3,0.4],[1.65,0.3],[2.2,0.2],[2.45,0.2]]
+      },
+      sable: {
+        label: `Sol sablonneux`,
+        color: `var(--data-3)`,
+        pts: [[0.4,12],[0.55,24],[0.67,32],[0.85,38],[1.1,43],[1.3,46],[1.45,44],[1.65,48],[1.95,42],[2.2,47],[2.45,44]]
+      },
+      asphalte: {
+        label: `Asphalte`,
+        color: `var(--data-4)`,
+        pts: [[0.4,7],[0.55,9],[0.67,11],[0.85,12],[1.1,14],[1.3,15],[1.65,16],[2.2,17],[2.45,16]]
+      },
+      gazon_art: {
+        label: `Gazon artificiel`,
+        color: `var(--data-5)`,
+        pts: [[0.4,4],[0.48,6],[0.55,15],[0.65,6],[0.75,7],[0.9,9],[1.1,11],[1.3,12],[1.65,10],[2.2,8],[2.45,7]]
+      }
+    };
+
+    const S2_LEAF = {
+      R: [[0.4,5],[0.45,4],[0.55,15],[0.67,5],[0.72,34],[0.8,49],[1.0,51],[1.2,48],[1.3,44],[1.45,15],[1.65,32],[1.95,6],[2.2,21],[2.45,7]],
+      T: [[0.4,1],[0.45,1],[0.55,10],[0.67,2],[0.72,28],[0.8,43],[1.0,45],[1.2,42],[1.3,36],[1.45,8],[1.65,24],[1.95,2],[2.2,12],[2.45,2]]
+    };
+
+    const PHENOLOGY_PRESETS = {
+      juvenile: { label: `Juvénile`, chl: 65, struct: 72, water: 92 },
+      sain: { label: `Sain (mature)`, chl: 90, struct: 95, water: 85 },
+      demi: { label: `Demi-sénescent`, chl: 45, struct: 88, water: 72 },
+      senescent: { label: `Sénescent`, chl: 10, struct: 45, water: 28 }
+    };
+
+    const EXERCISES_DATA = [
+      {
+        id: 'exo1',
+        title: `Exercice 1 — Calcul et interprétation du NDVI + cas limite`,
+        prompt: `On mesure les réflectances (en %) dans le Rouge (R) et le Proche Infrarouge (PIR) pour quatre pixels : Pixel A (R = 8 %, PIR = 48 %), Pixel B (R = 28 %, PIR = 29 %), Pixel C (R = 12 %, PIR = 3 %), Pixel D (R = 0 %, PIR = 0 %). Calculez le NDVI de chaque pixel et identifiez la nature probable de la surface.`,
+        steps: [
+          `Formule du cours : NDVI = (PIR - R) / (PIR + R), borné dans [-1 ; +1].`,
+          `Pixel A : NDVI = (48 - 8) / (48 + 8) = 40 / 56 = +0,71. Valeur élevée (plage 0,1 à 0,7+) → couvert végétal dense en forte activité chlorophyllienne.`,
+          `Pixel B : NDVI = (29 - 28) / (29 + 28) = 1 / 57 = +0,02. Valeur très proche de 0 (R ≈ PIR) → sol nu.`,
+          `Pixel C : NDVI = (3 - 12) / (3 + 12) = -9 / 15 = -0,60. Valeur négative (R > PIR) → surface non végétalisée : eau, neige ou nuages.`,
+          `Pixel D (cas limite) : PIR + R = 0. Division par zéro impossible : le NDVI est indéfini mathématiquement (garde anti-division par zéro obligatoire en traitement d’image).`
+        ]
+      },
+      {
+        id: 'exo2',
+        title: `Exercice 2 — Lecture d’une courbe de sénescence foliaire`,
+        prompt: `Lors du suivi d’une culture de blé, on observe à la date t1 une forte augmentation de la réflectance entre 0,55 µm et 0,68 µm, alors que le plateau du proche infrarouge (0,7–1,3 µm) reste proche de 50 %. À une date ultérieure t2, ce plateau PIR chute nettement. Expliquez ces deux étapes.`,
+        steps: [
+          `À t1 (début de sénescence) : les pigments chlorophylliens a et b disparaissent et sont remplacés par des pigments bruns. Comme les chlorophylles n’absorbent plus le rouge, la réflectance augmente fortement dans le jaune-vert et le rouge (vert + rouge perçus = jaune).`,
+          `Pourquoi le PIR reste stable à t1 : dans le domaine 0,7–1,3 µm, les pigments et la cellulose sont transparents ; la réflectance dépend de la structure cellulaire interne (parenchyme lacuneux), encore intacte à t1.`,
+          `À t2 (dessèchement avancé) : la structure interne de la feuille est désorganisée par le dessèchement, ce qui provoque la chute tardive de la réflectance dans le PIR.`
+        ]
+      },
+      {
+        id: 'exo3',
+        title: `Exercice 3 — Effet de l’indice foliaire (LAI) sur 670 nm et 870 nm`,
+        prompt: `Deux parcelles de blé présentent respectivement un indice foliaire LAI = 1,2 et LAI = 4,8. Définissez le LAI et prédisez comment évoluent les réflectances mesurées à 670 nm (Rouge) et à 870 nm (PIR) de la parcelle 1 vers la parcelle 2.`,
+        steps: [
+          `Définition (slide 66) : l’indice foliaire (Leaf Area Index, LAI) est le rapport entre la surface totale des feuilles et la surface du sol au-dessous.`,
+          `À 670 nm (Rouge) : quand le LAI passe de 1,2 à 4,8, l’accroissement de la densité de feuillage augmente l’absorption par les chlorophylles et masque le sol nu → la réflectance à 670 nm diminue.`,
+          `À 870 nm (PIR) : les couches de feuilles supplémentaires renvoient davantage de rayonnement par diffusion interne multiple → la réflectance à 870 nm augmente.`
+        ]
+      },
+      {
+        id: 'exo4',
+        title: `Exercice 4 — Distinction stress pigmentaire vs stress hydrique`,
+        prompt: `Comment distinguer sur une signature spectrale de feuille (0,4 à 2,5 µm) un stress affectant uniquement les pigments chlorophylliens d’un stress hydrique (baisse de teneur en eau foliaire) ?`,
+        steps: [
+          `Stress pigmentaire : il affecte le domaine Visible (0,4–0,7 µm). La baisse des chlorophylles a et b réduit l’absorption dans le bleu et surtout dans le rouge, augmentant la réflectance dans le jaune-vert et le rouge.`,
+          `Stress hydrique : le domaine gouverné par la teneur en eau libre est le Moyen Infrarouge / MIR (1,3–2,5 µm). Une baisse d’eau réduit l’absorption dans les bandes d’eau (1,45 ; 1,95 ; 2,5 µm) et relève les deux maxima relatifs à 1,65 µm et 2,2 µm.`,
+          `En conclusion : le Visible renseigne sur l’activité pigmentaire, le MIR sur la teneur en eau, et le PIR (0,7–1,3 µm) sur l’intégrité structurale interne.`
+        ]
+      }
+    ];
+
+    const QCM_DATA = [
+      [`Qu’est-ce qu’une signature spectrale en télédétection ?`, [`Une carte de température de surface`, `Le comportement spectral propre d’un objet représenté par sa réflectance selon la longueur d’onde`, `La résolution spatiale d’un capteur`, `Le trajet orbital du satellite`], 1, `Slide 58 : chaque objet terrestre a un comportement propre représenté par la réflectance en ordonnée et la longueur d’onde en abscisse.`, `Slide 58`],
+      [`Sur une courbe de signature spectrale, que place-t-on respectivement en ordonnée et en abscisse ?`, [`Longueur d’onde en ordonnée, réflectance en abscisse`, `Réflectance en ordonnée, longueur d’onde en abscisse`, `NDVI en ordonnée, LAI en abscisse`, `Altitude en ordonnée, luminance en abscisse`], 1, `Slide 58 : la réflectance est portée en ordonnée et la longueur d’onde en abscisse.`, `Slide 58`],
+      [`Pourquoi utilise-t-on plusieurs longueurs d’onde pour identifier les cibles ?`, [`Pour réduire le poids des fichiers`, `Parce qu’une seule longueur d’onde ne permet pas toujours de distinguer deux objets différents`, `Pour éviter d’utiliser le visible`, `Pour supprimer l’effet du Soleil`], 1, `Slide 59 : en comparant plusieurs longueurs d’onde, on distingue des objets indiscernables sur une bande unique.`, `Slide 59`],
+      [`Quel piège classique illustre la comparaison herbe naturelle vs gazon artificiel ?`, [`Ils sont identiques dans le PIR`, `Le gazon artificiel imite le pic vert vers 0,55 µm mais n’a pas le plateau PIR élevé de l’herbe`, `L’herbe absorbe le PIR à 100 %`, `Le gazon artificiel a des bandes d’eau à 1,95 µm`], 1, `Dans le visible (~0,55 µm) ils sont verts, mais seul le végétal vivant possède le plateau PIR lié au parenchyme lacuneux.`, `Slides 58–60`],
+      [`Quelle est la cause principale de l’écart entre une signature mesurée au laboratoire/terrain et celle mesurée par satellite ?`, [`La rotation de la Terre`, `L’interaction du rayonnement avec l’atmosphère (absorption, diffusion, parasites)`, `La variation de la masse des feuilles`, `Le changement de couleur de la chlorophylle dans l’espace`], 1, `L’atmosphère absorbe, diffuse et réfléchit partiellement le rayonnement entre cible et capteur.`, `Slides 58 & atmosphère`],
+      [`Quels sont les principaux pigments foliaires responsables de l’absorption dans le visible ?`, [`Les carotènes uniquement`, `Les chlorophylles a et b (65 % des pigments des plantes supérieures)`, `La cellulose et la lignine`, `Les sels minéraux`], 1, `Slide 62 : chlorophylles a et b représentent 65 % des pigments des plantes supérieures.`, `Slide 62`],
+      [`Dans quelles bandes du visible les chlorophylles a et b possèdent-elles leurs deux bandes d’absorption ?`, [`Vert et jaune`, `Bleu et rouge`, `Vert et proche infrarouge`, `Violet et infrarouge thermique`], 1, `Slide 62 : les chlorophylles a et b possèdent deux bandes d’absorption dans le bleu et le rouge.`, `Slide 62`],
+      [`À quelle longueur d’onde observe-t-on le maximum relatif de réflectance dans le visible pour une feuille verte saine ?`, [`0,45 µm`, `0,55 µm environ (jaune-vert)`, `0,67 µm`, `0,87 µm`], 1, `Slide 62 : maximum de réflectance dans le jaune-vert à 0,55 µm environ.`, `Slide 62`],
+      [`Quel intervalle de longueur d’onde correspond au Proche Infrarouge (PIR) foliaire sur la courbe type ?`, [`0,4 – 0,7 µm`, `0,7 – 1,3 µm`, `1,3 – 2,5 µm`, `8 – 14 µm`], 1, `Slide 62 : le PIR foliaire s’étend de 0,7 à 1,3 µm.`, `Slide 62`],
+      [`Dans le PIR (0,7–1,3 µm), quel est le comportement des pigments foliaires et de la cellulose ?`, [`Ils absorbent 95 % du rayonnement`, `Ils sont transparents au rayonnement`, `Ils émettent du rayonnement thermique`, `Ils bloquent la transmittance`], 1, `Slide 62 : pigments foliaires et cellulose sont transparents dans le PIR.`, `Slide 62`],
+      [`Quel niveau typique atteint le plateau de réflectance d’une feuille saine dans le PIR ?`, [`Environ 5 %`, `Environ 15 %`, `Environ 50 %`, `100 %`], 2, `Courbe type d’une feuille de blé (slides 60–63) : plateau autour de 50 % lié à la structure interne (parenchyme lacuneux).`, `Slides 60–63`],
+      [`Dans le PIR d’une feuille saine, comment se comportent transmittance et absorptance ?`, [`Absorptance très élevée, transmittance nulle`, `Transmittance élevée et absorptance très faible`, `Les deux sont nulles`, `Transmittance égale à 0 %`], 1, `Pigments et cellulose étant transparents, la feuille réfléchit et transmet fortement dans le PIR avec très peu d’absorption.`, `Slides 60–63`],
+      [`Quel facteur physique gouverne principalement la réflectance d’une feuille dans le Moyen Infrarouge (1,3–2,5 µm) ?`, [`La teneur en chlorophylle a`, `La teneur en eau des feuilles`, `La densité des stomates seuls`, `La concentration en azote gazeux`], 1, `Slide 63 : au-delà de 1,3 µm, la réponse spectrale est gouvernée par l’absorption intense par l’eau.`, `Slide 63`],
+      [`À quelles longueurs d’onde précises se situent les bandes d’intense absorption par l’eau dans le MIR ?`, [`0,55 ; 0,67 ; 0,87 µm`, `1,45 ; 1,95 ; 2,5 µm`, `1,65 ; 2,2 ; 3,0 µm`, `0,7 ; 1,3 ; 1,65 µm`], 1, `Slide 63 : bandes d’intense absorption par l’eau à 1,45, 1,95 et 2,5 µm.`, `Slide 63`],
+      [`Où observe-t-on les deux maxima relatifs influencés par la teneur en eau dans le MIR ?`, [`0,55 et 0,87 µm`, `1,45 et 1,95 µm`, `1,65 et 2,2 µm`, `2,5 et 3,5 µm`], 2, `Slide 63 : les deux maxima relatifs observés à 1,65 et 2,2 µm dépendent aussi de la teneur en eau car l’absorption entre les bandes n’est pas nulle.`, `Slide 63`],
+      [`Pourquoi les maxima à 1,65 µm et 2,2 µm varient-ils avec l’humidité de la feuille ?`, [`À cause de la chlorophylle b`, `Parce que même entre les bandes principales, l’absorption par l’eau n’est pas nulle`, `Parce que la cellulose devient opaque`, `À cause du vent`], 1, `Slide 63 : même entre 1,45, 1,95 et 2,5 µm, l’absorption par l’eau n’est pas nulle.`, `Slide 63`],
+      [`Lors de la sénescence foliaire, qu’est-ce qui explique le fort accroissement de réflectance dans le jaune-vert et le rouge ?`, [`La hausse brutale de l’eau libre`, `La disparition des pigments chlorophylliens et leur remplacement par des pigments bruns`, `L’épaississement de la cellulose`, `L’augmentation de la photosynthèse`], 1, `Slides 64–65 : la disparition des chlorophylles libère la réflexion dans le vert et le rouge (jaune = vert + rouge).`, `Slides 64–65`],
+      [`Une feuille jaunissante en début de sénescence voit sa réflectance augmenter dans le vert et le rouge parce que :`, [`Vert + Rouge donne du jaune`, `Bleu + Rouge donne du jaune`, `PIR + MIR donne du jaune`, `Le vert disparaît complètement`], 0, `En synthèse additive, l’association d’une forte réflectance dans le vert et dans le rouge produit la couleur jaune perçue.`, `Slides 64–65`],
+      [`Quand la réflectance dans le PIR évolue-t-elle au cours de la sénescence ?`, [`Avant même le changement de couleur visible`, `Seulement lorsque la structure interne de la feuille est désorganisée par son dessèchement`, `Uniquement la nuit`, `Elle augmente toujours jusqu’à 90 %`], 1, `Slides 64–65 : la réflectance PIR n’évolue que lorsque la structure interne est désorganisée par le dessèchement.`, `Slides 64–65`],
+      [`Pourquoi utilise-t-on l’infrarouge en TD pour déterminer l’état de santé de la végétation ?`, [`Parce que les plantes sont chaudes`, `Parce que le PIR et le MIR révèlent l’intégrité cellulaire et la teneur en eau`, `Parce que la chlorophylle absorbe le PIR à 90 %`, `Parce que le visible est invisible depuis l’espace`], 1, `Slides 64–65 : l’infrarouge permet de diagnostiquer l’état de santé (structure cellulaire dans le PIR, statut hydrique dans le MIR).`, `Slides 64–65`],
+      [`Comment compare-t-on la réflectance du sol nu dans le Rouge et le PIR ?`, [`PIR très inférieur à R`, `R et PIR du même ordre de grandeur`, `PIR dix fois supérieur à R`, `R nul et PIR égal à 50 %`], 1, `Slides 61 & 67 : pour les sols nus, R et PIR sont à peu près du même ordre de grandeur.`, `Slides 61 & 67`],
+      [`Quelle est la définition exacte de l’indice foliaire (LAI) ?`, [`La hauteur moyenne des arbres en mètres`, `Le rapport entre la surface de feuilles et la surface du sol`, `Le pourcentage d’eau dans une feuille`, `Le rapport PIR / R`], 1, `Slide 66 : LAI (Leaf Area Index) = rapport entre la surface de feuilles et la surface du sol.`, `Slide 66`],
+      [`Lorsque l’indice foliaire (LAI) augmente, comment varient les réflectances dans le PIR et dans le Rouge ?`, [`PIR diminue et Rouge augmente`, `PIR augmente et Rouge diminue`, `Les deux augmentent`, `Les deux diminuent`], 1, `Slide 66 : l’accroissement de la densité de feuillage augmente la réflectance PIR (ex. 870 nm) et diminue la réflectance Rouge (ex. 670 nm).`, `Slide 66`],
+      [`Quelle est la formule exacte du NDVI ?`, [`(R - PIR) / (PIR + R)`, `(PIR - R) / (PIR + R)`, `(PIR + R) / (PIR - R)`, `PIR / R`], 1, `Slide 67 : NDVI = (PIR - R) / (PIR + R).`, `Slide 67`],
+      [`Entre quelles bornes théoriques les valeurs du NDVI sont-elles comprises ?`, [`0 et 100`, `-1 et +1`, `0 et +1`, `-10 et +10`], 1, `Slide 67 : les valeurs théoriques du NDVI sont comprises entre -1 et +1.`, `Slide 67`],
+      [`À quelles surfaces correspondent des valeurs de NDVI négatives (< 0) ?`, [`Forêts tropicales denses`, `Sols nus secs`, `Neige, eau ou nuages (où R > PIR)`, `Cultures irriguées`], 2, `Slide 67 : valeurs négatives pour neige, eau ou nuages, où la réflectance dans le rouge est supérieure à celle du PIR.`, `Slide 67`],
+      [`Quelle plage de valeurs de NDVI caractérise généralement les formations végétales ?`, [`-0,8 à -0,2`, `-0,05 à +0,05`, `+0,1 à +0,7 (plus élevé pour couverts denses)`, `+0,95 à +1,5`], 2, `Slide 67 : formations végétales généralement entre 0,1 et 0,7, les valeurs les plus élevées correspondant aux couverts les plus denses.`, `Slide 67`],
+      [`Un pixel présente R = 24 % et PIR = 24 %. Que vaut son NDVI et à quoi correspond-il ?`, [`NDVI = +1 ; forêt`, `NDVI = 0 ; sol nu probable`, `NDVI = -1 ; eau`, `Indéfini`], 1, `NDVI = (24 - 24) / (24 + 24) = 0, caractéristique des sols nus (R ≈ PIR).`, `Slide 67`],
+      [`Que se passe-t-il mathématiquement pour le NDVI si R = 0 et PIR = 0 ?`, [`NDVI = 0`, `NDVI = 1`, `Division par zéro (valeur indéfinie à gérer par une garde)`, `NDVI = -1`], 2, `Si PIR + R = 0, le dénominateur est nul et le quotient est indéfini.`, `Slide 67`],
+      [`Une feuille passe de 45 % à 15 % de teneur en eau libre. Quel changement est le plus immédiat sur la courbe spectrale ?`, [`Chute de réflectance à 0,55 µm`, `Hausse de réflectance dans le MIR (1,45–2,5 µm, notamment à 1,65 et 2,2 µm)`, `Baisse du NDVI à -1`, `Apparition d’un pic à 0,45 µm`], 1, `Slide 63 : le MIR est le domaine gouverné par l’absorption par l’eau ; moins d’eau signifie moins d’absorption donc plus de réflectance dans le MIR.`, `Slide 63`]
+    ];
+
+    const EXAMS_DATA = {
+      exam1: {
+        title: `Examen Blanc 1 — Devoir Surveillé (DS · 1 h)`,
+        subtitle: `4 questions rédactionnelles · Barème indicatif : 20 points`,
+        questions: [
+          `1. (5 pts) Définissez la notion de signature spectrale. Expliquez pourquoi une mesure sur une seule bande spectrale peut conduire à une confusion (prenez l’exemple de l’herbe et du gazon artificiel) et citez les deux types d’écarts introduits par l’atmosphère entre terrain et satellite.`,
+          `2. (5 pts) Décrivez les trois domaines spectraux de la signature d’une feuille verte saine (Visible, PIR, MIR) en précisant les longueurs d’onde repères du cours et les mécanismes physiques responsables.`,
+          `3. (5 pts) Un couvert végétal subit une sénescence progressive. Décrivez l’ordre chronologique des modifications spectrales observées dans le visible puis dans le proche infrarouge.`,
+          `4. (5 pts) Calculez le NDVI pour deux pixels : P1 (R = 10 %, PIR = 50 %) et P2 (R = 30 %, PIR = 31 %). Interprétez chaque résultat selon les plages du cours.`
+        ],
+        solutions: [
+          `1. La signature spectrale est le comportement radiométrique propre d’un objet terrestre, représenté par sa réflectance en fonction de la longueur d’onde. Sur une bande unique (ex. vert à 0,55 µm), un gazon artificiel et une pelouse naturelle ont une réflectance comparable ; il faut observer le PIR (> 0,7 µm) pour les séparer (plateau ~50 % pour l’herbe, faible pour le synthétique). Entre cible et capteur satellitaire, l’atmosphère absorbe (ex. H₂O vers 1,4 et 1,9 µm) et diffuse/réfléchit le rayonnement, créant des parasites par rapport au terrain.`,
+          `2. Visible (0,4–0,7 µm) : absorption par les pigments foliaires, principalement les chlorophylles a et b (65 % des pigments), dans le bleu et le rouge, avec un pic jaune-vert vers 0,55 µm. PIR (0,7–1,3 µm) : pigments et cellulose transparents, diffusion interne dans le parenchyme lacuneux donnant un plateau élevé (~50 %). MIR (1,3–2,5 µm) : gouverné par la teneur en eau, avec bandes d’intense absorption à 1,45, 1,95 et 2,5 µm et deux maxima relatifs à 1,65 et 2,2 µm.`,
+          `3. D’abord, la disparition des pigments chlorophylliens et leur remplacement par des pigments bruns provoquent un fort accroissement de la réflectance dans le jaune-vert et le rouge (aspect jaune = vert + rouge). Plus tardivement seulement, lorsque le dessèchement désorganise la structure cellulaire interne (parenchyme lacuneux), la réflectance du PIR chute.`,
+          `4. Formule : NDVI = (PIR - R) / (PIR + R). Pour P1 : (50 - 10) / (50 + 10) = 40 / 60 = +0,67 → couvert végétal dense et actif (plage 0,1 à 0,7). Pour P2 : (31 - 30) / (31 + 30) = 1 / 61 = +0,016 ≈ 0 → sol nu (R et PIR du même ordre de grandeur).`
+        ]
+      },
+      exam2: {
+        title: `Examen Blanc 2 — Examen Final (2 h)`,
+        subtitle: `4 sujets de synthèse & analyse · Barème indicatif : 20 points`,
+        questions: [
+          `1. (5 pts) Comparez qualitativement et physiquement les courbes de réflectance, transmittance et absorptance d’une feuille saine entre 0,4 µm et 1,3 µm.`,
+          `2. (5 pts) Définissez l’indice foliaire (LAI). Expliquez et justifiez l’évolution des réflectances mesurées à 670 nm et à 870 nm lorsque le LAI augmente sur une parcelle agricole.`,
+          `3. (5 pts) Proposez une démarche diagnostique permettant de séparer un stress pigmentaire d’un stress hydrique sur une plante à l’aide de ses bandes spectrales.`,
+          `4. (5 pts) Expliquez pourquoi le NDVI est borné dans [-1 ; +1], justifiez le signe obtenu pour l’eau/la neige, le sol nu et la végétation, et précisez le traitement numérique du cas (R = 0, PIR = 0).`
+        ],
+        solutions: [
+          `1. Dans le visible (0,4–0,7 µm), l’absorptance est très élevée (pics bleu et rouge dus aux chlorophylles a et b), tandis que réflectance (max ~0,55 µm) et transmittance restent faibles. Dans le PIR (0,7–1,3 µm), pigments et cellulose sont transparents : l’absorptance devient très faible, et la diffusion multiple dans le parenchyme lacuneux engendre à la fois une forte réflectance (~50 %) et une forte transmittance.`,
+          `2. Le LAI (Leaf Area Index) est le rapport entre la surface des feuilles et la surface du sol. Quand le LAI augmente, la superposition de strates foliaires accroît l’absorption chlorophyllienne et réduit la visibilité du sol : la réflectance dans le Rouge (670 nm) diminue. Simultanément, les feuilles sous-jacentes renvoient par diffusion le rayonnement PIR transmis par les feuilles supérieures : la réflectance dans le PIR (870 nm) augmente.`,
+          `3. Stress pigmentaire : baisse des chlorophylles a/b détectable dans le Visible (0,4–0,7 µm) par une hausse de réflectance dans le rouge et le jaune-vert. Stress hydrique : baisse d’eau libre foliaire détectable dans le MIR (1,3–2,5 µm) par une atténuation des bandes d’absorption à 1,45, 1,95 et 2,5 µm et une hausse des maxima relatifs à 1,65 et 2,2 µm. Le PIR complète le bilan en détectant l’altération tardive de la structure cellulaire.`,
+          `4. Comme R ≥ 0 et PIR ≥ 0, le rapport (PIR - R) / (PIR + R) reste toujours dans [-1 ; +1]. Pour l’eau, la neige ou les nuages, R > PIR donc NDVI < 0. Pour un sol nu, PIR ≈ R donc NDVI ≈ 0. Pour la végétation, PIR > R (absorption rouge + diffusion PIR) donc NDVI positif (~0,1 à 0,7 selon la densité). Si R = 0 et PIR = 0, PIR + R = 0 : le calcul doit lever une garde anti-division par zéro (valeur indéfinie / masquée) pour éviter toute erreur NaN.`
+        ]
+      }
+    };
+
+    // --- UTILITY: SAFE INTERPOLATION & SVG BUILDER ---
+    function clamp(val, min, max) {
+      if (!Number.isFinite(val)) return min;
+      return Math.max(min, Math.min(max, val));
+    }
+
+    function interpPts(pts, x) {
+      if (!Array.isArray(pts) || pts.length === 0 || !Number.isFinite(x)) return 0;
+      if (x <= pts[0][0]) return pts[0][1];
+      if (x >= pts[pts.length - 1][0]) return pts[pts.length - 1][1];
+      for (let i = 0; i < pts.length - 1; i++) {
+        const x0 = pts[i][0], y0 = pts[i][1];
+        const x1 = pts[i + 1][0], y1 = pts[i + 1][1];
+        if (x >= x0 && x <= x1) {
+          const t = (x - x0) / (x1 - x0 || 1);
+          const smoothT = t * t * (3 - 2 * t);
+          return y0 + (y1 - y0) * smoothT;
+        }
+      }
+      return 0;
+    }
+
+    function sampleCurve(pts, xMin, xMax, step) {
+      const out = [];
+      for (let x = xMin; x <= xMax + 1e-6; x += step) {
+        const lx = Number(x.toFixed(3));
+        const y = clamp(interpPts(pts, lx), 0, 100);
+        out.push([lx, y]);
+      }
+      return out;
+    }
+
+    function createSvgEl(tag, attrs) {
+      const el = document.createElementNS(SVG_NS, tag);
+      if (attrs) {
+        Object.keys(attrs).forEach((k) => {
+          el.setAttribute(k, String(attrs[k]));
+        });
+      }
+      return el;
+    }
+
+    function buildPathD(samples, mapX, mapY) {
+      const cmds = [];
+      for (let i = 0; i < samples.length; i++) {
+        const px = mapX(samples[i][0]);
+        const py = mapY(samples[i][1]);
+        if (!Number.isFinite(px) || !Number.isFinite(py)) continue;
+        cmds.push((cmds.length === 0 ? `M ` : `L `) + px.toFixed(1) + ` ` + py.toFixed(1));
+      }
+      return cmds.join(` `);
+    }
+
+    function buildAreaD(samples, mapX, mapY, baseY) {
+      if (samples.length < 2) return ``;
+      const line = buildPathD(samples, mapX, mapY);
+      const xEnd = mapX(samples[samples.length - 1][0]).toFixed(1);
+      const xStart = mapX(samples[0][0]).toFixed(1);
+      return `${line} L ${xEnd} ${baseY.toFixed(1)} L ${xStart} ${baseY.toFixed(1)} Z`;
+    }
+
+    function setupSpectralFrame(svg, opts) {
+      while (svg.firstChild) svg.removeChild(svg.firstChild);
+      const W = opts.width || 760;
+      const H = opts.height || 360;
+      const M = opts.margin || { top: 30, right: 98, bottom: 48, left: 54 };
+      const plotW = W - M.left - M.right;
+      const plotH = H - M.top - M.bottom;
+
+      const mapX = (x) => M.left + ((x - opts.xMin) / (opts.xMax - opts.xMin)) * plotW;
+      const mapY = (y) => M.top + (1 - (y - opts.yMin) / (opts.yMax - opts.yMin)) * plotH;
+
+      const defs = createSvgEl('defs');
+      const clip = createSvgEl('clipPath', { id: `clip-${opts.id}` });
+      clip.appendChild(createSvgEl('rect', { x: M.left, y: M.top, width: plotW, height: plotH }));
+      defs.appendChild(clip);
+
+      const visGrad = createSvgEl('linearGradient', { id: `vis-grad-${opts.id}`, x1: '0%', x2: '100%' });
+      const stops = [
+        ['0%', 'var(--band-blue)'],
+        ['48%', 'var(--band-green)'],
+        ['100%', 'var(--band-red)']
+      ];
+      stops.forEach(([off, col]) => {
+        visGrad.appendChild(createSvgEl('stop', { offset: off, 'stop-color': col, 'stop-opacity': '0.16' }));
+      });
+      defs.appendChild(visGrad);
+
+      const marker = createSvgEl('marker', {
+        id: `arrow-${opts.id}`, viewBox: '0 0 10 10', refX: '8', refY: '5',
+        markerWidth: '6', markerHeight: '6', orient: 'auto-start-reverse'
+      });
+      marker.appendChild(createSvgEl('path', { d: 'M 0 1 L 10 5 L 0 9 z', fill: 'var(--on-surface-variant)' }));
+      defs.appendChild(marker);
+      svg.appendChild(defs);
+
+      const layers = {};
+      ['bands', 'grid', 'curves', 'annotations', 'interaction'].forEach((name) => {
+        const g = createSvgEl('g', { 'data-layer': name });
+        if (name === 'curves') g.setAttribute('clip-path', `url(#clip-${opts.id})`);
+        svg.appendChild(g);
+        layers[name] = g;
+      });
+
+      // Domain bands if spectral x-axis in µm
+      if (opts.showSpectralBands) {
+        const visX1 = mapX(Math.max(opts.xMin, 0.4));
+        const visX2 = mapX(Math.min(opts.xMax, 0.7));
+        if (visX2 > visX1) {
+          layers.bands.appendChild(createSvgEl('rect', {
+            x: visX1, y: M.top, width: visX2 - visX1, height: plotH, fill: `url(#vis-grad-${opts.id})`
+          }));
+          const lblV = createSvgEl('text', { x: (visX1 + visX2) / 2, y: M.top - 8, 'text-anchor': 'middle', class: 'svg-label', fill: 'var(--tertiary)' });
+          lblV.textContent = `Visible`;
+          layers.annotations.appendChild(lblV);
+        }
+        const pirX1 = mapX(0.7);
+        const pirX2 = mapX(Math.min(opts.xMax, 1.3));
+        if (pirX2 > pirX1) {
+          layers.bands.appendChild(createSvgEl('rect', {
+            x: pirX1, y: M.top, width: pirX2 - pirX1, height: plotH, fill: 'var(--band-pir)', 'fill-opacity': '0.06'
+          }));
+          const lblP = createSvgEl('text', { x: (pirX1 + pirX2) / 2, y: M.top - 8, 'text-anchor': 'middle', class: 'svg-label', fill: 'var(--secondary)' });
+          lblP.textContent = `PIR (0,7–1,3 µm)`;
+          layers.annotations.appendChild(lblP);
+        }
+        if (opts.xMax > 1.3) {
+          const mirX1 = mapX(1.3);
+          const mirX2 = mapX(opts.xMax);
+          layers.bands.appendChild(createSvgEl('rect', {
+            x: mirX1, y: M.top, width: mirX2 - mirX1, height: plotH, fill: 'var(--band-mir)', 'fill-opacity': '0.06'
+          }));
+          const lblM = createSvgEl('text', { x: (mirX1 + mirX2) / 2, y: M.top - 8, 'text-anchor': 'middle', class: 'svg-label', fill: 'var(--tertiary)' });
+          lblM.textContent = `MIR (1,3–2,5 µm)`;
+          layers.annotations.appendChild(lblM);
+        }
+      }
+
+      // Grid & axes
+      opts.yTicks.forEach((yv) => {
+        const py = mapY(yv);
+        layers.grid.appendChild(createSvgEl('line', { x1: M.left, y1: py, x2: M.left + plotW, y2: py, class: 'svg-grid' }));
+        const t = createSvgEl('text', { x: M.left - 8, y: py + 4, 'text-anchor': 'end', class: 'svg-tick' });
+        t.textContent = `${yv}`;
+        layers.grid.appendChild(t);
+      });
+      opts.xTicks.forEach((xv) => {
+        const px = mapX(xv);
+        layers.grid.appendChild(createSvgEl('line', { x1: px, y1: M.top, x2: px, y2: M.top + plotH, class: 'svg-grid' }));
+        const t = createSvgEl('text', { x: px, y: M.top + plotH + 17, 'text-anchor': 'middle', class: 'svg-tick' });
+        t.textContent = String(xv).replace('.', ',');
+        layers.grid.appendChild(t);
+      });
+
+      layers.grid.appendChild(createSvgEl('line', { x1: M.left, y1: M.top + plotH, x2: M.left + plotW, y2: M.top + plotH, class: 'svg-axis' }));
+      layers.grid.appendChild(createSvgEl('line', { x1: M.left, y1: M.top, x2: M.left, y2: M.top + plotH, class: 'svg-axis' }));
+
+      const xLbl = createSvgEl('text', { x: M.left + plotW / 2, y: H - 8, 'text-anchor': 'middle', class: 'svg-axis-title' });
+      xLbl.textContent = opts.xTitle;
+      layers.grid.appendChild(xLbl);
+
+      const yLbl = createSvgEl('text', {
+        x: 15, y: M.top + plotH / 2, 'text-anchor': 'middle',
+        transform: `rotate(-90 15 ${M.top + plotH / 2})`, class: 'svg-axis-title'
+      });
+      yLbl.textContent = opts.yTitle;
+      layers.grid.appendChild(yLbl);
+
+      return { W, H, M, plotW, plotH, mapX, mapY, layers };
+    }
+
+    function placeNonOverlappingLabels(layer, labelItems, xPos, minY, maxY, minGap) {
+      const sorted = labelItems.slice().sort((a, b) => a.y - b.y);
+      for (let i = 0; i < sorted.length; i++) {
+        sorted[i].y = clamp(sorted[i].y, minY, maxY);
+        if (i > 0 && sorted[i].y - sorted[i - 1].y < minGap) {
+          sorted[i].y = sorted[i - 1].y + minGap;
+        }
+      }
+      for (let i = sorted.length - 1; i >= 0; i--) {
+        if (sorted[i].y > maxY) {
+          sorted[i].y = maxY;
+          if (i > 0 && sorted[i].y - sorted[i - 1].y < minGap) {
+            sorted[i - 1].y = sorted[i].y - minGap;
+          }
+        }
+      }
+      sorted.forEach((it) => {
+        const txt = createSvgEl('text', {
+          x: xPos + 6, y: it.y + 4, class: 'svg-label', fill: it.color
+        });
+        txt.textContent = it.text;
+        layer.appendChild(txt);
+      });
+    }
+
+    function attachPointerInspect(svg, frame, xMin, xMax, onInspect) {
+      const rect = createSvgEl('rect', {
+        x: frame.M.left, y: frame.M.top, width: frame.plotW, height: frame.plotH,
+        fill: 'transparent'
+      });
+      const vLine = createSvgEl('line', {
+        x1: frame.M.left, y1: frame.M.top, x2: frame.M.left, y2: frame.M.top + frame.plotH,
+        class: 'svg-crosshair'
+      });
+      frame.layers.interaction.appendChild(vLine);
+      frame.layers.interaction.appendChild(rect);
+
+      function handleMove(clientX) {
+        try {
+          const box = svg.getBoundingClientRect();
+          if (!box || box.width <= 0) return;
+          const svgX = ((clientX - box.left) / box.width) * frame.W;
+          const clampedX = clamp(svgX, frame.M.left, frame.M.left + frame.plotW);
+          const ratio = (clampedX - frame.M.left) / frame.plotW;
+          const valX = xMin + ratio * (xMax - xMin);
+          if (!Number.isFinite(valX)) return;
+          vLine.setAttribute('x1', clampedX.toFixed(1));
+          vLine.setAttribute('x2', clampedX.toFixed(1));
+          onInspect(valX, clampedX);
+        } catch (err) {
+          /* guard pointer inspect */
+        }
+      }
+
+      rect.addEventListener('mousemove', (e) => handleMove(e.clientX));
+      rect.addEventListener('click', (e) => handleMove(e.clientX));
+      rect.addEventListener('touchstart', (e) => {
+        if (e.touches && e.touches[0]) handleMove(e.touches[0].clientX);
+      }, { passive: true });
+      return vLine;
+    }
+
+    // --- SCHEMA 1: MULTI-TARGETS ---
+    function getS1Reflectance(key, lam) {
+      let val = interpPts(S1_CURVES[key].pts, lam);
+      if (APP_STATE.s1Mode === 'satellite') {
+        const rayleigh = 5 * Math.exp(-(lam - 0.4) * 4.5);
+        const h2oA = Math.exp(-Math.pow((lam - 1.41) / 0.055, 2));
+        const h2oB = Math.exp(-Math.pow((lam - 1.90) / 0.065, 2));
+        val = val * (1 - 0.78 * h2oA - 0.85 * h2oB) + rayleigh;
+      }
+      return clamp(val, 0, 100);
+    }
+
+    function renderSchema1() {
+      try {
+        const svg = document.getElementById('svg-schema-1');
+        if (!svg) return;
+        const frame = setupSpectralFrame(svg, {
+          id: 's1', xMin: 0.4, xMax: 2.45, yMin: 0, yMax: 60,
+          xTicks: [0.4, 0.55, 0.7, 1.0, 1.3, 1.65, 1.95, 2.2, 2.45],
+          yTicks: [0, 15, 30, 45, 60],
+          xTitle: `Longueur d’onde λ (µm)`, yTitle: `Réflectance (%)`,
+          showSpectralBands: true
+        });
+
+        if (APP_STATE.s1Mode === 'satellite') {
+          [1.41, 1.90].forEach((wl) => {
+            const x1 = frame.mapX(wl - 0.05);
+            const x2 = frame.mapX(wl + 0.05);
+            frame.layers.bands.appendChild(createSvgEl('rect', {
+              x: x1, y: frame.M.top, width: x2 - x1, height: frame.plotH,
+              fill: 'var(--band-water)', 'fill-opacity': '0.16'
+            }));
+          });
+        }
+
+        const labels = [];
+        Object.keys(S1_CURVES).forEach((key) => {
+          if (!APP_STATE.s1Targets[key]) return;
+          const pts = [];
+          for (let x = 0.4; x <= 2.451; x += 0.025) {
+            pts.push([Number(x.toFixed(3)), getS1Reflectance(key, x)]);
+          }
+          const d = buildPathD(pts, frame.mapX, frame.mapY);
+          frame.layers.curves.appendChild(createSvgEl('path', {
+            d, class: 'svg-curve', stroke: S1_CURVES[key].color
+          }));
+          const lastY = frame.mapY(pts[pts.length - 1][1]);
+          labels.push({ y: lastY, text: S1_CURVES[key].label.split(' ')[0], color: S1_CURVES[key].color });
+        });
+
+        placeNonOverlappingLabels(
+          frame.layers.annotations, labels, frame.M.left + frame.plotW,
+          frame.M.top + 10, frame.M.top + frame.plotH - 6, 15
+        );
+
+        const dotLayer = createSvgEl('g');
+        frame.layers.interaction.appendChild(dotLayer);
+
+        function updateInspect1(lam) {
+          APP_STATE.s1Lambda = lam;
+          const lEl = document.getElementById('inspect-1-lambda');
+          const listEl = document.getElementById('inspect-1-list');
+          const noteEl = document.getElementById('inspect-1-note');
+          if (lEl) lEl.textContent = `λ = ${lam.toFixed(2).replace('.', ',')} µm`;
+          while (dotLayer.firstChild) dotLayer.removeChild(dotLayer.firstChild);
+          if (listEl) {
+            listEl.innerHTML = '';
+            Object.keys(S1_CURVES).forEach((key) => {
+              if (!APP_STATE.s1Targets[key]) return;
+              const v = getS1Reflectance(key, lam);
+              const px = frame.mapX(lam);
+              const py = frame.mapY(v);
+              dotLayer.appendChild(createSvgEl('circle', { cx: px, cy: py, r: 4, fill: S1_CURVES[key].color }));
+              const row = document.createElement('div');
+              row.className = 'inspect-row';
+              row.innerHTML = `<span>${S1_CURVES[key].label}</span><strong>${v.toFixed(1).replace('.', ',')} %</strong>`;
+              listEl.appendChild(row);
+            });
+          }
+          if (noteEl) {
+            if (lam >= 0.50 && lam <= 0.60) {
+              noteEl.textContent = `Zone vert (~0,55 µm) : herbe et gazon artificiel sont proches ; seule la bande PIR (> 0,7 µm) les sépare nettement.`;
+            } else if (lam > 0.7 && lam <= 1.3) {
+              noteEl.textContent = `PIR : l’herbe vivante forme un plateau élevé (~50 %), l’eau absorbe presque tout (~0 %), et le gazon artificiel reste bas.`;
+            } else if (APP_STATE.s1Mode === 'satellite' && ((lam > 1.34 && lam < 1.48) || (lam > 1.82 && lam < 1.98))) {
+              noteEl.textContent = `Bande d’absorption atmosphérique (H₂O) : le capteur satellitaire reçoit un signal fortement atténué par rapport au terrain.`;
+            } else {
+              noteEl.textContent = APP_STATE.s1Mode === 'satellite'
+                ? `Mode satellite : diffusion atmosphérique ajoutée aux courtes longueurs d’onde et atténuation dans les bandes d’absorption.`
+                : `Mode terrain / labo : réflectance directe de la cible sans perturbation atmosphérique.`;
+            }
+          }
+        }
+
+        const vLine = attachPointerInspect(svg, frame, 0.4, 2.45, (lam) => updateInspect1(lam));
+        const initX = frame.mapX(APP_STATE.s1Lambda);
+        vLine.setAttribute('x1', initX);
+        vLine.setAttribute('x2', initX);
+        updateInspect1(APP_STATE.s1Lambda);
+      } catch (err) {
+        /* guard schema 1 */
+      }
+    }
+
+    // --- SCHEMA 2: LEAF TYPE CURVE ---
+    function getS2Values(lam) {
+      const r = clamp(interpPts(S2_LEAF.R, lam), 0, 100);
+      const t = clamp(interpPts(S2_LEAF.T, lam), 0, 100);
+      const a = clamp(100 - r - t, 0, 100);
+      return { R: r, T: t, A: a };
+    }
+
+    function renderSchema2() {
+      try {
+        const svg = document.getElementById('svg-schema-2');
+        if (!svg) return;
+        const frame = setupSpectralFrame(svg, {
+          id: 's2', xMin: 0.4, xMax: 2.5, yMin: 0, yMax: 100,
+          xTicks: [0.4, 0.55, 0.7, 1.0, 1.3, 1.45, 1.65, 1.95, 2.2, 2.5],
+          yTicks: [0, 25, 50, 75, 100],
+          xTitle: `Longueur d’onde λ (µm)`, yTitle: `Part du flux incident (%)`,
+          showSpectralBands: true
+        });
+
+        [1.45, 1.95, 2.5].forEach((wl) => {
+          const px = frame.mapX(wl);
+          frame.layers.annotations.appendChild(createSvgEl('line', {
+            x1: px, y1: frame.M.top, x2: px, y2: frame.M.top + frame.plotH,
+            stroke: 'var(--band-water)', 'stroke-width': '1.2', 'stroke-dasharray': '2 3'
+          }));
+          const t = createSvgEl('text', { x: px, y: frame.M.top + 14, 'text-anchor': 'middle', class: 'svg-label', fill: 'var(--secondary)' });
+          t.textContent = `H₂O`;
+          frame.layers.annotations.appendChild(t);
+        });
+
+        const seriesMeta = [
+          { key: 'R', label: `Réflectance`, color: `var(--data-1)` },
+          { key: 'T', label: `Transmittance`, color: `var(--data-2)` },
+          { key: 'A', label: `Absorptance`, color: `var(--data-3)` }
+        ];
+        const labels = [];
+        seriesMeta.forEach((m) => {
+          if (!APP_STATE.s2Curves[m.key]) return;
+          const pts = [];
+          for (let x = 0.4; x <= 2.501; x += 0.025) {
+            pts.push([Number(x.toFixed(3)), getS2Values(x)[m.key]]);
+          }
+          frame.layers.curves.appendChild(createSvgEl('path', {
+            d: buildPathD(pts, frame.mapX, frame.mapY), class: 'svg-curve', stroke: m.color
+          }));
+          labels.push({ y: frame.mapY(pts[pts.length - 1][1]), text: m.label, color: m.color });
+        });
+
+        placeNonOverlappingLabels(
+          frame.layers.annotations, labels, frame.M.left + frame.plotW,
+          frame.M.top + 12, frame.M.top + frame.plotH - 6, 16
+        );
+
+        const dotLayer = createSvgEl('g');
+        frame.layers.interaction.appendChild(dotLayer);
+
+        function updateInspect2(lam) {
+          APP_STATE.s2Lambda = lam;
+          const vals = getS2Values(lam);
+          const lEl = document.getElementById('inspect-2-lambda');
+          const listEl = document.getElementById('inspect-2-list');
+          const noteEl = document.getElementById('inspect-2-note');
+          if (lEl) lEl.textContent = `λ = ${lam.toFixed(2).replace('.', ',')} µm`;
+          while (dotLayer.firstChild) dotLayer.removeChild(dotLayer.firstChild);
+          if (listEl) {
+            listEl.innerHTML = '';
+            seriesMeta.forEach((m) => {
+              if (!APP_STATE.s2Curves[m.key]) return;
+              const py = frame.mapY(vals[m.key]);
+              dotLayer.appendChild(createSvgEl('circle', { cx: frame.mapX(lam), cy: py, r: 4, fill: m.color }));
+              const row = document.createElement('div');
+              row.className = 'inspect-row';
+              row.innerHTML = `<span>${m.label}</span><strong>${vals[m.key].toFixed(1).replace('.', ',')} %</strong>`;
+              listEl.appendChild(row);
+            });
+          }
+          if (noteEl) {
+            if (lam < 0.7) {
+              noteEl.textContent = `Domaine Visible : forte absorption par les chlorophylles a et b (bleu ~0,45 µm et rouge ~0,67 µm), pic relatif vert-jaune vers 0,55 µm.`;
+            } else if (lam <= 1.3) {
+              noteEl.textContent = `Domaine PIR (0,7–1,3 µm) : pigments et cellulose transparents → forte réflectance (~50 %) et transmittance, absorptance faible.`;
+            } else {
+              noteEl.textContent = `Domaine MIR (1,3–2,5 µm) : bandes d’absorption de l’eau à 1,45 / 1,95 / 2,5 µm ; maxima relatifs à 1,65 et 2,2 µm modulés par l’eau foliaire.`;
+            }
+          }
+        }
+
+        const vLine = attachPointerInspect(svg, frame, 0.4, 2.5, (lam) => updateInspect2(lam));
+        const ix = frame.mapX(APP_STATE.s2Lambda);
+        vLine.setAttribute('x1', ix);
+        vLine.setAttribute('x2', ix);
+        updateInspect2(APP_STATE.s2Lambda);
+      } catch (err) {
+        /* guard schema 2 */
+      }
+    }
+
+    // --- SCHEMA 3: PHENOLOGY & SENESCENCE ---
+    function getPhenologyR(lam, chl, struct, water) {
+      const base = interpPts(S2_LEAF.R, lam);
+      const chlDeficit = (100 - chl) / 100;
+      const structRatio = struct / 100;
+      const waterDeficit = (100 - water) / 100;
+
+      if (lam < 0.7) {
+        const boost = chlDeficit * (lam < 0.5 ? 6 : lam < 0.6 ? 18 : 30);
+        return clamp(base + boost, 2, 60);
+      } else if (lam <= 1.3) {
+        return clamp(base * (0.42 + 0.58 * structRatio), 8, 60);
+      } else {
+        const waterLift = waterDeficit * 22;
+        return clamp(base * (0.55 + 0.45 * structRatio) + waterLift, 4, 60);
+      }
+    }
+
+    function renderSchema3() {
+      try {
+        const svg = document.getElementById('svg-schema-3');
+        if (!svg) return;
+        const frame = setupSpectralFrame(svg, {
+          id: 's3', xMin: 0.4, xMax: 2.5, yMin: 0, yMax: 60,
+          xTicks: [0.4, 0.55, 0.67, 0.85, 1.3, 1.65, 1.95, 2.2, 2.5],
+          yTicks: [0, 15, 30, 45, 60],
+          xTitle: `Longueur d’onde λ (µm)`, yTitle: `Réflectance (%)`,
+          showSpectralBands: true
+        });
+
+        const refPts = sampleCurve(S2_LEAF.R, 0.4, 2.5, 0.025);
+        frame.layers.curves.appendChild(createSvgEl('path', {
+          d: buildPathD(refPts, frame.mapX, frame.mapY), class: 'svg-curve-ref'
+        }));
+
+        const simPts = [];
+        for (let x = 0.4; x <= 2.501; x += 0.025) {
+          simPts.push([
+            Number(x.toFixed(3)),
+            getPhenologyR(x, APP_STATE.s3Chl, APP_STATE.s3Struct, APP_STATE.s3Water)
+          ]);
+        }
+        frame.layers.curves.appendChild(createSvgEl('path', {
+          d: buildPathD(simPts, frame.mapX, frame.mapY), class: 'svg-curve', stroke: 'var(--data-3)'
+        }));
+
+        placeNonOverlappingLabels(frame.layers.annotations, [
+          { y: frame.mapY(refPts[refPts.length - 1][1]), text: `Réf. saine`, color: `var(--on-surface-variant)` },
+          { y: frame.mapY(simPts[simPts.length - 1][1]), text: `Feuille simulée`, color: `var(--tertiary)` }
+        ], frame.M.left + frame.plotW, frame.M.top + 10, frame.M.top + frame.plotH - 6, 16);
+
+        const dotLayer = createSvgEl('g');
+        frame.layers.interaction.appendChild(dotLayer);
+
+        function updateInspect3(lam) {
+          APP_STATE.s3Lambda = lam;
+          const rSim = getPhenologyR(lam, APP_STATE.s3Chl, APP_STATE.s3Struct, APP_STATE.s3Water);
+          const rHealthy = interpPts(S2_LEAF.R, lam);
+          const rVis = getPhenologyR(0.65, APP_STATE.s3Chl, APP_STATE.s3Struct, APP_STATE.s3Water);
+          const rPir = getPhenologyR(0.85, APP_STATE.s3Chl, APP_STATE.s3Struct, APP_STATE.s3Water);
+          const rMir = getPhenologyR(1.65, APP_STATE.s3Chl, APP_STATE.s3Struct, APP_STATE.s3Water);
+
+          while (dotLayer.firstChild) dotLayer.removeChild(dotLayer.firstChild);
+          dotLayer.appendChild(createSvgEl('circle', { cx: frame.mapX(lam), cy: frame.mapY(rSim), r: 4.5, fill: 'var(--data-3)' }));
+
+          const lEl = document.getElementById('inspect-3-lambda');
+          const listEl = document.getElementById('inspect-3-list');
+          const noteEl = document.getElementById('inspect-3-note');
+          if (lEl) lEl.textContent = `${PHENOLOGY_PRESETS[APP_STATE.s3Stage]?.label || 'Personnalisé'} · λ = ${lam.toFixed(2).replace('.', ',')} µm`;
+          if (listEl) {
+            listEl.innerHTML = `
+              <div class="inspect-row"><span>Réflectance simulée</span><strong>${rSim.toFixed(1).replace('.', ',')} %</strong></div>
+              <div class="inspect-row"><span>Écart vs feuille saine</span><strong>${(rSim - rHealthy >= 0 ? '+' : '') + (rSim - rHealthy).toFixed(1).replace('.', ',')} %</strong></div>
+              <div class="inspect-row"><span>Rouge (0,65 µm) / PIR (0,85 µm)</span><strong>${rVis.toFixed(0)} % / ${rPir.toFixed(0)} %</strong></div>
+              <div class="inspect-row"><span>MIR pic 1,65 µm</span><strong>${rMir.toFixed(1).replace('.', ',')} %</strong></div>
+            `;
+          }
+          if (noteEl) {
+            if (APP_STATE.s3Chl < 55 && APP_STATE.s3Struct > 75) {
+              noteEl.textContent = `Sénescence précoce : la disparition des chlorophylles fait grimper la réflectance jaune-vert et rouge (jaune = vert + rouge), tandis que le plateau PIR reste encore élevé.`;
+            } else if (APP_STATE.s3Struct <= 75) {
+              noteEl.textContent = `Désorganisation tardive : le dessèchement détruit la structure interne du parenchyme lacuneux, entraînant une baisse du PIR et une hausse du MIR.`;
+            } else {
+              noteEl.textContent = `Feuille active : forte absorption chlorophyllienne dans le bleu/rouge, plateau PIR intact (~50 %) et bandes d’eau marquées dans le MIR.`;
+            }
+          }
+        }
+
+        const vLine = attachPointerInspect(svg, frame, 0.4, 2.5, (lam) => updateInspect3(lam));
+        const ix = frame.mapX(APP_STATE.s3Lambda);
+        vLine.setAttribute('x1', ix);
+        vLine.setAttribute('x2', ix);
+        updateInspect3(APP_STATE.s3Lambda);
+      } catch (err) {
+        /* guard schema 3 */
+      }
+    }
+
+    // --- SCHEMA 4: BARE SOIL VS GREEN VEGETATION ---
+    function renderSchema4() {
+      try {
+        const soilEl = document.getElementById('s4-soil');
+        const covEl = document.getElementById('s4-cover');
+        if (soilEl) APP_STATE.s4Soil = soilEl.value;
+        if (covEl) {
+          APP_STATE.s4Cover = Number(covEl.value);
+          const lbl = document.getElementById('s4-cover-val');
+          if (lbl) lbl.textContent = `${APP_STATE.s4Cover} %`;
+        }
+
+        const svg = document.getElementById('svg-schema-4');
+        if (!svg) return;
+        const frame = setupSpectralFrame(svg, {
+          id: 's4', xMin: 0.4, xMax: 1.1, yMin: 0, yMax: 55,
+          xTicks: [0.4, 0.55, 0.67, 0.75, 0.87, 1.0, 1.1],
+          yTicks: [0, 15, 30, 45],
+          xTitle: `Longueur d’onde λ (µm)`, yTitle: `Réflectance (%)`,
+          showSpectralBands: true,
+          margin: { top: 30, right: 200, bottom: 48, left: 54 }
+        });
+
+        const soilPts = APP_STATE.s4Soil === 'humide'
+          ? [[0.4,7],[0.55,12],[0.67,16],[0.87,19],[1.1,21]]
+          : [[0.4,15],[0.55,25],[0.67,31],[0.87,36],[1.1,39]];
+
+        const f = APP_STATE.s4Cover / 100;
+        const vegPts = [];
+        for (let x = 0.4; x <= 1.101; x += 0.02) {
+          const lx = Number(x.toFixed(3));
+          const v = interpPts(S2_LEAF.R, lx);
+          const s = interpPts(soilPts, lx);
+          vegPts.push([lx, f * v + (1 - f) * s]);
+        }
+        const soilSamples = sampleCurve(soilPts, 0.4, 1.1, 0.02);
+
+        frame.layers.curves.appendChild(createSvgEl('path', {
+          d: buildPathD(soilSamples, frame.mapX, frame.mapY), class: 'svg-curve', stroke: 'var(--data-3)'
+        }));
+        frame.layers.curves.appendChild(createSvgEl('path', {
+          d: buildPathD(vegPts, frame.mapX, frame.mapY), class: 'svg-curve', stroke: 'var(--data-1)'
+        }));
+
+        // Inset Bar chart R vs PIR on right side (575..740)
+        const vegR = interpPts(vegPts, 0.67);
+        const vegP = interpPts(vegPts, 0.87);
+        const soilR = interpPts(soilPts, 0.67);
+        const soilP = interpPts(soilPts, 0.87);
+
+        const bx0 = frame.M.left + frame.plotW + 24;
+        const bw = 26;
+        const baseY = frame.M.top + frame.plotH;
+        const bars = [
+          { x: bx0, val: vegR, col: 'var(--data-1)', lbl: 'Vég R' },
+          { x: bx0 + 32, val: vegP, col: 'var(--data-2)', lbl: 'Vég PIR' },
+          { x: bx0 + 78, val: soilR, col: 'var(--data-3)', lbl: 'Sol R' },
+          { x: bx0 + 110, val: soilP, col: 'var(--data-6)', lbl: 'Sol PIR' }
+        ];
+        frame.layers.annotations.appendChild(createSvgEl('line', { x1: bx0 - 6, y1: baseY, x2: bx0 + 144, y2: baseY, class: 'svg-axis' }));
+        const barTitle = createSvgEl('text', { x: bx0 + 68, y: frame.M.top + 12, 'text-anchor': 'middle', class: 'svg-label', fill: 'var(--on-surface)' });
+        barTitle.textContent = `Barres R vs PIR (%)`;
+        frame.layers.annotations.appendChild(barTitle);
+
+        bars.forEach((b) => {
+          const topY = frame.mapY(b.val);
+          const h = Math.max(2, baseY - topY);
+          frame.layers.annotations.appendChild(createSvgEl('rect', {
+            x: b.x, y: topY, width: bw, height: h, fill: b.col, rx: 3
+          }));
+          const tv = createSvgEl('text', { x: b.x + bw / 2, y: topY - 5, 'text-anchor': 'middle', class: 'svg-tick' });
+          tv.textContent = `${b.val.toFixed(0)}`;
+          frame.layers.annotations.appendChild(tv);
+          const tl = createSvgEl('text', { x: b.x + bw / 2, y: baseY + 15, 'text-anchor': 'middle', class: 'svg-tick' });
+          tl.textContent = b.lbl;
+          frame.layers.annotations.appendChild(tl);
+        });
+
+        const listEl = document.getElementById('inspect-4-list');
+        const noteEl = document.getElementById('inspect-4-note');
+        const lEl = document.getElementById('inspect-4-lambda');
+        if (lEl) lEl.textContent = `Écart PIR − R`;
+        if (listEl) {
+          listEl.innerHTML = `
+            <div class="inspect-row"><span>Végétation : R / PIR</span><strong>${vegR.toFixed(1)} % / ${vegP.toFixed(1)} %</strong></div>
+            <div class="inspect-row"><span>Contraste végétation (PIR − R)</span><strong>+${(vegP - vegR).toFixed(1)} pts</strong></div>
+            <div class="inspect-row"><span>Sol nu : R / PIR</span><strong>${soilR.toFixed(1)} % / ${soilP.toFixed(1)} %</strong></div>
+            <div class="inspect-row"><span>Contraste sol nu (PIR − R)</span><strong>+${(soilP - soilR).toFixed(1)} pts</strong></div>
+          `;
+        }
+        if (noteEl) {
+          noteEl.textContent = `Pour la végétation verte, la forte absorption rouge et le plateau PIR créent un grand saut spectral. Pour le sol nu, R et PIR restent du même ordre de grandeur.`;
+        }
+      } catch (err) {
+        /* guard schema 4 */
+      }
+    }
+
+    // --- SCHEMA 5: LAI & 870 nm / 670 nm ---
+    function getLai870(lai) { return clamp(30 + 24 * (1 - Math.exp(-0.55 * lai)), 0, 60); }
+    function getLai670(lai) { return clamp(4 + 26 * Math.exp(-0.75 * lai), 0, 60); }
+
+    function renderSchema5() {
+      try {
+        const sl = document.getElementById('s5-lai');
+        if (sl) APP_STATE.s5Lai = Number(sl.value);
+        const valLbl = document.getElementById('s5-lai-val');
+        if (valLbl) valLbl.textContent = APP_STATE.s5Lai.toFixed(1).replace('.', ',');
+
+        const svg = document.getElementById('svg-schema-5');
+        if (!svg) return;
+        const frame = setupSpectralFrame(svg, {
+          id: 's5', xMin: 0, xMax: 8, yMin: 0, yMax: 60,
+          xTicks: [0, 1, 2, 3, 4, 5, 6, 7, 8],
+          yTicks: [0, 15, 30, 45, 60],
+          xTitle: `Indice foliaire LAI (surface feuilles / surface sol)`, yTitle: `Réflectance (%)`,
+          showSpectralBands: false
+        });
+
+        const pts870 = [];
+        const pts670 = [];
+        for (let l = 0; l <= 8.01; l += 0.2) {
+          pts870.push([Number(l.toFixed(2)), getLai870(l)]);
+          pts670.push([Number(l.toFixed(2)), getLai670(l)]);
+        }
+
+        frame.layers.curves.appendChild(createSvgEl('path', {
+          d: buildPathD(pts870, frame.mapX, frame.mapY), class: 'svg-curve', stroke: 'var(--data-2)'
+        }));
+        frame.layers.curves.appendChild(createSvgEl('path', {
+          d: buildPathD(pts670, frame.mapX, frame.mapY), class: 'svg-curve', stroke: 'var(--data-3)'
+        }));
+
+        placeNonOverlappingLabels(frame.layers.annotations, [
+          { y: frame.mapY(getLai870(8)), text: `PIR (870 nm)`, color: `var(--secondary)` },
+          { y: frame.mapY(getLai670(8)), text: `Rouge (670 nm)`, color: `var(--tertiary)` }
+        ], frame.M.left + frame.plotW, frame.M.top + 10, frame.M.top + frame.plotH - 6, 16);
+
+        const curX = frame.mapX(APP_STATE.s5Lai);
+        const r870 = getLai870(APP_STATE.s5Lai);
+        const r670 = getLai670(APP_STATE.s5Lai);
+
+        frame.layers.interaction.appendChild(createSvgEl('line', {
+          x1: curX, y1: frame.M.top, x2: curX, y2: frame.M.top + frame.plotH, class: 'svg-crosshair'
+        }));
+        frame.layers.interaction.appendChild(createSvgEl('circle', { cx: curX, cy: frame.mapY(r870), r: 5, fill: 'var(--data-2)' }));
+        frame.layers.interaction.appendChild(createSvgEl('circle', { cx: curX, cy: frame.mapY(r670), r: 5, fill: 'var(--data-3)' }));
+
+        const lEl = document.getElementById('inspect-5-lambda');
+        const listEl = document.getElementById('inspect-5-list');
+        const noteEl = document.getElementById('inspect-5-note');
+        if (lEl) lEl.textContent = `LAI = ${APP_STATE.s5Lai.toFixed(1).replace('.', ',')}`;
+        if (listEl) {
+          listEl.innerHTML = `
+            <div class="inspect-row"><span>Réflectance PIR (870 nm)</span><strong>${r870.toFixed(1).replace('.', ',')} %</strong></div>
+            <div class="inspect-row"><span>Réflectance Rouge (670 nm)</span><strong>${r670.toFixed(1).replace('.', ',')} %</strong></div>
+            <div class="inspect-row"><span>Écart PIR − Rouge</span><strong>+${(r870 - r670).toFixed(1).replace('.', ',')} pts</strong></div>
+          `;
+        }
+        if (noteEl) {
+          noteEl.textContent = APP_STATE.s5Lai < 1.5
+            ? `Faible LAI : le sol nu contribue fortement, le Rouge (670 nm) est élevé et le PIR (870 nm) modéré.`
+            : `Quand le LAI augmente, l’accroissement de la densité de feuillage augmente la réflectance dans le PIR (870 nm) et diminue celle dans le Rouge (670 nm).`;
+        }
+      } catch (err) {
+        /* guard schema 5 */
+      }
+    }
+
+    // --- SCHEMA 6: NDVI GAUGE & CALCULATOR ---
+    function syncNdviRFromSlider(val) {
+      const n = clamp(Number(val), 0, 100);
+      APP_STATE.s6R = n;
+      const numEl = document.getElementById('s6-r-num');
+      if (numEl) numEl.value = n;
+      renderSchema6();
+      saveState();
+    }
+    function syncNdviRFromNum(val) {
+      const n = clamp(Number(val), 0, 100);
+      APP_STATE.s6R = n;
+      const slEl = document.getElementById('s6-r-range');
+      if (slEl) slEl.value = n;
+      renderSchema6();
+      saveState();
+    }
+    function syncNdviPirFromSlider(val) {
+      const n = clamp(Number(val), 0, 100);
+      APP_STATE.s6Pir = n;
+      const numEl = document.getElementById('s6-pir-num');
+      if (numEl) numEl.value = n;
+      renderSchema6();
+      saveState();
+    }
+    function syncNdviPirFromNum(val) {
+      const n = clamp(Number(val), 0, 100);
+      APP_STATE.s6Pir = n;
+      const slEl = document.getElementById('s6-pir-range');
+      if (slEl) slEl.value = n;
+      renderSchema6();
+      saveState();
+    }
+    function setNdviPreset(r, pir) {
+      APP_STATE.s6R = r;
+      APP_STATE.s6Pir = pir;
+      ['s6-r-range', 's6-r-num'].forEach((id) => { const el = document.getElementById(id); if (el) el.value = r; });
+      ['s6-pir-range', 's6-pir-num'].forEach((id) => { const el = document.getElementById(id); if (el) el.value = pir; });
+      renderSchema6();
+      saveState();
+    }
+
+    function renderSchema6() {
+      try {
+        const r = APP_STATE.s6R;
+        const pir = APP_STATE.s6Pir;
+        const denom = pir + r;
+        const isZeroDiv = denom === 0;
+        const ndvi = isZeroDiv ? null : clamp((pir - r) / denom, -1, 1);
+
+        const valEl = document.getElementById('ndvi-val-display');
+        const clsEl = document.getElementById('ndvi-class-display');
+        const calcEl = document.getElementById('ndvi-calc-katex');
+        const lEl = document.getElementById('inspect-6-lambda');
+        const noteEl = document.getElementById('inspect-6-note');
+
+        let clsText = ``;
+        let noteText = ``;
+        if (isZeroDiv) {
+          clsText = `Indéfini (PIR + R = 0)`;
+          noteText = `Garde anti-division par zéro activée : lorsque PIR = 0 et R = 0 simultanément, (PIR + R) = 0 et le NDVI est indéfini.`;
+        } else if (ndvi < 0) {
+          clsText = `Eau, neige ou nuages`;
+          noteText = `NDVI négatif (${ndvi.toFixed(2).replace('.', ',')}) : la réflectance dans le Rouge (${r} %) dépasse celle du PIR (${pir} %).`;
+        } else if (ndvi < 0.1) {
+          clsText = `Sol nu (proche de 0)`;
+          noteText = `NDVI proche de 0 : réflectances comparables dans le Rouge (${r} %) et le PIR (${pir} %), typique d’un sol nu.`;
+        } else if (ndvi <= 0.7) {
+          clsText = ndvi >= 0.45 ? `Couvert végétal dense` : `Formation végétale (éparse à modérée)`;
+          noteText = `NDVI dans la plage végétale [0,1 ; 0,7] : les valeurs les plus élevées correspondent aux couverts denses en photosynthèse active.`;
+        } else {
+          clsText = `Couvert végétal très dense`;
+          noteText = `NDVI très élevé (> 0,7) : très fort contraste entre absorption rouge (${r} %) et plateau PIR (${pir} %).`;
+        }
+
+        const ndviStr = isZeroDiv ? `Indéfini (0/0)` : `${ndvi >= 0 ? '+' : ''}${ndvi.toFixed(2).replace('.', ',')}`;
+        if (valEl) valEl.textContent = ndviStr;
+        if (clsEl) clsEl.textContent = clsText;
+        if (lEl) lEl.textContent = `NDVI = ${ndviStr}`;
+        if (noteEl) noteEl.textContent = noteText;
+
+        if (calcEl) {
+          const expr = isZeroDiv
+            ? `\\text{NDVI} = \\frac{0 - 0}{0 + 0} \\; (\\text{division par } 0)`
+            : `\\text{NDVI} = \\frac{${pir} - ${r}}{${pir} + ${r}} = \\frac{${pir - r}}{${denom}} = ${ndvi.toFixed(3)}`;
+          if (window.katex && typeof window.katex.render === 'function') {
+            window.katex.render(expr, calcEl, { throwOnError: false });
+          } else {
+            calcEl.textContent = isZeroDiv
+              ? `NDVI = (0 - 0) / (0 + 0) -> division par zéro`
+              : `NDVI = (${pir} - ${r}) / (${pir} + ${r}) = ${(pir - r)} / ${denom} = ${ndvi.toFixed(3)}`;
+          }
+        }
+
+        const svg = document.getElementById('svg-schema-6');
+        if (!svg) return;
+        while (svg.firstChild) svg.removeChild(svg.firstChild);
+
+        const W = 760, H = 220, M = { left: 48, right: 48, top: 68, barH: 28 };
+        const barW = W - M.left - M.right;
+        const mapV = (v) => M.left + ((clamp(v, -1, 1) + 1) / 2) * barW;
+
+        const defs = createSvgEl('defs');
+        const grad = createSvgEl('linearGradient', { id: 'ndvi-bar-grad', x1: '0%', x2: '100%' });
+        [
+          ['0%', 'var(--data-2)'],
+          ['48%', 'var(--data-2)'],
+          ['50%', 'var(--data-3)'],
+          ['55%', 'var(--data-3)'],
+          ['75%', 'var(--data-1)'],
+          ['100%', 'var(--primary)']
+        ].forEach(([off, col]) => grad.appendChild(createSvgEl('stop', { offset: off, 'stop-color': col })));
+        defs.appendChild(grad);
+        svg.appendChild(defs);
+
+        const gBands = createSvgEl('g', { 'data-layer': 'bands' });
+        const gGrid = createSvgEl('g', { 'data-layer': 'grid' });
+        const gAnno = createSvgEl('g', { 'data-layer': 'annotations' });
+        const gInt = createSvgEl('g', { 'data-layer': 'interaction' });
+        svg.append(gBands, gGrid, gAnno, gInt);
+
+        // Background bar
+        gBands.appendChild(createSvgEl('rect', {
+          x: M.left, y: M.top, width: barW, height: M.barH, rx: 6, fill: 'url(#ndvi-bar-grad)', 'fill-opacity': '0.85'
+        }));
+
+        // Zone brackets
+        const zones = [
+          { x1: -1, x2: 0, label: `Eau / Neige / Nuages (< 0)`, yOff: 122 },
+          { x1: -0.05, x2: 0.08, label: `Sol nu (~0)`, yOff: 148 },
+          { x1: 0.1, x2: 0.7, label: `Formations végétales (0,1 à 0,7)`, yOff: 122 }
+        ];
+        zones.forEach((z) => {
+          const px1 = mapV(z.x1), px2 = mapV(z.x2);
+          gAnno.appendChild(createSvgEl('line', {
+            x1: px1, y1: M.top + M.barH + 8, x2: px2, y2: M.top + M.barH + 8,
+            stroke: 'var(--on-surface-variant)', 'stroke-width': '2'
+          }));
+          const t = createSvgEl('text', {
+            x: (px1 + px2) / 2, y: z.yOff, 'text-anchor': 'middle', class: 'svg-label', fill: 'var(--on-surface)'
+          });
+          t.textContent = z.label;
+          gAnno.appendChild(t);
+        });
+
+        [-1, -0.5, 0, 0.1, 0.5, 0.7, 1].forEach((tk) => {
+          const px = mapV(tk);
+          gGrid.appendChild(createSvgEl('line', { x1: px, y1: M.top - 6, x2: px, y2: M.top + M.barH + 4, class: 'svg-axis' }));
+          const t = createSvgEl('text', { x: px, y: M.top - 12, 'text-anchor': 'middle', class: 'svg-tick' });
+          t.textContent = String(tk).replace('.', ',');
+          gGrid.appendChild(t);
+        });
+
+        if (!isZeroDiv) {
+          const nx = mapV(ndvi);
+          gInt.appendChild(createSvgEl('path', {
+            d: `M ${nx.toFixed(1)} ${(M.top - 2).toFixed(1)} L ${(nx - 8).toFixed(1)} ${(M.top - 18).toFixed(1)} L ${(nx + 8).toFixed(1)} ${(M.top - 18).toFixed(1)} Z`,
+            fill: 'var(--on-surface)'
+          }));
+          gInt.appendChild(createSvgEl('line', {
+            x1: nx, y1: M.top, x2: nx, y2: M.top + M.barH,
+            stroke: 'var(--on-primary)', 'stroke-width': '3'
+          }));
+        }
+      } catch (err) {
+        /* guard schema 6 */
+      }
+    }
+
+    // --- CONTROLS & INTERACTION ---
+    function toggleS1Target(key) {
+      APP_STATE.s1Targets[key] = !APP_STATE.s1Targets[key];
+      const mapOrder = ['herbe', 'beton', 'eau', 'sable', 'asphalte', 'gazon_art'];
+      const btns = document.querySelectorAll('#s1-targets .toggle-chip');
+      mapOrder.forEach((k, idx) => {
+        if (btns[idx]) btns[idx].setAttribute('aria-pressed', String(!!APP_STATE.s1Targets[k]));
+      });
+      renderSchema1();
+      saveState();
+    }
+
+    function setS1Mode(val) {
+      APP_STATE.s1Mode = val === 'satellite' ? 'satellite' : 'terrain';
+      renderSchema1();
+      saveState();
+    }
+
+    function toggleS2Curve(key) {
+      APP_STATE.s2Curves[key] = !APP_STATE.s2Curves[key];
+      const btn = document.getElementById(`s2-btn-${key.toLowerCase()}`);
+      if (btn) btn.setAttribute('aria-pressed', String(!!APP_STATE.s2Curves[key]));
+      renderSchema2();
+      saveState();
+    }
+
+    function setPhenologyStage(stage) {
+      const p = PHENOLOGY_PRESETS[stage];
+      if (!p) return;
+      APP_STATE.s3Stage = stage;
+      APP_STATE.s3Chl = p.chl;
+      APP_STATE.s3Struct = p.struct;
+      APP_STATE.s3Water = p.water;
+      ['juvenile', 'sain', 'demi', 'senescent'].forEach((k) => {
+        const b = document.getElementById(`stage-${k}`);
+        if (b) b.setAttribute('aria-pressed', String(k === stage));
+      });
+      const c = document.getElementById('s3-chl'); if (c) c.value = p.chl;
+      const s = document.getElementById('s3-struct'); if (s) s.value = p.struct;
+      const w = document.getElementById('s3-water'); if (w) w.value = p.water;
+      updatePhenologyLabels();
+      renderSchema3();
+      saveState();
+    }
+
+    function updatePhenologyLabels() {
+      const cv = document.getElementById('s3-chl-val'); if (cv) cv.textContent = `${APP_STATE.s3Chl} %`;
+      const sv = document.getElementById('s3-struct-val'); if (sv) sv.textContent = `${APP_STATE.s3Struct} %`;
+      const wv = document.getElementById('s3-water-val'); if (wv) wv.textContent = `${APP_STATE.s3Water} %`;
+    }
+
+    function updatePhenologySliders() {
+      const c = document.getElementById('s3-chl');
+      const s = document.getElementById('s3-struct');
+      const w = document.getElementById('s3-water');
+      if (c) APP_STATE.s3Chl = Number(c.value);
+      if (s) APP_STATE.s3Struct = Number(s.value);
+      if (w) APP_STATE.s3Water = Number(w.value);
+      APP_STATE.s3Stage = 'custom';
+      ['juvenile', 'sain', 'demi', 'senescent'].forEach((k) => {
+        const b = document.getElementById(`stage-${k}`);
+        if (b) b.setAttribute('aria-pressed', 'false');
+      });
+      updatePhenologyLabels();
+      renderSchema3();
+      saveState();
+    }
+
+    // --- VERIFICATION BADGE ---
+    function verifyAllSchemas() {
+      let ok = 0;
+      for (let i = 1; i <= 6; i++) {
+        const svg = document.getElementById(`svg-schema-${i}`);
+        if (!svg) continue;
+        const paths = svg.querySelectorAll('path');
+        let valid = paths.length > 0;
+        paths.forEach((p) => {
+          const d = p.getAttribute('d') || '';
+          if (!d || d.indexOf('NaN') !== -1 || d.indexOf('undefined') !== -1) valid = false;
+        });
+        const allText = svg.innerHTML || '';
+        if (allText.indexOf('NaN') !== -1) valid = false;
+        if (valid) ok++;
+      }
+      const badge = document.getElementById('svg-status-badge');
+      if (badge) {
+        badge.textContent = `${ok}/6 SVG OK`;
+        badge.classList.toggle('is-ok', ok === 6);
+        badge.classList.toggle('is-err', ok !== 6);
+      }
+    }
+
+    // --- EXERCISES, QCM & EXAMS ---
+    function renderExercises() {
+      const host = document.getElementById('exos-container');
+      if (!host) return;
+      host.innerHTML = '';
+      EXERCISES_DATA.forEach((ex) => {
+        const art = document.createElement('article');
+        art.className = 'exo-card';
+        const stepsHtml = ex.steps.map((st, idx) => `<div class="exo-step"><strong>Étape ${idx + 1} :</strong> ${st}</div>`).join('');
+        art.innerHTML = `
+          <h3 style="margin:0; font-family:var(--font-headline); font-size:var(--subhead-size);">${ex.title}</h3>
+          <p style="margin:0;">${ex.prompt}</p>
+          <details class="explain-box">
+            <summary>Afficher la correction détaillée pas à pas</summary>
+            <div class="exo-steps">${stepsHtml}</div>
+          </details>
+        `;
+        host.appendChild(art);
+      });
+    }
+
+    function answerQcm(qIdx, optIdx) {
+      APP_STATE.qcmAnswers[qIdx] = optIdx;
+      renderQcm();
+      updateProgress();
+      saveState();
+    }
+
+    function resetQcm(btn) {
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = `Confirmer réinitialisation`;
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.textContent = `Réinitialiser`;
+      APP_STATE.qcmAnswers = {};
+      renderQcm();
+      updateProgress();
+      saveState();
+    }
+
+    function renderQcm() {
+      const host = document.getElementById('qcm-container');
+      const filterEl = document.getElementById('qcm-filter');
+      const scorePill = document.getElementById('qcm-score-pill');
+      if (!host) return;
+
+      let score = 0;
+      QCM_DATA.forEach((q, i) => {
+        if (APP_STATE.qcmAnswers[i] === q[2]) score++;
+      });
+      if (scorePill) scorePill.textContent = `Score : ${score} / ${QCM_DATA.length}`;
+
+      const mode = filterEl ? filterEl.value : 'all';
+      host.innerHTML = '';
+
+      let shown = 0;
+      QCM_DATA.forEach((q, idx) => {
+        const chosen = APP_STATE.qcmAnswers[idx];
+        const isAnswered = chosen !== undefined;
+        const isCorrect = isAnswered && chosen === q[2];
+        if (mode === 'unanswered' && isAnswered) return;
+        if (mode === 'wrong' && (!isAnswered || isCorrect)) return;
+        shown++;
+
+        const card = document.createElement('article');
+        card.className = 'qcm-card';
+        const title = document.createElement('h3');
+        title.style.cssText = 'margin:0; font-size:1rem; font-weight:700;';
+        title.textContent = `Q${idx + 1}. ${q[0]}`;
+        card.appendChild(title);
+
+        const optsWrap = document.createElement('div');
+        optsWrap.className = 'qcm-options';
+        q[1].forEach((optText, oIdx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'qcm-opt';
+          if (isAnswered) {
+            if (oIdx === q[2]) btn.classList.add('is-correct');
+            else if (oIdx === chosen) btn.classList.add('is-wrong');
+          }
+          btn.textContent = `${String.fromCharCode(65 + oIdx)}. ${optText}`;
+          btn.onclick = function() { answerQcm(idx, oIdx); };
+          optsWrap.appendChild(btn);
+        });
+        card.appendChild(optsWrap);
+
+        if (isAnswered) {
+          const fb = document.createElement('div');
+          fb.className = 'qcm-feedback';
+          fb.textContent = `${isCorrect ? 'Exact — ' : 'À revoir — '}${q[3]} (${q[4]})`;
+          card.appendChild(fb);
+        }
+        host.appendChild(card);
+      });
+
+      if (shown === 0) {
+        const empty = document.createElement('div');
+        empty.className = 'module-card';
+        empty.textContent = `Aucune question ne correspond au filtre sélectionné.`;
+        host.appendChild(empty);
+      }
+    }
+
+    function updateExamDraft(examKey, qIdx, val) {
+      if (!APP_STATE[examKey]) return;
+      APP_STATE[examKey].drafts[qIdx] = val;
+      saveState();
+    }
+
+    function submitExam(examKey) {
+      const ex = APP_STATE[examKey];
+      if (!ex) return;
+      const nonEmpty = ex.drafts.filter((d) => (d || '').trim().length >= 8).length;
+      const msgEl = document.getElementById(`${examKey}-msg`);
+      if (nonEmpty < 4 && !ex.armedSubmit) {
+        ex.armedSubmit = true;
+        if (msgEl) msgEl.textContent = `Vous avez rédigé ${nonEmpty}/4 réponses. Cliquez une nouvelle fois pour confirmer la soumission et révéler le corrigé.`;
+        return;
+      }
+      ex.submitted = true;
+      ex.armedSubmit = false;
+      renderExams();
+      updateProgress();
+      saveState();
+    }
+
+    function resetExam(examKey, btn) {
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = `Confirmer réinitialisation`;
+        return;
+      }
+      APP_STATE[examKey] = { drafts: ['', '', '', ''], submitted: false };
+      renderExams();
+      updateProgress();
+      saveState();
+    }
+
+    function renderExams() {
+      const host = document.getElementById('exams-container');
+      if (!host) return;
+      host.innerHTML = '';
+
+      ['exam1', 'exam2'].forEach((examKey) => {
+        const meta = EXAMS_DATA[examKey];
+        const st = APP_STATE[examKey];
+        const card = document.createElement('article');
+        card.className = 'exam-card';
+
+        const head = document.createElement('div');
+        head.className = 'module-head';
+        head.innerHTML = `
+          <div>
+            <span class="module-kicker">${meta.subtitle}</span>
+            <h3 class="module-title">${meta.title}</h3>
+          </div>
+          <span class="status-pill ${st.submitted ? 'is-ok' : ''}">${st.submitted ? 'Copie soumise · Corrigé débloqué' : 'Corrigé masqué'}</span>
+        `;
+        card.appendChild(head);
+
+        meta.questions.forEach((qText, qIdx) => {
+          const grp = document.createElement('div');
+          grp.style.cssText = 'display:grid; gap:6px;';
+          const lbl = document.createElement('label');
+          lbl.setAttribute('for', `${examKey}-q-${qIdx}`);
+          lbl.style.fontWeight = '600';
+          lbl.textContent = qText;
+          const ta = document.createElement('textarea');
+          ta.id = `${examKey}-q-${qIdx}`;
+          ta.className = 'exam-textarea';
+          ta.value = st.drafts[qIdx] || '';
+          ta.disabled = !!st.submitted;
+          ta.placeholder = `Rédigez votre réponse argumentée ici…`;
+          ta.oninput = function() { updateExamDraft(examKey, qIdx, this.value); };
+          grp.append(lbl, ta);
+
+          if (st.submitted) {
+            const sol = document.createElement('div');
+            sol.className = 'exam-sol-box';
+            sol.innerHTML = `<strong>Corrigé officiel (Question ${qIdx + 1}) :</strong><span>${meta.solutions[qIdx]}</span>`;
+            grp.appendChild(sol);
+          }
+          card.appendChild(grp);
+        });
+
+        const actions = document.createElement('div');
+        actions.style.cssText = 'display:flex; flex-wrap:wrap; align-items:center; gap:var(--space-sm); margin-top:var(--space-xs);';
+        if (!st.submitted) {
+          const subBtn = document.createElement('button');
+          subBtn.type = 'button';
+          subBtn.className = 'btn-primary';
+          subBtn.textContent = `Soumettre ma copie et révéler le corrigé`;
+          subBtn.onclick = function() { submitExam(examKey); };
+          actions.appendChild(subBtn);
+        } else {
+          const rstBtn = document.createElement('button');
+          rstBtn.type = 'button';
+          rstBtn.className = 'btn-secondary';
+          rstBtn.textContent = `Refaire cet examen blanc`;
+          rstBtn.onclick = function() { resetExam(examKey, this); };
+          actions.appendChild(rstBtn);
+        }
+        const msg = document.createElement('span');
+        msg.id = `${examKey}-msg`;
+        msg.className = 'inline-msg';
+        actions.appendChild(msg);
+        card.appendChild(actions);
+
+        host.appendChild(card);
+      });
+    }
+
+    // --- NAVIGATION, THEME, PROGRESS & PERSISTENCE ---
+    function switchTab(tabId) {
+      APP_STATE.activeTab = tabId;
+      ['cours', 'exos', 'qcm', 'examens'].forEach((id) => {
+        const btn = document.getElementById(`tab-${id}`);
+        const pan = document.getElementById(`panel-${id}`);
+        const active = id === tabId;
+        if (btn) btn.setAttribute('aria-selected', String(active));
+        if (pan) pan.hidden = !active;
+      });
+      saveState();
+    }
+
+    function jumpToBlock(blockId) {
+      const el = document.getElementById(blockId);
+      if (el && typeof el.scrollIntoView === 'function') {
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    function toggleTheme() {
+      APP_STATE.theme = APP_STATE.theme === 'dark' ? 'light' : 'dark';
+      applyTheme();
+      saveState();
+    }
+
+    function applyTheme() {
+      const isDark = APP_STATE.theme === 'dark';
+      document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
+      const btn = document.getElementById('theme-toggle');
+      if (btn) {
+        btn.setAttribute('aria-pressed', String(isDark));
+        btn.textContent = isDark ? `Mode Jour` : `Mode Nuit`;
+      }
+    }
+
+    function toggleMastered(key) {
+      APP_STATE.mastered[key] = !APP_STATE.mastered[key];
+      const btn = document.getElementById(`mast-${key}`);
+      if (btn) btn.setAttribute('aria-pressed', String(!!APP_STATE.mastered[key]));
+      updateProgress();
+      saveState();
+    }
+
+    function updateProgress() {
+      const masteredCount = ['b1', 'b2', 'b3', 'b4', 'b5', 'b6', 'exos'].filter((k) => APP_STATE.mastered[k]).length;
+      const qcmAnswered = Object.keys(APP_STATE.qcmAnswers).length;
+      const examDone = (APP_STATE.exam1.submitted ? 1 : 0) + (APP_STATE.exam2.submitted ? 1 : 0);
+      const pct = Math.round(((masteredCount / 7) * 50) + ((qcmAnswered / 30) * 30) + ((examDone / 2) * 20));
+      const fill = document.getElementById('progress-fill');
+      const txt = document.getElementById('progress-text');
+      if (fill) fill.style.width = `${clamp(pct, 0, 100)}%`;
+      if (txt) txt.textContent = `${clamp(pct, 0, 100)} % révisé`;
+    }
+
+    function saveState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+          window.notebookAppApi.setAppState({
+            theme: APP_STATE.theme,
+            activeTab: APP_STATE.activeTab,
+            mastered: APP_STATE.mastered,
+            s1Targets: APP_STATE.s1Targets,
+            s1Mode: APP_STATE.s1Mode,
+            s2Curves: APP_STATE.s2Curves,
+            s3Stage: APP_STATE.s3Stage,
+            s3Chl: APP_STATE.s3Chl,
+            s3Struct: APP_STATE.s3Struct,
+            s3Water: APP_STATE.s3Water,
+            s4Soil: APP_STATE.s4Soil,
+            s4Cover: APP_STATE.s4Cover,
+            s5Lai: APP_STATE.s5Lai,
+            s6R: APP_STATE.s6R,
+            s6Pir: APP_STATE.s6Pir,
+            qcmAnswers: APP_STATE.qcmAnswers,
+            exam1: APP_STATE.exam1,
+            exam2: APP_STATE.exam2
+          });
+        }
+      } catch (err) {
+        /* guard state save */
+      }
+    }
+
+    function restoreFromState(st) {
+      if (!st || typeof st !== 'object') return;
+      if (st.theme === 'dark' || st.theme === 'light') APP_STATE.theme = st.theme;
+      if (st.activeTab) APP_STATE.activeTab = st.activeTab;
+      if (st.mastered) APP_STATE.mastered = st.mastered;
+      if (st.s1Targets) APP_STATE.s1Targets = st.s1Targets;
+      if (st.s1Mode) APP_STATE.s1Mode = st.s1Mode;
+      if (st.s2Curves) APP_STATE.s2Curves = st.s2Curves;
+      if (st.s3Stage) APP_STATE.s3Stage = st.s3Stage;
+      if (Number.isFinite(st.s3Chl)) APP_STATE.s3Chl = st.s3Chl;
+      if (Number.isFinite(st.s3Struct)) APP_STATE.s3Struct = st.s3Struct;
+      if (Number.isFinite(st.s3Water)) APP_STATE.s3Water = st.s3Water;
+      if (st.s4Soil) APP_STATE.s4Soil = st.s4Soil;
+      if (Number.isFinite(st.s4Cover)) APP_STATE.s4Cover = st.s4Cover;
+      if (Number.isFinite(st.s5Lai)) APP_STATE.s5Lai = st.s5Lai;
+      if (Number.isFinite(st.s6R)) APP_STATE.s6R = st.s6R;
+      if (Number.isFinite(st.s6Pir)) APP_STATE.s6Pir = st.s6Pir;
+      if (st.qcmAnswers) APP_STATE.qcmAnswers = st.qcmAnswers;
+      if (st.exam1) APP_STATE.exam1 = st.exam1;
+      if (st.exam2) APP_STATE.exam2 = st.exam2;
+    }
+
+    function syncControlsToState() {
+      applyTheme();
+      switchTab(APP_STATE.activeTab);
+      ['b1', 'b2', 'b3', 'b4', 'b5', 'b6', 'exos'].forEach((k) => {
+        const b = document.getElementById(`mast-${k}`);
+        if (b) b.setAttribute('aria-pressed', String(!!APP_STATE.mastered[k]));
+      });
+      const mapOrder = ['herbe', 'beton', 'eau', 'sable', 'asphalte', 'gazon_art'];
+      const btns = document.querySelectorAll('#s1-targets .toggle-chip');
+      mapOrder.forEach((k, idx) => {
+        if (btns[idx]) btns[idx].setAttribute('aria-pressed', String(!!APP_STATE.s1Targets[k]));
+      });
+      const m1 = document.getElementById('s1-mode'); if (m1) m1.value = APP_STATE.s1Mode;
+      ['R', 'T', 'A'].forEach((k) => {
+        const b = document.getElementById(`s2-btn-${k.toLowerCase()}`);
+        if (b) b.setAttribute('aria-pressed', String(!!APP_STATE.s2Curves[k]));
+      });
+      ['juvenile', 'sain', 'demi', 'senescent'].forEach((k) => {
+        const b = document.getElementById(`stage-${k}`);
+        if (b) b.setAttribute('aria-pressed', String(k === APP_STATE.s3Stage));
+      });
+      const c = document.getElementById('s3-chl'); if (c) c.value = APP_STATE.s3Chl;
+      const s = document.getElementById('s3-struct'); if (s) s.value = APP_STATE.s3Struct;
+      const w = document.getElementById('s3-water'); if (w) w.value = APP_STATE.s3Water;
+      updatePhenologyLabels();
+      const s4s = document.getElementById('s4-soil'); if (s4s) s4s.value = APP_STATE.s4Soil;
+      const s4c = document.getElementById('s4-cover'); if (s4c) s4c.value = APP_STATE.s4Cover;
+      const s5l = document.getElementById('s5-lai'); if (s5l) s5l.value = APP_STATE.s5Lai;
+      ['s6-r-range', 's6-r-num'].forEach((id) => { const el = document.getElementById(id); if (el) el.value = APP_STATE.s6R; });
+      ['s6-pir-range', 's6-pir-num'].forEach((id) => { const el = document.getElementById(id); if (el) el.value = APP_STATE.s6Pir; });
+    }
+
+    function renderStaticKatex() {
+      try {
+        const el = document.getElementById('ndvi-formula-static');
+        if (el && window.katex && typeof window.katex.render === 'function') {
+          window.katex.render(`\\text{NDVI} = \\frac{\\text{PIR} - \\text{R}}{\\text{PIR} + \\text{R}} \\in [-1,\\; +1]`, el, { throwOnError: false, displayMode: true });
+        }
+      } catch (err) {
+        /* fallback text already in DOM */
+      }
+    }
+
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved) restoreFromState(saved);
+        }
+      } catch (err) {
+        /* ignore storage load error */
+      }
+
+      syncControlsToState();
+      renderStaticKatex();
+      renderSchema1();
+      renderSchema2();
+      renderSchema3();
+      renderSchema4();
+      renderSchema5();
+      renderSchema6();
+      verifyAllSchemas();
+      renderExercises();
+      renderQcm();
+      renderExams();
+      updateProgress();
+
+      window.addEventListener('load', () => {
+        renderStaticKatex();
+        renderSchema6();
+      });
+
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+          window.notebookAppApi.notifyAppReady();
+        }
+      } catch (err) {
+        /* guard notifyAppReady */
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>

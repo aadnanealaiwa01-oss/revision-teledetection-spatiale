@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Révision Télédétection Spatiale</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700&family=Source+Sans+3:wght@400;600&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="#">Révision Télédétection Spatiale</a>
+  <nav id="tabs" aria-label="Chapitres"></nav>
+  <div class="spectrum"></div>
+</header>
+<main>
+  <section id="home">
+    <h1>Du rayonnement au capteur</h1>
+    <p class="lead">Suivez le trajet du signal, chapitre par chapitre.</p>
+    <input id="search" type="search" placeholder="Rechercher un chapitre" aria-label="Rechercher un chapitre">
+    <p id="progress"></p>
+    <ol id="list"></ol>
+  </section>
+  <section id="viewer" hidden>
+    <div class="bar">
+      <h2 id="title"></h2>
+      <label><input type="checkbox" id="seen"> Vu</label>
+      <button id="full">Plein écran</button>
+      <a id="open" target="_blank" rel="noopener">Nouvel onglet</a>
+    </div>
+    <iframe id="frame" title="Chapitre" allowfullscreen></iframe>
+    <div class="pager"><button id="prev">Précédent</button><button id="next">Suivant</button></div>
+  </section>
+</main>
+<script src="js/main.js"></script>
+</body>
+</html>

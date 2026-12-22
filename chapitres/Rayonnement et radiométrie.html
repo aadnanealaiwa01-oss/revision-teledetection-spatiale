@@ -1,0 +1,2449 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="carbon">
+  <title>Chapitre II — Principes physiques, REM et radiométrie | SIE &amp; EEIA</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/katex.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/katex.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/contrib/auto-render.min.js" defer></script>
+
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Palette Radiometry & Spectrum Studio (Mode Jour) */
+      --background: #F4F7FA;
+      --surface-container-low: #EEF2F7;
+      --surface-container: #FFFFFF;
+      --surface-container-high: #E2E8F0;
+
+      /* Encre & titres */
+      --on-surface: #1E293B;
+      --on-surface-variant: #475569;
+
+      /* Bordures */
+      --outline: #94A3B8;
+      --outline-variant: #DCE3EC;
+
+      /* Accents métier */
+      --primary: #1D4ED8;
+      --on-primary: #FFFFFF;
+      --primary-container: #DBEAFE;
+      --on-primary-container: #1E3A8A;
+      --secondary: #1E293B;
+      --tertiary: #15803D;
+      --tertiary-container: #DCFCE7;
+      --on-tertiary-container: #14532D;
+      --amber: #D97706;
+      --amber-text: #B45309;
+      --amber-container: #FEF3C7;
+      --error: #DC2626;
+      --error-container: #FEE2E2;
+      --on-error: #FFFFFF;
+
+      /* Sémantique */
+      --positive: #15803D;
+      --warning: #D97706;
+      --focus: #1D4ED8;
+
+      /* Bandes spectrales & schémas SVG */
+      --spec-label-ink: #FFFFFF;
+      --spec-gamma: #6D28D9;
+      --spec-x: #5B21B6;
+      --spec-uv: #6D28D9;
+      --spec-violet: #6D28D9;
+      --spec-blue: #1D4ED8;
+      --spec-green: #15803D;
+      --spec-yellow: #A16207;
+      --spec-orange: #C2410C;
+      --spec-red: #B91C1C;
+      --spec-pir: #15803D;
+      --spec-mir: #0F766E;
+      --spec-irt: #B45309;
+      --spec-mw: #0369A1;
+      --spec-radio: #334155;
+      --sun-gold: #F59E0B;
+      --earth-land: #15803D;
+      --cloud-fill: #CBD5E1;
+
+      /* Séries de données */
+      --data-1: #1D4ED8;
+      --data-2: #15803D;
+      --data-3: #D97706;
+      --data-4: #6D28D9;
+      --data-context: #94A3B8;
+
+      /* Typographie (Carbon) */
+      --font-headline: 'IBM Plex Sans', sans-serif;
+      --font-body: 'IBM Plex Sans', sans-serif;
+      --font-label: 'IBM Plex Mono', monospace;
+
+      --display-size: clamp(1.85rem, 1.35rem + 2vw, 2.75rem);
+      --headline-size: clamp(1.375rem, 1.15rem + 0.9vw, 1.875rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+      --body-size: clamp(0.96875rem, 0.94rem + 0.15vw, 1.0625rem);
+      --label-size: 0.75rem;
+
+      /* Espacements (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Formes & Effets Carbon */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.25rem;
+      --rounded-full: 9999px;
+      --shadow-1: 0 2px 6px rgba(15, 23, 42, 0.08);
+      --rule: 1px solid var(--outline-variant);
+      --field-rule: 1px solid var(--outline);
+      --indicator: 2px solid var(--primary);
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    [data-theme="dark"] {
+      color-scheme: dark;
+      --background: #0B111A;
+      --surface-container-low: #101826;
+      --surface-container: #131D2D;
+      --surface-container-high: #1B283D;
+      --on-surface: #F1F5F9;
+      --on-surface-variant: #94A3B8;
+      --outline: #475569;
+      --outline-variant: #233248;
+      --primary: #60A5FA;
+      --on-primary: #0B111A;
+      --primary-container: #1E3A5F;
+      --on-primary-container: #DBEAFE;
+      --secondary: #CBD5E1;
+      --tertiary: #4ADE80;
+      --tertiary-container: #143B26;
+      --on-tertiary-container: #DCFCE7;
+      --amber: #FBBF24;
+      --amber-text: #FBBF24;
+      --amber-container: #422B0B;
+      --error: #F87171;
+      --error-container: #451A1A;
+      --on-error: #0B111A;
+      --positive: #4ADE80;
+      --warning: #FBBF24;
+      --focus: #60A5FA;
+      --cloud-fill: #334155;
+      --shadow-1: 0 4px 12px rgba(0, 0, 0, 0.45);
+    }
+
+    /* Reset obligatoire */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { overflow-x: clip; margin: 0; padding: 0; scroll-behavior: smooth; }
+    header { position: static !important; }
+
+    body {
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      transition: background-color var(--dur-short) var(--ease-in-out), color var(--dur-short) var(--ease-in-out);
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Barre de navigation fixe + progression */
+    .studio-nav {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background-color: var(--surface-container);
+      border-bottom: var(--rule);
+      box-shadow: var(--shadow-1);
+    }
+
+    .nav-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: var(--space-sm) var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--on-surface);
+    }
+
+    .nav-dot {
+      width: 8px;
+      height: 8px;
+      background-color: var(--primary);
+      display: inline-block;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      align-items: center;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      padding: var(--space-xs) var(--space-sm);
+      border-bottom: 2px solid transparent;
+      min-height: 36px;
+      display: inline-flex;
+      align-items: center;
+      transition: color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active-link {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+    }
+
+    .nav-controls {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+
+    .status-pill {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      padding: 0.25rem 0.6rem;
+      border: var(--rule);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .status-pill.ok {
+      border-color: var(--tertiary);
+      background-color: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+    }
+
+    .status-pill.warn {
+      border-color: var(--amber);
+      background-color: var(--amber-container);
+      color: var(--amber-text);
+    }
+
+    .progress-track {
+      height: 3px;
+      width: 100%;
+      background-color: var(--surface-container-high);
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background-color: var(--primary);
+      transition: width var(--dur-micro) linear;
+    }
+
+    /* Conteneur principal */
+    .page-grid {
+      display: grid;
+      gap: var(--space-xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-2xl);
+      max-width: 1240px;
+      margin: 0 auto;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Typographie & En-têtes */
+    .mono-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--on-surface-variant);
+    }
+
+    .hero {
+      background-color: var(--surface-container);
+      border: var(--rule);
+      border-top: 3px solid var(--primary);
+      padding: var(--space-xl);
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .hero h1 {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 300;
+      line-height: 1.15;
+      color: var(--on-surface);
+    }
+
+    .hero h1 strong {
+      font-weight: 600;
+    }
+
+    .hero-deck {
+      margin: 0;
+      max-width: 72ch;
+      color: var(--on-surface-variant);
+      font-size: var(--subhead-size);
+    }
+
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-md);
+      border-top: var(--rule);
+      padding-top: var(--space-md);
+    }
+
+    .kpi-tile {
+      background-color: var(--surface-container-low);
+      padding: var(--space-md);
+      border-bottom: 2px solid var(--outline-variant);
+    }
+
+    .kpi-tile.key-tile {
+      border-bottom: var(--indicator);
+    }
+
+    .kpi-tile .key-value {
+      font-family: var(--font-label);
+      font-size: 1.5rem;
+      font-weight: 500;
+      color: var(--on-surface);
+      margin-top: var(--space-xs);
+    }
+
+    /* Sections */
+    .course-section {
+      display: grid;
+      gap: var(--space-lg);
+      scroll-margin-top: 84px;
+    }
+
+    .section-head {
+      border-bottom: var(--rule);
+      padding-bottom: var(--space-sm);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .section-head h2 {
+      margin: var(--space-xs) 0 0;
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 300;
+      line-height: 1.2;
+      color: var(--on-surface);
+    }
+
+    .section-head h2 strong {
+      font-weight: 600;
+    }
+
+    /* Cartes & Grilles */
+    .card {
+      background-color: var(--surface-container);
+      border: var(--rule);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .card-sub {
+      background-color: var(--surface-container-low);
+      border: var(--rule);
+      padding: var(--space-md);
+    }
+
+    .split-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.95fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .card-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    /* Boutons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      font-weight: 500;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .btn:hover {
+      background-color: var(--surface-container-high);
+      border-color: var(--outline);
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      border-color: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .btn-primary:hover {
+      opacity: 0.92;
+      background-color: var(--primary);
+    }
+
+    .btn-emerald {
+      background-color: var(--tertiary);
+      border-color: var(--tertiary);
+      color: var(--on-primary);
+    }
+
+    .btn-sm {
+      min-height: 36px;
+      padding: 0.35rem 0.75rem;
+      font-size: 0.8125rem;
+    }
+
+    .btn.is-active {
+      background-color: var(--primary-container);
+      border-color: var(--primary);
+      color: var(--on-primary-container);
+      font-weight: 600;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    /* Panneaux SVG interactifs */
+    .svg-stage {
+      background-color: var(--surface-container-low);
+      border: var(--rule);
+      padding: var(--space-md);
+      overflow: hidden;
+    }
+
+    .svg-stage svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      user-select: none;
+    }
+
+    .svg-interactive {
+      cursor: pointer;
+      transition: opacity var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+
+    .svg-interactive:hover {
+      opacity: 0.88;
+    }
+
+    .info-panel {
+      background-color: var(--surface-container-low);
+      border-left: 3px solid var(--primary);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .info-panel.emerald { border-left-color: var(--tertiary); }
+    .info-panel.amber { border-left-color: var(--amber); }
+
+    .info-panel h3 {
+      margin: 0;
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+
+    .info-panel p {
+      margin: 0;
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+    }
+
+    /* Formules & Détails dépliables */
+    .formula-box {
+      background-color: var(--surface-container-low);
+      border: var(--rule);
+      border-left: 3px solid var(--primary);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .formula-math {
+      font-size: 1.1rem;
+      padding: var(--space-xs) 0;
+      overflow-x: auto;
+    }
+
+    details.step-fold {
+      border-top: var(--rule);
+      padding-top: var(--space-sm);
+    }
+
+    details.step-fold summary {
+      cursor: pointer;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--primary);
+      font-weight: 600;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 36px;
+    }
+
+    details.step-fold summary::-webkit-details-marker { display: none; }
+
+    details.step-fold .fold-body {
+      padding-top: var(--space-sm);
+      color: var(--on-surface-variant);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    /* Contrôles formulaires */
+    .control-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .control-group label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+    }
+
+    .control-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      align-items: end;
+    }
+
+    input[type="number"],
+    input[type="text"],
+    select,
+    textarea {
+      background-color: var(--surface-container);
+      border: var(--rule);
+      border-bottom: var(--field-rule);
+      border-radius: var(--rounded);
+      padding: 0.55rem 0.75rem;
+      color: var(--on-surface);
+      width: 100%;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+      min-height: 36px;
+      cursor: pointer;
+    }
+
+    textarea {
+      min-height: 110px;
+      resize: vertical;
+      line-height: 1.5;
+    }
+
+    /* Tableaux */
+    .data-table-wrap {
+      overflow-x: auto;
+      border: var(--rule);
+    }
+
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    table.data-table th {
+      background-color: var(--surface-container-high);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      text-align: left;
+      padding: 0.65rem 0.75rem;
+      border-bottom: var(--rule);
+    }
+
+    table.data-table td {
+      padding: 0.6rem 0.75rem;
+      border-bottom: var(--rule);
+      vertical-align: top;
+    }
+
+    table.data-table tr:nth-child(even) td {
+      background-color: var(--surface-container-low);
+    }
+
+    .num-mono {
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Exercices */
+    .ex-card {
+      background-color: var(--surface-container);
+      border: var(--rule);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .feedback-box {
+      padding: var(--space-sm) var(--space-md);
+      border-left: 3px solid var(--primary);
+      background-color: var(--surface-container-low);
+      font-size: 0.92rem;
+    }
+
+    .feedback-box.ok {
+      border-left-color: var(--positive);
+      background-color: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+    }
+
+    .feedback-box.err {
+      border-left-color: var(--error);
+      background-color: var(--error-container);
+      color: var(--on-surface);
+    }
+
+    /* QCM */
+    .qcm-list {
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .qcm-item {
+      background-color: var(--surface-container);
+      border: var(--rule);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .qcm-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+
+    .qcm-opt {
+      text-align: left;
+      justify-content: flex-start;
+      padding: 0.65rem 0.85rem;
+      min-height: 44px;
+      background-color: var(--surface-container-low);
+      border: var(--rule);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      border-radius: var(--rounded);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .qcm-opt:hover {
+      background-color: var(--surface-container-high);
+    }
+
+    .qcm-opt.correct {
+      background-color: var(--tertiary-container);
+      border-color: var(--tertiary);
+      color: var(--on-tertiary-container);
+      font-weight: 600;
+    }
+
+    .qcm-opt.wrong {
+      background-color: var(--error-container);
+      border-color: var(--error);
+    }
+
+    .qcm-exp {
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--surface-container-low);
+      border-left: 3px solid var(--primary);
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Examens blancs */
+    .exam-panel {
+      background-color: var(--surface-container);
+      border: var(--rule);
+      border-top: 3px solid var(--amber);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .exam-subject {
+      border-top: var(--rule);
+      padding-top: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .exam-correction {
+      background-color: var(--surface-container-low);
+      border: 1px solid var(--tertiary);
+      border-left: 4px solid var(--tertiary);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .hidden { display: none !important; }
+
+    /* Animations SVG GPU-safe */
+    @keyframes dashFlow {
+      to { stroke-dashoffset: -48; }
+    }
+    .flow-line {
+      stroke-dasharray: 8 8;
+      animation: dashFlow 1.4s linear infinite;
+    }
+
+    @keyframes pulseBeacon {
+      0%, 100% { opacity: 0.35; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.06); }
+    }
+    .beacon-ring {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: pulseBeacon 2s var(--ease-in-out) infinite;
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .split-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .hero {
+        padding: var(--space-md);
+      }
+      .nav-inner {
+        padding: var(--space-sm) var(--space-md);
+      }
+      .nav-links {
+        display: none;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation fixe + barre de progression -->
+  <nav class="studio-nav" aria-label="Navigation du chapitre">
+    <div class="nav-inner">
+      <div class="nav-brand">
+        <span class="nav-dot" aria-hidden="true"></span>
+        <span>REM &amp; Radiométrie · Ch. II</span>
+      </div>
+
+      <div class="nav-links">
+        <a href="#sec-process">1. Processus</a>
+        <a href="#sec-wave">2. Ondes</a>
+        <a href="#sec-spectrum">3. Spectre</a>
+        <a href="#sec-radiometry">4. Radiométrie</a>
+        <a href="#sec-exercises">5. Exercices</a>
+        <a href="#sec-qcm">6. QCM (30)</a>
+        <a href="#sec-exams">7. Examens</a>
+      </div>
+
+      <div class="nav-controls">
+        <span id="diag-badge" class="status-pill ok" title="Vérification des 7 schémas SVG animés">7/7 SVG OK</span>
+        <span id="nav-score-pill" class="status-pill">QCM : 0/30</span>
+        <button type="button" class="btn btn-sm" id="btn-theme" onclick="toggleTheme()">Mode Nuit</button>
+        <button type="button" class="btn btn-sm" id="btn-reset" onclick="handleReset(this)">Réinitialiser</button>
+      </div>
+    </div>
+    <div class="progress-track" role="progressbar" aria-label="Progression de lecture et révision" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+      <div class="progress-fill" id="scroll-progress-bar"></div>
+    </div>
+  </nav>
+
+  <main class="page-grid">
+
+    <!-- En-tête statique du cours -->
+    <header class="hero">
+      <div class="mono-label">Cours SIE &amp; EEIA · FSA Taroudant · Pr. Zine El Abidine El Morjani · Slides 10 à 31</div>
+      <h1>Chapitre II : <strong>Principes physiques, rayonnement électromagnétique</strong> et radiométrie</h1>
+      <p class="hero-deck">
+        Synthèse interactive de révision couvrant la chaîne d’acquisition en télédétection, les trois sources d’énergie, la propagation des ondes électromagnétiques, le spectre complet (de $\gamma$ aux ondes radio) et les grandeurs radiométriques fondamentales.
+      </p>
+      <div class="kpi-strip">
+        <div class="kpi-tile key-tile">
+          <div class="mono-label">Couverture du cours</div>
+          <div class="key-value">Slides 10–31</div>
+        </div>
+        <div class="kpi-tile">
+          <div class="mono-label">Schémas interactifs</div>
+          <div class="key-value">7 SVG animés</div>
+        </div>
+        <div class="kpi-tile">
+          <div class="mono-label">Pratique &amp; QCM</div>
+          <div class="key-value">4 Exos + 30 QCM</div>
+        </div>
+        <div class="kpi-tile">
+          <div class="mono-label">Épreuves blanches</div>
+          <div class="key-value" id="hero-global-progress">0 % complété</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- SECTION 1 : 6 ÉTAPES & 3 SOURCES -->
+    <section id="sec-process" class="course-section">
+      <div class="section-head">
+        <div>
+          <div class="mono-label">Section 1 · Slides 10 à 17</div>
+          <h2><strong>Chaîne d’acquisition</strong> et sources d’énergie en télédétection</h2>
+        </div>
+      </div>
+
+      <!-- SVG 1 : Les 6 étapes -->
+      <article class="card">
+        <div class="btn-row" style="justify-content: space-between;">
+          <div>
+            <div class="mono-label">Schéma interactif 1 / 7 · Slides 10–17</div>
+            <h3 style="margin: 0.2rem 0 0;">Les 6 étapes du processus de télédétection</h3>
+          </div>
+          <div class="btn-row" role="group" aria-label="Mode de télédétection">
+            <button type="button" class="btn btn-sm is-active" id="mode-passive-btn" onclick="setProcessMode('passive')">Système Passif (Soleil / Terre)</button>
+            <button type="button" class="btn btn-sm" id="mode-active-btn" onclick="setProcessMode('active')">Système Actif (RADAR / LiDAR)</button>
+          </div>
+        </div>
+
+        <div class="split-grid">
+          <div class="svg-stage">
+            <svg id="svg-process" viewBox="0 0 760 340" role="img" aria-label="Les 6 étapes du processus de télédétection">
+              <!-- Fond atmosphère et sol -->
+              <rect x="0" y="255" width="760" height="85" fill="var(--tertiary-container)" opacity="0.55" />
+              <line x1="0" y1="255" x2="760" y2="255" stroke="var(--tertiary)" stroke-width="2" />
+              <path d="M 40 255 Q 170 230 280 255 T 510 255 L 510 340 L 40 340 Z" fill="var(--earth-land)" opacity="0.18" />
+              <rect x="30" y="135" width="440" height="45" rx="22" fill="var(--primary-container)" opacity="0.45" stroke="var(--primary)" stroke-dasharray="4 4" />
+              <text x="250" y="162" text-anchor="middle" font-family="var(--font-label)" font-size="11" fill="var(--on-primary-container)">ATMOSPHÈRE (absorption, diffusion, fenêtres)</text>
+
+              <!-- Étape 1 : Source -->
+              <g class="svg-interactive" id="proc-step-1" onclick="selectProcessStep(1)" onmouseenter="selectProcessStep(1)">
+                <circle id="sun-orb" cx="85" cy="70" r="34" fill="var(--sun-gold)" opacity="0.9" />
+                <circle cx="85" cy="70" r="42" fill="none" stroke="var(--sun-gold)" stroke-width="2" class="beacon-ring" />
+                <text x="85" y="74" text-anchor="middle" font-family="var(--font-label)" font-size="12" font-weight="600" fill="var(--on-surface)">1. SOURCE</text>
+                <text id="proc-src-sub" x="85" y="124" text-anchor="middle" font-family="var(--font-label)" font-size="10" fill="var(--on-surface-variant)">Soleil (externe)</text>
+              </g>
+
+              <!-- Étape 2 : Rayonnement aller -->
+              <g class="svg-interactive" id="proc-step-2" onclick="selectProcessStep(2)" onmouseenter="selectProcessStep(2)">
+                <line id="ray-down" x1="112" y1="96" x2="238" y2="245" stroke="var(--amber)" stroke-width="3" class="flow-line" />
+                <circle cx="176" cy="172" r="14" fill="var(--surface-container)" stroke="var(--amber)" stroke-width="2" />
+                <text x="176" y="176" text-anchor="middle" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--amber-text)">2</text>
+              </g>
+
+              <!-- Étape 3 : Cible -->
+              <g class="svg-interactive" id="proc-step-3" onclick="selectProcessStep(3)" onmouseenter="selectProcessStep(3)">
+                <polygon points="220,255 255,215 290,255" fill="var(--tertiary)" />
+                <rect x="295" y="228" width="38" height="27" fill="var(--on-surface-variant)" />
+                <ellipse cx="255" cy="264" rx="58" ry="8" fill="var(--primary)" opacity="0.2" />
+                <circle cx="255" cy="285" r="14" fill="var(--surface-container)" stroke="var(--tertiary)" stroke-width="2" />
+                <text x="255" y="289" text-anchor="middle" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--tertiary)">3</text>
+                <text x="255" y="314" text-anchor="middle" font-family="var(--font-label)" font-size="10" fill="var(--on-surface)">CIBLE (rép. spectrale)</text>
+              </g>
+
+              <!-- Rayon retour vers capteur (et émission active optionnelle) -->
+              <line id="ray-active-down" x1="382" y1="92" x2="270" y2="242" stroke="var(--spec-mw)" stroke-width="3" class="flow-line hidden" />
+              <line id="ray-up" x1="272" y1="242" x2="386" y2="92" stroke="var(--primary)" stroke-width="3" class="flow-line" />
+
+              <!-- Étape 4 : Capteur -->
+              <g class="svg-interactive" id="proc-step-4" onclick="selectProcessStep(4)" onmouseenter="selectProcessStep(4)">
+                <rect x="366" y="54" width="52" height="30" rx="2" fill="var(--primary)" />
+                <rect x="340" y="62" width="24" height="14" fill="var(--primary-container)" stroke="var(--primary)" />
+                <rect x="420" y="62" width="24" height="14" fill="var(--primary-container)" stroke="var(--primary)" />
+                <circle cx="392" cy="36" r="13" fill="var(--surface-container)" stroke="var(--primary)" stroke-width="2" />
+                <text x="392" y="40" text-anchor="middle" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--primary)">4</text>
+                <text id="proc-sensor-sub" x="392" y="102" text-anchor="middle" font-family="var(--font-label)" font-size="10" fill="var(--on-surface)">CAPTEUR PASSIF</text>
+              </g>
+
+              <!-- Transmission vers station -->
+              <line x1="422" y1="84" x2="548" y2="232" stroke="var(--spec-violet)" stroke-width="2.5" class="flow-line" />
+
+              <!-- Étape 5 : Transmission, réception, prétraitements -->
+              <g class="svg-interactive" id="proc-step-5" onclick="selectProcessStep(5)" onmouseenter="selectProcessStep(5)">
+                <path d="M 535 255 L 555 215 L 575 255 Z" fill="var(--on-surface-variant)" />
+                <path d="M 536 212 Q 555 232 574 212" fill="none" stroke="var(--primary)" stroke-width="3" />
+                <circle cx="555" cy="285" r="14" fill="var(--surface-container)" stroke="var(--spec-violet)" stroke-width="2" />
+                <text x="555" y="289" text-anchor="middle" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--spec-violet)">5</text>
+                <text x="555" y="314" text-anchor="middle" font-family="var(--font-label)" font-size="10" fill="var(--on-surface)">RÉCEPTION &amp; PRÉTRAIT.</text>
+              </g>
+
+              <!-- Flux vers analyse -->
+              <line x1="585" y1="242" x2="652" y2="242" stroke="var(--on-surface)" stroke-width="2" class="flow-line" />
+
+              <!-- Étape 6 : Interprétation et analyse -->
+              <g class="svg-interactive" id="proc-step-6" onclick="selectProcessStep(6)" onmouseenter="selectProcessStep(6)">
+                <rect x="656" y="196" width="84" height="58" rx="3" fill="var(--surface-container)" stroke="var(--on-surface)" stroke-width="2" />
+                <rect x="664" y="204" width="32" height="22" fill="var(--tertiary)" opacity="0.65" />
+                <rect x="700" y="204" width="32" height="22" fill="var(--primary)" opacity="0.65" />
+                <line x1="664" y1="236" x2="730" y2="236" stroke="var(--on-surface-variant)" stroke-width="2" />
+                <line x1="664" y1="244" x2="710" y2="244" stroke="var(--on-surface-variant)" stroke-width="2" />
+                <circle cx="698" cy="285" r="14" fill="var(--surface-container)" stroke="var(--on-surface)" stroke-width="2" />
+                <text x="698" y="289" text-anchor="middle" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--on-surface)">6</text>
+                <text x="698" y="314" text-anchor="middle" font-family="var(--font-label)" font-size="10" fill="var(--on-surface)">ANALYSE &amp; SIG</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="info-panel" id="process-info-panel">
+            <div class="mono-label">Étape sélectionnée · Survolez ou cliquez (1 à 6)</div>
+            <h3 id="proc-info-title">1. Source d’énergie ou d’illumination</h3>
+            <p id="proc-info-desc">Toute mesure de télédétection requiert une source d’énergie électromagnétique éclairant la cible. En mode passif, il s’agit du Soleil (domaine optique) ou de la Terre elle-même (infrarouge thermique). En mode actif, le capteur embarqué génère sa propre impulsion.</p>
+            <div class="card-sub">
+              <div class="mono-label">Distinction clé d’examen</div>
+              <p id="proc-info-tip" style="margin-top: 0.25rem;">Passif = dépend d’une source naturelle (Soleil/Terre). Actif = le capteur émet et mesure le signal rétrodiffusé (fonctionne jour et nuit).</p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- SVG 2 : Les 3 sources d'énergie -->
+      <article class="card">
+        <div>
+          <div class="mono-label">Schéma interactif 2 / 7 · Slides 11–12</div>
+          <h3 style="margin: 0.2rem 0 0;">Les 3 sources d’énergie en télédétection</h3>
+        </div>
+
+        <div class="split-grid">
+          <div class="svg-stage">
+            <svg id="svg-sources" viewBox="0 0 760 280" role="img" aria-label="Comparaison des 3 sources d'énergie en télédétection">
+              <!-- Zone 1 : Solaire réfléchi -->
+              <g class="svg-interactive" onclick="selectSource(1)" onmouseenter="selectSource(1)">
+                <rect x="12" y="12" width="236" height="256" rx="3" fill="var(--surface-container)" stroke="var(--primary)" stroke-width="1.5" />
+                <text x="130" y="34" text-anchor="middle" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--primary)">1. SOLAIRE RÉFLÉCHI</text>
+                <circle cx="62" cy="74" r="20" fill="var(--sun-gold)" />
+                <rect x="172" y="60" width="36" height="18" fill="var(--primary)" />
+                <line x1="74" y1="92" x2="128" y2="215" stroke="var(--sun-gold)" stroke-width="2.5" class="flow-line" />
+                <line x1="132" y1="215" x2="188" y2="82" stroke="var(--primary)" stroke-width="2.5" class="flow-line" />
+                <rect x="28" y="215" width="204" height="22" fill="var(--tertiary)" opacity="0.25" />
+                <line x1="28" y1="215" x2="232" y2="215" stroke="var(--tertiary)" stroke-width="2" />
+                <text x="130" y="253" text-anchor="middle" font-family="var(--font-label)" font-size="10" fill="var(--on-surface-variant)">0,4 – 2,5 µm · Jour · Passif</text>
+              </g>
+
+              <!-- Zone 2 : Émission propre Terre -->
+              <g class="svg-interactive" onclick="selectSource(2)" onmouseenter="selectSource(2)">
+                <rect x="262" y="12" width="236" height="256" rx="3" fill="var(--surface-container)" stroke="var(--amber)" stroke-width="1.5" />
+                <text x="380" y="34" text-anchor="middle" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--amber-text)">2. ÉMISSION TERRESTRE</text>
+                <rect x="362" y="60" width="36" height="18" fill="var(--amber)" />
+                <path d="M 355 208 Q 368 150 380 86" fill="none" stroke="var(--amber)" stroke-width="2.5" class="flow-line" />
+                <path d="M 405 208 Q 392 150 380 86" fill="none" stroke="var(--amber)" stroke-width="2.5" class="flow-line" />
+                <rect x="278" y="215" width="204" height="22" fill="var(--amber)" opacity="0.25" />
+                <line x1="278" y1="215" x2="482" y2="215" stroke="var(--amber)" stroke-width="2" />
+                <text x="380" y="195" text-anchor="middle" font-family="var(--font-label)" font-size="10" fill="var(--amber-text)">T ≈ 300 K (chaleur émise)</text>
+                <text x="380" y="253" text-anchor="middle" font-family="var(--font-label)" font-size="10" fill="var(--on-surface-variant)">4 – 100 µm (IRT) · Jour/Nuit</text>
+              </g>
+
+              <!-- Zone 3 : Capteur actif RADAR -->
+              <g class="svg-interactive" onclick="selectSource(3)" onmouseenter="selectSource(3)">
+                <rect x="512" y="12" width="236" height="256" rx="3" fill="var(--surface-container)" stroke="var(--spec-mw)" stroke-width="1.5" />
+                <text x="630" y="34" text-anchor="middle" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--spec-mw)">3. CAPTEUR ACTIF (RADAR)</text>
+                <rect x="612" y="56" width="36" height="18" fill="var(--spec-mw)" />
+                <!-- Nuage traversé -->
+                <rect x="556" y="122" width="148" height="28" rx="14" fill="var(--cloud-fill)" opacity="0.8" />
+                <text x="630" y="140" text-anchor="middle" font-family="var(--font-label)" font-size="9" fill="var(--on-surface)">NUAGES TRAVERSÉS</text>
+                <line x1="622" y1="78" x2="622" y2="212" stroke="var(--spec-mw)" stroke-width="2.5" class="flow-line" />
+                <line x1="638" y1="212" x2="638" y2="78" stroke="var(--tertiary)" stroke-width="2.5" class="flow-line" />
+                <rect x="528" y="215" width="204" height="22" fill="var(--spec-mw)" opacity="0.22" />
+                <line x1="528" y1="215" x2="732" y2="215" stroke="var(--spec-mw)" stroke-width="2" />
+                <text x="630" y="253" text-anchor="middle" font-family="var(--font-label)" font-size="10" fill="var(--on-surface-variant)">0,1 mm – 1 m · Tout temps</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="info-panel amber" id="source-info-panel">
+            <div class="mono-label">Source sélectionnée · Survolez ou cliquez (1, 2 ou 3)</div>
+            <h3 id="src-info-title">1. Rayonnement solaire réfléchi (Passif optique)</h3>
+            <p id="src-info-desc">Le Soleil éclaire la surface terrestre. Une fraction incidente est réfléchie selon la nature de la cible (signature spectrale dans le visible, PIR et MIR). Inexploitable la nuit ou sous couverture nuageuse dense.</p>
+            <div class="card-sub">
+              <div class="mono-label">Grandeurs associées</div>
+              <p id="src-info-meta" style="margin-top: 0.25rem;">Domaine : 0,4 à 2,5 µm (jusqu’à 4 µm avec le MIR). Grandeur clé : réflectance spectrale $\rho(\lambda)$.</p>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- SECTION 2 : ONDE ÉLECTROMAGNÉTIQUE & ÉNERGIE -->
+    <section id="sec-wave" class="course-section">
+      <div class="section-head">
+        <div>
+          <div class="mono-label">Section 2 · Slides 18 à 21</div>
+          <h2><strong>Onde électromagnétique</strong>, propagation et énergie du photon</h2>
+        </div>
+      </div>
+
+      <!-- Formules fondamentales KaTeX -->
+      <div class="card-grid-2">
+        <div class="formula-box">
+          <div class="mono-label">Relation fondamentale de propagation</div>
+          <div class="formula-math">$$\lambda = \frac{c}{f} = c \cdot T \qquad \text{avec } f = \frac{1}{T} \text{ et } c \approx 3 \times 10^8\;\text{m}\cdot\text{s}^{-1}$$</div>
+          <details class="step-fold">
+            <summary>+ Étapes de compréhension &amp; unités</summary>
+            <div class="fold-body">
+              <div><strong>$\lambda$ (m)</strong> : longueur d’onde (distance entre deux crêtes consécutives). En optique on utilise le micromètre ($1\;\mu\text{m} = 10^{-6}\;\text{m}$) ou le nanomètre ($1\;\text{nm} = 10^{-9}\;\text{m}$).</div>
+              <div><strong>$f$ (Hz)</strong> : fréquence (nombre d’oscillations par seconde, $\text{s}^{-1}$). En radiofréquence : $\text{GHz} = 10^9\;\text{Hz}$.</div>
+              <div><strong>$T$ (s)</strong> : période temporelle d’un cycle complet. Plus $\lambda$ diminue, plus $f$ augmente ($c$ étant constante dans le vide).</div>
+            </div>
+          </details>
+        </div>
+
+        <div class="formula-box" style="border-left-color: var(--amber);">
+          <div class="mono-label">Énergie d’un photon (Dualité onde-corpuscule)</div>
+          <div class="formula-math">$$E = h \cdot f = \frac{h \cdot c}{\lambda} \qquad \text{avec } h \approx 6{,}625 \times 10^{-34}\;\text{J}\cdot\text{s}$$</div>
+          <details class="step-fold">
+            <summary>+ Démonstration &amp; conséquence pour les capteurs</summary>
+            <div class="fold-body">
+              <div>En remplaçant $f = c/\lambda$ dans la relation de Planck $E = h\cdot f$, on obtient $E = \frac{h\cdot c}{\lambda}$.</div>
+              <div><strong>Conséquence physique majeure :</strong> $E$ est <em>inversement proportionnelle</em> à $\lambda$. Les grandes longueurs d’onde (IRT, hyperfréquences) transportent très peu d’énergie par photon. Pour obtenir un signal mesurable, un capteur passif micro-ondes doit observer une surface au sol beaucoup plus vaste (résolution spatiale plus grossière) qu’un capteur optique.</div>
+            </div>
+          </details>
+        </div>
+      </div>
+
+      <!-- SVG 3 : Structure de l'onde E / M / c -->
+      <article class="card">
+        <div>
+          <div class="mono-label">Schéma interactif 3 / 7 · Slides 18–19</div>
+          <h3 style="margin: 0.2rem 0 0;">Structure orthogonale d’une onde électromagnétique ($\vec{E} \perp \vec{M} \perp \vec{c}$)</h3>
+        </div>
+
+        <div class="split-grid">
+          <div class="svg-stage">
+            <svg id="svg-wave" viewBox="0 0 720 300" role="img" aria-label="Animation des champs électrique E et magnétique M perpendiculaires">
+              <!-- Axes -->
+              <line x1="60" y1="160" x2="680" y2="160" stroke="var(--on-surface)" stroke-width="1.5" />
+              <polygon points="680,156 692,160 680,164" fill="var(--on-surface)" />
+              <text x="666" y="148" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--on-surface)">c (propagation)</text>
+
+              <!-- Axe E vertical -->
+              <line x1="60" y1="45" x2="60" y2="275" stroke="var(--primary)" stroke-width="1.5" />
+              <text x="68" y="54" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--primary)">Champ Électrique E</text>
+
+              <!-- Axe M isométrique -->
+              <line x1="25" y1="205" x2="105" y2="105" stroke="var(--amber)" stroke-width="1.5" />
+              <text x="110" y="108" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--amber-text)">Champ Magnétique M (⊥ E)</text>
+
+              <!-- Vecteurs et courbes mis à jour dynamiquement -->
+              <g id="wave-vectors-e"></g>
+              <g id="wave-vectors-m"></g>
+              <path id="wave-path-m" fill="none" stroke="var(--amber)" stroke-width="2.5" opacity="0.9" />
+              <path id="wave-path-e" fill="none" stroke="var(--primary)" stroke-width="3" />
+
+              <!-- Cotation lambda -->
+              <line id="wave-lam-line" x1="120" y1="34" x2="280" y2="34" stroke="var(--tertiary)" stroke-width="2" />
+              <text id="wave-lam-label" x="200" y="26" text-anchor="middle" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--tertiary)">λ = 0,60 µm</text>
+            </svg>
+          </div>
+
+          <div class="card-sub" style="display: grid; gap: var(--space-md);">
+            <div class="control-group">
+              <label for="slider-wave-lambda">Longueur d’onde $\lambda$ ($\mu\text{m}$) : <span class="num-mono" id="lbl-wave-lam">0,60 µm</span></label>
+              <input type="range" id="slider-wave-lambda" min="0.30" max="2.40" step="0.05" value="0.60" oninput="onWaveLambdaSlider(this.value)">
+            </div>
+            <div class="control-group">
+              <label for="slider-wave-freq">Fréquence $f$ ($\times 10^{14}\;\text{Hz}$) : <span class="num-mono" id="lbl-wave-freq">5,00 × 10¹⁴ Hz</span></label>
+              <input type="range" id="slider-wave-freq" min="1.25" max="10.0" step="0.05" value="5.00" oninput="onWaveFreqSlider(this.value)">
+            </div>
+            <div class="card" style="padding: var(--space-sm) var(--space-md); gap: 0.35rem;">
+              <div class="mono-label">Grandeurs instantanées</div>
+              <div>Période $T = 1/f$ : <strong class="num-mono" id="out-wave-T">2,00 × 10⁻¹⁵ s</strong></div>
+              <div>Énergie $E = h\cdot f$ : <strong class="num-mono" id="out-wave-E">3,31 × 10⁻¹⁹ J</strong></div>
+              <div style="font-size: 0.85rem; color: var(--on-surface-variant);" id="out-wave-domain">Domaine : Visible (Rouge-orangé)</div>
+            </div>
+            <div class="info-panel" style="padding: var(--space-sm) var(--space-md);">
+              <p style="font-size: 0.88rem;">Les vecteurs $\vec{E}$ et $\vec{M}$ oscillent en phase, à angle droit ($90^\circ$) l’un par rapport à l’autre et perpendiculairement à la vitesse $\vec{c}$.</p>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- SECTION 3 : SPECTRE & VISIBLE -->
+    <section id="sec-spectrum" class="course-section">
+      <div class="section-head">
+        <div>
+          <div class="mono-label">Section 3 · Slides 21 à 27</div>
+          <h2><strong>Spectre électromagnétique</strong> et bandes du domaine visible</h2>
+        </div>
+      </div>
+
+      <!-- SVG 4 : Spectre logarithmique -->
+      <article class="card">
+        <div>
+          <div class="mono-label">Schéma interactif 4 / 7 · Slides 21–27</div>
+          <h3 style="margin: 0.2rem 0 0;">Spectre électromagnétique interactif (échelle logarithmique)</h3>
+        </div>
+
+        <div class="svg-stage">
+          <svg id="svg-spectrum" viewBox="0 0 820 250" role="img" aria-label="Spectre électromagnétique complet cliquable">
+            <!-- Bandeau optique vs RF -->
+            <rect x="200" y="14" width="380" height="22" fill="var(--primary-container)" stroke="var(--primary)" />
+            <text x="390" y="29" text-anchor="middle" font-family="var(--font-label)" font-size="10" font-weight="600" fill="var(--on-primary-container)">DOMAINE OPTIQUE (lentilles/miroirs, mesuré en λ : µm)</text>
+            <rect x="582" y="14" width="218" height="22" fill="var(--amber-container)" stroke="var(--amber)" />
+            <text x="691" y="29" text-anchor="middle" font-family="var(--font-label)" font-size="10" font-weight="600" fill="var(--amber-text)">RADIOFRÉQUENCES (antennes, f : Hz/GHz)</text>
+
+            <!-- Segments cliquables -->
+            <g class="svg-interactive" onclick="selectBand('gamma')"><rect x="20" y="46" width="60" height="72" fill="var(--spec-gamma)" /><text x="50" y="86" text-anchor="middle" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--spec-label-ink)">γ</text></g>
+            <g class="svg-interactive" onclick="selectBand('x')"><rect x="82" y="46" width="65" height="72" fill="var(--spec-x)" /><text x="114" y="86" text-anchor="middle" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--spec-label-ink)">Rayons X</text></g>
+            <g class="svg-interactive" onclick="selectBand('uv')"><rect x="149" y="46" width="68" height="72" fill="var(--spec-uv)" /><text x="183" y="86" text-anchor="middle" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--spec-label-ink)">UV</text></g>
+            <g class="svg-interactive" onclick="selectBand('vis')"><rect x="219" y="46" width="76" height="72" fill="var(--spec-blue)" /><text x="257" y="80" text-anchor="middle" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--spec-label-ink)">VISIBLE</text><text x="257" y="96" text-anchor="middle" font-family="var(--font-label)" font-size="9" fill="var(--spec-label-ink)">0,4–0,7 µm</text></g>
+            <g class="svg-interactive" onclick="selectBand('pir')"><rect x="297" y="46" width="84" height="72" fill="var(--spec-pir)" /><text x="339" y="80" text-anchor="middle" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--spec-label-ink)">PIR</text><text x="339" y="96" text-anchor="middle" font-family="var(--font-label)" font-size="9" fill="var(--spec-label-ink)">0,7–1,6 µm</text></g>
+            <g class="svg-interactive" onclick="selectBand('mir')"><rect x="383" y="46" width="84" height="72" fill="var(--spec-mir)" /><text x="425" y="80" text-anchor="middle" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--spec-label-ink)">MIR</text><text x="425" y="96" text-anchor="middle" font-family="var(--font-label)" font-size="9" fill="var(--spec-label-ink)">1,6–4 µm</text></g>
+            <g class="svg-interactive" onclick="selectBand('irt')"><rect x="469" y="46" width="111" height="72" fill="var(--spec-irt)" /><text x="524" y="80" text-anchor="middle" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--spec-label-ink)">IRT</text><text x="524" y="96" text-anchor="middle" font-family="var(--font-label)" font-size="9" fill="var(--spec-label-ink)">4–100 µm</text></g>
+            <g class="svg-interactive" onclick="selectBand('mw')"><rect x="582" y="46" width="126" height="72" fill="var(--spec-mw)" /><text x="645" y="80" text-anchor="middle" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--spec-label-ink)">HYPERFRÉQ.</text><text x="645" y="96" text-anchor="middle" font-family="var(--font-label)" font-size="9" fill="var(--spec-label-ink)">0,1 mm – 1 m</text></g>
+            <g class="svg-interactive" onclick="selectBand('radio')"><rect x="710" y="46" width="90" height="72" fill="var(--spec-radio)" /><text x="755" y="80" text-anchor="middle" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--spec-label-ink)">RADIO</text><text x="755" y="96" text-anchor="middle" font-family="var(--font-label)" font-size="9" fill="var(--spec-label-ink)">&gt; 1 m</text></g>
+
+            <!-- Flèche énergie vs longueur d'onde -->
+            <line x1="20" y1="142" x2="800" y2="142" stroke="var(--on-surface)" stroke-width="1.5" />
+            <text x="20" y="160" font-family="var(--font-label)" font-size="10" fill="var(--amber-text)">← λ courte · Fréquence f élevée · ÉNERGIE FORTE</text>
+            <text x="800" y="160" text-anchor="end" font-family="var(--font-label)" font-size="10" fill="var(--primary)">λ longue · Fréquence f faible · ÉNERGIE FAIBLE →</text>
+
+            <!-- Fenêtres atmosphériques / onde illustrée -->
+            <path d="M 20 205 Q 35 178 50 205 T 80 205 T 115 205 T 155 205 Q 180 175 205 205 T 265 205 T 335 205 T 425 205 T 535 205 T 670 205 T 800 205" fill="none" stroke="var(--primary)" stroke-width="2" class="flow-line" />
+            <text x="410" y="236" text-anchor="middle" font-family="var(--font-label)" font-size="10" fill="var(--on-surface-variant)">Cliquez sur une bande pour explorer son énergie, ses usages et les limites des capteurs</text>
+          </svg>
+        </div>
+
+        <div class="info-panel" id="spectrum-info-panel">
+          <div class="mono-label">Bande sélectionnée</div>
+          <h3 id="spec-title">Domaine Visible (0,4 – 0,7 µm)</h3>
+          <p id="spec-desc">Seule portion du spectre perceptible par l’œil humain. Le rayonnement solaire y atteint son maximum d’intensité autour de 0,5 µm (bleu-vert) et traverse facilement une fenêtre atmosphérique claire.</p>
+          <div class="btn-row" style="font-family: var(--font-label); font-size: 0.8rem;">
+            <span class="status-pill" id="spec-usage">Usage : Optique (réflexion solaire)</span>
+            <span class="status-pill" id="spec-limit">Limite : Bloqué par les nuages et inutilisable la nuit</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- SVG 5 : Prisme & 6 bandes du visible -->
+      <article class="card">
+        <div>
+          <div class="mono-label">Schéma interactif 5 / 7 · Slides 23–24</div>
+          <h3 style="margin: 0.2rem 0 0;">Décomposition spectrale &amp; les 6 bandes du visible (0,400 – 0,700 µm)</h3>
+        </div>
+
+        <div class="split-grid">
+          <div class="svg-stage">
+            <svg id="svg-prism" viewBox="0 0 720 270" role="img" aria-label="Prisme décomposant la lumière blanche en 6 couleurs du visible">
+              <!-- Faisceau incident blanc -->
+              <line x1="20" y1="150" x2="188" y2="122" stroke="var(--on-surface)" stroke-width="6" opacity="0.25" />
+              <line x1="20" y1="150" x2="188" y2="122" stroke="var(--sun-gold)" stroke-width="2.5" class="flow-line" />
+              <text x="90" y="114" text-anchor="middle" font-family="var(--font-label)" font-size="10" fill="var(--on-surface-variant)">Lumière blanche</text>
+
+              <!-- Prisme -->
+              <polygon points="150,220 245,48 340,220" fill="var(--primary-container)" fill-opacity="0.45" stroke="var(--primary)" stroke-width="2.5" />
+              <text x="245" y="196" text-anchor="middle" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--on-primary-container)">PRISME</text>
+
+              <!-- 6 rayons réfractés cliquables -->
+              <g class="svg-interactive" onclick="selectVisibleColor('violet')" onmouseenter="selectVisibleColor('violet')">
+                <polygon points="292,135 690,26 690,54 298,144" fill="var(--spec-violet)" opacity="0.92" />
+                <text x="500" y="46" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--spec-label-ink)">Violet · 0,400–0,446 µm</text>
+              </g>
+              <g class="svg-interactive" onclick="selectVisibleColor('blue')" onmouseenter="selectVisibleColor('blue')">
+                <polygon points="298,144 690,58 690,88 304,154" fill="var(--spec-blue)" opacity="0.92" />
+                <text x="500" y="79" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--spec-label-ink)">Bleu · 0,446–0,500 µm</text>
+              </g>
+              <g class="svg-interactive" onclick="selectVisibleColor('green')" onmouseenter="selectVisibleColor('green')">
+                <polygon points="304,154 690,92 690,126 310,165" fill="var(--spec-green)" opacity="0.92" />
+                <text x="500" y="115" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--spec-label-ink)">Vert · 0,500–0,578 µm</text>
+              </g>
+              <g class="svg-interactive" onclick="selectVisibleColor('yellow')" onmouseenter="selectVisibleColor('yellow')">
+                <polygon points="310,165 690,130 690,158 316,174" fill="var(--spec-yellow)" opacity="0.94" />
+                <text x="500" y="150" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--spec-label-ink)">Jaune · 0,578–0,592 µm</text>
+              </g>
+              <g class="svg-interactive" onclick="selectVisibleColor('orange')" onmouseenter="selectVisibleColor('orange')">
+                <polygon points="316,174 690,162 690,192 322,184" fill="var(--spec-orange)" opacity="0.94" />
+                <text x="500" y="182" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--spec-label-ink)">Orange · 0,592–0,620 µm</text>
+              </g>
+              <g class="svg-interactive" onclick="selectVisibleColor('red')" onmouseenter="selectVisibleColor('red')">
+                <polygon points="322,184 690,196 690,234 328,196" fill="var(--spec-red)" opacity="0.94" />
+                <text x="500" y="219" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--spec-label-ink)">Rouge · 0,620–0,700 µm</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="info-panel emerald" id="prism-info-panel">
+            <div class="mono-label">Couleur sélectionnée</div>
+            <h3 id="prism-title">Vert (0,500 – 0,578 µm)</h3>
+            <p id="prism-desc">Largeur spectrale Δλ = 0,078 µm. Correspond au pic de réflectance de la végétation saine dans le visible (la chlorophylle absorbe fortement le bleu et le rouge, mais réfléchit davantage le vert).</p>
+            <div class="card-sub">
+              <div class="mono-label">Repères physiques</div>
+              <div id="prism-metrics" class="num-mono" style="margin-top: 0.25rem; font-size: 0.85rem;">λc = 0,539 µm · fc ≈ 5,57 × 10¹⁴ Hz</div>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- SECTION 4 : RADIOMÉTRIE & CALCULATEUR -->
+    <section id="sec-radiometry" class="course-section">
+      <div class="section-head">
+        <div>
+          <div class="mono-label">Section 4 · Slides 28 à 31</div>
+          <h2><strong>Notions de radiométrie</strong> : angle solide, luminance et réflectance</h2>
+        </div>
+      </div>
+
+      <!-- Formules radiométrie KaTeX -->
+      <div class="card-grid-2">
+        <div class="formula-box">
+          <div class="mono-label">Angle solide &amp; Luminance mesurée par le capteur</div>
+          <div class="formula-math">$$\Omega = \frac{S}{r^2}\;(\text{sr}) \qquad L = \frac{d^2\Phi}{dA \cdot \cos\theta \cdot d\Omega}\;(\text{W}\cdot\text{m}^{-2}\cdot\text{sr}^{-1})$$</div>
+          <details class="step-fold">
+            <summary>+ Explication simple du stéradian et de la luminance</summary>
+            <div class="fold-body">
+              <div><strong>Stéradian (sr) :</strong> analogue 3D du radian. Un angle solide de $1\;\text{sr}$ intercepte sur une sphère de rayon $r$ une calotte de surface $S = r^2$. La sphère complète mesure $4\pi\;\text{sr} \approx 12{,}57\;\text{sr}$.</div>
+              <div><strong>Luminance ($L$) :</strong> quantité d’énergie (flux $\Phi$) quittant une unité de surface apparente ($dA\cos\theta$) dans une direction donnée par unité d’angle solide ($d\Omega$). C’est la grandeur physique directement enregistrée par le capteur (en $\text{W}\cdot\text{m}^{-2}\cdot\text{sr}^{-1}$).</div>
+            </div>
+          </details>
+        </div>
+
+        <div class="formula-box" style="border-left-color: var(--tertiary);">
+          <div class="mono-label">Réflectance spectrale (Grandeur intrinsèque normalisée)</div>
+          <div class="formula-math">$$\rho(\lambda) = \frac{E_{\text{réfléchie}}(\lambda)}{E_{\text{incidente}}(\lambda)} \in [0,\;1]$$</div>
+          <details class="step-fold">
+            <summary>+ Pourquoi convertir la luminance en réflectance ?</summary>
+            <div class="fold-body">
+              <div>La luminance $L$ dépend de l’éclairement solaire (saison, heure, angle zénithal) et des perturbations atmosphériques.</div>
+              <div>En divisant par l’énergie incidente (ou en normalisant), on obtient la <strong>réflectance $\rho(\lambda)$</strong> sans unité, comprise entre $0$ (corps parfaitement absorbant) et $1$ (réflecteur parfait, soit $100\%$), indispensable pour comparer des images multi-dates.</div>
+            </div>
+          </details>
+        </div>
+      </div>
+
+      <!-- SVG 6 : Angle solide et luminance -->
+      <article class="card">
+        <div>
+          <div class="mono-label">Schéma interactif 6 / 7 · Slides 28–31</div>
+          <h3 style="margin: 0.2rem 0 0;">Géométrie de l’angle solide $d\Omega = S/r^2$ et cône de luminance $L$</h3>
+        </div>
+
+        <div class="split-grid">
+          <div class="svg-stage">
+            <svg id="svg-radiometry" viewBox="0 0 720 300" role="img" aria-label="Géométrie de l'angle solide dOmega et du cône de luminance L">
+              <!-- Surface au sol dA -->
+              <polygon points="80,250 280,250 320,215 120,215" fill="var(--tertiary-container)" stroke="var(--tertiary)" stroke-width="2" />
+              <ellipse cx="200" cy="233" rx="28" ry="11" fill="var(--tertiary)" opacity="0.7" />
+              <text x="200" y="274" text-anchor="middle" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--tertiary)">Surface élémentaire dA (cible au sol)</text>
+
+              <!-- Normale au sol -->
+              <line x1="200" y1="233" x2="200" y2="120" stroke="var(--on-surface-variant)" stroke-dasharray="4 4" stroke-width="1.5" />
+              <text x="188" y="138" text-anchor="end" font-family="var(--font-label)" font-size="10" fill="var(--on-surface-variant)">Normale (θ)</text>
+
+              <!-- Cône dynamique -->
+              <polygon id="rad-cone" points="200,233 440,65 510,125" fill="var(--primary)" opacity="0.18" stroke="var(--primary)" stroke-width="2" />
+              <line id="rad-axis" x1="200" y1="233" x2="475" y2="95" stroke="var(--primary)" stroke-width="2" class="flow-line" />
+
+              <!-- Capteur / Calotte S -->
+              <ellipse id="rad-cap" cx="475" cy="95" rx="34" ry="20" transform="rotate(-35 475 95)" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="2.5" />
+              <text id="rad-r-label" x="355" y="182" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--on-surface)">r = 700 km</text>
+              <text id="rad-s-label" x="520" y="88" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--primary)">Surface S</text>
+              <text x="475" y="45" text-anchor="middle" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--on-surface)">CAPTEUR (IFOV / dΩ)</text>
+              <text x="275" y="200" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--amber-text)">Luminance L</text>
+            </svg>
+          </div>
+
+          <div class="card-sub" style="display: grid; gap: var(--space-md);">
+            <div class="control-group">
+              <label for="slider-rad-s">Surface interceptée $S$ ($\text{m}^2$) : <span class="num-mono" id="lbl-rad-s">0,25 m²</span></label>
+              <input type="range" id="slider-rad-s" min="0.05" max="1.00" step="0.05" value="0.25" oninput="updateRadiometrySvg()">
+            </div>
+            <div class="control-group">
+              <label for="slider-rad-r">Distance capteur $r$ ($\text{km}$) : <span class="num-mono" id="lbl-rad-r">700 km</span></label>
+              <input type="range" id="slider-rad-r" min="300" max="1400" step="50" value="700" oninput="updateRadiometrySvg()">
+            </div>
+            <div class="card" style="padding: var(--space-sm) var(--space-md); gap: 0.35rem;">
+              <div class="mono-label">Résultat géométrique</div>
+              <div>Angle solide $\Omega = S/r^2$ : <strong class="num-mono" id="out-rad-omega">5,10 × 10⁻¹³ sr</strong></div>
+              <div>Fraction de sphère ($\Omega / 4\pi$) : <strong class="num-mono" id="out-rad-frac">4,06 × 10⁻¹⁴</strong></div>
+              <div style="font-size: 0.85rem; color: var(--on-surface-variant);" id="out-rad-note">Si l’altitude $r$ double, $\Omega$ est divisé par 4 : le flux capté chute selon $1/r^2$.</div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- SVG 7 : Calculateur interactif REM & Luminance -> Réflectance -->
+      <article class="card">
+        <div>
+          <div class="mono-label">Schéma interactif 7 / 7 · Slides 19–21, 31</div>
+          <h3 style="margin: 0.2rem 0 0;">Calculateur visuel REM ($f \leftrightarrow \lambda \leftrightarrow E$) &amp; conversion Réflectance</h3>
+        </div>
+
+        <div class="split-grid">
+          <div class="svg-stage">
+            <svg id="svg-calculator" viewBox="0 0 720 280" role="img" aria-label="Calculateur visuel REM et jauge de réflectance">
+              <!-- Volet haut : Jauge f <-> lambda <-> E -->
+              <rect x="20" y="18" width="680" height="110" rx="3" fill="var(--surface-container)" stroke="var(--outline-variant)" />
+              <text x="36" y="40" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--primary)">CONVERSION SPECTRALE INSTANTANÉE</text>
+              <rect x="36" y="54" width="648" height="20" fill="var(--surface-container-high)" />
+              <rect id="calc-spec-bar" x="36" y="54" width="180" height="20" fill="var(--spec-orange)" />
+              <circle id="calc-spec-marker" cx="216" cy="64" r="8" fill="var(--on-surface)" stroke="var(--surface-container)" stroke-width="2" />
+              <text id="calc-svg-eq" x="36" y="104" font-family="var(--font-label)" font-size="12" font-weight="600" fill="var(--on-surface)">f = 500 000 GHz ⇒ λ = 0,600 µm · E = 3,313 × 10⁻¹⁹ J</text>
+
+              <!-- Volet bas : Bilan E_i -> E_r -> rho -->
+              <rect x="20" y="144" width="680" height="120" rx="3" fill="var(--surface-container)" stroke="var(--outline-variant)" />
+              <text x="36" y="166" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--tertiary)">NORMALISATION RADIOMÉTRIQUE : ρ(λ) = E_réfléchie / E_incidente</text>
+
+              <!-- Barre incidente -->
+              <text x="36" y="194" font-family="var(--font-label)" font-size="10" fill="var(--on-surface-variant)">Énergie incidente Eᵢ</text>
+              <rect x="180" y="182" width="380" height="16" fill="var(--amber-container)" stroke="var(--amber)" />
+              <rect id="calc-ei-bar" x="180" y="182" width="304" height="16" fill="var(--amber)" />
+              <text id="calc-ei-txt" x="572" y="194" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--on-surface)">800 W/m²</text>
+
+              <!-- Barre réfléchie -->
+              <text x="36" y="222" font-family="var(--font-label)" font-size="10" fill="var(--on-surface-variant)">Énergie réfléchie Eᵣ</text>
+              <rect x="180" y="210" width="380" height="16" fill="var(--tertiary-container)" stroke="var(--tertiary)" />
+              <rect id="calc-er-bar" x="180" y="210" width="146" height="16" fill="var(--tertiary)" />
+              <text id="calc-er-txt" x="572" y="222" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--on-surface)">384 W/m²</text>
+
+              <!-- Résultat rho -->
+              <text id="calc-rho-txt" x="36" y="250" font-family="var(--font-label)" font-size="12" font-weight="600" fill="var(--tertiary)">Réflectance ρ = 0,48 (48 %) — Végétation saine en PIR</text>
+            </svg>
+          </div>
+
+          <div class="card-sub" style="display: grid; gap: var(--space-md);">
+            <div class="control-group">
+              <label for="calc-freq-ghz">Fréquence $f$ (en GHz) — Exercice du cours : 500 000 GHz</label>
+              <div class="control-row">
+                <input type="number" id="calc-freq-ghz" value="500000" min="0.1" step="any" oninput="computeFromFreqGHz()">
+              </div>
+              <div class="btn-row" style="margin-top: 0.25rem;">
+                <button type="button" class="btn btn-sm" onclick="setCalcPreset(500000)">Cours (500 000 GHz)</button>
+                <button type="button" class="btn btn-sm" onclick="setCalcPreset(352941)">PIR (0,85 µm)</button>
+                <button type="button" class="btn btn-sm" onclick="setCalcPreset(30000)">IRT (10 µm)</button>
+                <button type="button" class="btn btn-sm" onclick="setCalcPreset(9.6)">Radar X (9,6 GHz)</button>
+              </div>
+            </div>
+
+            <div class="control-row">
+              <div class="control-group" style="flex: 1 1 130px;">
+                <label for="calc-ei">$E_{\text{incidente}}$ ($\text{W}\cdot\text{m}^{-2}$)</label>
+                <input type="number" id="calc-ei" value="800" min="1" max="1400" oninput="computeReflectance()">
+              </div>
+              <div class="control-group" style="flex: 1 1 130px;">
+                <label for="calc-er">$E_{\text{réfléchie}}$ ($\text{W}\cdot\text{m}^{-2}$)</label>
+                <input type="number" id="calc-er" value="384" min="0" max="1400" oninput="computeReflectance()">
+              </div>
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn btn-sm" onclick="setRhoPreset(800, 32, 'Eau claire en PIR')">Eau (0,04)</button>
+              <button type="button" class="btn btn-sm" onclick="setRhoPreset(800, 384, 'Végétation saine en PIR')">Végétation (0,48)</button>
+              <button type="button" class="btn btn-sm" onclick="setRhoPreset(800, 240, 'Sol nu sec')">Sol nu (0,30)</button>
+              <button type="button" class="btn btn-sm" onclick="setRhoPreset(800, 680, 'Neige fraîche')">Neige (0,85)</button>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- SECTION 5 : 4 EXERCICES INTERACTIFS -->
+    <section id="sec-exercises" class="course-section">
+      <div class="section-head">
+        <div>
+          <div class="mono-label">Section 5 · Applications numériques</div>
+          <h2><strong>4 exercices intégrés</strong> avec correction pas à pas</h2>
+        </div>
+      </div>
+
+      <div class="card-grid-2">
+        <!-- Ex 1 -->
+        <article class="ex-card">
+          <div class="mono-label">Exercice 1 · Conversions $f \leftrightarrow \lambda$</div>
+          <h3 style="margin: 0;">Cas du cours &amp; domaines spectraux</h3>
+          <p style="margin: 0;">1) Une onde a une fréquence $f = 500\,000\;\text{GHz}$. Calculez sa longueur d’onde $\lambda$ en $\mu\text{m}$.<br>2) Calculez $\lambda$ (en $\text{cm}$) d’un radar en bande X ($f = 9{,}6\;\text{GHz}$).</p>
+          <div class="control-row">
+            <div class="control-group" style="flex: 1 1 140px;">
+              <label for="ex1-a">$\lambda_1$ ($\mu\text{m}$)</label>
+              <input type="number" id="ex1-a" step="0.01" placeholder="ex: 0.6">
+            </div>
+            <div class="control-group" style="flex: 1 1 140px;">
+              <label for="ex1-b">$\lambda_2$ ($\text{cm}$)</label>
+              <input type="number" id="ex1-b" step="0.01" placeholder="ex: 3.13">
+            </div>
+            <button type="button" class="btn btn-primary btn-sm" onclick="checkEx1()">Vérifier</button>
+          </div>
+          <div id="ex1-fb" class="feedback-box hidden"></div>
+          <details class="step-fold">
+            <summary>+ Voir la correction détaillée (Cours + variantes PIR, IRT, Radar)</summary>
+            <div class="fold-body">
+              <div><strong>Cas du cours :</strong> $f = 500\,000\;\text{GHz} = 5 \times 10^{14}\;\text{Hz}$. $\lambda = \frac{3\times 10^8}{5\times 10^{14}} = 0{,}6\times 10^{-6}\;\text{m} = 0{,}6\;\mu\text{m}$ (Visible, orange-rouge).</div>
+              <div><strong>Variante PIR ($\lambda = 0{,}85\;\mu\text{m}$) :</strong> $f = \frac{3\times 10^8}{0{,}85\times 10^{-6}} \approx 3{,}53\times 10^{14}\;\text{Hz} = 352\,941\;\text{GHz}$.</div>
+              <div><strong>Variante IRT ($\lambda = 10\;\mu\text{m}$) :</strong> $f = \frac{3\times 10^8}{10\times 10^{-6}} = 3\times 10^{13}\;\text{Hz} = 30\,000\;\text{GHz}$.</div>
+              <div><strong>Radar bande X ($9{,}6\;\text{GHz}$) :</strong> $\lambda = \frac{3\times 10^8}{9{,}6\times 10^9} = 0{,}03125\;\text{m} = 3{,}125\;\text{cm}$.</div>
+            </div>
+          </details>
+        </article>
+
+        <!-- Ex 2 -->
+        <article class="ex-card">
+          <div class="mono-label">Exercice 2 · Énergie photonique $E = hc/\lambda$</div>
+          <h3 style="margin: 0;">Comparaison UV, Visible et Micro-ondes</h3>
+          <p style="margin: 0;">Comparez l’énergie d’un photon visible ($\lambda_v = 0{,}55\;\mu\text{m}$) à celle d’un photon micro-onde ($\lambda_m = 10\;\text{cm} = 0{,}10\;\text{m}$). Quel est le rapport $E_v / E_m$ ?</p>
+          <div class="control-row">
+            <div class="control-group" style="flex: 1 1 180px;">
+              <label for="ex2-ratio">Rapport $E_v / E_m$ (ordre de grandeur)</label>
+              <input type="number" id="ex2-ratio" step="1" placeholder="ex: 181818">
+            </div>
+            <button type="button" class="btn btn-primary btn-sm" onclick="checkEx2()">Vérifier</button>
+          </div>
+          <div id="ex2-fb" class="feedback-box hidden"></div>
+          <details class="step-fold">
+            <summary>+ Voir la correction détaillée (UV, Visible, Micro-ondes)</summary>
+            <div class="fold-body">
+              <div><strong>UV ($0{,}30\;\mu\text{m}$) :</strong> $E_{\text{UV}} = \frac{6{,}625\times 10^{-34} \times 3\times 10^8}{0{,}30\times 10^{-6}} = 6{,}625\times 10^{-19}\;\text{J}$.</div>
+              <div><strong>Visible ($0{,}55\;\mu\text{m}$) :</strong> $E_v = \frac{1{,}9875\times 10^{-25}}{5{,}5\times 10^{-7}} \approx 3{,}614\times 10^{-19}\;\text{J}$.</div>
+              <div><strong>Micro-ondes ($0{,}10\;\text{m}$) :</strong> $E_m = \frac{1{,}9875\times 10^{-25}}{0{,}10} \approx 1{,}988\times 10^{-24}\;\text{J}$.</div>
+              <div><strong>Rapport :</strong> $\frac{E_v}{E_m} = \frac{\lambda_m}{\lambda_v} = \frac{0{,}10}{5{,}5\times 10^{-7}} \approx 1{,}82\times 10^5$ (181 818 fois plus énergétique !). D’où l’usage de capteurs actifs (radar) ou de très grands pixels en micro-ondes passives.</div>
+            </div>
+          </details>
+        </article>
+
+        <!-- Ex 3 -->
+        <article class="ex-card">
+          <div class="mono-label">Exercice 3 · Angle solide &amp; Altitude</div>
+          <h3 style="margin: 0;">Impact de l’altitude $r$ sur le flux capté</h3>
+          <p style="margin: 0;">Une surface au sol $S = 900\;\text{m}^2$ est observée depuis $r_1 = 700\;\text{km}$, puis depuis $r_2 = 1400\;\text{km}$. Calculez $\Omega_1$ (en $10^{-9}\;\text{sr}$) et le facteur de réduction du flux capté.</p>
+          <div class="control-row">
+            <div class="control-group" style="flex: 1 1 140px;">
+              <label for="ex3-om">$\Omega_1$ ($\times 10^{-9}\;\text{sr}$)</label>
+              <input type="number" id="ex3-om" step="0.01" placeholder="ex: 1.84">
+            </div>
+            <div class="control-group" style="flex: 1 1 140px;">
+              <label for="ex3-fac">Flux divisé par</label>
+              <input type="number" id="ex3-fac" step="1" placeholder="ex: 4">
+            </div>
+            <button type="button" class="btn btn-primary btn-sm" onclick="checkEx3()">Vérifier</button>
+          </div>
+          <div id="ex3-fb" class="feedback-box hidden"></div>
+          <details class="step-fold">
+            <summary>+ Voir la correction détaillée</summary>
+            <div class="fold-body">
+              <div><strong>À $r_1 = 700\;\text{km} = 7\times 10^5\;\text{m}$ :</strong> $\Omega_1 = \frac{900}{(7\times 10^5)^2} = \frac{900}{4{,}9\times 10^{11}} \approx 1{,}837\times 10^{-9}\;\text{sr}$.</div>
+              <div><strong>À $r_2 = 1400\;\text{km} = 2 r_1$ :</strong> $\Omega_2 = \frac{S}{(2r_1)^2} = \frac{\Omega_1}{4} \approx 4{,}59\times 10^{-10}\;\text{sr}$.</div>
+              <div>Le flux capté par un détecteur d’ouverture fixe diminue en $1/r^2$ : doubler l’altitude divise l’angle solide (et l’énergie interceptée) par <strong>4</strong>.</div>
+            </div>
+          </details>
+        </article>
+
+        <!-- Ex 4 -->
+        <article class="ex-card">
+          <div class="mono-label">Exercice 4 · Normalisation radiométrique</div>
+          <h3 style="margin: 0;">Comparaison multi-dates : $L \to \rho$</h3>
+          <p style="margin: 0;">Une parcelle agricole renvoie $E_{r,1} = 360\;\text{W}\cdot\text{m}^{-2}$ en juillet sous $E_{i,1} = 900\;\text{W}\cdot\text{m}^{-2}$, et $E_{r,2} = 180\;\text{W}\cdot\text{m}^{-2}$ en janvier sous $E_{i,2} = 450\;\text{W}\cdot\text{m}^{-2}$. La surface a-t-elle changé ?</p>
+          <div class="control-row">
+            <div class="control-group" style="flex: 1 1 130px;">
+              <label for="ex4-r1">$\rho_1$ (juillet)</label>
+              <input type="number" id="ex4-r1" step="0.01" placeholder="ex: 0.40">
+            </div>
+            <div class="control-group" style="flex: 1 1 130px;">
+              <label for="ex4-r2">$\rho_2$ (janvier)</label>
+              <input type="number" id="ex4-r2" step="0.01" placeholder="ex: 0.40">
+            </div>
+            <button type="button" class="btn btn-primary btn-sm" onclick="checkEx4()">Vérifier</button>
+          </div>
+          <div id="ex4-fb" class="feedback-box hidden"></div>
+          <details class="step-fold">
+            <summary>+ Voir la correction détaillée</summary>
+            <div class="fold-body">
+              <div><strong>Juillet :</strong> $\rho_1 = \frac{360}{900} = 0{,}40$ ($40\%$).</div>
+              <div><strong>Janvier :</strong> $\rho_2 = \frac{180}{450} = 0{,}40$ ($40\%$).</div>
+              <div><strong>Conclusion :</strong> Bien que le signal brut ($E_r$ ou luminance) ait diminué de moitié en hiver à cause d’un éclairement solaire plus faible, la <strong>réflectance intrinsèque $\rho = 0{,}40$ est identique</strong>. La cible n’a pas changé d’état radiométrique.</div>
+            </div>
+          </details>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECTION 6 : QCM 30 QUESTIONS -->
+    <section id="sec-qcm" class="course-section">
+      <div class="section-head">
+        <div>
+          <div class="mono-label">Section 6 · Auto-évaluation interactive</div>
+          <h2><strong>QCM de maîtrise</strong> — 30 questions ciblées (slides 10–31)</h2>
+        </div>
+        <div class="btn-row">
+          <span class="status-pill ok" id="qcm-score-badge">Score : 0 / 30</span>
+          <span class="status-pill" id="qcm-answered-badge">Répondu : 0 / 30</span>
+        </div>
+      </div>
+
+      <div class="card" style="padding: var(--space-md);">
+        <div class="btn-row" style="justify-content: space-between;">
+          <div class="btn-row" role="group" aria-label="Filtrer les questions du QCM">
+            <button type="button" class="btn btn-sm is-active" onclick="filterQcm('all', this)">Toutes (30)</button>
+            <button type="button" class="btn btn-sm" onclick="filterQcm('process', this)">Processus &amp; Sources</button>
+            <button type="button" class="btn btn-sm" onclick="filterQcm('wave', this)">Ondes &amp; Énergie</button>
+            <button type="button" class="btn btn-sm" onclick="filterQcm('spectrum', this)">Spectre &amp; Visible</button>
+            <button type="button" class="btn btn-sm" onclick="filterQcm('radiometry', this)">Radiométrie</button>
+          </div>
+          <button type="button" class="btn btn-sm" onclick="resetQcmOnly()">Effacer mes réponses QCM</button>
+        </div>
+      </div>
+
+      <div id="qcm-container" class="qcm-list"></div>
+    </section>
+
+    <!-- SECTION 7 : EXAMENS BLANCS RÉDACTIONNELS -->
+    <section id="sec-exams" class="course-section">
+      <div class="section-head">
+        <div>
+          <div class="mono-label">Section 7 · Préparation aux épreuves écrites (Sujets rédactionnels &amp; calculs — PAS de QCM)</div>
+          <h2><strong>Examens blancs</strong> — Niveau Fondamental (DS) &amp; Niveau Avancé (Final)</h2>
+        </div>
+      </div>
+
+      <!-- Examen Blanc 1 : DS Fondamental -->
+      <article class="exam-panel" id="exam-1-panel">
+        <div class="btn-row" style="justify-content: space-between;">
+          <div>
+            <div class="mono-label">Examen Blanc 1 · Niveau Fondamental / Contrôle Continu (DS) · Durée conseillée : 1 h 00</div>
+            <h3 style="margin: 0.25rem 0 0;">Sujet fondamental — 4 questions structurées &amp; calculs directs (20 pts)</h3>
+          </div>
+          <span class="status-pill warn" id="exam1-status">Corrigé verrouillé avant soumission</span>
+        </div>
+
+        <div id="exam1-questions"></div>
+
+        <div class="btn-row">
+          <button type="button" class="btn btn-primary" id="btn-submit-exam1" onclick="submitExam(1)">Soumettre l’Examen Blanc 1 et afficher le corrigé détaillé</button>
+          <span id="exam1-msg" class="mono-label" style="color: var(--error);"></span>
+        </div>
+
+        <div id="exam1-correction-wrap" class="exam-correction hidden">
+          <div class="mono-label" style="color: var(--tertiary);">Corrigé officiel détaillé — Examen Blanc 1</div>
+          <div id="exam1-correction-body"></div>
+        </div>
+      </article>
+
+      <!-- Examen Blanc 2 : Final Avancé -->
+      <article class="exam-panel" id="exam-2-panel" style="border-top-color: var(--primary);">
+        <div class="btn-row" style="justify-content: space-between;">
+          <div>
+            <div class="mono-label">Examen Blanc 2 · Niveau Avancé / Examen Final · Durée conseillée : 1 h 30</div>
+            <h3 style="margin: 0.25rem 0 0;">Problèmes universitaires de synthèse physique &amp; radiométrique (20 pts)</h3>
+          </div>
+          <span class="status-pill warn" id="exam2-status">Corrigé verrouillé avant soumission</span>
+        </div>
+
+        <div id="exam2-questions"></div>
+
+        <div class="btn-row">
+          <button type="button" class="btn btn-primary" id="btn-submit-exam2" onclick="submitExam(2)">Soumettre l’Examen Blanc 2 et afficher le corrigé détaillé</button>
+          <span id="exam2-msg" class="mono-label" style="color: var(--error);"></span>
+        </div>
+
+        <div id="exam2-correction-wrap" class="exam-correction hidden">
+          <div class="mono-label" style="color: var(--tertiary);">Corrigé officiel détaillé — Examen Blanc 2</div>
+          <div id="exam2-correction-body"></div>
+        </div>
+      </article>
+    </section>
+
+    <footer style="border-top: var(--rule); padding-top: var(--space-md); color: var(--on-surface-variant); font-size: 0.85rem;">
+      Support de révision interactif — Chapitre II « Principes physiques, REM et radiométrie » (diapositives 10–31), Cours SIE &amp; EEIA, Pr. Zine El Abidine El Morjani, Faculté des Sciences Appliquées de Taroudant.
+    </footer>
+  </main>
+
+  <api-shim></api-shim>
+
+  <script>
+    /* Constantes physiques du cours */
+    const C_LIGHT = 3e8;
+    const H_PLANCK = 6.625e-34;
+
+    /* État global persisté via notebookAppApi */
+    let appState = {
+      theme: 'light',
+      qcmAnswers: {},
+      exam1Drafts: ['', '', '', ''],
+      exam2Drafts: ['', '', '', ''],
+      exam1Submitted: false,
+      exam2Submitted: false,
+      exDone: { ex1: false, ex2: false, ex3: false, ex4: false }
+    };
+
+    let currentQcmFilter = 'all';
+    let wavePhase = 0;
+    let animFrameCount = 0;
+    let waveAnimId = null;
+
+    /* Données SVG 1 : 6 étapes */
+    const PROCESS_STEPS = {
+      passive: {
+        1: { title: `1. Source d’énergie ou d’illumination`, desc: `Le Soleil (domaine optique réfléchi) ou la Terre (émission infrarouge thermique) fournit le rayonnement électromagnétique initial.`, tip: `Condition obligatoire : pas d’énergie = pas d’acquisition en télédétection passive.` },
+        2: { title: `2. Rayonnement et atmosphère (trajet aller)`, desc: `L’énergie traverse l’atmosphère avant d’atteindre la cible. Elle y subit une absorption (gaz : O₃, H₂O, CO₂) et une diffusion (molécules, aérosols).`, tip: `Seules les « fenêtres atmosphériques » laissent passer efficacement le signal.` },
+        3: { title: `3. Interaction avec la cible`, desc: `Selon ses propriétés physiques et chimiques, la cible réfléchit, absorbe ou transmet l’énergie incidente. La fraction réfléchie définit sa signature spectrale.`, tip: `Végétation, eau et sol nu interagissent différemment selon λ.` },
+        4: { title: `4. Enregistrement par le capteur (Passif)`, desc: `Le capteur à bord du satellite ou de l’avion mesure l’énergie réfléchie ou émise (luminance L) après un second trajet atmosphérique.`, tip: `Un capteur passif optique ne peut pas imager à travers les nuages épais.` },
+        5: { title: `5. Transmission, réception et prétraitements`, desc: `Les données numériques brutes sont transmises aux stations de réception au sol, puis corrigées (radiométrie et géométrie).`, tip: `Passage des comptes numériques (DN) à la luminance puis à la réflectance.` },
+        6: { title: `6. Interprétation, analyse et application`, desc: `L’image traitée est interprétée (visuellement ou numériquement : indices, classification) pour produire des cartes et alimenter un SIG.`, tip: `Finalité décisionnelle : suivi agricole, eau, risques, aménagement.` }
+      },
+      active: {
+        1: { title: `1. Source embarquée (Capteur Actif)`, desc: `En télédétection active (RADAR, LiDAR), le capteur génère lui-même son impulsion électromagnétique sans dépendre du Soleil.`, tip: `Autonomie totale : acquisition possible de jour comme de nuit.` },
+        2: { title: `2. Propagation vers la cible (aller)`, desc: `L’impulsion micro-onde (0,1 mm à 1 m) traverse l’atmosphère et même les nuages ou la brume sans atténuation majeure.`, tip: `Avantage décisif des hyperfréquences actives : imagerie tout temps.` },
+        3: { title: `3. Rétrodiffusion par la cible`, desc: `La cible renvoie une fraction du signal vers l’antenne (rétrodiffusion) selon sa rugosité, sa géométrie et sa constante diélectrique (humidité).`, tip: `Surface lisse (eau calme) = réflexion spéculaire faible vers le radar (noir).` },
+        4: { title: `4. Réception de l’écho par le capteur actif`, desc: `La même antenne capte l’écho rétrodiffusé et mesure son intensité ainsi que le temps aller-retour (distance).`, tip: `Permet aussi l’interférométrie et la mesure de relief.` },
+        5: { title: `5. Transmission, réception et prétraitements`, desc: `Les signaux SAR/LiDAR bruts sont envoyés au sol pour focalisation radar, filtrage du chatoiement (speckle) et orthorectification.`, tip: `Prétraitements spécifiques à la géométrie de visée oblique.` },
+        6: { title: `6. Interprétation, analyse et application`, desc: `Exploitation thématique (inondations sous nuages, déformation du sol, biomasse forestière) intégrée dans un SIG.`, tip: `Complémentarité forte avec les capteurs optiques passifs.` }
+      }
+    };
+    let processMode = 'passive';
+
+    /* Données SVG 2 : 3 sources */
+    const SOURCES_DATA = {
+      1: { title: `1. Rayonnement solaire réfléchi (Passif optique)`, desc: `Le Soleil éclaire la surface terrestre. Une fraction incidente est réfléchie selon la nature de la cible (visible 0,4–0,7 µm, PIR 0,7–1,6 µm et MIR 1,6–4 µm). Inexploitable la nuit.`, meta: `Domaine : 0,4 à ~2,5 µm (réfléchi). Grandeur clé : réflectance ρ(λ).` },
+      2: { title: `2. Émission propre de la Terre (Passif thermique)`, desc: `Tout corps à T > 0 K émet un rayonnement thermique. À T ≈ 300 K, la Terre rayonne un maximum vers 9,7–10 µm (IRT). Mesurable jour et nuit par temps clair.`, meta: `Domaine : IRT 4 à 100 µm (fenêtre 8–14 µm). Fonction de T et de l’émissivité ε.` },
+      3: { title: `3. Rétrodiffusion d’un capteur actif (RADAR / LiDAR)`, desc: `Le capteur émet sa propre onde (hyperfréquences radar 0,1 mm–1 m) et mesure le signal rétrodiffusé. Indépendant du Soleil et insensible aux nuages en hyperfréquences.`, meta: `Domaine : 0,1 mm à 1 m (bandes X, C, L, P). Acquisition jour/nuit, tout temps.` }
+    };
+
+    /* Données SVG 4 : Spectre */
+    const SPECTRUM_BANDS = {
+      gamma: { title: `Rayons Gamma γ (< 0,03 nm)`, desc: `Longueurs d’onde les plus courtes et photons les plus énergétiques du spectre. Entièrement absorbés par la haute atmosphère.`, usage: `Usage : Astrophysique / nucléaire (non utilisé en télédétection satellitaire optique)`, limit: `Limite : Absorption atmosphérique totale` },
+      x: { title: `Rayons X (0,03 nm – 3 nm)`, desc: `Rayonnement très énergétique bloqué par l’atmosphère terrestre, donc indisponible pour l’observation spatiale de la Terre.`, usage: `Usage : Imagerie médicale et astronomie spatiale`, limit: `Limite : Bloqué par l’atmosphère` },
+      uv: { title: `Ultraviolet UV (0,003 – 0,4 µm)`, desc: `Forte diffusion atmosphérique (Rayleigh) et absorption par l’ozone. Seul l’UV proche (0,3–0,4 µm) est parfois utilisé pour détecter les nappes d’hydrocarbures sur l’eau.`, usage: `Usage : Optique spéciale (détection de fluorescence / nappes d’huile)`, limit: `Limite : Diffusion atmosphérique très intense` },
+      vis: { title: `Domaine Visible (0,4 – 0,7 µm)`, desc: `Seule bande perçue par l’œil humain, divisée en 6 couleurs (violet à rouge). Pic du rayonnement solaire autour de 0,5 µm.`, usage: `Usage : Optique (couleur vraie, chlorophylles, eau)`, limit: `Limite : Jour uniquement, bloqué par les nuages` },
+      pir: { title: `Proche Infrarouge PIR (0,7 – 1,6 µm)`, desc: `Rayonnement solaire réfléchi (invisible à l’œil). Très forte réflectance de la végétation saine due à la structure cellulaire des feuilles et très forte absorption par l’eau.`, usage: `Usage : Optique (indices de végétation NDVI, traits de côte)`, limit: `Limite : Jour uniquement, sensible aux nuages` },
+      mir: { title: `Moyen Infrarouge MIR / SWIR (1,6 – 4 µm)`, desc: `Sensible à la teneur en eau des végétaux et des sols, ainsi qu’aux minéraux argileux. Vers 3–4 µm, transition vers l’émission thermique (feux de forêt).`, usage: `Usage : Optique (stress hydrique, géologie, détection d’incendies)`, limit: `Limite : Bloqué par les nuages` },
+      irt: { title: `Infrarouge Thermique IRT (4 – 100 µm)`, desc: `Émission propre de la surface terrestre proportionnelle à sa température et son émissivité (fenêtres 3–5 µm et 8–14 µm).`, usage: `Usage : Optique thermique (température de surface, îlots de chaleur)`, limit: `Limite : Énergie faible (pixels plus larges), bloqué par les nuages` },
+      mw: { title: `Hyperfréquences / Micro-ondes (0,1 mm – 1 m)`, desc: `Ondes longues mesurées en fréquence (GHz). Traversent les nuages et la pluie légère. Utilisées en mode passif (radiomètres) et surtout actif (RADAR).`, usage: `Usage : Radiofréquence / antennes (RADAR tout temps, humidité, rugosité)`, limit: `Limite : Très faible énergie naturelle (nécessite capteurs actifs ou grands pixels)` },
+      radio: { title: `Ondes Radio (> 1 m)`, desc: `Plus grandes longueurs d’onde et plus faibles énergies photoniques du spectre électromagnétique.`, usage: `Usage : Radiofréquence (télécommunications, radiodiffusion, GPS)`, limit: `Limite : Non adaptées à l’imagerie fine de surface` }
+    };
+
+    /* Données SVG 5 : Visible */
+    const VISIBLE_COLORS = {
+      violet: { title: `Violet (0,400 – 0,446 µm)`, desc: `Largeur Δλ = 0,046 µm. Plus courte longueur d’onde du visible : photons les plus énergétiques du visible et diffusion atmosphérique (Rayleigh) la plus forte.`, metrics: `λc = 0,423 µm · fc ≈ 7,09 × 10¹⁴ Hz` },
+      blue: { title: `Bleu (0,446 – 0,500 µm)`, desc: `Largeur Δλ = 0,054 µm. Forte pénétration dans l’eau claire (bathymétrie côtière) et forte absorption par la chlorophylle. Sensible au voile atmosphérique.`, metrics: `λc = 0,473 µm · fc ≈ 6,34 × 10¹⁴ Hz` },
+      green: { title: `Vert (0,500 – 0,578 µm)`, desc: `Largeur Δλ = 0,078 µm. Correspond au pic de réflectance de la végétation saine dans le visible (entre les deux bandes d’absorption chlorophyllienne).`, metrics: `λc = 0,539 µm · fc ≈ 5,57 × 10¹⁴ Hz` },
+      yellow: { title: `Jaune (0,578 – 0,592 µm)`, desc: `Largeur Δλ = 0,014 µm. Bande spectrale très étroite de transition entre le vert et l’orange.`, metrics: `λc = 0,585 µm · fc ≈ 5,13 × 10¹⁴ Hz` },
+      orange: { title: `Orange (0,592 – 0,620 µm)`, desc: `Largeur Δλ = 0,028 µm. Transition vers les longueurs d’onde rouges ; l’exercice du cours (500 000 GHz ⇒ 0,600 µm) se situe exactement dans l’orange !`, metrics: `λc = 0,606 µm · fc ≈ 4,95 × 10¹⁴ Hz` },
+      red: { title: `Rouge (0,620 – 0,700 µm)`, desc: `Largeur Δλ = 0,080 µm. Bande d’absorption maximale de la chlorophylle (photosynthèse) et bon contraste entre sols nus, zones bâties et végétation.`, metrics: `λc = 0,660 µm · fc ≈ 4,55 × 10¹⁴ Hz` }
+    };
+
+    /* 30 Questions QCM (Slides 10-31) */
+    const QCM_BANK = [
+      { id: 1, cat: `process`, q: `Combien d’étapes principales structurent le processus de télédétection décrit dans le chapitre II ?`, opts: [`4 étapes`, `6 étapes`, `8 étapes`, `10 étapes`], ans: 1, exp: `Le processus s’articule en 6 étapes : (1) Source, (2) Rayonnement/atmosphère, (3) Cible, (4) Capteur, (5) Transmission/prétraitements, (6) Interprétation/analyse.` },
+      { id: 2, cat: `process`, q: `Quelle est la première condition indispensable de toute acquisition en télédétection ?`, opts: [`Un logiciel SIG`, `Une source d’énergie ou d’illumination`, `Une antenne radar`, `Une couverture nuageuse nulle`], ans: 1, exp: `Sans source d’énergie éclairant ou émise par la cible, aucun rayonnement ne peut être mesuré par le capteur.` },
+      { id: 3, cat: `process`, q: `Quelle différence fondamentale sépare un capteur passif d’un capteur actif ?`, opts: [`Le capteur actif n’enregistre pas d’image`, `Le capteur actif produit et émet sa propre énergie vers la cible`, `Le capteur passif fonctionne uniquement la nuit`, `Le capteur passif mesure uniquement les micro-ondes`], ans: 1, exp: `Un capteur actif (RADAR, LiDAR) émet son propre signal et capte la rétrodiffusion ; un capteur passif dépend d’une source naturelle (Soleil ou Terre).` },
+      { id: 4, cat: `process`, q: `À l’étape 3 du processus, que peut faire la cible avec le rayonnement incident ?`, opts: [`Uniquement le réfléchir`, `Uniquement l’absorber`, `Le réfléchir, l’absorber ou le transmettre`, `Modifier la vitesse de la lumière c`], ans: 2, exp: `Bilan énergétique sur la cible : réflexion, absorption et transmission, dont les proportions varient selon λ.` },
+      { id: 5, cat: `process`, q: `Dans la chaîne de télédétection, où interviennent les corrections géométriques et radiométriques ?`, opts: [`À l’étape 1 (source)`, `À l’étape 2 (atmosphère)`, `À l’étape 5 (transmission, réception et prétraitements)`, `Avant l’émission solaire`], ans: 2, exp: `Les données reçues aux stations au sol subissent des prétraitements (radiométriques et géométriques) avant l’analyse.` },
+      { id: 6, cat: `process`, q: `Parmi les 3 sources d’énergie en télédétection, laquelle permet d’imager de jour comme de nuit à travers les nuages ?`, opts: [`Le rayonnement solaire réfléchi`, `L’émission infrarouge thermique terrestre`, `Le signal rétrodiffusé d’un capteur actif radar`, `La lumière visible lunaire`], ans: 2, exp: `Les hyperfréquences actives (RADAR) émettent leur propre onde et traversent les nuages sans dépendre du Soleil.` },
+      { id: 7, cat: `process`, q: `L’émission propre de la Terre par rayonnement thermique dépend principalement :`, opts: [`De l’éclairement solaire direct instantané`, `De la température et de l’émissivité de la surface`, `De la fréquence radar émise`, `De l’angle solide uniquement`], ans: 1, exp: `Tout corps à T > 0 K émet selon sa température et son émissivité ε (pic terrestre vers 9,7–10 µm).` },
+      { id: 8, cat: `process`, q: `L’acquisition dans le domaine visible (0,4–0,7 µm) par un capteur passif repose sur :`, opts: [`L’émission propre de la Terre`, `Le rayonnement solaire réfléchi`, `La rétrodiffusion radar`, `Les rayons X solaires`], ans: 1, exp: `Aux températures terrestres (~300 K), l’émission propre dans le visible est négligeable : on mesure le rayonnement solaire réfléchi.` },
+      { id: 9, cat: `wave`, q: `Quelle est l’orientation mutuelle des champs électrique E, magnétique M et de la direction de propagation c ?`, opts: [`E et M sont parallèles à c`, `E est parallèle à M, tous deux perpendiculaires à c`, `E, M et c sont deux à deux perpendiculaires`, `E est perpendiculaire à c mais M est parallèle à c`], ans: 2, exp: `Une onde électromagnétique forme un trièdre orthogonal : E ⊥ M, E ⊥ c et M ⊥ c.` },
+      { id: 10, cat: `wave`, q: `Dans le vide, quelle est la valeur approchée de la vitesse de propagation c du REM ?`, opts: [`3 × 10⁵ m·s⁻¹`, `3 × 10⁸ m·s⁻¹`, `3 × 10¹⁰ m·s⁻¹`, `6,625 × 10⁻³⁴ m·s⁻¹`], ans: 1, exp: `c ≈ 3 × 10⁸ m·s⁻¹ (300 000 km/s).` },
+      { id: 11, cat: `wave`, q: `Quelle relation relie la longueur d’onde λ, la vitesse c et la fréquence f ?`, opts: [`λ = c · f`, `λ = f / c`, `λ = c / f`, `λ = h · f`], ans: 2, exp: `La relation fondamentale est λ = c / f = c · T.` },
+      { id: 12, cat: `wave`, q: `Si la fréquence f d’une onde électromagnétique double, que devient sa longueur d’onde λ ?`, opts: [`Elle double`, `Elle est divisée par 2`, `Elle est divisée par 4`, `Elle reste inchangée`], ans: 1, exp: `Comme λ = c / f avec c constante, doubler f divise λ par 2.` },
+      { id: 13, cat: `wave`, q: `Dans l’exercice du cours, une onde de fréquence f = 500 000 GHz possède une longueur d’onde de :`, opts: [`0,06 µm`, `0,6 µm`, `6 µm`, `600 µm`], ans: 1, exp: `500 000 GHz = 5×10¹⁴ Hz ⇒ λ = 3×10⁸ / (5×10¹⁴) = 0,6×10⁻⁶ m = 0,6 µm.` },
+      { id: 14, cat: `wave`, q: `À quelle couleur du visible correspond λ = 0,600 µm (exercice du cours) ?`, opts: [`Bleu`, `Vert`, `Orange`, `Violet`], ans: 2, exp: `0,600 µm appartient à l’intervalle de l’orange (0,592 – 0,620 µm), à la frontière du rouge.` },
+      { id: 15, cat: `wave`, q: `Quelle formule donne l’énergie E d’un photon en fonction de λ ?`, opts: [`E = h · λ / c`, `E = h · c / λ`, `E = c / (h · λ)`, `E = h / f`], ans: 1, exp: `E = h · f et f = c / λ ⇒ E = h · c / λ avec h ≈ 6,625 × 10⁻³⁴ J·s.` },
+      { id: 16, cat: `wave`, q: `Pourquoi les capteurs passifs en infrarouge thermique ou micro-ondes ont-ils généralement des pixels plus grands qu’en visible ?`, opts: [`Parce que c diminue en thermique`, `Parce que les photons de grande λ transportent beaucoup moins d’énergie`, `Parce que l’atmosphère amplifie le visible`, `Parce que h dépend de λ`], ans: 1, exp: `E = hc/λ : plus λ est grande, plus l’énergie par photon est faible, exigeant une surface collectrice (IFOV) plus large.` },
+      { id: 17, cat: `wave`, q: `Quelle est la période T d’une onde de fréquence f = 5 × 10¹⁴ Hz ?`, opts: [`2 × 10⁻¹⁵ s`, `5 × 10⁻¹⁵ s`, `2 × 10⁻¹⁴ s`, `0,5 × 10⁻¹⁴ s`], ans: 0, exp: `T = 1 / f = 1 / (5 × 10¹⁴) = 0,2 × 10⁻¹⁴ = 2 × 10⁻¹⁵ s.` },
+      { id: 18, cat: `spectrum`, q: `Quelles sont les bornes exactes du domaine visible dans le spectre électromagnétique ?`, opts: [`0,1 – 0,4 µm`, `0,4 – 0,7 µm`, `0,7 – 1,6 µm`, `4 – 100 µm`], ans: 1, exp: `Le visible s’étend de 0,4 µm (violet) à 0,7 µm (rouge).` },
+      { id: 19, cat: `spectrum`, q: `Dans la décomposition du visible (slides 23–24), quel est l’intervalle de la bande bleue ?`, opts: [`0,400 – 0,446 µm`, `0,446 – 0,500 µm`, `0,500 – 0,578 µm`, `0,620 – 0,700 µm`], ans: 1, exp: `Violet : 0,4–0,446 ; Bleu : 0,446–0,500 ; Vert : 0,500–0,578 µm.` },
+      { id: 20, cat: `spectrum`, q: `Dans la décomposition du visible, quelle bande est la plus étroite (Δλ = 0,014 µm) ?`, opts: [`Le violet`, `Le vert`, `Le jaune (0,578 – 0,592 µm)`, `Le rouge`], ans: 2, exp: `Le jaune s’étend seulement de 0,578 à 0,592 µm (0,014 µm).` },
+      { id: 21, cat: `spectrum`, q: `Quel intervalle correspond au Proche Infrarouge (PIR) dans le découpage du cours ?`, opts: [`0,4 – 0,7 µm`, `0,7 – 1,6 µm`, `1,6 – 4 µm`, `4 – 100 µm`], ans: 1, exp: `Dans le cours : PIR = 0,7–1,6 µm ; MIR = 1,6–4 µm ; IRT = 4–100 µm.` },
+      { id: 22, cat: `spectrum`, q: `Quel domaine spectral (1,6 – 4 µm) renseigne sur la teneur en eau des végétaux et des sols ?`, opts: [`L’ultraviolet`, `Le bleu`, `Le Moyen Infrarouge (MIR)`, `Les ondes radio`], ans: 2, exp: `Le MIR (1,6–4 µm) présente des bandes d’absorption de l’eau très sensibles à l’humidité foliaire et édaphique.` },
+      { id: 23, cat: `spectrum`, q: `Quel domaine du spectre correspond à l’Infrarouge Thermique (IRT) émis par la Terre ?`, opts: [`0,7 – 1,6 µm`, `1,6 – 4 µm`, `4 – 100 µm`, `0,1 mm – 1 m`], ans: 2, exp: `L’IRT couvre 4 à 100 µm (notamment la fenêtre atmosphérique 8–14 µm).` },
+      { id: 24, cat: `spectrum`, q: `Quelle est l’étendue des hyperfréquences (micro-ondes) utilisées en télédétection ?`, opts: [`4 – 100 µm`, `0,1 mm – 1 m`, `1 m – 100 m`, `0,003 – 0,4 µm`], ans: 1, exp: `Les hyperfréquences s’étendent de 0,1 mm à 1 m (domaine des radiomètres et radars).` },
+      { id: 25, cat: `spectrum`, q: `Quelle est la principale distinction instrumentale entre optique et radiofréquence ?`, opts: [`L’optique utilise des antennes et les RF des lentilles`, `L’optique caractérise par λ (lentilles/miroirs) et les RF par f (antennes)`, `Les RF ne peuvent pas être actives`, `L’optique inclut les ondes radio`], ans: 1, exp: `En optique (UV à IRT), on utilise miroirs/lentilles et on travaille en λ (µm) ; en RF (hyperfréquences/radio), on utilise des antennes et f (Hz/GHz).` },
+      { id: 26, cat: `radiometry`, q: `Quelle est l’unité de l’angle solide Ω = S / r² ?`, opts: [`Le radian (rad)`, `Le watt (W)`, `Le stéradian (sr)`, `Le joule (J)`], ans: 2, exp: `L’angle solide s’exprime en stéradians (sr) ; une sphère complète vaut 4π sr.` },
+      { id: 27, cat: `radiometry`, q: `Quelle grandeur radiométrique s’exprime en W·m⁻²·sr⁻¹ ?`, opts: [`Le flux énergétique Φ`, `L’éclairement E`, `La luminance L`, `La réflectance ρ`], ans: 2, exp: `La luminance L est le flux par unité de surface apparente et par unité d’angle solide : W·m⁻²·sr⁻¹.` },
+      { id: 28, cat: `radiometry`, q: `Dans quel intervalle se situe toujours la réflectance ρ(λ) d’une surface naturelle ?`, opts: [`[-1, 1]`, `[0, 1] (ou 0 % à 100 %)`, `[0, 4π]`, `[0, +∞[`], ans: 1, exp: `La réflectance est le rapport E_réfléchie / E_incidente : sans unité, toujours comprise entre 0 et 1.` },
+      { id: 29, cat: `radiometry`, q: `Si la distance r entre la cible et le capteur est multipliée par 3 (à surface S constante), l’angle solide Ω :`, opts: [`Est multiplié par 3`, `Est divisé par 3`, `Est divisé par 9`, `Reste constant`], ans: 2, exp: `Ω = S / r² : multiplier r par 3 divise Ω par 3² = 9.` },
+      { id: 30, cat: `radiometry`, q: `Pourquoi est-il indispensable de convertir la luminance L en réflectance ρ pour comparer deux images prises à deux dates différentes ?`, opts: [`Pour augmenter la résolution spatiale`, `Pour s’affranchir des variations d’éclairement solaire et d’atmosphère`, `Pour transformer un capteur passif en radar`, `Pour obtenir des valeurs en stéradians`], ans: 1, exp: `La luminance dépend de l’éclairement incident (date, angle solaire), alors que la réflectance est une propriété intrinsèque de la cible.` }
+    ];
+
+    /* Données Examens Blancs (PAS de QCM) */
+    const EXAMS_DATA = {
+      1: {
+        subjects: [
+          {
+            title: `Sujet 1 (5 pts) — Chaîne de télédétection et sources d’énergie`,
+            prompt: `1) Citez dans l’ordre les 6 étapes du processus de télédétection (slides 10–17) en précisant le rôle de l’atmosphère (étape 2).\n2) Expliquez la différence entre télédétection passive et active, et classez chacune des 3 sources d’énergie du cours selon qu’elle fonctionne de jour uniquement ou jour/nuit.`,
+            corr: `<p><strong>1) Les 6 étapes :</strong> (1) Source d’énergie ou d’illumination → (2) Rayonnement et atmosphère (trajet aller avec absorption gazeuse et diffusion par molécules/aérosols ; fenêtres atmosphériques) → (3) Interaction avec la cible (réflexion, absorption, transmission) → (4) Enregistrement par le capteur → (5) Transmission, réception au sol et prétraitements radiométriques/géométriques → (6) Interprétation, analyse et intégration SIG.</p><p><strong>2) Passif vs Actif &amp; 3 sources :</strong> Un capteur <em>passif</em> capte une source naturelle, un capteur <em>actif</em> émet son propre signal. (a) Rayonnement solaire réfléchi (0,4–2,5 µm) : passif, jour uniquement, bloqué par nuages. (b) Émission propre terrestre (IRT 4–100 µm) : passif, jour et nuit, bloqué par nuages. (c) Rétrodiffusion radar (hyperfréquences 0,1 mm–1 m) : actif, jour et nuit, tout temps (traverse les nuages).</p>`
+          },
+          {
+            title: `Sujet 2 (5 pts) — Conversions onde électromagnétique (λ, T, f, E)`,
+            prompt: `Un capteur optique enregistre une bande centrée à f = 600 000 GHz.\n1) Calculez sa période T (en s) et sa longueur d’onde λ (en µm).\n2) Identifiez la couleur correspondante dans le visible (slides 23–24).\n3) Calculez l’énergie E d’un photon de cette onde (en J).`,
+            corr: `<p><strong>1) Conversion :</strong> $f = 600\,000\\;\\text{GHz} = 6 \\times 10^{14}\\;\\text{Hz}$.<br>Période : $T = \\frac{1}{f} = \\frac{1}{6 \\times 10^{14}} \\approx 1{,}67 \\times 10^{-15}\\;\\text{s}$.<br>Longueur d’onde : $\\lambda = \\frac{c}{f} = \\frac{3\\times 10^8}{6\\times 10^{14}} = 0{,}5 \\times 10^{-6}\\;\\text{m} = 0{,}500\\;\\mu\\text{m}$.</p><p><strong>2) Couleur :</strong> $0{,}500\\;\\mu\\text{m}$ est exactement la frontière entre le <strong>Bleu</strong> ($0{,}446–0{,}500\\;\\mu\\text{m}$) et le <strong>Vert</strong> ($0{,}500–0{,}578\\;\\mu\\text{m}$).</p><p><strong>3) Énergie :</strong> $E = h \\cdot f = 6{,}625\\times 10^{-34} \\times 6\\times 10^{14} = 3{,}975 \\times 10^{-19}\\;\\text{J}$.</p>`
+          },
+          {
+            title: `Sujet 3 (5 pts) — Domaine spectral et capteurs`,
+            prompt: `Associez un domaine spectral précis (bornes exactes du cours) à chacun des besoins suivants en justifiant brièvement :\na) Cartographier la température de surface urbaine de nuit.\nb) Suivre la vigueur chlorophyllienne et structurale de la végétation.\nc) Cartographier l’extension d’une crue sous couverture nuageuse continue.`,
+            corr: `<p><strong>a) Température urbaine de nuit :</strong> <strong>Infrarouge Thermique (IRT, 4–100 µm)</strong>, car on mesure l’émission propre de la surface (pic vers 10 µm pour T ≈ 300 K) sans besoin d’éclairement solaire.</p><p><strong>b) Végétation :</strong> couple <strong>Rouge (0,620–0,700 µm)</strong> (absorption chlorophyllienne maximale) et <strong>Proche Infrarouge PIR (0,7–1,6 µm)</strong> (très forte réflexion par la structure cellulaire des feuilles).</p><p><strong>c) Crue sous nuages :</strong> <strong>Hyperfréquences actives / RADAR (0,1 mm – 1 m)</strong>, seules ondes traversant les nuages, avec réflexion spéculaire sombre sur les plans d’eau calme.</p>`
+          },
+          {
+            title: `Sujet 4 (5 pts) — Justification radiométrique (Angle solide & Réflectance)`,
+            prompt: `1) Définissez l’angle solide Ω (formule et unité) et la luminance L (unité).\n2) Expliquez pourquoi deux images brutes (luminances) d’une même forêt prises à 9 h et à 13 h ne peuvent pas être comparées directement sans passer par la réflectance ρ.`,
+            corr: `<p><strong>1) Définitions :</strong> $\\Omega = \\frac{S}{r^2}$ exprimé en <strong>stéradians (sr)</strong> (surface interceptée $S$ sur une sphère de rayon $r$). La <strong>luminance $L$</strong> ($\\text{W}\\cdot\\text{m}^{-2}\\cdot\\text{sr}^{-1}$) est le flux énergétique émis ou réfléchi par unité de surface apparente et par unité d’angle solide.</p><p><strong>2) Justification :</strong> À 9 h et 13 h, l’angle zénithal solaire diffère : l’éclairement incident $E_{\\text{incidente}}$ est plus faible à 9 h qu’à 13 h. La luminance mesurée $L$ varie donc avec l’éclairement. La conversion en <strong>réflectance</strong> $\\rho(\\lambda) = E_{\\text{réfléchie}} / E_{\\text{incidente}} \\in [0,1]$ normalise par rapport à l’éclairement incident et restitue la propriété intrinsèque de la forêt.</p>`
+          }
+        ]
+      },
+      2: {
+        subjects: [
+          {
+            title: `Problème 1 (5 pts) — Relation spectrale, sensibilité et résolution énergétique`,
+            prompt: `1) À partir des relations $\\lambda = c/f$ et $E = h\\cdot f$, montrez comment varie la variation différentielle $|\\Delta E|$ en fonction de $\\Delta \\lambda$.\n2) Un capteur possède deux bandes de même largeur $\\Delta\\lambda = 0{,}08\\;\\mu\\text{m}$ : une bande Rouge centrée à $0{,}66\\;\\mu\\text{m}$ et une bande IRT centrée à $10{,}6\\;\\mu\\text{m}$. Comparez l’énergie par photon entre ces deux bandes et déduisez-en les contraintes géométriques de conception du capteur thermique.`,
+            corr: `<p><strong>1) Relation différentielle :</strong> Comme $E(\\lambda) = \\frac{hc}{\\lambda}$, en dérivant par rapport à $\\lambda$ : $\\frac{dE}{d\\lambda} = -\\frac{hc}{\\lambda^2}$, soit $|\\Delta E| \\approx \\frac{hc}{\\lambda^2}\\Delta\\lambda$.</p><p><strong>2) Comparaison énergétique :</strong><br>$E_{\\text{Rouge}} = \\frac{6{,}625\\times 10^{-34}\\times 3\\times 10^8}{0{,}66\\times 10^{-6}} \\approx 3{,}01\\times 10^{-19}\\;\\text{J}$.<br>$E_{\\text{IRT}} = \\frac{1{,}9875\\times 10^{-25}}{10{,}6\\times 10^{-6}} \\approx 1{,}875\\times 10^{-20}\\;\\text{J}$.<br>Rapport : $E_{\\text{Rouge}}/E_{\\text{IRT}} = 10{,}6 / 0{,}66 \\approx 16{,}06$.</p><p><strong>Contrainte capteur :</strong> Chaque photon IRT transporte 16 fois moins d’énergie. Pour conserver un bon rapport signal/bruit, le capteur IRT doit collecter le rayonnement sur un angle solide $\\Omega$ plus grand (pixel au sol plus large, ex. 60–120 m en thermique contre 10–30 m en visible) et utiliser une bande spectrale plus large ($\\Delta\\lambda$ de l’ordre de 1 à 2 µm).</p>`
+          },
+          {
+            title: `Problème 2 (5 pts) — Bilan énergétique multi-bandes (Visible, PIR, Hyperfréquences)`,
+            prompt: `On considère trois capteurs : (A) Bleu à $0{,}47\\;\\mu\\text{m}$, (B) PIR à $0{,}85\\;\\mu\\text{m}$ et (C) Radiomètre micro-ondes passif à $f = 18{,}7\\;\\text{GHz}$.\n1) Calculez $f_A$, $f_B$ et $\\lambda_C$ (en cm).\n2) Calculez $E_A$, $E_B$ et $E_C$, puis expliquez pourquoi la bande C ne peut pas produire une image passive à résolution décamétrique depuis l’orbite.`,
+            corr: `<p><strong>1) Paramètres ondulatoires :</strong><br>$f_A = 3\\times 10^8 / 0{,}47\\times 10^{-6} \\approx 6{,}38\\times 10^{14}\\;\\text{Hz}$ (638 298 GHz).<br>$f_B = 3\\times 10^8 / 0{,}85\\times 10^{-6} \\approx 3{,}53\\times 10^{14}\\;\\text{Hz}$ (352 941 GHz).<br>$\\lambda_C = 3\\times 10^8 / (18{,}7\\times 10^9) \\approx 0{,}01604\\;\\text{m} = 1{,}60\\;\\text{cm}$.</p><p><strong>2) Énergies photoniques :</strong><br>$E_A \\approx 4{,}23\\times 10^{-19}\\;\\text{J}$ ; $E_B \\approx 2{,}34\\times 10^{-19}\\;\\text{J}$ ; $E_C = 6{,}625\\times 10^{-34}\\times 18{,}7\\times 10^9 \\approx 1{,}24\\times 10^{-23}\\;\\text{J}$.</p><p>Un photon micro-onde est ~34 000 fois moins énergétique qu’un photon bleu, et l’émission thermique naturelle terrestre à $1{,}6\\;\\text{cm}$ est extrêmement faible : un radiomètre passif spatial doit intégrer une empreinte de plusieurs kilomètres (et non décamétrique) pour détecter un signal exploitable.</p>`
+          },
+          {
+            title: `Problème 3 (5 pts) — Critique d’un protocole de mesure radiométrique`,
+            prompt: `Un étudiant compare deux acquisitions satellitaires sur Taroudant (octobre et avril) en utilisant directement les luminances brutes $L$ mesurées au capteur dans le PIR, puis calcule un angle solide d’observation $\\Omega = 1{,}5\\;\\text{sr}$ pour un pixel de $30\\;\\text{m}\\times 30\\;\\text{m}$ vu à $700\\;\\text{km}$ d’altitude.\nIdentifiez et corrigez toutes les erreurs physiques et méthodologiques de ce protocole.`,
+            corr: `<p><strong>Erreur 1 — Comparaison directe des luminances brutes $L$ :</strong> Les luminances mesurées au capteur intègrent les différences d’éclairement solaire (angle zénithal d’octobre vs avril) et les effets atmosphériques. Il faut impérativement effectuer une correction atmosphérique et convertir en <strong>réflectance de surface $\\rho(\\lambda) \\in [0,1]$</strong>.</p><p><strong>Erreur 2 — Valeur aberrante de l’angle solide ($1{,}5\\;\\text{sr}$) :</strong> $1{,}5\\;\\text{sr}$ représente près de $12\\%$ de toute la sphère ($4\\pi \\approx 12{,}57\\;\\text{sr}$) ! Le calcul correct est :<br>$\\Omega = \\frac{S}{r^2} = \\frac{30 \\times 30}{(7\\times 10^5)^2} = \\frac{900}{4{,}9\\times 10^{11}} \\approx 1{,}84\\times 10^{-9}\\;\\text{sr}$.</p><p><strong>Erreur 3 — Confusion géométrie d’émission/réception :</strong> Si le capteur est en visée oblique d’angle $\\theta$, la surface apparente est $dA \\cos\\theta$ dans l’expression de la luminance $L$.</p>`
+          },
+          {
+            title: `Problème 4 (5 pts) — Synthèse : choix multi-capteur pour un suivi environnemental`,
+            prompt: `Pour un observatoire régional (type Bassin du Souss-Massa), vous devez concevoir un protocole combinant 3 domaines spectraux distincts pour suivre simultanément : (i) l’état hydrique et chlorophyllien des vergers d’agrumes, (ii) le stress thermique diurne/nocturne, et (iii) l’humidité de surface même par temps nuageux.\nJustifiez le choix de chaque bande spectrale (bornes exactes du cours), le mode (passif/actif) et les limites opérationnelles.`,
+            corr: `<p><strong>(i) Vergers (chlorophylle &amp; eau foliaire) :</strong> Capteur <strong>passif optique solaire réfléchi</strong> combinant Rouge ($0{,}620–0{,}700\\;\\mu\\text{m}$, absorption chlorophylle), PIR ($0{,}7–1{,}6\\;\\mu\\text{m}$, structure cellulaire) et MIR ($1{,}6–4\\;\\mu\\text{m}$, teneur en eau foliaire). Limite : nécessite absence de nuages et éclairement diurne.</p><p><strong>(ii) Stress thermique :</strong> Capteur <strong>passif IRT ($4–100\\;\\mu\\text{m}$, fenêtre $8–14\\;\\mu\\text{m}$)</strong> mesurant l’émission propre de la canopée (température de surface). Fonctionne jour et nuit, mais limité par les nuages et une résolution spatiale plus grossière.</p><p><strong>(iii) Humidité tout temps :</strong> Capteur <strong>actif RADAR en hyperfréquences ($0{,}1\\;\\text{mm}–1\\;\\text{m}$)</strong> sensible à la constante diélectrique du sol et indépendant des nuages et de l’heure.</p>`
+          }
+        ]
+      }
+    };
+
+    /* === GESTION DU THÈME === */
+    function applyTheme(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      const btn = document.getElementById('btn-theme');
+      if (btn) btn.textContent = theme === 'dark' ? 'Mode Jour' : 'Mode Nuit';
+    }
+
+    function toggleTheme() {
+      appState.theme = appState.theme === 'dark' ? 'light' : 'dark';
+      applyTheme(appState.theme);
+      saveState();
+    }
+
+    /* === SAUVEGARDE ET CHARGEMENT (notebookAppApi) === */
+    async function saveState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (e) {
+        /* Silence en cas d'indisponibilité hors hôte */
+      }
+    }
+
+    function updateProgressSummary() {
+      const answeredCount = Object.keys(appState.qcmAnswers).length;
+      let score = 0;
+      QCM_BANK.forEach(item => {
+        if (appState.qcmAnswers[item.id] === item.ans) score++;
+      });
+
+      const navPill = document.getElementById('nav-score-pill');
+      if (navPill) navPill.textContent = `QCM : ${score}/30`;
+
+      const scoreBadge = document.getElementById('qcm-score-badge');
+      if (scoreBadge) scoreBadge.textContent = `Score : ${score} / 30`;
+
+      const ansBadge = document.getElementById('qcm-answered-badge');
+      if (ansBadge) ansBadge.textContent = `Répondu : ${answeredCount} / 30`;
+
+      const exCount = Object.values(appState.exDone).filter(Boolean).length;
+      const examsDone = (appState.exam1Submitted ? 1 : 0) + (appState.exam2Submitted ? 1 : 0);
+      const totalItems = 30 + 4 + 2;
+      const doneItems = answeredCount + exCount + examsDone;
+      const pct = Math.round((doneItems / totalItems) * 100);
+
+      const heroProg = document.getElementById('hero-global-progress');
+      if (heroProg) heroProg.textContent = `${pct} % complété`;
+    }
+
+    /* === SVG 1 : PROCESSUS === */
+    function setProcessMode(mode) {
+      processMode = mode;
+      const btnP = document.getElementById('mode-passive-btn');
+      const btnA = document.getElementById('mode-active-btn');
+      const sun = document.getElementById('sun-orb');
+      const rayDown = document.getElementById('ray-down');
+      const rayActive = document.getElementById('ray-active-down');
+      const srcSub = document.getElementById('proc-src-sub');
+      const sensSub = document.getElementById('proc-sensor-sub');
+
+      if (btnP && btnA) {
+        btnP.classList.toggle('is-active', mode === 'passive');
+        btnA.classList.toggle('is-active', mode === 'active');
+      }
+      if (sun) sun.setAttribute('opacity', mode === 'passive' ? '0.9' : '0.2');
+      if (rayDown) rayDown.classList.toggle('hidden', mode === 'active');
+      if (rayActive) rayActive.classList.toggle('hidden', mode === 'passive');
+      if (srcSub) srcSub.textContent = mode === 'passive' ? 'Soleil (externe)' : 'Capteur (interne)';
+      if (sensSub) sensSub.textContent = mode === 'passive' ? 'CAPTEUR PASSIF' : 'CAPTEUR ACTIF';
+      selectProcessStep(1);
+    }
+
+    function selectProcessStep(stepNum) {
+      const data = PROCESS_STEPS[processMode][stepNum];
+      if (!data) return;
+      const t = document.getElementById('proc-info-title');
+      const d = document.getElementById('proc-info-desc');
+      const tip = document.getElementById('proc-info-tip');
+      if (t) t.textContent = data.title;
+      if (d) d.textContent = data.desc;
+      if (tip) tip.textContent = data.tip;
+    }
+
+    /* === SVG 2 : SOURCES === */
+    function selectSource(num) {
+      const data = SOURCES_DATA[num];
+      if (!data) return;
+      const t = document.getElementById('src-info-title');
+      const d = document.getElementById('src-info-desc');
+      const m = document.getElementById('src-info-meta');
+      if (t) t.textContent = data.title;
+      if (d) d.textContent = data.desc;
+      if (m) m.textContent = data.meta;
+      renderMathSafe(document.getElementById('source-info-panel'));
+    }
+
+    /* === SVG 3 : ONDE ANIMÉE & CURSEURS === */
+    function updateWaveUI(lambdaUm) {
+      const lam = Number(lambdaUm);
+      if (!Number.isFinite(lam) || lam <= 0) return;
+      const fHz = C_LIGHT / (lam * 1e-6);
+      const f14 = fHz / 1e14;
+      const T = 1 / fHz;
+      const E = H_PLANCK * fHz;
+
+      const lblLam = document.getElementById('lbl-wave-lam');
+      const lblFreq = document.getElementById('lbl-wave-freq');
+      const outT = document.getElementById('out-wave-T');
+      const outE = document.getElementById('out-wave-E');
+      const outDom = document.getElementById('out-wave-domain');
+      const lamLabel = document.getElementById('wave-lam-label');
+      const lamLine = document.getElementById('wave-lam-line');
+
+      if (lblLam) lblLam.textContent = `${lam.toFixed(2).replace('.', ',')} µm`;
+      if (lblFreq) lblFreq.textContent = `${f14.toFixed(2).replace('.', ',')} × 10¹⁴ Hz`;
+      if (outT) outT.textContent = `${T.toExponential(2).replace('.', ',')} s`;
+      if (outE) outE.textContent = `${E.toExponential(2).replace('.', ',')} J`;
+
+      let dom = `PIR (Proche Infrarouge)`;
+      if (lam < 0.4) dom = `Ultraviolet (UV)`;
+      else if (lam <= 0.7) dom = `Visible (${lam < 0.446 ? 'Violet' : lam < 0.5 ? 'Bleu' : lam < 0.578 ? 'Vert' : lam < 0.592 ? 'Jaune' : lam < 0.62 ? 'Orange' : 'Rouge'})`;
+      else if (lam > 1.6) dom = `Moyen Infrarouge (MIR)`;
+      if (outDom) outDom.textContent = `Domaine : ${dom}`;
+
+      const pxPerWave = Math.max(70, Math.min(280, lam * 220));
+      if (lamLine) {
+        lamLine.setAttribute('x1', '120');
+        lamLine.setAttribute('x2', String((120 + pxPerWave).toFixed(1)));
+      }
+      if (lamLabel) {
+        lamLabel.setAttribute('x', String((120 + pxPerWave / 2).toFixed(1)));
+        lamLabel.textContent = `λ = ${lam.toFixed(2).replace('.', ',')} µm`;
+      }
+    }
+
+    function onWaveLambdaSlider(val) {
+      const lam = parseFloat(val);
+      const f14 = (C_LIGHT / (lam * 1e-6)) / 1e14;
+      const freqSlider = document.getElementById('slider-wave-freq');
+      if (freqSlider) freqSlider.value = Math.min(10, Math.max(1.25, f14)).toFixed(2);
+      updateWaveUI(lam);
+    }
+
+    function onWaveFreqSlider(val) {
+      const f14 = parseFloat(val);
+      const lam = (C_LIGHT / (f14 * 1e14)) * 1e6;
+      const lamSlider = document.getElementById('slider-wave-lambda');
+      if (lamSlider) lamSlider.value = Math.min(2.4, Math.max(0.3, lam)).toFixed(2);
+      updateWaveUI(lam);
+    }
+
+    function drawWaveFrame() {
+      const lamSlider = document.getElementById('slider-wave-lambda');
+      const lam = lamSlider ? parseFloat(lamSlider.value) || 0.6 : 0.6;
+      const pxPerWave = Math.max(70, Math.min(280, lam * 220));
+      const amp = 68;
+      const xStart = 60;
+      const xEnd = 650;
+      const yBase = 160;
+
+      let dE = `M ${xStart} ${yBase}`;
+      let dM = `M ${xStart} ${yBase}`;
+      let vecE = '';
+      let vecM = '';
+
+      for (let x = xStart; x <= xEnd; x += 8) {
+        const theta = ((x - xStart) / pxPerWave) * 2 * Math.PI - wavePhase;
+        const s = Math.sin(theta);
+        const yE = yBase - amp * s;
+        const mx = x + 36 * s * 0.65;
+        const my = yBase - 36 * s * 0.55;
+        dE += ` L ${x.toFixed(1)} ${yE.toFixed(1)}`;
+        dM += ` L ${mx.toFixed(1)} ${my.toFixed(1)}`;
+
+        if ((x - xStart) % 32 === 0) {
+          vecE += `<line x1="${x.toFixed(1)}" y1="${yBase}" x2="${x.toFixed(1)}" y2="${yE.toFixed(1)}" stroke="var(--primary)" stroke-width="1" opacity="0.45" />`;
+          vecM += `<line x1="${x.toFixed(1)}" y1="${yBase}" x2="${mx.toFixed(1)}" y2="${my.toFixed(1)}" stroke="var(--amber)" stroke-width="1" opacity="0.45" />`;
+        }
+      }
+
+      const pathE = document.getElementById('wave-path-e');
+      const pathM = document.getElementById('wave-path-m');
+      const gE = document.getElementById('wave-vectors-e');
+      const gM = document.getElementById('wave-vectors-m');
+      if (pathE) pathE.setAttribute('d', dE);
+      if (pathM) pathM.setAttribute('d', dM);
+      if (gE) gE.innerHTML = vecE;
+      if (gM) gM.innerHTML = vecM;
+
+      wavePhase += 0.08;
+      animFrameCount++;
+      waveAnimId = requestAnimationFrame(drawWaveFrame);
+    }
+
+    /* === SVG 4 : SPECTRE === */
+    function selectBand(key) {
+      const b = SPECTRUM_BANDS[key];
+      if (!b) return;
+      const t = document.getElementById('spec-title');
+      const d = document.getElementById('spec-desc');
+      const u = document.getElementById('spec-usage');
+      const l = document.getElementById('spec-limit');
+      if (t) t.textContent = b.title;
+      if (d) d.textContent = b.desc;
+      if (u) u.textContent = b.usage;
+      if (l) l.textContent = b.limit;
+    }
+
+    /* === SVG 5 : PRISME === */
+    function selectVisibleColor(key) {
+      const c = VISIBLE_COLORS[key];
+      if (!c) return;
+      const t = document.getElementById('prism-title');
+      const d = document.getElementById('prism-desc');
+      const m = document.getElementById('prism-metrics');
+      if (t) t.textContent = c.title;
+      if (d) d.textContent = c.desc;
+      if (m) m.textContent = c.metrics;
+    }
+
+    /* === SVG 6 : RADIOMÉTRIE === */
+    function updateRadiometrySvg() {
+      const sEl = document.getElementById('slider-rad-s');
+      const rEl = document.getElementById('slider-rad-r');
+      const S = sEl ? parseFloat(sEl.value) : 0.25;
+      const rKm = rEl ? parseFloat(rEl.value) : 700;
+      const rM = rKm * 1000;
+      const omega = S / (rM * rM);
+      const frac = omega / (4 * Math.PI);
+
+      const lblS = document.getElementById('lbl-rad-s');
+      const lblR = document.getElementById('lbl-rad-r');
+      const outOm = document.getElementById('out-rad-omega');
+      const outFr = document.getElementById('out-rad-frac');
+      if (lblS) lblS.textContent = `${S.toFixed(2).replace('.', ',')} m²`;
+      if (lblR) lblR.textContent = `${rKm} km`;
+      if (outOm) outOm.textContent = `${omega.toExponential(2).replace('.', ',')} sr`;
+      if (outFr) outFr.textContent = `${frac.toExponential(2).replace('.', ',')}`;
+
+      const normR = (rKm - 300) / 1100;
+      const cx = 360 + normR * 170;
+      const cy = 155 - normR * 85;
+      const rx = 18 + S * 26;
+      const ry = 10 + S * 14;
+
+      const cap = document.getElementById('rad-cap');
+      const cone = document.getElementById('rad-cone');
+      const axis = document.getElementById('rad-axis');
+      const rLab = document.getElementById('rad-r-label');
+      const sLab = document.getElementById('rad-s-label');
+
+      if (cap) {
+        cap.setAttribute('cx', cx.toFixed(1));
+        cap.setAttribute('cy', cy.toFixed(1));
+        cap.setAttribute('rx', rx.toFixed(1));
+        cap.setAttribute('ry', ry.toFixed(1));
+        cap.setAttribute('transform', `rotate(-35 ${cx.toFixed(1)} ${cy.toFixed(1)})`);
+      }
+      if (cone) {
+        const p1x = (cx - rx * 0.7).toFixed(1);
+        const p1y = (cy - ry * 0.9).toFixed(1);
+        const p2x = (cx + rx * 0.7).toFixed(1);
+        const p2y = (cy + ry * 0.9).toFixed(1);
+        cone.setAttribute('points', `200,233 ${p1x},${p1y} ${p2x},${p2y}`);
+      }
+      if (axis) {
+        axis.setAttribute('x2', cx.toFixed(1));
+        axis.setAttribute('y2', cy.toFixed(1));
+      }
+      if (rLab) {
+        rLab.setAttribute('x', ((200 + cx) / 2 + 12).toFixed(1));
+        rLab.setAttribute('y', ((233 + cy) / 2 + 18).toFixed(1));
+        rLab.textContent = `r = ${rKm} km`;
+      }
+      if (sLab) {
+        sLab.setAttribute('x', (cx + rx + 8).toFixed(1));
+        sLab.setAttribute('y', cy.toFixed(1));
+        sLab.textContent = `S = ${S.toFixed(2)} m²`;
+      }
+    }
+
+    /* === SVG 7 : CALCULATEUR === */
+    function setCalcPreset(ghz) {
+      const inp = document.getElementById('calc-freq-ghz');
+      if (inp) inp.value = ghz;
+      computeFromFreqGHz();
+    }
+
+    function computeFromFreqGHz() {
+      const inp = document.getElementById('calc-freq-ghz');
+      const ghz = inp ? parseFloat(inp.value) : 500000;
+      if (!Number.isFinite(ghz) || ghz <= 0) return;
+
+      const fHz = ghz * 1e9;
+      const lamM = C_LIGHT / fHz;
+      const lamUm = lamM * 1e6;
+      const E = H_PLANCK * fHz;
+
+      const lamText = lamUm >= 1000
+        ? `${(lamM * 100).toFixed(2).replace('.', ',')} cm`
+        : `${lamUm.toFixed(3).replace('.', ',')} µm`;
+
+      const eqEl = document.getElementById('calc-svg-eq');
+      if (eqEl) {
+        eqEl.textContent = `f = ${ghz.toLocaleString('fr-FR')} GHz ⇒ λ = ${lamText} · E = ${E.toExponential(3).replace('.', ',')} J`;
+      }
+
+      const logPos = Math.max(0.05, Math.min(1, (Math.log10(lamUm) + 1) / 6));
+      const barW = Math.round(logPos * 648);
+      const bar = document.getElementById('calc-spec-bar');
+      const marker = document.getElementById('calc-spec-marker');
+      if (bar) bar.setAttribute('width', String(barW));
+      if (marker) marker.setAttribute('cx', String(36 + barW));
+    }
+
+    function setRhoPreset(ei, er, label) {
+      const eiEl = document.getElementById('calc-ei');
+      const erEl = document.getElementById('calc-er');
+      if (eiEl) eiEl.value = ei;
+      if (erEl) erEl.value = er;
+      computeReflectance(label);
+    }
+
+    function computeReflectance(customLabel) {
+      const eiEl = document.getElementById('calc-ei');
+      const erEl = document.getElementById('calc-er');
+      const ei = eiEl ? Math.max(1, parseFloat(eiEl.value) || 800) : 800;
+      const er = erEl ? Math.max(0, Math.min(ei, parseFloat(erEl.value) || 0)) : 0;
+      const rho = er / ei;
+
+      const wEi = Math.min(380, Math.round((ei / 1000) * 380));
+      const wEr = Math.min(380, Math.round((er / 1000) * 380));
+
+      const bEi = document.getElementById('calc-ei-bar');
+      const bEr = document.getElementById('calc-er-bar');
+      const tEi = document.getElementById('calc-ei-txt');
+      const tEr = document.getElementById('calc-er-txt');
+      const tRho = document.getElementById('calc-rho-txt');
+
+      if (bEi) bEi.setAttribute('width', String(wEi));
+      if (bEr) bEr.setAttribute('width', String(wEr));
+      if (tEi) tEi.textContent = `${ei.toFixed(0)} W/m²`;
+      if (tEr) tEr.textContent = `${er.toFixed(0)} W/m²`;
+
+      let surfaceType = customLabel || (rho < 0.1 ? 'Eau claire / absorption forte' : rho < 0.35 ? 'Sol nu ou bâti' : rho < 0.65 ? 'Végétation saine en PIR' : 'Neige ou nuage très réfléchissant');
+      if (tRho) tRho.textContent = `Réflectance ρ = ${rho.toFixed(2).replace('.', ',')} (${Math.round(rho * 100)} %) — ${surfaceType}`;
+    }
+
+    /* === EXERCICES === */
+    function showExFeedback(id, ok, msg) {
+      const box = document.getElementById(`${id}-fb`);
+      if (!box) return;
+      box.classList.remove('hidden', 'ok', 'err');
+      box.classList.add(ok ? 'ok' : 'err');
+      box.textContent = msg;
+      if (ok) {
+        appState.exDone[id] = true;
+        updateProgressSummary();
+        saveState();
+      }
+    }
+
+    function checkEx1() {
+      const a = parseFloat(document.getElementById('ex1-a')?.value || '');
+      const b = parseFloat(document.getElementById('ex1-b')?.value || '');
+      const okA = Math.abs(a - 0.6) <= 0.03;
+      const okB = Math.abs(b - 3.125) <= 0.1;
+      if (okA && okB) showExFeedback('ex1', true, `Exact ! λ₁ = 0,60 µm (visible orange) et λ₂ = 3,125 cm (radar bande X).`);
+      else showExFeedback('ex1', false, `Vérifiez vos conversions : 500 000 GHz = 5×10¹⁴ Hz et 9,6 GHz = 9,6×10⁹ Hz (c = 3×10⁸ m/s).`);
+    }
+
+    function checkEx2() {
+      const r = parseFloat(document.getElementById('ex2-ratio')?.value || '');
+      if (r >= 175000 && r <= 190000) showExFeedback('ex2', true, `Exact ! Ev/Em = λm/λv = 0,10 / (0,55×10⁻⁶) ≈ 181 818.`);
+      else showExFeedback('ex2', false, `Astuce : E = hc/λ donc Ev/Em = λm/λv = 0,10 m / (0,55 × 10⁻⁶ m).`);
+    }
+
+    function checkEx3() {
+      const om = parseFloat(document.getElementById('ex3-om')?.value || '');
+      const fac = parseFloat(document.getElementById('ex3-fac')?.value || '');
+      if (Math.abs(om - 1.84) <= 0.1 && fac === 4) showExFeedback('ex3', true, `Exact ! Ω₁ ≈ 1,84 × 10⁻⁹ sr et doubler l’altitude divise le flux par 4.`);
+      else showExFeedback('ex3', false, `Rappel : Ω = S/r² avec r en mètres (700 km = 7×10⁵ m) et dépendance en 1/r².`);
+    }
+
+    function checkEx4() {
+      const r1 = parseFloat(document.getElementById('ex4-r1')?.value || '');
+      const r2 = parseFloat(document.getElementById('ex4-r2')?.value || '');
+      if (Math.abs(r1 - 0.4) <= 0.02 && Math.abs(r2 - 0.4) <= 0.02) showExFeedback('ex4', true, `Exact ! ρ₁ = ρ₂ = 0,40 : la cible est restée radiométriquement identique malgré la baisse d’éclairement.`);
+      else showExFeedback('ex4', false, `Calculez ρ = E_réfléchie / E_incidente pour juillet et janvier.`);
+    }
+
+    /* === QCM (30 QUESTIONS) === */
+    function renderQcm() {
+      const container = document.getElementById('qcm-container');
+      if (!container) return;
+
+      const filtered = currentQcmFilter === 'all'
+        ? QCM_BANK
+        : QCM_BANK.filter(item => item.cat === currentQcmFilter);
+
+      let html = '';
+      filtered.forEach(item => {
+        const chosen = appState.qcmAnswers[item.id];
+        const hasAns = chosen !== undefined;
+        html += `<article class="qcm-item" id="qcm-card-${item.id}">`;
+        html += `<div class="mono-label">Question ${item.id} / 30</div>`;
+        html += `<div style="font-weight: 600;">${item.q}</div>`;
+        html += `<div class="qcm-options">`;
+        item.opts.forEach((opt, idx) => {
+          let cls = 'qcm-opt';
+          if (hasAns) {
+            if (idx === item.ans) cls += ' correct';
+            else if (idx === chosen) cls += ' wrong';
+          }
+          html += `<button type="button" class="${cls}" onclick="answerQcm(${item.id}, ${idx})">`;
+          html += `<span class="num-mono" style="font-weight: 600;">${String.fromCharCode(65 + idx)}.</span>`;
+          html += `<span>${opt}</span></button>`;
+        });
+        html += `</div>`;
+        if (hasAns) {
+          const isOk = chosen === item.ans;
+          html += `<div class="qcm-exp"><strong>${isOk ? 'Correct :' : 'Piège évité :'}</strong> ${item.exp}</div>`;
+        }
+        html += `</article>`;
+      });
+
+      container.innerHTML = html;
+      updateProgressSummary();
+    }
+
+    function answerQcm(qid, optIdx) {
+      appState.qcmAnswers[qid] = optIdx;
+      renderQcm();
+      saveState();
+    }
+
+    function filterQcm(cat, btn) {
+      currentQcmFilter = cat;
+      document.querySelectorAll('#sec-qcm .btn-row button').forEach(b => b.classList.remove('is-active'));
+      if (btn) btn.classList.add('is-active');
+      renderQcm();
+    }
+
+    function resetQcmOnly() {
+      appState.qcmAnswers = {};
+      renderQcm();
+      saveState();
+    }
+
+    /* === EXAMENS BLANCS === */
+    function renderExams() {
+      [1, 2].forEach(num => {
+        const qWrap = document.getElementById(`exam${num}-questions`);
+        const cBody = document.getElementById(`exam${num}-correction-body`);
+        const cWrap = document.getElementById(`exam${num}-correction-wrap`);
+        const status = document.getElementById(`exam${num}-status`);
+        const drafts = num === 1 ? appState.exam1Drafts : appState.exam2Drafts;
+        const submitted = num === 1 ? appState.exam1Submitted : appState.exam2Submitted;
+
+        if (qWrap) {
+          qWrap.innerHTML = EXAMS_DATA[num].subjects.map((sub, i) => `
+            <div class="exam-subject">
+              <div style="font-weight: 600; color: var(--on-surface);">${sub.title}</div>
+              <p style="margin: 0; white-space: pre-line; color: var(--on-surface-variant);">${sub.prompt}</p>
+              <div class="control-group">
+                <label for="exam${num}-ans-${i}">Votre rédaction / démonstration (sauvegardée automatiquement)</label>
+                <textarea id="exam${num}-ans-${i}" placeholder="Rédigez votre réponse structurée ici avant de soumettre..." oninput="onExamDraft(${num}, ${i}, this.value)">${drafts[i] || ''}</textarea>
+              </div>
+            </div>
+          `).join('');
+        }
+
+        if (cBody) {
+          cBody.innerHTML = EXAMS_DATA[num].subjects.map((sub, i) => `
+            <div style="border-top: var(--rule); padding-top: var(--space-sm);">
+              <div style="font-weight: 600; margin-bottom: 0.25rem;">${sub.title}</div>
+              <div>${sub.corr}</div>
+            </div>
+          `).join('');
+        }
+
+        if (cWrap) cWrap.classList.toggle('hidden', !submitted);
+        if (status) {
+          status.textContent = submitted ? 'Soumis · Corrigé débloqué' : 'Corrigé verrouillé avant soumission';
+          status.classList.toggle('ok', submitted);
+          status.classList.toggle('warn', !submitted);
+        }
+      });
+    }
+
+    function onExamDraft(examNum, idx, val) {
+      if (examNum === 1) appState.exam1Drafts[idx] = val;
+      else appState.exam2Drafts[idx] = val;
+      saveState();
+    }
+
+    function submitExam(examNum) {
+      const drafts = examNum === 1 ? appState.exam1Drafts : appState.exam2Drafts;
+      const msgEl = document.getElementById(`exam${examNum}-msg`);
+      const nonEmpty = drafts.filter(txt => (txt || '').trim().length >= 8).length;
+
+      if (nonEmpty === 0) {
+        if (msgEl) msgEl.textContent = `Rédigez au moins une réponse (8 caractères min.) avant de soumettre l’épreuve.`;
+        return;
+      }
+      if (msgEl) msgEl.textContent = '';
+
+      if (examNum === 1) appState.exam1Submitted = true;
+      else appState.exam2Submitted = true;
+
+      renderExams();
+      renderMathSafe(document.getElementById(`exam${examNum}-correction-wrap`));
+      updateProgressSummary();
+      saveState();
+    }
+
+    /* === RÉINITIALISATION INLINE 2 CLICS === */
+    function handleReset(btn) {
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = 'Confirmer reset ?';
+        setTimeout(() => {
+          if (btn.dataset.armed === 'true') {
+            btn.dataset.armed = 'false';
+            btn.textContent = 'Réinitialiser';
+          }
+        }, 3500);
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.textContent = 'Réinitialiser';
+      appState = {
+        theme: 'light',
+        qcmAnswers: {},
+        exam1Drafts: ['', '', '', ''],
+        exam2Drafts: ['', '', '', ''],
+        exam1Submitted: false,
+        exam2Submitted: false,
+        exDone: { ex1: false, ex2: false, ex3: false, ex4: false }
+      };
+      applyTheme('light');
+      renderQcm();
+      renderExams();
+      updateProgressSummary();
+      saveState();
+    }
+
+    /* === PROGRESSION AU SCROLL === */
+    function updateScrollProgress() {
+      const bar = document.getElementById('scroll-progress-bar');
+      if (!bar) return;
+      const scrollTop = window.scrollY || document.documentElement.scrollTop;
+      const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      const pct = Math.min(100, Math.max(0, Math.round((scrollTop / maxScroll) * 100)));
+      bar.style.width = `${pct}%`;
+    }
+
+    /* === KATEX SAFE RENDER === */
+    function renderMathSafe(rootEl) {
+      const target = rootEl || document.body;
+      if (typeof renderMathInElement === 'function') {
+        renderMathInElement(target, {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '$', right: '$', display: false }
+          ],
+          throwOnError: false
+        });
+      }
+    }
+
+    /* === AUTO-DIAGNOSTIC DES 7 SVG === */
+    function runSvgDiagnostic() {
+      const svgIds = [
+        'svg-process',
+        'svg-sources',
+        'svg-wave',
+        'svg-spectrum',
+        'svg-prism',
+        'svg-radiometry',
+        'svg-calculator'
+      ];
+      let validCount = 0;
+      svgIds.forEach(id => {
+        const el = document.getElementById(id);
+        if (!el || el.tagName.toLowerCase() !== 'svg') return;
+        const rect = el.getBoundingClientRect();
+        const markup = el.innerHTML || '';
+        const hasNaN = markup.includes('NaN') || markup.includes('undefined');
+        if (rect.width > 0 && el.children.length > 0 && !hasNaN) validCount++;
+      });
+
+      const badge = document.getElementById('diag-badge');
+      if (badge) {
+        if (validCount === 7 && animFrameCount > 0) {
+          badge.textContent = '7/7 SVG OK';
+          badge.classList.add('ok');
+          badge.classList.remove('warn');
+        } else if (validCount === 7) {
+          badge.textContent = '7/7 SVG OK';
+        } else {
+          badge.textContent = `${validCount}/7 SVG`;
+          badge.classList.remove('ok');
+          badge.classList.add('warn');
+        }
+      }
+    }
+
+    /* === INITIALISATION === */
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            appState = Object.assign(appState, saved);
+          }
+        }
+      } catch (e) {
+        /* Fallback état initial */
+      }
+
+      applyTheme(appState.theme || 'light');
+      updateWaveUI(0.60);
+      updateRadiometrySvg();
+      computeFromFreqGHz();
+      computeReflectance();
+      renderQcm();
+      renderExams();
+      updateProgressSummary();
+
+      if (waveAnimId) cancelAnimationFrame(waveAnimId);
+      drawWaveFrame();
+
+      renderMathSafe(document.body);
+      window.addEventListener('scroll', updateScrollProgress, { passive: true });
+      updateScrollProgress();
+
+      setTimeout(runSvgDiagnostic, 250);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>

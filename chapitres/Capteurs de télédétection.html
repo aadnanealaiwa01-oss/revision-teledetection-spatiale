@@ -1,0 +1,3429 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="atelier">
+  <title>Capteurs de télédétection — Passifs, Actifs, Photographiques, Radiomètres et Radar</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=JetBrains+Mono:wght@400;500;600&family=Jost:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/contrib/auto-render.min.js"></script>
+  <script defer src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Palette Atelier + Telemetry Atelier (Mode Jour) */
+      --background: #FAF8F5;
+      --surface-card: #FFFFFF;
+      --surface-container-low: #F4F1EB;
+      --surface-container: #EDE8DF;
+      --surface-container-high: #E6E0D6;
+
+      /* Ink */
+      --on-surface: #111827;
+      --on-surface-variant: #4B5563;
+
+      /* Rules & Borders */
+      --outline: #111827;
+      --outline-variant: #E6E0D6;
+
+      /* Accents Telemetry Atelier */
+      --primary: #1D4ED8;
+      --on-primary: #FFFFFF;
+      --primary-container: #EFF6FF;
+      --on-primary-container: #1E3A8A;
+
+      --secondary: #0F766E;
+      --mint-stroke: #0D9488;
+      --mint-soft: #ECFDF5;
+
+      --copper: #C2410C;
+      --copper-soft: #FFF7ED;
+
+      --tertiary: #9CA3AF;
+      --error: #B91C1C;
+      --error-soft: #FEF2F2;
+      --on-error: #FFFFFF;
+
+      /* SVG Palette Tokens */
+      --svg-bg: #FFFFFF;
+      --svg-grid: #E6E0D6;
+      --svg-ground: #EFECE6;
+      --svg-ground-stroke: #9CA3AF;
+      --svg-cloud: #E5E7EB;
+      --svg-cloud-stroke: #6B7280;
+      --svg-sky-night: #0F172A;
+      --svg-ink: #111827;
+      --svg-muted: #4B5563;
+      --svg-sun: #D97706;
+
+      /* Data series */
+      --data-1: #1D4ED8;
+      --data-2: #0D9488;
+      --data-3: #C2410C;
+      --data-4: #4B5563;
+      --data-context: #D1D5DB;
+
+      /* Fonts */
+      --font-headline: 'Bodoni Moda', serif;
+      --font-body: 'Jost', sans-serif;
+      --font-label: 'Jost', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+
+      /* Shape */
+      --rounded: 0px;
+      --rounded-sm: 2px;
+
+      /* Rules & Tracking */
+      --rule-ink: 1px solid var(--outline);
+      --rule-stone: 1px solid var(--outline-variant);
+      --label-tracking: 0.16em;
+
+      /* Semantic tokens */
+      --positive: #0F766E;
+      --warning: #C2410C;
+      --focus: #1D4ED8;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.4rem, 1.5rem + 3.2vw, 4.1rem);
+      --headline-size: clamp(1.6rem, 1.2rem + 1.5vw, 2.35rem);
+      --subhead-size: clamp(1.15rem, 1.05rem + 0.45vw, 1.4rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.08rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    html[data-theme="dark"] {
+      color-scheme: dark;
+
+      --background: #0B0F17;
+      --surface-card: #111827;
+      --surface-container-low: #161E2E;
+      --surface-container: #1E293B;
+      --surface-container-high: #273449;
+
+      --on-surface: #F3F4F6;
+      --on-surface-variant: #9CA3AF;
+
+      --outline: #E5E7EB;
+      --outline-variant: #273449;
+
+      --primary: #60A5FA;
+      --on-primary: #0B0F17;
+      --primary-container: #172554;
+      --on-primary-container: #DBEAFE;
+
+      --secondary: #2DD4BF;
+      --mint-stroke: #2DD4BF;
+      --mint-soft: #0F2E2B;
+
+      --copper: #FB923C;
+      --copper-soft: #2C1810;
+
+      --tertiary: #64748B;
+      --error: #F87171;
+      --error-soft: #3B1219;
+      --on-error: #0B0F17;
+
+      --svg-bg: #0F172A;
+      --svg-grid: #1E293B;
+      --svg-ground: #1E293B;
+      --svg-ground-stroke: #475569;
+      --svg-cloud: #334155;
+      --svg-cloud-stroke: #94A3B8;
+      --svg-sky-night: #060911;
+      --svg-ink: #F3F4F6;
+      --svg-muted: #9CA3AF;
+      --svg-sun: #FBBF24;
+
+      --data-1: #60A5FA;
+      --data-2: #2DD4BF;
+      --data-3: #FB923C;
+      --data-4: #9CA3AF;
+      --data-context: #334155;
+
+      --positive: #2DD4BF;
+      --warning: #FB923C;
+      --focus: #60A5FA;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+    .katex { text-transform: none !important; letter-spacing: normal !important; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Layout shell */
+    .atelier-header {
+      background-color: var(--surface-card);
+      border-bottom: var(--rule-ink);
+      width: 100%;
+    }
+    .header-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .brand-cluster {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: var(--space-md);
+    }
+    .brand-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--secondary);
+      font-weight: 500;
+    }
+    .brand-sub {
+      font-family: var(--font-mono);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .header-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .svg-health-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-mono);
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-sm);
+      border: 1px solid var(--mint-stroke);
+      background-color: var(--mint-soft);
+      color: var(--positive);
+      font-weight: 500;
+    }
+    .svg-health-badge.warn {
+      border-color: var(--error);
+      background-color: var(--error-soft);
+      color: var(--error);
+    }
+
+    .nav-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs) var(--space-md);
+      padding-top: var(--space-xs);
+      border-top: var(--rule-stone);
+    }
+    .nav-tab {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: var(--space-xs) 0;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.11em;
+      color: var(--on-surface-variant);
+      text-decoration: none;
+      border-bottom: 2px solid transparent;
+      transition: color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .nav-tab:hover,
+    .nav-tab.active {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 3px;
+      background-color: var(--surface-container);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background-color: var(--primary);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-2xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1240px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Typography */
+    .display {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: var(--display-size);
+      line-height: 1.08;
+      letter-spacing: -0.01em;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .display em, .section-title em {
+      font-style: italic;
+    }
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: var(--headline-size);
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .subhead {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: var(--subhead-size);
+      line-height: 1.25;
+      margin: 0;
+    }
+    .label {
+      font-family: var(--font-label);
+      font-weight: 400;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+    }
+    .mono {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums lining-nums;
+    }
+    .lede {
+      font-weight: 300;
+      font-size: 1.18rem;
+      line-height: 1.6;
+      max-width: 65ch;
+      color: var(--on-surface);
+      margin: var(--space-md) 0 0;
+    }
+    .prose {
+      max-width: 65ch;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    /* Hero */
+    .hero-block {
+      padding: var(--space-lg) 0 var(--space-xl);
+      border-bottom: var(--rule-ink);
+      display: grid;
+      gap: var(--space-xl);
+    }
+    .kicker-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-md);
+      margin-bottom: var(--space-sm);
+    }
+    .kicker {
+      color: var(--secondary);
+    }
+    .key-figures-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .ruled-top {
+      border-top: var(--rule-ink);
+      padding-top: var(--space-sm);
+      background: transparent;
+    }
+    .ruled-top .value {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: var(--headline-size);
+      line-height: 1.15;
+      margin: var(--space-xs) 0;
+      color: var(--on-surface);
+    }
+    .ruled-top .note {
+      font-size: 0.92rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    .truth-banner {
+      background-color: var(--surface-card);
+      border: var(--rule-stone);
+      border-left: 3px solid var(--copper);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .truth-banner p {
+      margin: 0;
+      color: var(--on-surface);
+      max-width: 80ch;
+    }
+
+    /* Sensor Section Layout */
+    .sensor-section {
+      display: grid;
+      gap: var(--space-lg);
+      padding-top: var(--space-xl);
+      border-top: var(--rule-ink);
+    }
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .section-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-xs);
+    }
+    .section-num {
+      font-family: var(--font-mono);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      letter-spacing: 0.08em;
+    }
+    .family-tag {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      padding: var(--space-xs) var(--space-sm);
+      border: 1px solid currentColor;
+    }
+    .tag-cobalt {
+      color: var(--primary);
+      background-color: var(--primary-container);
+    }
+    .tag-mint {
+      color: var(--positive);
+      background-color: var(--mint-soft);
+    }
+    .tag-copper {
+      color: var(--copper);
+      background-color: var(--copper-soft);
+    }
+
+    .definition-block {
+      background-color: var(--surface-card);
+      border: var(--rule-stone);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .reperes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .repere-item {
+      border-top: var(--rule-stone);
+      padding-top: var(--space-sm);
+    }
+    .repere-item .repere-label {
+      color: var(--secondary);
+      display: block;
+      margin-bottom: var(--space-xs);
+    }
+    .repere-item p, .repere-item ul {
+      margin: 0;
+      font-size: 0.95rem;
+      color: var(--on-surface);
+    }
+    .repere-item ul {
+      padding-left: var(--space-md);
+    }
+
+    /* Collapsible Explanations */
+    details.atelier-details {
+      background-color: var(--surface-card);
+      border: var(--rule-stone);
+    }
+    details.atelier-details summary {
+      cursor: pointer;
+      list-style: none;
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      min-height: 44px;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--on-surface);
+      user-select: none;
+    }
+    details.atelier-details summary::-webkit-details-marker { display: none; }
+    details.atelier-details summary:hover {
+      background-color: var(--surface-container-low);
+    }
+    details.atelier-details[open] summary {
+      border-bottom: var(--rule-stone);
+      color: var(--primary);
+    }
+    .details-body {
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+      color: var(--on-surface);
+    }
+    .details-body p { margin: 0; max-width: 75ch; }
+    .details-body ul { margin: 0; padding-left: var(--space-lg); }
+
+    /* Interactive Telemetry Workbench: SVG + Inspection Panel */
+    .card-wrapper {
+      container-type: inline-size;
+    }
+    .workbench {
+      display: grid;
+      grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    @container (max-width: 820px) {
+      .workbench {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .svg-stage-card {
+      background-color: var(--surface-card);
+      border: var(--rule-stone);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .svg-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--rule-stone);
+    }
+    .toolbar-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      cursor: pointer;
+      border: 1px solid var(--outline);
+      background-color: transparent;
+      color: var(--on-surface);
+      border-radius: var(--rounded);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover:not(:disabled) {
+      background-color: var(--on-surface);
+      color: var(--surface-card);
+    }
+    .btn.btn-primary {
+      background-color: var(--primary);
+      border-color: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn.btn-primary:hover:not(:disabled) {
+      background-color: var(--on-surface);
+      border-color: var(--on-surface);
+      color: var(--surface-card);
+    }
+    .btn.btn-copper {
+      background-color: var(--copper);
+      border-color: var(--copper);
+      color: var(--on-primary);
+    }
+    .btn.is-active {
+      background-color: var(--primary);
+      border-color: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .svg-frame {
+      width: 100%;
+      background-color: var(--svg-bg);
+      border: var(--rule-stone);
+      overflow: hidden;
+    }
+    svg.sim-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      overflow: hidden;
+    }
+    .svg-text-label {
+      font-family: var(--font-label);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      fill: var(--svg-muted);
+    }
+    .svg-text-title {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      fill: var(--svg-ink);
+    }
+    .svg-text-mono {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      fill: var(--svg-ink);
+    }
+    .clickable-part {
+      cursor: pointer;
+    }
+    .clickable-part:hover {
+      opacity: 0.85;
+    }
+
+    figcaption.atelier-caption {
+      border-top: var(--rule-ink);
+      padding-top: var(--space-sm);
+      color: var(--on-surface-variant);
+      font-size: 0.9rem;
+    }
+    figcaption.atelier-caption .label {
+      display: block;
+      color: var(--on-surface);
+      margin-bottom: var(--space-xs);
+    }
+
+    /* Inspection Panel */
+    .inspect-panel {
+      background-color: var(--surface-card);
+      border: var(--rule-stone);
+      border-top: 2px solid var(--outline);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .inspect-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--rule-stone);
+      padding-bottom: var(--space-sm);
+    }
+    .telemetry-readouts {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .readout-box {
+      background-color: var(--surface-container-low);
+      border: var(--rule-stone);
+      padding: var(--space-sm);
+    }
+    .readout-box .label {
+      display: block;
+      color: var(--on-surface-variant);
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+    }
+    .readout-val {
+      font-family: var(--font-mono);
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--on-surface);
+      margin-top: var(--space-xs);
+      display: block;
+    }
+    .inspect-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .chip-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      border: var(--rule-stone);
+      cursor: pointer;
+    }
+    .chip-btn.active {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .chip-btn.copper.active {
+      background-color: var(--copper);
+      border-color: var(--copper);
+      color: var(--on-primary);
+    }
+    .inspect-detail {
+      border-top: var(--rule-stone);
+      padding-top: var(--space-sm);
+      font-size: 0.95rem;
+      color: var(--on-surface);
+    }
+    .inspect-detail strong {
+      display: block;
+      margin-bottom: var(--space-xs);
+      color: var(--primary);
+    }
+
+    /* Simulator Inputs */
+    .sim-controls-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-lg);
+      background-color: var(--surface-card);
+      border: var(--rule-stone);
+      padding: var(--space-lg);
+    }
+    .control-field {
+      display: grid;
+      gap: var(--space-xs);
+      align-content: start;
+    }
+    .control-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--on-surface);
+    }
+    .control-row {
+      display: flex;
+      align-items: end;
+      gap: var(--space-sm);
+    }
+    .control-row input[type="range"] {
+      flex: 1;
+      accent-color: var(--primary);
+      min-height: 44px;
+    }
+    .control-row input[type="number"] {
+      width: 96px;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      font-family: var(--font-mono);
+      font-size: 0.95rem;
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      border: var(--rule-stone);
+      border-bottom: var(--rule-ink);
+    }
+
+    /* Tables */
+    .atelier-table-wrap {
+      overflow-x: auto;
+      background-color: var(--surface-card);
+      border: var(--rule-stone);
+    }
+    table.atelier-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table.atelier-table th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      padding: var(--space-sm) var(--space-md);
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+      color: var(--on-surface);
+      background-color: var(--surface-container-low);
+    }
+    table.atelier-table td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--rule-stone);
+      color: var(--on-surface);
+      font-size: 0.95rem;
+    }
+
+    /* QCM & Evaluation */
+    .qcm-toolbar {
+      background-color: var(--surface-card);
+      border: var(--rule-stone);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .qcm-score-box {
+      display: flex;
+      align-items: baseline;
+      gap: var(--space-md);
+    }
+    .qcm-score-num {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      color: var(--primary);
+    }
+    .qcm-list {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .qcm-card {
+      background-color: var(--surface-card);
+      border: var(--rule-stone);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .qcm-q-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      align-items: baseline;
+    }
+    .qcm-options {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .qcm-opt-btn {
+      text-align: left;
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--surface-container-low);
+      border: var(--rule-stone);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: 0.98rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .qcm-opt-btn:hover:not(:disabled) {
+      background-color: var(--surface-container);
+    }
+    .qcm-opt-btn.opt-correct {
+      background-color: var(--mint-soft);
+      border-color: var(--mint-stroke);
+      color: var(--positive);
+      font-weight: 500;
+    }
+    .qcm-opt-btn.opt-wrong {
+      background-color: var(--error-soft);
+      border-color: var(--error);
+      color: var(--error);
+    }
+    .qcm-feedback {
+      padding: var(--space-sm) var(--space-md);
+      border-left: 3px solid var(--primary);
+      background-color: var(--surface-container-low);
+      font-size: 0.94rem;
+    }
+    .qcm-feedback.is-ok { border-left-color: var(--mint-stroke); }
+    .qcm-feedback.is-ko { border-left-color: var(--error); }
+
+    /* Written Exams */
+    .exam-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(440px, 100%), 1fr));
+      gap: var(--space-xl);
+    }
+    .exam-card {
+      background-color: var(--surface-card);
+      border: var(--rule-stone);
+      border-top: 2px solid var(--outline);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-lg);
+      align-content: start;
+    }
+    .exam-subject {
+      display: grid;
+      gap: var(--space-xs);
+      border-bottom: var(--rule-stone);
+      padding-bottom: var(--space-md);
+    }
+    .exam-subject label {
+      font-weight: 500;
+      color: var(--on-surface);
+    }
+    .exam-textarea {
+      width: 100%;
+      min-height: 108px;
+      padding: var(--space-sm) var(--space-md);
+      font-family: var(--font-body);
+      font-size: 0.96rem;
+      line-height: 1.5;
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      border: var(--rule-stone);
+      resize: vertical;
+    }
+    .exam-textarea:disabled {
+      opacity: 0.8;
+      cursor: default;
+    }
+    .exam-status-msg {
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--surface-container-low);
+      border-left: 3px solid var(--copper);
+      font-size: 0.92rem;
+    }
+    .exam-correction-box {
+      background-color: var(--mint-soft);
+      border: 1px solid var(--mint-stroke);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .exam-correction-item {
+      border-top: var(--rule-stone);
+      padding-top: var(--space-sm);
+      font-size: 0.94rem;
+    }
+
+    /* Footer */
+    .atelier-footer {
+      border-top: var(--rule-ink);
+      padding-top: var(--space-lg);
+      color: var(--on-surface-variant);
+      font-size: 0.9rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    /* Mobile breakpoint */
+    @media (max-width: 640px) {
+      .page-grid {
+        grid-template-columns: 1fr;
+        padding: var(--space-md);
+        gap: var(--space-xl);
+      }
+      .header-inner {
+        padding: var(--space-sm) var(--space-md);
+      }
+      .telemetry-readouts {
+        grid-template-columns: 1fr;
+      }
+      .exam-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="atelier-header">
+    <div class="header-inner">
+      <div class="header-top">
+        <div class="brand-cluster">
+          <span class="brand-kicker">SIE · EEIA — Télédétection spatiale</span>
+          <span class="brand-sub">Pr. Z. El Morjani · FSA Taroudant · Pages 83–96</span>
+        </div>
+        <div class="header-controls">
+          <span id="svg-health-badge" class="svg-health-badge" aria-live="polite">7/7 SVG OK</span>
+          <button type="button" id="theme-toggle-btn" class="btn" onclick="toggleTheme()">
+            <i data-lucide="moon" aria-hidden="true"></i>
+            <span id="theme-toggle-label">Mode Nuit</span>
+          </button>
+        </div>
+      </div>
+
+      <nav class="nav-strip" aria-label="Navigation des modules">
+        <a class="nav-tab active" href="#sec-passif-actif">01 Passifs vs Actifs</a>
+        <a class="nav-tab" href="#sec-photo">02 Photo &amp; Stéréo</a>
+        <a class="nav-tab" href="#sec-radiometre">03 Radiomètre</a>
+        <a class="nav-tab" href="#sec-mecanique">04 Miroir rotatif</a>
+        <a class="nav-tab" href="#sec-barrette">05 Barrette CCD</a>
+        <a class="nav-tab" href="#sec-radar">06 Radar actif</a>
+        <a class="nav-tab" href="#sec-comparateur">07 Temps d'exposition</a>
+        <a class="nav-tab" href="#sec-exercices">08 Exercices</a>
+        <a class="nav-tab" href="#sec-qcm">09 QCM /30</a>
+        <a class="nav-tab" href="#sec-examens">10 Examens DS &amp; Final</a>
+      </nav>
+    </div>
+    <div class="progress-track" aria-hidden="true">
+      <div id="scroll-progress-fill" class="progress-fill"></div>
+    </div>
+  </header>
+
+  <main class="page-grid">
+
+    <!-- HERO -->
+    <section class="hero-block" id="sec-intro">
+      <div>
+        <div class="kicker-row">
+          <span class="label kicker">Atelier de télédétection · Support officiel pages 83–96</span>
+        </div>
+        <h1 class="display">Capteurs de <em>télédétection</em> spatiale</h1>
+        <p class="lede">
+          Synthèse interactive et rigoureuse des systèmes d'acquisition : capteurs passifs et actifs, chambres photographiques stéréoscopiques, radiomètres imageurs à balayage mécanique ou barrette CCD, et radar actif à micro-ondes.
+        </p>
+      </div>
+
+      <div class="key-figures-grid">
+        <div class="ruled-top">
+          <span class="label">Stéréoscopie aérienne</span>
+          <div class="value mono">50–60 %</div>
+          <p class="note">Chevauchement entre deux clichés successifs le long de l'axe de vol.</p>
+        </div>
+        <div class="ruled-top">
+          <span class="label">Codage radiométrique DN</span>
+          <div class="value mono">6 à 12 bits</div>
+          <p class="note">Ex. 8 bits = $2^8 = 256$ niveaux de gris ($0$ pour le noir à $255$).</p>
+        </div>
+        <div class="ruled-top">
+          <span class="label">Temps d'exposition comparé</span>
+          <div class="value mono">$t = \frac{p}{v}$ vs $\frac{p}{n\cdot v}$</div>
+          <p class="note">Avantage radiométrique et spectral de la barrette CCD face au miroir rotatif.</p>
+        </div>
+      </div>
+
+      <div class="truth-banner" role="note">
+        <span class="label" style="color: var(--copper);">Distinction stricte du cours (pp. 91–96)</span>
+        <p>
+          Le <strong>balayage mécanique à miroir rotatif</strong> (NOAA AVHRR, IRT, MSS) et la <strong>barrette CCD</strong> (SPOT, matrices hyperspectrales) sont des <strong>capteurs optiques/radiométriques</strong> — ce ne sont PAS des radars. Le <strong>Radar</strong> (ERS 1 et 2, Jason 1, Envisat) est un <strong>capteur actif à micro-ondes (hyperfréquences)</strong> totalement distinct.
+        </p>
+      </div>
+    </section>
+
+    <!-- SECTION 1 : PASSIFS VS ACTIFS -->
+    <section class="sensor-section" id="sec-passif-actif" data-track-section="passif-actif">
+      <div class="section-header">
+        <div>
+          <div class="section-meta">
+            <span class="section-num">MODULE 01 · PAGES 83–84</span>
+            <span class="family-tag tag-cobalt">Principes d'illumination</span>
+          </div>
+          <h2 class="section-title">Capteurs passifs vs <em>actifs</em></h2>
+        </div>
+      </div>
+
+      <div class="definition-block">
+        <p class="prose">
+          Un capteur a pour rôle de détecter et d'enregistrer les rayonnements électromagnétiques émis ou réfléchis par les cibles, puis de les transformer en informations perceptibles et analysables par l'Homme dans une bande donnée de longueur d'onde.
+        </p>
+        <div class="reperes-grid">
+          <div class="repere-item">
+            <span class="label repere-label">Capteur passif</span>
+            <p>Enregistre l'énergie solaire réfléchie par les objets le jour, ou l'énergie émise naturellement (infrarouge thermique) le jour comme la nuit. Exemples : radiomètres, balayeurs optiques, caméras, spectroradiomètres.</p>
+          </div>
+          <div class="repere-item">
+            <span class="label repere-label">Capteur actif</span>
+            <p>Émet sa propre énergie pour illuminer la cible et mesure ce qui est réfléchi (rétrodiffusé). Utilise des longueurs d'onde non produites en quantité suffisante par le Soleil (hyperfréquences). Exemples : radar, lidar, laser.</p>
+          </div>
+          <div class="repere-item">
+            <span class="label repere-label">Conditions d'acquisition</span>
+            <p>Pas d'énergie solaire réfléchie le soir/la nuit. Les couches nuageuses bloquent le visible/PIR, alors que les ondes radar les traversent (ainsi que la poussière, la brume et la pluie).</p>
+          </div>
+        </div>
+      </div>
+
+      <details class="atelier-details">
+        <summary>
+          <span>Explications dépliables : tableau comparatif du cours et piège de l'infrarouge thermique</span>
+          <i data-lucide="chevron-down" aria-hidden="true"></i>
+        </summary>
+        <div class="details-body">
+          <p><strong>Piège fréquent à l'examen :</strong> « Un capteur passif ne fonctionne jamais la nuit. » C'est <strong>faux</strong> pour l'infrarouge thermique (IRT) : bien qu'il soit un capteur passif (il n'émet rien), il mesure l'émission naturelle propre aux objets terrestres, disponible le jour comme la nuit. En revanche, un capteur passif travaillant sur la réflexion solaire (visible, proche infrarouge) ne capte rien la nuit.</p>
+          <div class="atelier-table-wrap">
+            <table class="atelier-table">
+              <thead>
+                <tr>
+                  <th>Critère</th>
+                  <th>Capteur passif (réflexion)</th>
+                  <th>Capteur passif (IRT)</th>
+                  <th>Capteur actif (hyperfréquences)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Source d'énergie</td>
+                  <td>Rayonnement solaire réfléchi</td>
+                  <td>Émission naturelle de la cible</td>
+                  <td>Source embarquée par le capteur</td>
+                </tr>
+                <tr>
+                  <td>Acquisition jour / nuit</td>
+                  <td>Jour uniquement</td>
+                  <td>Jour et nuit</td>
+                  <td>Jour et nuit</td>
+                </tr>
+                <tr>
+                  <td>Traversée nuages / poussières</td>
+                  <td>Non (bloqué par les nuages)</td>
+                  <td>Non (perturbé par les nuages)</td>
+                  <td>Oui (insensible aux nuages et poussières)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </details>
+
+      <div class="card-wrapper">
+        <div class="workbench">
+          <figure class="svg-stage-card" style="margin:0;">
+            <div class="svg-toolbar">
+              <div class="toolbar-group">
+                <button type="button" class="btn btn-primary" id="btn-play-1" onclick="togglePlay('s1')">Pause</button>
+                <button type="button" class="btn" id="btn-spd-1" onclick="cycleSpeed('s1')">Vitesse ×1</button>
+              </div>
+              <div class="toolbar-group">
+                <button type="button" class="btn is-active" id="btn-s1-day" onclick="setS1Time('day')">Jour</button>
+                <button type="button" class="btn" id="btn-s1-night" onclick="setS1Time('night')">Nuit</button>
+                <button type="button" class="btn" id="btn-s1-cloud" onclick="toggleS1Cloud()">Nuages : OFF</button>
+              </div>
+            </div>
+            <div class="svg-frame">
+              <svg id="svg-passif-actif" class="sim-svg" viewBox="0 0 760 360" overflow="hidden" role="img" aria-label="Comparaison animée capteur passif et capteur actif jour nuit et nuages">
+                <defs>
+                  <clipPath id="clip-s1"><rect x="0" y="0" width="760" height="360"/></clipPath>
+                  <marker id="arr-cobalt-1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--primary)"/>
+                  </marker>
+                  <marker id="arr-copper-1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--copper)"/>
+                  </marker>
+                </defs>
+                <g clip-path="url(#clip-s1)">
+                  <rect id="s1-sky" x="0" y="0" width="760" height="290" fill="var(--svg-bg)"/>
+                  <line x1="380" y1="16" x2="380" y2="344" stroke="var(--svg-grid)" stroke-width="1" stroke-dasharray="4 4"/>
+                  <!-- Ground -->
+                  <rect x="0" y="290" width="760" height="70" fill="var(--svg-ground)" stroke="var(--svg-ground-stroke)" stroke-width="1"/>
+                  <text x="190" y="325" text-anchor="middle" class="svg-text-label">Cible terrestre (réflexion / émission IRT)</text>
+                  <text x="570" y="325" text-anchor="middle" class="svg-text-label">Cible terrestre (rétrodiffusion radar)</text>
+
+                  <!-- Sun (visible in day) -->
+                  <g id="s1-sun-group" class="clickable-part" onclick="inspectS1('soleil')">
+                    <circle cx="85" cy="68" r="22" fill="var(--svg-sun)"/>
+                    <text x="85" y="106" text-anchor="middle" class="svg-text-label">Soleil</text>
+                  </g>
+
+                  <!-- Passive Satellite -->
+                  <g class="clickable-part" onclick="inspectS1('passif')">
+                    <rect x="210" y="42" width="56" height="24" fill="var(--primary)" stroke="var(--svg-ink)" stroke-width="1"/>
+                    <rect x="186" y="48" width="22" height="12" fill="var(--surface-container-high)" stroke="var(--svg-ink)" stroke-width="1"/>
+                    <rect x="268" y="48" width="22" height="12" fill="var(--surface-container-high)" stroke="var(--svg-ink)" stroke-width="1"/>
+                    <text x="238" y="32" text-anchor="middle" class="svg-text-title">Capteur PASSIF</text>
+                  </g>
+
+                  <!-- Active Satellite -->
+                  <g class="clickable-part" onclick="inspectS1('actif')">
+                    <rect x="542" y="42" width="56" height="24" fill="var(--copper)" stroke="var(--svg-ink)" stroke-width="1"/>
+                    <rect x="518" y="48" width="22" height="12" fill="var(--surface-container-high)" stroke="var(--svg-ink)" stroke-width="1"/>
+                    <rect x="600" y="48" width="22" height="12" fill="var(--surface-container-high)" stroke="var(--svg-ink)" stroke-width="1"/>
+                    <line x1="570" y1="66" x2="570" y2="78" stroke="var(--svg-ink)" stroke-width="2"/>
+                    <text x="570" y="32" text-anchor="middle" class="svg-text-title">Capteur ACTIF</text>
+                  </g>
+
+                  <!-- Rays Passive -->
+                  <line id="s1-sun-ray" x1="104" y1="84" x2="195" y2="286" stroke="var(--svg-sun)" stroke-width="2" stroke-dasharray="6 4"/>
+                  <line id="s1-refl-ray" x1="198" y1="286" x2="235" y2="72" stroke="var(--primary)" stroke-width="2" marker-end="url(#arr-cobalt-1)"/>
+                  <circle id="s1-photon-sun" cx="104" cy="84" r="4" fill="var(--svg-sun)"/>
+                  <circle id="s1-photon-refl" cx="198" cy="286" r="4" fill="var(--primary)"/>
+
+                  <!-- Thermal IRT emission (day & night) -->
+                  <line id="s1-irt-ray" x1="255" y1="288" x2="245" y2="74" stroke="var(--mint-stroke)" stroke-width="1.8" stroke-dasharray="3 4"/>
+                  <circle id="s1-photon-irt" cx="255" cy="288" r="3.5" fill="var(--mint-stroke)"/>
+                  <text id="s1-irt-lbl" x="272" y="218" class="svg-text-label">IRT émis</text>
+
+                  <!-- Rays Active -->
+                  <line id="s1-act-down" x1="564" y1="80" x2="540" y2="286" stroke="var(--copper)" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#arr-copper-1)"/>
+                  <line id="s1-act-up" x1="546" y1="286" x2="578" y2="82" stroke="var(--copper)" stroke-width="2" marker-end="url(#arr-copper-1)"/>
+                  <circle id="s1-pulse-down" cx="564" cy="80" r="4.5" fill="var(--copper)"/>
+                  <circle id="s1-pulse-up" cx="546" cy="286" r="4.5" fill="var(--copper)"/>
+
+                  <!-- Clouds Layer -->
+                  <g id="s1-clouds" opacity="0">
+                    <rect x="65" y="150" width="250" height="34" rx="14" fill="var(--svg-cloud)" stroke="var(--svg-cloud-stroke)" stroke-width="1.2"/>
+                    <text x="190" y="171" text-anchor="middle" class="svg-text-mono">Nuages : réflexion solaire bloquée</text>
+                    <rect x="445" y="150" width="250" height="34" rx="14" fill="var(--svg-cloud)" stroke="var(--svg-cloud-stroke)" stroke-width="1.2" opacity="0.85"/>
+                    <text x="570" y="171" text-anchor="middle" class="svg-text-mono">Nuages traversés (hyperfréquences)</text>
+                  </g>
+
+                  <!-- Status banners inside SVG -->
+                  <text id="s1-passive-status" x="190" y="268" text-anchor="middle" class="svg-text-mono">Réflexion solaire + IRT reçus</text>
+                  <text id="s1-active-status" x="570" y="268" text-anchor="middle" class="svg-text-mono">Onde émise et rétrodiffusée</text>
+                </g>
+              </svg>
+            </div>
+            <figcaption class="atelier-caption">
+              <span class="label">Figure 01 · Télédétection passive vs active</span>
+              Basculez entre Jour, Nuit et Nuages pour observer la coupure du flux solaire réfléchi, le maintien de l'émission IRT et l'autonomie totale du capteur actif.
+            </figcaption>
+          </figure>
+
+          <aside class="inspect-panel" aria-label="Panneau d'inspection Module 1">
+            <div class="inspect-header">
+              <span class="label">Inspection télémétrique</span>
+              <span class="mono" style="font-size: var(--label-size); color: var(--secondary);" id="s1-mode-tag">JOUR · CIEL CLAIR</span>
+            </div>
+            <div class="telemetry-readouts">
+              <div class="readout-box">
+                <span class="label">Passif (Visible/PIR)</span>
+                <span class="readout-val" id="s1-ro-vis">ACTIF</span>
+              </div>
+              <div class="readout-box">
+                <span class="label">Passif (IRT émis)</span>
+                <span class="readout-val" id="s1-ro-irt">ACTIF</span>
+              </div>
+              <div class="readout-box">
+                <span class="label">Actif (Micro-ondes)</span>
+                <span class="readout-val" id="s1-ro-act">ACTIF</span>
+              </div>
+              <div class="readout-box">
+                <span class="label">Source d'énergie</span>
+                <span class="readout-val" id="s1-ro-src">Soleil + Cible</span>
+              </div>
+            </div>
+            <div class="inspect-chips">
+              <button type="button" class="chip-btn active" onclick="inspectS1('passif')">Capteur passif</button>
+              <button type="button" class="chip-btn copper" onclick="inspectS1('actif')">Capteur actif</button>
+              <button type="button" class="chip-btn" onclick="inspectS1('soleil')">Illumination &amp; IRT</button>
+            </div>
+            <div class="inspect-detail" id="s1-detail">
+              <strong>Capteur passif (radiomètres, caméras, spectroradiomètres)</strong>
+              Enregistre le rayonnement solaire réfléchi (le jour uniquement) ou le rayonnement infrarouge thermique émis naturellement par la cible (jour et nuit). Bloqué par les nuages.
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2 : CHAMBRE PHOTOGRAPHIQUE & STEREOSCOPIE -->
+    <section class="sensor-section" id="sec-photo" data-track-section="photo">
+      <div class="section-header">
+        <div>
+          <div class="section-meta">
+            <span class="section-num">MODULE 02 · PAGES 86–89</span>
+            <span class="family-tag tag-cobalt">Systèmes photographiques</span>
+          </div>
+          <h2 class="section-title">Chambre photographique &amp; <em>stéréoscopie</em></h2>
+        </div>
+      </div>
+
+      <div class="definition-block">
+        <p class="prose">
+          Les appareils photographiques constituent le système de télédétection le plus simple et le plus ancien pour observer la surface de la Terre. Installés sur plates-formes terrestres, aériennes ou spatiales, ils utilisent des émulsions sensibles exclusivement au visible et au proche infrarouge, avec une résolution pouvant atteindre 50 cm (supérieure aux capteurs électroniques classiques).
+        </p>
+        <div class="reperes-grid">
+          <div class="repere-item">
+            <span class="label repere-label">Chaîne optique interne</span>
+            <p>Filtre → Optique (lentille / distance focale) → Diaphragme → Obturateur → Film / émulsion (noir &amp; blanc, panchromatique) ou capteur CCD.</p>
+          </div>
+          <div class="repere-item">
+            <span class="label repere-label">Focale &amp; Altitude</span>
+            <p>Plus la distance focale est grande, plus la surface au sol est petite mais avec beaucoup de détails. En haute altitude, la surface vue est plus grande mais avec moins de détails.</p>
+          </div>
+          <div class="repere-item">
+            <span class="label repere-label">Axe de vol &amp; Stéréoscopie</span>
+            <p>Prises de vues rapides le long de l'axe de vol avec un chevauchement de <strong>50 % à 60 %</strong> entre deux photos successives pour la vision 3D au stéréoscope.</p>
+          </div>
+        </div>
+      </div>
+
+      <details class="atelier-details">
+        <summary>
+          <span>Explications dépliables : limite spectrale des émulsions et facteurs de qualité d'une photo</span>
+          <i data-lucide="chevron-down" aria-hidden="true"></i>
+        </summary>
+        <div class="details-body">
+          <p><strong>Limite spectrale stricte :</strong> Il n'existe pas d'émulsions photographiques capables de mesurer des longueurs d'onde autres que le <strong>visible</strong> et le <strong>proche infrarouge</strong>. Pour l'infrarouge thermique ou les hyperfréquences, il faut recourir à des capteurs électroniques (radiomètres) ou au radar.</p>
+          <p><strong>Trois facteurs déterminants :</strong> La qualité d'une photographie et la superficie couverte au sol dépendent de la <strong>distance focale de la lentille</strong>, de l'<strong>altitude de la plate-forme</strong> et de la <strong>dimension de la pellicule</strong>.</p>
+        </div>
+      </details>
+
+      <div class="card-wrapper">
+        <div class="workbench">
+          <figure class="svg-stage-card" style="margin:0;">
+            <div class="svg-toolbar">
+              <div class="toolbar-group">
+                <button type="button" class="btn btn-primary" id="btn-play-2" onclick="togglePlay('s2')">Pause</button>
+                <button type="button" class="btn" id="btn-spd-2" onclick="cycleSpeed('s2')">Vitesse ×1</button>
+              </div>
+              <div class="toolbar-group">
+                <button type="button" class="btn is-active" id="btn-s2-ov50" onclick="setS2Overlap(50)">Recouvrement 50 %</button>
+                <button type="button" class="btn" id="btn-s2-ov60" onclick="setS2Overlap(60)">Recouvrement 60 %</button>
+              </div>
+            </div>
+            <div class="svg-frame">
+              <svg id="svg-photo-stereo" class="sim-svg" viewBox="0 0 760 360" overflow="hidden" role="img" aria-label="Système photographique aérien et recouvrement stéréoscopique 50 à 60 pourcent">
+                <defs>
+                  <clipPath id="clip-s2"><rect x="0" y="0" width="760" height="360"/></clipPath>
+                </defs>
+                <g clip-path="url(#clip-s2)">
+                  <rect x="0" y="0" width="760" height="360" fill="var(--svg-bg)"/>
+                  <!-- Left panel: Optical schematic -->
+                  <rect x="16" y="16" width="230" height="328" fill="var(--surface-container-low)" stroke="var(--svg-grid)" stroke-width="1"/>
+                  <text x="131" y="38" text-anchor="middle" class="svg-text-title">CHAMBRE OPTIQUE</text>
+
+                  <!-- Optical components clickable -->
+                  <g class="clickable-part" onclick="inspectS2('filtre')">
+                    <rect x="61" y="64" width="140" height="14" fill="var(--mint-soft)" stroke="var(--mint-stroke)" stroke-width="1.5"/>
+                    <text x="131" y="75" text-anchor="middle" class="svg-text-mono">Filtre (Vis / PIR)</text>
+                  </g>
+                  <g class="clickable-part" onclick="inspectS2('optique')">
+                    <ellipse cx="131" cy="118" rx="58" ry="12" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="1.8"/>
+                    <text x="131" y="122" text-anchor="middle" class="svg-text-mono">Optique (focale f)</text>
+                  </g>
+                  <g class="clickable-part" onclick="inspectS2('diaphragme')">
+                    <rect x="56" y="154" width="48" height="10" fill="var(--svg-ink)"/>
+                    <rect x="158" y="154" width="48" height="10" fill="var(--svg-ink)"/>
+                    <text x="131" y="178" text-anchor="middle" class="svg-text-label">Diaphragme</text>
+                  </g>
+                  <g class="clickable-part" onclick="inspectS2('obturateur')">
+                    <rect id="s2-shutter-l" x="80" y="198" width="48" height="10" fill="var(--copper)"/>
+                    <rect id="s2-shutter-r" x="134" y="198" width="48" height="10" fill="var(--copper)"/>
+                    <text x="131" y="222" text-anchor="middle" class="svg-text-label">Obturateur</text>
+                  </g>
+                  <g class="clickable-part" onclick="inspectS2('film')">
+                    <rect x="46" y="256" width="170" height="18" fill="var(--surface-card)" stroke="var(--svg-ink)" stroke-width="1.8"/>
+                    <text x="131" y="269" text-anchor="middle" class="svg-text-mono">Pellicule / CCD (50 cm)</text>
+                  </g>
+                  <!-- Light cone inside camera -->
+                  <line x1="88" y1="78" x2="115" y2="154" stroke="var(--svg-sun)" stroke-width="1.2" stroke-dasharray="3 3"/>
+                  <line x1="174" y1="78" x2="147" y2="154" stroke="var(--svg-sun)" stroke-width="1.2" stroke-dasharray="3 3"/>
+                  <line id="s2-ray-in1" x1="115" y1="154" x2="62" y2="256" stroke="var(--primary)" stroke-width="1.3"/>
+                  <line id="s2-ray-in2" x1="147" y1="154" x2="200" y2="256" stroke="var(--primary)" stroke-width="1.3"/>
+                  <text x="131" y="314" text-anchor="middle" class="svg-text-label">Cliquer un composant</text>
+
+                  <!-- Right panel: Aerial flight & stereoscopy -->
+                  <text x="505" y="36" text-anchor="middle" class="svg-text-title">AXE DE VOL &amp; STÉRÉOSCOPIE</text>
+                  <line x1="275" y1="78" x2="735" y2="78" stroke="var(--svg-grid)" stroke-width="1.5" stroke-dasharray="6 4"/>
+                  <text x="732" y="68" text-anchor="end" class="svg-text-label">Axe de vol</text>
+
+                  <!-- Ground strip -->
+                  <rect x="266" y="278" width="478" height="44" fill="var(--svg-ground)" stroke="var(--svg-ground-stroke)" stroke-width="1"/>
+                  <!-- Photo 1 footprint -->
+                  <rect id="s2-fp1" x="310" y="278" width="180" height="44" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="1.5" opacity="0.7"/>
+                  <!-- Photo 2 footprint -->
+                  <rect id="s2-fp2" x="400" y="278" width="180" height="44" fill="var(--mint-soft)" stroke="var(--mint-stroke)" stroke-width="1.5" opacity="0.7"/>
+                  <!-- Overlap highlight -->
+                  <rect id="s2-ov-rect" x="400" y="278" width="90" height="44" fill="var(--copper)" opacity="0.35" stroke="var(--copper)" stroke-width="1.5"/>
+                  <text id="s2-ov-text" x="445" y="304" text-anchor="middle" class="svg-text-mono">50 %</text>
+
+                  <!-- Static ghost aircraft at P1 -->
+                  <rect x="386" y="68" width="28" height="14" fill="var(--surface-container-high)" stroke="var(--svg-muted)" stroke-width="1"/>
+                  <line x1="400" y1="82" x2="310" y2="278" stroke="var(--primary)" stroke-width="1" stroke-dasharray="4 4"/>
+                  <line x1="400" y1="82" x2="490" y2="278" stroke="var(--primary)" stroke-width="1" stroke-dasharray="4 4"/>
+                  <text x="400" y="58" text-anchor="middle" class="svg-text-label">Photo n</text>
+
+                  <!-- Animated aircraft -->
+                  <g id="s2-plane" transform="translate(490, 75)">
+                    <polygon points="-18,-6 18,0 -18,6 -12,0" fill="var(--primary)" stroke="var(--svg-ink)" stroke-width="1"/>
+                    <text x="0" y="-14" text-anchor="middle" class="svg-text-mono">Avion</text>
+                  </g>
+                  <line id="s2-cone-l" x1="490" y1="82" x2="400" y2="278" stroke="var(--mint-stroke)" stroke-width="1.4"/>
+                  <line id="s2-cone-r" x1="490" y1="82" x2="580" y2="278" stroke="var(--mint-stroke)" stroke-width="1.4"/>
+                  <text x="515" y="344" text-anchor="middle" class="svg-text-label">Zone de chevauchement stéréoscopique (vue 3D au stéréoscope)</text>
+                </g>
+              </svg>
+            </div>
+            <figcaption class="atelier-caption">
+              <span class="label">Figure 02 · Chambre photographique &amp; prise de vue stéréoscopique</span>
+              À gauche : chaîne optique (filtre, lentille, diaphragme, obturateur, pellicule/CCD). À droite : recouvrement longitudinal de 50 % à 60 % le long de l'axe de vol.
+            </figcaption>
+          </figure>
+
+          <aside class="inspect-panel" aria-label="Panneau d'inspection Module 2">
+            <div class="inspect-header">
+              <span class="label">Inspection optique</span>
+              <span class="mono" style="font-size: var(--label-size); color: var(--secondary);" id="s2-ov-badge">RECOUVREMENT 50 %</span>
+            </div>
+            <div class="telemetry-readouts">
+              <div class="readout-box">
+                <span class="label">Domaine spectral</span>
+                <span class="readout-val">Vis + PIR</span>
+              </div>
+              <div class="readout-box">
+                <span class="label">Résolution max</span>
+                <span class="readout-val">~ 50 cm</span>
+              </div>
+              <div class="readout-box">
+                <span class="label">Chevauchement</span>
+                <span class="readout-val" id="s2-ro-ov">50 %</span>
+              </div>
+              <div class="readout-box">
+                <span class="label">Restitution</span>
+                <span class="readout-val">3D Stéréoscope</span>
+              </div>
+            </div>
+            <div class="inspect-chips">
+              <button type="button" class="chip-btn active" onclick="inspectS2('filtre')">Filtre</button>
+              <button type="button" class="chip-btn" onclick="inspectS2('optique')">Optique</button>
+              <button type="button" class="chip-btn" onclick="inspectS2('diaphragme')">Diaphragme</button>
+              <button type="button" class="chip-btn" onclick="inspectS2('obturateur')">Obturateur</button>
+              <button type="button" class="chip-btn" onclick="inspectS2('film')">Pellicule / CCD</button>
+            </div>
+            <div class="inspect-detail" id="s2-detail">
+              <strong>Filtre spectral</strong>
+              Sélectionne la bande spectrale transmise vers la pellicule (visible ou proche infrarouge), avant le passage à travers l'optique de focalisation.
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3 : RADIOMETRE IMAGEUR -->
+    <section class="sensor-section" id="sec-radiometre" data-track-section="radiometre">
+      <div class="section-header">
+        <div>
+          <div class="section-meta">
+            <span class="section-num">MODULE 03 · PAGE 90</span>
+            <span class="family-tag tag-mint">Système d'acquisition séquentielle</span>
+          </div>
+          <h2 class="section-title">Radiomètre <em>imageur</em> &amp; codage DN</h2>
+        </div>
+      </div>
+
+      <div class="definition-block">
+        <p class="prose">
+          Les radiomètres les plus fréquemment utilisés en télédétection sont dits « imageurs » pour les distinguer des radiomètres et spectroradiomètres ponctuels utilisés au sol (un seul point de l'espace). Ils mesurent le flux énergétique (luminance) réfléchi ou émis par la surface terrestre et le convertissent en valeurs numériques (DN).
+        </p>
+        <div class="reperes-grid">
+          <div class="repere-item">
+            <span class="label repere-label">Chaîne fonctionnelle</span>
+            <p>Système optique (focalisation) → Filtre spectral (sélection de bande) → Détecteur (signal électrique) → Amplificateur → Codage numérique (DN).</p>
+          </div>
+          <div class="repere-item">
+            <span class="label repere-label">Luminance enregistrée</span>
+            <p>Dépend de l'étendue de la surface terrestre qui émet ou réfléchit (en $\text{m}^2$) et de l'ouverture du champ de vision du capteur.</p>
+          </div>
+          <div class="repere-item">
+            <span class="label repere-label">Codage binaire DN</span>
+            <p>Codage entre <strong>6 et 12 bits</strong>. Sur 8 bits : $2^8 = 256$ niveaux de gris de $0$ (noir) à $255$.</p>
+          </div>
+        </div>
+      </div>
+
+      <details class="atelier-details">
+        <summary>
+          <span>Explications dépliables : tableau des niveaux d'intensité selon le nombre de bits (6 à 12 bits)</span>
+          <i data-lucide="chevron-down" aria-hidden="true"></i>
+        </summary>
+        <div class="details-body">
+          <p>Le nombre maximum de niveaux d'intensité disponibles dépend du nombre de bits utilisés pour représenter le rayonnement réfléchi ou émis. Les données enregistrées sont souvent affichées en tons de gris, avec le noir représentant une valeur numérique de « 0 ».</p>
+          <div class="atelier-table-wrap">
+            <table class="atelier-table">
+              <thead>
+                <tr>
+                  <th>Codage (bits)</th>
+                  <th>Formule</th>
+                  <th>Niveaux de gris</th>
+                  <th>Plage des DN (0 = noir)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td class="mono">6 bits</td><td class="mono">$2^6$</td><td class="mono">64</td><td class="mono">0 à 63</td></tr>
+                <tr><td class="mono">8 bits</td><td class="mono">$2^8$</td><td class="mono">256</td><td class="mono">0 à 255</td></tr>
+                <tr><td class="mono">10 bits</td><td class="mono">$2^{10}$</td><td class="mono">1 024</td><td class="mono">0 à 1 023</td></tr>
+                <tr><td class="mono">12 bits</td><td class="mono">$2^{12}$</td><td class="mono">4 096</td><td class="mono">0 à 4 095</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </details>
+
+      <div class="card-wrapper">
+        <div class="workbench">
+          <figure class="svg-stage-card" style="margin:0;">
+            <div class="svg-toolbar">
+              <div class="toolbar-group">
+                <button type="button" class="btn btn-primary" id="btn-play-3" onclick="togglePlay('s3')">Pause</button>
+                <button type="button" class="btn" id="btn-spd-3" onclick="cycleSpeed('s3')">Vitesse ×1</button>
+              </div>
+              <div class="toolbar-group">
+                <button type="button" class="btn" id="btn-s3-b6" onclick="setS3Bits(6)">6 bits</button>
+                <button type="button" class="btn is-active" id="btn-s3-b8" onclick="setS3Bits(8)">8 bits</button>
+                <button type="button" class="btn" id="btn-s3-b12" onclick="setS3Bits(12)">12 bits</button>
+              </div>
+            </div>
+            <div class="svg-frame">
+              <svg id="svg-radiometre" class="sim-svg" viewBox="0 0 760 340" overflow="hidden" role="img" aria-label="Chaîne optique, filtre, détecteur, amplificateur et codage DN d'un radiomètre imageur">
+                <defs>
+                  <clipPath id="clip-s3"><rect x="0" y="0" width="760" height="340"/></clipPath>
+                </defs>
+                <g clip-path="url(#clip-s3)">
+                  <rect x="0" y="0" width="760" height="340" fill="var(--svg-bg)"/>
+                  <text x="380" y="28" text-anchor="middle" class="svg-text-title">CHAÎNE RADIOMÉTRIQUE : LUMINANCE → DN</text>
+
+                  <!-- Pipeline horizontal flow -->
+                  <!-- 1. Luminance -->
+                  <g class="clickable-part" onclick="inspectS3('luminance')">
+                    <rect x="20" y="110" width="96" height="84" fill="var(--surface-container-low)" stroke="var(--svg-ink)" stroke-width="1.2"/>
+                    <text x="68" y="144" text-anchor="middle" class="svg-text-mono">Luminance</text>
+                    <text x="68" y="164" text-anchor="middle" class="svg-text-label">Flux (m², CVI)</text>
+                  </g>
+                  <!-- 2. Optique -->
+                  <g class="clickable-part" onclick="inspectS3('optique')">
+                    <ellipse cx="164" cy="152" rx="18" ry="44" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="1.8"/>
+                    <text x="164" y="216" text-anchor="middle" class="svg-text-label">Optique</text>
+                  </g>
+                  <!-- 3. Filtre -->
+                  <g class="clickable-part" onclick="inspectS3('filtre')">
+                    <rect x="224" y="106" width="22" height="92" fill="var(--mint-soft)" stroke="var(--mint-stroke)" stroke-width="1.8"/>
+                    <text x="235" y="216" text-anchor="middle" class="svg-text-label">Filtre</text>
+                  </g>
+                  <!-- 4. Détecteur -->
+                  <g class="clickable-part" onclick="inspectS3('detecteur')">
+                    <rect x="292" y="112" width="106" height="80" fill="var(--surface-card)" stroke="var(--primary)" stroke-width="1.8"/>
+                    <text x="345" y="148" text-anchor="middle" class="svg-text-mono">Détecteur</text>
+                    <text x="345" y="166" text-anchor="middle" class="svg-text-label">Signal élec.</text>
+                  </g>
+                  <!-- 5. Amplificateur -->
+                  <g class="clickable-part" onclick="inspectS3('ampli')">
+                    <polygon points="444,114 532,152 444,190" fill="var(--copper-soft)" stroke="var(--copper)" stroke-width="1.8"/>
+                    <text x="476" y="156" text-anchor="middle" class="svg-text-mono">Ampli</text>
+                  </g>
+                  <!-- 6. Numérisation DN -->
+                  <g class="clickable-part" onclick="inspectS3('dn')">
+                    <rect x="576" y="96" width="164" height="112" fill="var(--surface-container-low)" stroke="var(--svg-ink)" stroke-width="1.8"/>
+                    <text x="658" y="122" text-anchor="middle" class="svg-text-title" id="s3-dn-head">Codage 8 bits</text>
+                    <text x="658" y="148" text-anchor="middle" class="svg-text-mono" id="s3-dn-val">DN = 178</text>
+                    <text x="658" y="170" text-anchor="middle" class="svg-text-label" id="s3-dn-range">0 (noir) .. 255</text>
+                    <rect id="s3-dn-swatch" x="618" y="180" width="80" height="18" fill="var(--primary)" stroke="var(--svg-ink)" stroke-width="1"/>
+                  </g>
+
+                  <!-- Connecting lines + animated signal packet -->
+                  <line x1="116" y1="152" x2="146" y2="152" stroke="var(--svg-sun)" stroke-width="2"/>
+                  <line x1="182" y1="152" x2="224" y2="152" stroke="var(--primary)" stroke-width="2"/>
+                  <line x1="246" y1="152" x2="292" y2="152" stroke="var(--mint-stroke)" stroke-width="2"/>
+                  <line x1="398" y1="152" x2="444" y2="152" stroke="var(--copper)" stroke-width="2"/>
+                  <line x1="532" y1="152" x2="576" y2="152" stroke="var(--svg-ink)" stroke-width="2"/>
+
+                  <circle id="s3-packet" cx="116" cy="152" r="5" fill="var(--copper)"/>
+                  <!-- Analog waveform bottom -->
+                  <path id="s3-wave" d="M 300 278 Q 340 248 380 278 T 460 278 T 540 278" fill="none" stroke="var(--primary)" stroke-width="2"/>
+                  <text x="420" y="308" text-anchor="middle" class="svg-text-label">Signal analogique amplifié → Quantification binaire (DN)</text>
+                </g>
+              </svg>
+            </div>
+            <figcaption class="atelier-caption">
+              <span class="label">Figure 03 · Chaîne interne du radiomètre imageur</span>
+              Conversion du flux de luminance incident en signal électrique, amplification puis quantification en valeur numérique (DN) sur 6 à 12 bits.
+            </figcaption>
+          </figure>
+
+          <aside class="inspect-panel" aria-label="Panneau d'inspection Module 3">
+            <div class="inspect-header">
+              <span class="label">Inspection radiométrique</span>
+              <span class="mono" style="font-size: var(--label-size); color: var(--secondary);" id="s3-bits-tag">CODAGE 8 BITS</span>
+            </div>
+            <div class="telemetry-readouts">
+              <div class="readout-box">
+                <span class="label">Résolution (bits)</span>
+                <span class="readout-val" id="s3-ro-bits">8 bits</span>
+              </div>
+              <div class="readout-box">
+                <span class="label">Niveaux ($2^b$)</span>
+                <span class="readout-val" id="s3-ro-levels">256</span>
+              </div>
+              <div class="readout-box">
+                <span class="label">DN instantané</span>
+                <span class="readout-val" id="s3-ro-dn">178</span>
+              </div>
+              <div class="readout-box">
+                <span class="label">Noir absolu</span>
+                <span class="readout-val">DN = 0</span>
+              </div>
+            </div>
+            <div class="inspect-chips">
+              <button type="button" class="chip-btn active" onclick="inspectS3('luminance')">Luminance</button>
+              <button type="button" class="chip-btn" onclick="inspectS3('optique')">Optique</button>
+              <button type="button" class="chip-btn" onclick="inspectS3('filtre')">Filtre</button>
+              <button type="button" class="chip-btn" onclick="inspectS3('detecteur')">Détecteur</button>
+              <button type="button" class="chip-btn" onclick="inspectS3('ampli')">Amplificateur</button>
+              <button type="button" class="chip-btn" onclick="inspectS3('dn')">Codage DN</button>
+            </div>
+            <div class="inspect-detail" id="s3-detail">
+              <strong>Luminance entrante</strong>
+              Flux énergétique émis ou réfléchi par la cible au sol. Son intensité dépend de l'étendue de la surface (en m²) et de l'ouverture du champ de vision du capteur.
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4 : BALAYAGE MECANIQUE - MIROIR ROTATIF (SEPARE) -->
+    <section class="sensor-section" id="sec-mecanique" data-track-section="mecanique">
+      <div class="section-header">
+        <div>
+          <div class="section-meta">
+            <span class="section-num">MODULE 04 · PAGES 91–95</span>
+            <span class="family-tag tag-cobalt">Capteur optique / radiométrique (PAS un radar)</span>
+          </div>
+          <h2 class="section-title">Balayage mécanique — <em>Miroir</em> rotatif</h2>
+        </div>
+      </div>
+
+      <div class="definition-block">
+        <p class="prose">
+          Capteur optique/radiométrique (ex. NOAA AVHRR, IRT, Landsat MSS) dont un miroir rotatif (A) explore la Terre en une série de lignes perpendiculaires à la trajectoire d'un côté du capteur à l'autre. Le mouvement vers l'avant du satellite ou de l'avion produit les lignes subséquentes.
+        </p>
+        <div class="reperes-grid">
+          <div class="repere-item">
+            <span class="label repere-label">Paramètres du schéma (A–F)</span>
+            <p><strong>A</strong> Miroir rotatif · <strong>B</strong> Détecteurs spectraux · <strong>C</strong> CVI · <strong>D</strong> Cellule de résolution au sol · <strong>E</strong> Champ angulaire · <strong>F</strong> Fauchée.</p>
+          </div>
+          <div class="repere-item">
+            <span class="label repere-label">Temps d'exposition</span>
+            <p>$$t = \frac{p}{n \cdot v}$$ avec $p$ taille du pixel (m), $v$ vitesse de la plate-forme (m/s), $n$ nombre de pixels par ligne.</p>
+          </div>
+          <div class="repere-item">
+            <span class="label repere-label">Déformation géométrique</span>
+            <p>Le balayage angulaire latéral introduit des distorsions optiques : les cellules au sol s'allongent en bord de fauchée.</p>
+          </div>
+        </div>
+      </div>
+
+      <details class="atelier-details">
+        <summary>
+          <span>Explications dépliables : séparation spectrale (B) et effet du temps d'exposition divisé par n</span>
+          <i data-lucide="chevron-down" aria-hidden="true"></i>
+        </summary>
+        <div class="details-body">
+          <p>La radiation atteignant le capteur est divisée en plusieurs composantes spectrales (UV, visible, proche infrarouge, infrarouge) détectées séparément par un ensemble de détecteurs internes (B), qui convertissent le signal électrique en valeur numérique.</p>
+          <p>Comme un seul jeu de détecteurs doit balayer séquentiellement les $n$ pixels d'une ligne pendant que la plate-forme avance à la vitesse $v$, le temps de résidence par pixel est réduit à $t = \frac{p}{n \cdot v}$. Cela limite l'énergie collectée par pixel par rapport à une barrette CCD.</p>
+        </div>
+      </details>
+
+      <div class="card-wrapper">
+        <div class="workbench">
+          <figure class="svg-stage-card" style="margin:0;">
+            <div class="svg-toolbar">
+              <div class="toolbar-group">
+                <button type="button" class="btn btn-primary" id="btn-play-4" onclick="togglePlay('s4')">Pause</button>
+                <button type="button" class="btn" id="btn-spd-4" onclick="cycleSpeed('s4')">Vitesse ×1</button>
+              </div>
+              <div class="toolbar-group">
+                <span class="mono" style="font-size: var(--label-size); color: var(--primary);">OPTIQUE · PAS UN RADAR</span>
+              </div>
+            </div>
+            <div class="svg-frame">
+              <svg id="svg-mecanique" class="sim-svg" viewBox="0 0 760 380" overflow="hidden" role="img" aria-label="Radiomètre optique à balayage mécanique par miroir rotatif">
+                <defs>
+                  <clipPath id="clip-s4"><rect x="0" y="0" width="760" height="380"/></clipPath>
+                </defs>
+                <g clip-path="url(#clip-s4)">
+                  <rect x="0" y="0" width="760" height="380" fill="var(--svg-bg)"/>
+                  <text x="380" y="26" text-anchor="middle" class="svg-text-title">BALAYAGE MÉCANIQUE PAR MIROIR ROTATIF (OPTIQUE)</text>
+
+                  <!-- Platform & Orbit -->
+                  <line x1="250" y1="62" x2="510" y2="62" stroke="var(--svg-grid)" stroke-width="1.5" stroke-dasharray="5 4"/>
+                  <text x="515" y="66" class="svg-text-label">Trajectoire (v)</text>
+                  <rect x="330" y="42" width="100" height="36" fill="var(--surface-container-low)" stroke="var(--svg-ink)" stroke-width="1.5"/>
+
+                  <!-- B: Internal Detectors -->
+                  <g class="clickable-part" onclick="inspectS4('B')">
+                    <rect x="336" y="48" width="28" height="24" fill="var(--mint-soft)" stroke="var(--mint-stroke)" stroke-width="1.5"/>
+                    <text x="350" y="64" text-anchor="middle" class="svg-text-mono">B</text>
+                  </g>
+
+                  <!-- A: Rotating Mirror -->
+                  <g class="clickable-part" onclick="inspectS4('A')">
+                    <line id="s4-mirror" x1="378" y1="66" x2="404" y2="54" stroke="var(--primary)" stroke-width="4" stroke-linecap="round"/>
+                    <circle cx="391" cy="60" r="4" fill="var(--copper)"/>
+                    <text x="415" y="64" class="svg-text-mono">A</text>
+                  </g>
+
+                  <!-- E: Angular Field of View arc -->
+                  <g class="clickable-part" onclick="inspectS4('E')">
+                    <path d="M 320 142 A 85 85 0 0 0 462 142" fill="none" stroke="var(--copper)" stroke-width="1.5" stroke-dasharray="4 3"/>
+                    <text x="391" y="160" text-anchor="middle" class="svg-text-mono">E (angle)</text>
+                  </g>
+
+                  <!-- Scan bounds -->
+                  <line x1="391" y1="64" x2="115" y2="274" stroke="var(--svg-grid)" stroke-width="1"/>
+                  <line x1="391" y1="64" x2="667" y2="274" stroke="var(--svg-grid)" stroke-width="1"/>
+
+                  <!-- Active IFOV / CVI Cone (C) -->
+                  <polygon id="s4-cvi-cone" points="391,64 378,274 404,274" fill="var(--primary)" opacity="0.22"/>
+                  <line id="s4-cvi-ray" x1="391" y1="64" x2="391" y2="274" stroke="var(--primary)" stroke-width="2"/>
+                  <text id="s4-c-lbl" x="410" y="196" class="svg-text-mono">C (CVI)</text>
+
+                  <!-- Ground Swath (F) and distorted pixels -->
+                  <rect x="70" y="274" width="620" height="36" fill="var(--svg-ground)" stroke="var(--svg-ground-stroke)" stroke-width="1"/>
+                  <g id="s4-ground-cells"></g>
+
+                  <!-- F: Swath bracket -->
+                  <g class="clickable-part" onclick="inspectS4('F')">
+                    <line x1="115" y1="330" x2="667" y2="330" stroke="var(--svg-ink)" stroke-width="1.5"/>
+                    <line x1="115" y1="324" x2="115" y2="336" stroke="var(--svg-ink)" stroke-width="1.5"/>
+                    <line x1="667" y1="324" x2="667" y2="336" stroke="var(--svg-ink)" stroke-width="1.5"/>
+                    <text x="391" y="348" text-anchor="middle" class="svg-text-mono">F : Fauchée (déformation géométrique aux bords)</text>
+                  </g>
+
+                  <!-- D label -->
+                  <text id="s4-d-lbl" x="391" y="266" text-anchor="middle" class="svg-text-mono">D (pixel)</text>
+                </g>
+              </svg>
+            </div>
+            <figcaption class="atelier-caption">
+              <span class="label">Figure 04 · Géométrie du radiomètre à balayage mécanique (A–F)</span>
+              Oscillation perpendiculaire du miroir rotatif (A) construisant la ligne pixel par pixel ; noter l'étirement géométrique des cellules D vers les bords de la fauchée F.
+            </figcaption>
+          </figure>
+
+          <aside class="inspect-panel" aria-label="Panneau d'inspection Module 4">
+            <div class="inspect-header">
+              <span class="label">Inspection miroir rotatif</span>
+              <span class="mono" style="font-size: var(--label-size); color: var(--primary);">NOAA · IRT · MSS</span>
+            </div>
+            <div class="telemetry-readouts">
+              <div class="readout-box">
+                <span class="label">Pixel balayé</span>
+                <span class="readout-val" id="s4-ro-pix">6 / 11</span>
+              </div>
+              <div class="readout-box">
+                <span class="label">Angle miroir</span>
+                <span class="readout-val" id="s4-ro-ang">0.0°</span>
+              </div>
+              <div class="readout-box">
+                <span class="label">Étirement bord</span>
+                <span class="readout-val" id="s4-ro-dist">1.00×</span>
+              </div>
+              <div class="readout-box">
+                <span class="label">Exposition</span>
+                <span class="readout-val">t = p / (n·v)</span>
+              </div>
+            </div>
+            <div class="inspect-chips">
+              <button type="button" class="chip-btn active" onclick="inspectS4('A')">A · Miroir</button>
+              <button type="button" class="chip-btn" onclick="inspectS4('B')">B · Détecteurs</button>
+              <button type="button" class="chip-btn" onclick="inspectS4('C')">C · CVI</button>
+              <button type="button" class="chip-btn" onclick="inspectS4('D')">D · Pixel</button>
+              <button type="button" class="chip-btn" onclick="inspectS4('E')">E · Angle</button>
+              <button type="button" class="chip-btn" onclick="inspectS4('F')">F · Fauchée</button>
+            </div>
+            <div class="inspect-detail" id="s4-detail">
+              <strong>A — Miroir rotatif</strong>
+              Effectue un balayage perpendiculaire à la trajectoire d'un côté du capteur à l'autre pour explorer la Terre en une série de lignes.
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5 : BARRETTE CCD / HYPERSPECTRALE (SEPAREE) -->
+    <section class="sensor-section" id="sec-barrette" data-track-section="barrette">
+      <div class="section-header">
+        <div>
+          <div class="section-meta">
+            <span class="section-num">MODULE 05 · PAGES 91–95</span>
+            <span class="family-tag tag-mint">Capteur optique / radiométrique (PAS un radar)</span>
+          </div>
+          <h2 class="section-title">Barrette <em>CCD</em> &amp; acquisition hyperspectrale</h2>
+        </div>
+      </div>
+
+      <div class="definition-block">
+        <p class="prose">
+          Capteur optique/radiométrique (ex. satellites SPOT et matrices hyperspectrales telles que 1480 × 228) muni d'une barrette fixe de détecteurs CCD disposés perpendiculairement à l'orbite. Chaque détecteur mesure l'énergie d'une cellule au sol : l'image est formée ligne par ligne par le seul défilement du satellite, sans pièce mobile.
+        </p>
+        <div class="reperes-grid">
+          <div class="repere-item">
+            <span class="label repere-label">Temps d'exposition</span>
+            <p>$$t = \frac{p}{v}$$ Plus grand à limite de résolution spatiale égale que le balayage mécanique.</p>
+          </div>
+          <div class="repere-item">
+            <span class="label repere-label">Résolutions améliorées</span>
+            <p>Temps de résidence accru → plus d'énergie captée (résolution radiométrique ↑), CVI plus petit et bandes plus fines (résolutions spatiale et spectrale ↑).</p>
+          </div>
+          <div class="repere-item">
+            <span class="label repere-label">Absence de déformation</span>
+            <p>Aucune déformation optique due au balayage : chaque pixel correspond à un détecteur identique disposé parallèlement au sol.</p>
+          </div>
+        </div>
+      </div>
+
+      <details class="atelier-details">
+        <summary>
+          <span>Explications dépliables : multispectral vs hyperspectral (1480 × 228)</span>
+          <i data-lucide="chevron-down" aria-hidden="true"></i>
+        </summary>
+        <div class="details-body">
+          <p>Les capteurs <strong>multispectraux</strong> enregistrent l'énergie reçue selon plusieurs intervalles de longueurs d'onde. Les capteurs <strong>hyperspectraux</strong> (ex. matrice CCD 1480 × 228) détectent des centaines de bandes spectrales très fines dans le visible, le proche infrarouge et l'infrarouge moyen, permettant de différencier des classes très spécifiques comme différents types de roches.</p>
+        </div>
+      </details>
+
+      <div class="card-wrapper">
+        <div class="workbench">
+          <figure class="svg-stage-card" style="margin:0;">
+            <div class="svg-toolbar">
+              <div class="toolbar-group">
+                <button type="button" class="btn btn-primary" id="btn-play-5" onclick="togglePlay('s5')">Pause</button>
+                <button type="button" class="btn" id="btn-spd-5" onclick="cycleSpeed('s5')">Vitesse ×1</button>
+              </div>
+              <div class="toolbar-group">
+                <span class="mono" style="font-size: var(--label-size); color: var(--positive);">SPOT · OPTIQUE CCD (PAS UN RADAR)</span>
+              </div>
+            </div>
+            <div class="svg-frame">
+              <svg id="svg-barrette" class="sim-svg" viewBox="0 0 760 380" overflow="hidden" role="img" aria-label="Radiomètre optique à barrette de détecteurs CCD en défilement continu">
+                <defs>
+                  <clipPath id="clip-s5"><rect x="0" y="0" width="760" height="380"/></clipPath>
+                </defs>
+                <g clip-path="url(#clip-s5)">
+                  <rect x="0" y="0" width="760" height="380" fill="var(--svg-bg)"/>
+                  <text x="380" y="26" text-anchor="middle" class="svg-text-title">BARRETTE CCD FIXE — ACQUISITION SIMULTANÉE LIGNE PAR LIGNE</text>
+
+                  <!-- Orbit track -->
+                  <line x1="80" y1="68" x2="680" y2="68" stroke="var(--svg-grid)" stroke-width="1.5" stroke-dasharray="5 4"/>
+                  <text x="680" y="56" text-anchor="end" class="svg-text-label">Orbite / Sens du défilement (v)</text>
+
+                  <!-- Ground matrix (uniform pixels, no distortion) -->
+                  <rect x="90" y="242" width="580" height="96" fill="var(--svg-ground)" stroke="var(--svg-ground-stroke)" stroke-width="1"/>
+                  <g id="s5-grid-lines"></g>
+                  <g id="s5-acquired-rows"></g>
+
+                  <!-- Moving Satellite with CCD Bar -->
+                  <g id="s5-sat-group" transform="translate(220, 68)">
+                    <rect x="-36" y="-18" width="72" height="28" fill="var(--mint-soft)" stroke="var(--mint-stroke)" stroke-width="1.8"/>
+                    <!-- CCD array bar perpendicular -->
+                    <rect x="-44" y="10" width="88" height="10" fill="var(--primary)" stroke="var(--svg-ink)" stroke-width="1"/>
+                    <text x="0" y="-24" text-anchor="middle" class="svg-text-mono">Barrette CCD</text>
+                    <!-- Simultaneous rays to active row -->
+                    <line x1="-38" y1="20" x2="-38" y2="174" stroke="var(--mint-stroke)" stroke-width="1.2" opacity="0.75"/>
+                    <line x1="-19" y1="20" x2="-19" y2="174" stroke="var(--mint-stroke)" stroke-width="1.2" opacity="0.75"/>
+                    <line x1="0" y1="20" x2="0" y2="174" stroke="var(--mint-stroke)" stroke-width="1.2" opacity="0.75"/>
+                    <line x1="19" y1="20" x2="19" y2="174" stroke="var(--mint-stroke)" stroke-width="1.2" opacity="0.75"/>
+                    <line x1="38" y1="20" x2="38" y2="174" stroke="var(--mint-stroke)" stroke-width="1.2" opacity="0.75"/>
+                  </g>
+
+                  <text x="380" y="358" text-anchor="middle" class="svg-text-label">Pixels identiques parallèles au sol — Zéro déformation optique · Fauchée fixe</text>
+                </g>
+              </svg>
+            </div>
+            <figcaption class="atelier-caption">
+              <span class="label">Figure 05 · Radiomètre à barrette de détecteurs CCD (type SPOT)</span>
+              Acquisition simultanée de tous les pixels d'une ligne pendant que la plate-forme avance ; absence totale de déformation géométrique.
+            </figcaption>
+          </figure>
+
+          <aside class="inspect-panel" aria-label="Panneau d'inspection Module 5">
+            <div class="inspect-header">
+              <span class="label">Inspection barrette CCD</span>
+              <span class="mono" style="font-size: var(--label-size); color: var(--positive);">SPOT · 1480×228</span>
+            </div>
+            <div class="telemetry-readouts">
+              <div class="readout-box">
+                <span class="label">Ligne acquise</span>
+                <span class="readout-val" id="s5-ro-row">1 / 12</span>
+              </div>
+              <div class="readout-box">
+                <span class="label">Temps d'exposition</span>
+                <span class="readout-val">t = p / v</span>
+              </div>
+              <div class="readout-box">
+                <span class="label">Déformation optique</span>
+                <span class="readout-val">Aucune (0 %)</span>
+              </div>
+              <div class="readout-box">
+                <span class="label">Rés. radiométrique</span>
+                <span class="readout-val">Améliorée (n×)</span>
+              </div>
+            </div>
+            <div class="inspect-chips">
+              <button type="button" class="chip-btn active" onclick="inspectS5('barrette')">Barrette CCD</button>
+              <button type="button" class="chip-btn" onclick="inspectS5('cvi')">CVI &amp; Fauchée</button>
+              <button type="button" class="chip-btn" onclick="inspectS5('geom')">Géométrie</button>
+              <button type="button" class="chip-btn" onclick="inspectS5('hyper')">Hyperspectral</button>
+            </div>
+            <div class="inspect-detail" id="s5-detail">
+              <strong>Barrette fixe de détecteurs CCD</strong>
+              Chaque détecteur mesure individuellement l'énergie pour une cellule de résolution au sol et pour chacune des bandes spectrales simultanément.
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6 : RADAR ACTIF - MODULE DEDIE & SEPARE -->
+    <section class="sensor-section" id="sec-radar" data-track-section="radar">
+      <div class="section-header">
+        <div>
+          <div class="section-meta">
+            <span class="section-num">MODULE 06 · PAGE 96</span>
+            <span class="family-tag tag-copper">Capteur actif à micro-ondes (Module dédié)</span>
+          </div>
+          <h2 class="section-title">Radar actif — <em>RAdio</em> Detection And Ranging</h2>
+        </div>
+      </div>
+
+      <div class="definition-block">
+        <p class="prose">
+          Le radar est un <strong>capteur actif à micro-ondes (hyperfréquences)</strong> qui utilise des ondes radio pour détecter la présence et les propriétés des objets (exemples du cours : <strong>ERS 1 et 2, Jason 1, Envisat</strong>). Il transporte sa propre source d'illumination et opère jour et nuit, quelles que soient les conditions météorologiques.
+        </p>
+        <div class="reperes-grid">
+          <div class="repere-item">
+            <span class="label repere-label">Transparence atmosphérique</span>
+            <p>Les micro-ondes pénètrent les couches nuageuses et de poussières et ne sont diffusées ni par la brume ni par la pluie.</p>
+          </div>
+          <div class="repere-item">
+            <span class="label repere-label">Rôle de la longueur d'onde</span>
+            <p>La capacité de traverser les précipitations ou pénétrer les couches de surface augmente avec la longueur d'onde ; le pouvoir de résolution dépend de la longueur d'onde transmise.</p>
+          </div>
+          <div class="repere-item">
+            <span class="label repere-label">Exemples satellitaires</span>
+            <p>ERS 1 et 2, Jason 1, Envisat. Détection active à micro-ondes dans plusieurs bandes d'ondes.</p>
+          </div>
+        </div>
+      </div>
+
+      <details class="atelier-details">
+        <summary>
+          <span>Explications dépliables : les 5 composants de la chaîne radar et l'acquisition tout-temps</span>
+          <i data-lucide="chevron-down" aria-hidden="true"></i>
+        </summary>
+        <div class="details-body">
+          <ul>
+            <li><strong>Satellite :</strong> Plate-forme orbitale embarquant son propre générateur d'impulsions hyperfréquences (indépendant du Soleil).</li>
+            <li><strong>Antenne :</strong> Assure alternativement l'émission des impulsions radio et la réception de l'écho rétrodiffusé.</li>
+            <li><strong>Faisceau émis :</strong> Impulsions électromagnétiques dans le domaine des micro-ondes traversant nuages, brume et pluie sans diffusion.</li>
+            <li><strong>Cible :</strong> Surface terrestre (sol, couvert végétal, mer) dont la rugosité et l'humidité gouvernent la rétrodiffusion ; pénétration accrue aux grandes longueurs d'onde.</li>
+            <li><strong>Faisceau réfléchi (écho) :</strong> Fraction rétrodiffusée vers l'antenne, mesurée en intensité et en temps de trajet aller-retour.</li>
+          </ul>
+        </div>
+      </details>
+
+      <div class="card-wrapper">
+        <div class="workbench">
+          <figure class="svg-stage-card" style="margin:0;">
+            <div class="svg-toolbar">
+              <div class="toolbar-group">
+                <button type="button" class="btn btn-copper" id="btn-play-6" onclick="togglePlay('s6')">Pause</button>
+                <button type="button" class="btn" id="btn-spd-6" onclick="cycleSpeed('s6', true)">Vitesse ×1</button>
+                <button type="button" class="btn" id="btn-turbo-6" onclick="setRadarTurbo()">Mode Turbo ×4</button>
+              </div>
+              <div class="toolbar-group">
+                <button type="button" class="btn is-active" id="btn-s6-day" onclick="setS6Env('day')">Jour + Pluie</button>
+                <button type="button" class="btn" id="btn-s6-night" onclick="setS6Env('night')">Nuit + Nuages</button>
+              </div>
+            </div>
+            <div class="svg-frame">
+              <svg id="svg-radar" class="sim-svg" viewBox="0 0 760 380" overflow="hidden" role="img" aria-label="Animation des impulsions radar micro-ondes et rétrodiffusion à travers nuages et pluie">
+                <defs>
+                  <clipPath id="clip-s6"><rect x="0" y="0" width="760" height="380"/></clipPath>
+                </defs>
+                <g clip-path="url(#clip-s6)">
+                  <rect id="s6-sky" x="0" y="0" width="760" height="310" fill="var(--svg-bg)"/>
+                  <text id="s6-title-lbl" x="380" y="26" text-anchor="middle" class="svg-text-title">RADAR ACTIF HYPERFRÉQUENCES (ERS 1/2 · JASON 1 · ENVISAT)</text>
+
+                  <!-- Clouds & Rain layer -->
+                  <g id="s6-weather">
+                    <rect x="210" y="138" width="380" height="36" rx="16" fill="var(--svg-cloud)" stroke="var(--svg-cloud-stroke)" stroke-width="1.2" opacity="0.9"/>
+                    <text x="400" y="160" text-anchor="middle" class="svg-text-mono">Couche nuageuse + Précipitations (traversées)</text>
+                    <g id="s6-rain-lines" stroke="var(--primary)" stroke-width="1.2" opacity="0.65">
+                      <line x1="250" y1="176" x2="244" y2="210"/><line x1="300" y1="176" x2="294" y2="210"/>
+                      <line x1="350" y1="176" x2="344" y2="210"/><line x1="400" y1="176" x2="394" y2="210"/>
+                      <line x1="450" y1="176" x2="444" y2="210"/><line x1="500" y1="176" x2="494" y2="210"/>
+                    </g>
+                  </g>
+
+                  <!-- Ground & Target -->
+                  <rect x="0" y="308" width="760" height="72" fill="var(--svg-ground)" stroke="var(--svg-ground-stroke)" stroke-width="1"/>
+                  <g class="clickable-part" onclick="inspectS6('cible')">
+                    <polygon points="465,308 492,284 522,294 552,276 584,308" fill="var(--copper-soft)" stroke="var(--copper)" stroke-width="2"/>
+                    <text x="524" y="336" text-anchor="middle" class="svg-text-title">Cible au sol</text>
+                  </g>
+
+                  <!-- Satellite + Antenna -->
+                  <g class="clickable-part" onclick="inspectS6('satellite')">
+                    <rect x="135" y="54" width="74" height="28" fill="var(--copper)" stroke="var(--svg-ink)" stroke-width="1.5"/>
+                    <rect x="95" y="60" width="38" height="16" fill="var(--surface-container-high)" stroke="var(--svg-ink)" stroke-width="1"/>
+                    <rect x="211" y="60" width="38" height="16" fill="var(--surface-container-high)" stroke="var(--svg-ink)" stroke-width="1"/>
+                    <text x="172" y="46" text-anchor="middle" class="svg-text-title">Satellite Radar</text>
+                  </g>
+                  <g class="clickable-part" onclick="inspectS6('antenne')">
+                    <path d="M 162 82 L 194 98 L 178 112 Z" fill="var(--svg-ink)" stroke="var(--copper)" stroke-width="1.5"/>
+                    <text x="128" y="106" text-anchor="middle" class="svg-text-mono">Antenne</text>
+                  </g>
+
+                  <!-- Beam Envelope -->
+                  <g class="clickable-part" onclick="inspectS6('emis')">
+                    <polygon points="186,105 468,308 580,308" fill="var(--copper)" opacity="0.1"/>
+                    <line x1="186" y1="105" x2="520" y2="292" stroke="var(--copper)" stroke-width="1.5" stroke-dasharray="5 4"/>
+                  </g>
+                  <g class="clickable-part" onclick="inspectS6('reflechi')">
+                    <line x1="520" y1="292" x2="186" y2="105" stroke="var(--mint-stroke)" stroke-width="1.5" stroke-dasharray="2 5"/>
+                  </g>
+
+                  <!-- Animated Pulse Wavefronts (emitted & echo) -->
+                  <g id="s6-waves-tx"></g>
+                  <g id="s6-waves-rx"></g>
+
+                  <text x="380" y="364" text-anchor="middle" class="svg-text-label">Cliquer sur Satellite, Antenne, Faisceau émis, Cible ou Écho réfléchi</text>
+                </g>
+              </svg>
+            </div>
+            <figcaption class="atelier-caption">
+              <span class="label">Figure 06 · Impulsions radar, pénétration nuageuse et rétrodiffusion</span>
+              Fronts d'ondes hyperfréquences émis (cuivre) traversant nuages et pluie, suivis de l'écho rétrodiffusé (menthe) vers l'antenne.
+            </figcaption>
+          </figure>
+
+          <aside class="inspect-panel" aria-label="Panneau d'inspection Module 6">
+            <div class="inspect-header">
+              <span class="label">Inspection radar actif</span>
+              <span class="mono" style="font-size: var(--label-size); color: var(--copper);" id="s6-env-tag">JOUR + PLUIE</span>
+            </div>
+            <div class="telemetry-readouts">
+              <div class="readout-box">
+                <span class="label">Domaine spectral</span>
+                <span class="readout-val">Micro-ondes</span>
+              </div>
+              <div class="readout-box">
+                <span class="label">Nuages &amp; Pluie</span>
+                <span class="readout-val">Traversés (100 %)</span>
+              </div>
+              <div class="readout-box">
+                <span class="label">Phase cycle</span>
+                <span class="readout-val" id="s6-ro-phase">Émission TX</span>
+              </div>
+              <div class="readout-box">
+                <span class="label">Exemples cours</span>
+                <span class="readout-val">ERS1/2, Jason1, Envisat</span>
+              </div>
+            </div>
+            <div class="inspect-chips">
+              <button type="button" class="chip-btn copper active" onclick="inspectS6('satellite')">Satellite</button>
+              <button type="button" class="chip-btn copper" onclick="inspectS6('antenne')">Antenne</button>
+              <button type="button" class="chip-btn copper" onclick="inspectS6('emis')">Faisceau émis</button>
+              <button type="button" class="chip-btn copper" onclick="inspectS6('cible')">Cible</button>
+              <button type="button" class="chip-btn copper" onclick="inspectS6('reflechi')">Faisceau réfléchi</button>
+            </div>
+            <div class="inspect-detail" id="s6-detail">
+              <strong>1. Satellite radar (ERS 1/2, Jason 1, Envisat)</strong>
+              Plate-forme autonome embarquant sa propre source d'illumination micro-ondes ; fonctionne indifféremment le jour et la nuit.
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 7 : SIMULATEUR COMPARATIF TEMPS D'EXPOSITION -->
+    <section class="sensor-section" id="sec-comparateur" data-track-section="comparateur">
+      <div class="section-header">
+        <div>
+          <div class="section-meta">
+            <span class="section-num">MODULE 07 · PAGE 95</span>
+            <span class="family-tag tag-cobalt">Simulateur mathématique du cours</span>
+          </div>
+          <h2 class="section-title">Comparateur de <em>temps</em> d'exposition</h2>
+        </div>
+      </div>
+
+      <div class="definition-block">
+        <p class="prose">
+          Comparez en direct les relations exactes de la page 95 : le temps d'exposition $t_{\text{barrette}} = \frac{p}{v}$ pour la barrette de détecteurs CCD et $t_{\text{mécanique}} = \frac{p}{n \cdot v}$ pour le système à balayage mécanique par miroir rotatif.
+        </p>
+      </div>
+
+      <div class="sim-controls-grid">
+        <div class="control-field">
+          <label class="control-label" for="slider-p">Taille du pixel $p$ (m)</label>
+          <div class="control-row">
+            <input type="range" id="slider-p" min="5" max="100" step="1" value="20" oninput="syncPFromSlider(this.value)">
+            <input type="number" id="input-p" min="5" max="100" step="1" value="20" oninput="syncPFromNumber(this.value)">
+          </div>
+        </div>
+        <div class="control-field">
+          <label class="control-label" for="slider-v">Vitesse plate-forme $v$ (m/s)</label>
+          <div class="control-row">
+            <input type="range" id="slider-v" min="2000" max="9000" step="100" value="7000" oninput="syncVFromSlider(this.value)">
+            <input type="number" id="input-v" min="2000" max="9000" step="100" value="7000" oninput="syncVFromNumber(this.value)">
+          </div>
+        </div>
+        <div class="control-field">
+          <label class="control-label" for="slider-n">Pixels par ligne $n$</label>
+          <div class="control-row">
+            <input type="range" id="slider-n" min="100" max="3000" step="50" value="1000" oninput="syncNFromSlider(this.value)">
+            <input type="number" id="input-n" min="100" max="3000" step="50" value="1000" oninput="syncNFromNumber(this.value)">
+          </div>
+        </div>
+      </div>
+
+      <div class="card-wrapper">
+        <div class="workbench">
+          <figure class="svg-stage-card" style="margin:0;">
+            <div class="svg-toolbar">
+              <div class="toolbar-group">
+                <button type="button" class="btn btn-primary" id="btn-play-7" onclick="togglePlay('s7')">Pause</button>
+                <button type="button" class="btn" id="btn-spd-7" onclick="cycleSpeed('s7')">Vitesse ×1</button>
+              </div>
+              <div class="toolbar-group">
+                <button type="button" class="btn" onclick="applySimPreset(20, 7000, 1000)">SPOT type (20m)</button>
+                <button type="button" class="btn" onclick="applySimPreset(30, 7500, 2000)">Ligne large (n=2000)</button>
+              </div>
+            </div>
+            <div class="svg-frame">
+              <svg id="svg-comparateur" class="sim-svg" viewBox="0 0 760 280" overflow="hidden" role="img" aria-label="Comparateur visuel des temps d'exposition barrette CCD vs balayage mécanique">
+                <defs>
+                  <clipPath id="clip-s7"><rect x="0" y="0" width="760" height="280"/></clipPath>
+                </defs>
+                <g clip-path="url(#clip-s7)">
+                  <rect x="0" y="0" width="760" height="280" fill="var(--svg-bg)"/>
+                  <text x="380" y="28" text-anchor="middle" class="svg-text-title">TEMPS D'EXPOSITION : BARRETTE CCD vs BALAYAGE MÉCANIQUE</text>
+
+                  <!-- Barrette CCD Bar -->
+                  <text x="32" y="76" class="svg-text-mono">Barrette CCD : t = p / v</text>
+                  <rect x="32" y="88" width="600" height="32" fill="var(--surface-container-low)" stroke="var(--svg-grid)" stroke-width="1"/>
+                  <rect id="s7-bar-ccd" x="32" y="88" width="460" height="32" fill="var(--mint-stroke)"/>
+                  <text id="s7-txt-ccd" x="644" y="109" class="svg-text-mono">2.857 ms</text>
+
+                  <!-- Mechanical Scan Bar -->
+                  <text x="32" y="156" class="svg-text-mono">Balayage mécanique : t = p / (n · v)</text>
+                  <rect x="32" y="168" width="600" height="32" fill="var(--surface-container-low)" stroke="var(--svg-grid)" stroke-width="1"/>
+                  <rect id="s7-bar-mec" x="32" y="168" width="8" height="32" fill="var(--copper)"/>
+                  <text id="s7-txt-mec" x="644" y="189" class="svg-text-mono">0.00286 ms</text>
+
+                  <!-- Animated Energy Collection Pulse -->
+                  <circle id="s7-pulse-ccd" cx="32" cy="104" r="5" fill="var(--svg-bg)"/>
+                  <text id="s7-ratio-txt" x="380" y="246" text-anchor="middle" class="svg-text-title">Gain de temps de résidence barrette CCD : ×1000</text>
+                </g>
+              </svg>
+            </div>
+            <figcaption class="atelier-caption">
+              <span class="label">Figure 07 · Comparaison temps d'exposition ($t = p/v$ vs $t = p/(n\cdot v)$)</span>
+              Le temps d'exposition nettement plus long de la barrette CCD améliore la résolution radiométrique et autorise un CVI et des bandes spectrales plus fines.
+            </figcaption>
+          </figure>
+
+          <aside class="inspect-panel" aria-label="Résultats du simulateur">
+            <div class="inspect-header">
+              <span class="label">Calculs temps réel</span>
+              <span class="mono" style="font-size: var(--label-size); color: var(--primary);">PAGE 95</span>
+            </div>
+            <div class="telemetry-readouts">
+              <div class="readout-box">
+                <span class="label">Barrette ($p/v$)</span>
+                <span class="readout-val" id="s7-res-ccd">2.857 ms</span>
+              </div>
+              <div class="readout-box">
+                <span class="label">Mécanique ($p/(n\cdot v)$)</span>
+                <span class="readout-val" id="s7-res-mec">2.86 µs</span>
+              </div>
+              <div class="readout-box">
+                <span class="label">Rapport d'énergie</span>
+                <span class="readout-val" id="s7-res-ratio">1000 ×</span>
+              </div>
+              <div class="readout-box">
+                <span class="label">Résolution CVI/Spectrale</span>
+                <span class="readout-val">Plus fine (CCD)</span>
+              </div>
+            </div>
+            <div class="inspect-detail">
+              <strong>Interprétation physique (p. 95)</strong>
+              À résolution spatiale égale, la barrette CCD expose chaque pixel $n$ fois plus longtemps : les détecteurs captent plus d'énergie, améliorant la résolution radiométrique et permettant des bandes spectrales plus étroites.
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 8 : 4 EXERCICES CORRIGES -->
+    <section class="sensor-section" id="sec-exercices" data-track-section="exercices">
+      <div class="section-header">
+        <div>
+          <div class="section-meta">
+            <span class="section-num">MODULE 08 · ENTRAÎNEMENT GUIDÉ</span>
+            <span class="family-tag tag-mint">4 Exercices pas à pas</span>
+          </div>
+          <h2 class="section-title">Exercices <em>corrigés</em> du cours</h2>
+        </div>
+      </div>
+
+      <div style="display: grid; gap: var(--space-md);">
+        <details class="atelier-details">
+          <summary>
+            <span>Exercice 1 · Temps d'exposition : barrette CCD vs balayage mécanique (p. 95)</span>
+            <i data-lucide="chevron-down" aria-hidden="true"></i>
+          </summary>
+          <div class="details-body">
+            <p><strong>Énoncé :</strong> Un capteur satellitaire observe la Terre avec une taille de pixel au sol $p = 20\text{ m}$ à une vitesse orbitale $v = 7\,000\text{ m/s}$, sur une ligne comportant $n = 1\,500\text{ pixels}$. Calculez le temps d'exposition $t$ dans le cas d'une barrette CCD, puis dans le cas d'un radiomètre à miroir rotatif. Quel capteur offre la meilleure résolution radiométrique ?</p>
+            <p><strong>Étape 1 (Barrette CCD) :</strong> $t_{\text{CCD}} = \frac{p}{v} = \frac{20}{7\,000} \approx 2{,}86 \times 10^{-3}\text{ s} = 2{,}86\text{ ms}$.</p>
+            <p><strong>Étape 2 (Balayage mécanique) :</strong> $t_{\text{méc}} = \frac{p}{n \cdot v} = \frac{20}{1\,500 \times 7\,000} \approx 1{,}90 \times 10^{-6}\text{ s} = 1{,}90\text{ µs}$.</p>
+            <p><strong>Conclusion :</strong> La barrette CCD dispose d'un temps de résidence $1\,500$ fois supérieur, capte plus d'énergie par pixel et obtient une meilleure résolution radiométrique (tout en permettant un CVI plus petit et des bandes spectrales plus fines).</p>
+          </div>
+        </details>
+
+        <details class="atelier-details">
+          <summary>
+            <span>Exercice 2 · Codage numérique DN sur 6, 8 et 12 bits (p. 90 &amp; p. 96)</span>
+            <i data-lucide="chevron-down" aria-hidden="true"></i>
+          </summary>
+          <div class="details-body">
+            <p><strong>Énoncé :</strong> Un radiomètre imageur code la luminance reçue en valeurs numériques binaires (DN). Calculez le nombre total de niveaux d'intensité et la plage des DN pour un codage sur 6 bits, 8 bits et 12 bits. Quelle valeur correspond au noir ?</p>
+            <p><strong>Étape 1 :</strong> Le nombre de niveaux vaut $2^b$ où $b$ est le nombre de bits.</p>
+            <p><strong>Étape 2 :</strong> Sur 6 bits : $2^6 = 64$ niveaux (DN de $0$ à $63$). Sur 8 bits : $2^8 = 256$ niveaux (DN de $0$ à $255$). Sur 12 bits : $2^{12} = 4\,096$ niveaux (DN de $0$ à $4\,095$).</p>
+            <p><strong>Étape 3 :</strong> Dans les représentations en tons de gris, le noir correspond à la valeur numérique $0$.</p>
+          </div>
+        </details>
+
+        <details class="atelier-details">
+          <summary>
+            <span>Exercice 3 · Chambre photographique : focale, altitude et stéréoscopie (pp. 86–89)</span>
+            <i data-lucide="chevron-down" aria-hidden="true"></i>
+          </summary>
+          <div class="details-body">
+            <p><strong>Énoncé :</strong> Une mission aérienne réalise des clichés photographiques le long d'un axe de vol. 1) Comment évoluent la surface au sol et le niveau de détails si l'on augmente la distance focale ? Et si l'on augmente l'altitude ? 2) Quel recouvrement faut-il respecter entre deux clichés consécutifs pour la vision 3D ?</p>
+            <p><strong>Étape 1 (Distance focale) :</strong> Plus la distance focale est grande, plus la superficie couverte au sol est <strong>petite</strong>, mais plus il y a de <strong>détails</strong>.</p>
+            <p><strong>Étape 2 (Altitude) :</strong> En haute altitude, l'appareil « voit » une plus <strong>grande</strong> surface au sol, mais il y a <strong>moins de détails</strong>.</p>
+            <p><strong>Étape 3 (Stéréoscopie) :</strong> Deux photos successives doivent présenter un pourcentage de chevauchement de <strong>50 % à 60 %</strong> afin de permettre la visualisation stéréoscopique en 3D à l'aide d'un stéréoscope.</p>
+          </div>
+        </details>
+
+        <details class="atelier-details">
+          <summary>
+            <span>Exercice 4 · Sélection de capteur face aux contraintes atmosphériques et spectrales (pp. 83–96)</span>
+            <i data-lucide="chevron-down" aria-hidden="true"></i>
+          </summary>
+          <div class="details-body">
+            <p><strong>Énoncé :</strong> Associez le type de capteur le plus pertinent à chaque situation : (a) suivi d'inondation sous nuages épais et pluie de nuit ; (b) mesure de l'émission thermique nocturne par ciel dégagé ; (c) distinction fine de différents types de roches par ciel dégagé de jour.</p>
+            <p><strong>Corrigé :</strong></p>
+            <ul>
+              <li><strong>(a)</strong> <strong>Radar actif à micro-ondes</strong> (ex. ERS 1/2, Envisat) : autonome (jour et nuit) et les hyperfréquences traversent nuages, brume et pluie.</li>
+              <li><strong>(b)</strong> <strong>Radiomètre passif en infrarouge thermique (IRT)</strong> : enregistre l'émission naturelle nocturne sans nécessiter d'éclairement solaire (ciel dégagé requis).</li>
+              <li><strong>(c)</strong> <strong>Capteur hyperspectral</strong> (barrette CCD avancée) : détecte des centaines de bandes spectrales très fines indispensables pour discriminer des roches proches.</li>
+            </ul>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- SECTION 9 : QCM 30 QUESTIONS -->
+    <section class="sensor-section" id="sec-qcm" data-track-section="qcm">
+      <div class="section-header">
+        <div>
+          <div class="section-meta">
+            <span class="section-num">MODULE 09 · ÉVALUATION INTERACTIVE</span>
+            <span class="family-tag tag-cobalt">30 Questions &amp; Pièges</span>
+          </div>
+          <h2 class="section-title">QCM de <em>révision</em> (30 questions)</h2>
+        </div>
+      </div>
+
+      <div class="qcm-toolbar">
+        <div class="qcm-score-box">
+          <div>
+            <span class="label">Score actuel</span>
+            <div class="qcm-score-num mono" id="qcm-score-display">0 / 30</div>
+          </div>
+          <div>
+            <span class="label">Répondues</span>
+            <div class="mono" id="qcm-answered-display" style="font-size: 1.1rem;">0 / 30</div>
+          </div>
+        </div>
+        <div class="toolbar-group">
+          <button type="button" class="btn is-active" id="qcm-flt-all" onclick="setQcmFilter('all')">Toutes (30)</button>
+          <button type="button" class="btn" id="qcm-flt-todo" onclick="setQcmFilter('todo')">Non répondues</button>
+          <button type="button" class="btn" id="qcm-flt-wrong" onclick="setQcmFilter('wrong')">Erreurs</button>
+          <button type="button" class="btn" id="qcm-reset-btn" onclick="resetQcm(this)">Réinitialiser</button>
+        </div>
+      </div>
+
+      <div id="qcm-container" class="qcm-list"></div>
+    </section>
+
+    <!-- SECTION 10 : EXAMENS BLANCS ECRITS (DS & FINAL) -->
+    <section class="sensor-section" id="sec-examens" data-track-section="examens">
+      <div class="section-header">
+        <div>
+          <div class="section-meta">
+            <span class="section-num">MODULE 10 · EXAMENS ÉCRITS</span>
+            <span class="family-tag tag-copper">Corrigés masqués jusqu'à soumission</span>
+          </div>
+          <h2 class="section-title">Examens <em>blancs</em> écrits (DS &amp; Final)</h2>
+        </div>
+      </div>
+
+      <p class="prose">
+        Rédigez vos réponses aux quatre sujets de chaque épreuve écrite (sans QCM). Conformément aux règles d'évaluation, les corrigés détaillés restent <strong>strictement masqués</strong> tant que votre copie n'a pas été soumise.
+      </p>
+
+      <div class="exam-grid">
+        <!-- EXAMEN BLANC 1 : DS -->
+        <article class="exam-card" id="exam-1-card">
+          <div class="inspect-header">
+            <div>
+              <span class="label" style="color: var(--primary);">Épreuve écrite · 4 Sujets</span>
+              <h3 class="subhead">Examen blanc 1 — DS</h3>
+            </div>
+            <span class="mono" id="exam-1-badge" style="font-size: var(--label-size);">NON SOUMIS</span>
+          </div>
+
+          <div class="exam-subject">
+            <label for="ex1-q1">Sujet 1 — Distinguez rigoureusement capteurs passifs (solaire réfléchi vs IRT) et capteurs actifs, puis classez les capteurs suivants : chambre photographique, miroir rotatif, barrette CCD, radar.</label>
+            <textarea id="ex1-q1" class="exam-textarea" oninput="saveExamDraft(1, 0, this.value)"></textarea>
+          </div>
+          <div class="exam-subject">
+            <label for="ex1-q2">Sujet 2 — Expliquez le rôle de la distance focale et de l'altitude sur une photographie aérienne, ainsi que le principe et l'intérêt du recouvrement stéréoscopique de 50 à 60 %.</label>
+            <textarea id="ex1-q2" class="exam-textarea" oninput="saveExamDraft(1, 1, this.value)"></textarea>
+          </div>
+          <div class="exam-subject">
+            <label for="ex1-q3">Sujet 3 — Décrivez les étapes internes d'un radiomètre imageur jusqu'au codage numérique DN (6 à 12 bits) et précisez la signification du codage 8 bits.</label>
+            <textarea id="ex1-q3" class="exam-textarea" oninput="saveExamDraft(1, 2, this.value)"></textarea>
+          </div>
+          <div class="exam-subject" style="border-bottom: none; padding-bottom: 0;">
+            <label for="ex1-q4">Sujet 4 — Comparez les temps d'exposition $t = p/v$ et $t = p/(n\cdot v)$ et justifiez pourquoi la barrette CCD évite les déformations du balayage mécanique.</label>
+            <textarea id="ex1-q4" class="exam-textarea" oninput="saveExamDraft(1, 3, this.value)"></textarea>
+          </div>
+
+          <div id="exam-1-msg" class="exam-status-msg" hidden></div>
+
+          <div class="toolbar-group">
+            <button type="button" class="btn btn-primary" id="exam-1-submit" onclick="submitExam(1)">Soumettre la copie DS</button>
+            <button type="button" class="btn" id="exam-1-reset" onclick="resetExam(1, this)">Nouvelle tentative</button>
+          </div>
+
+          <div id="exam-1-correction" class="exam-correction-box" hidden></div>
+        </article>
+
+        <!-- EXAMEN BLANC 2 : FINAL -->
+        <article class="exam-card" id="exam-2-card">
+          <div class="inspect-header">
+            <div>
+              <span class="label" style="color: var(--copper);">Épreuve écrite · 4 Sujets</span>
+              <h3 class="subhead">Examen blanc 2 — Final</h3>
+            </div>
+            <span class="mono" id="exam-2-badge" style="font-size: var(--label-size);">NON SOUMIS</span>
+          </div>
+
+          <div class="exam-subject">
+            <label for="ex2-q1">Sujet 1 — Étude opérationnelle : quel capteur choisir pour observer une zone sous couverture nuageuse dense de nuit, puis pour discriminer des roches voisines par temps clair de jour ? Justifiez.</label>
+            <textarea id="ex2-q1" class="exam-textarea" oninput="saveExamDraft(2, 0, this.value)"></textarea>
+          </div>
+          <div class="exam-subject">
+            <label for="ex2-q2">Sujet 2 — Radiomètre à balayage mécanique : identifiez le rôle des éléments A, B, C, D, E, F et expliquez l'origine des distorsions géométriques latérales.</label>
+            <textarea id="ex2-q2" class="exam-textarea" oninput="saveExamDraft(2, 1, this.value)"></textarea>
+          </div>
+          <div class="exam-subject">
+            <label for="ex2-q3">Sujet 3 — Barrette CCD et capteurs hyperspectraux (SPOT, matrice 1480×228) : démontrez le lien entre temps de résidence accru, CVI plus petit et finesse des bandes spectrales.</label>
+            <textarea id="ex2-q3" class="exam-textarea" oninput="saveExamDraft(2, 2, this.value)"></textarea>
+          </div>
+          <div class="exam-subject" style="border-bottom: none; padding-bottom: 0;">
+            <label for="ex2-q4">Sujet 4 — Radar actif à micro-ondes (ERS 1/2, Jason 1, Envisat) : détaillez les 5 composants de la chaîne d'acquisition et l'effet de la longueur d'onde sur la pénétration et le pouvoir de résolution.</label>
+            <textarea id="ex2-q4" class="exam-textarea" oninput="saveExamDraft(2, 3, this.value)"></textarea>
+          </div>
+
+          <div id="exam-2-msg" class="exam-status-msg" hidden></div>
+
+          <div class="toolbar-group">
+            <button type="button" class="btn btn-copper" id="exam-2-submit" onclick="submitExam(2)">Soumettre la copie Final</button>
+            <button type="button" class="btn" id="exam-2-reset" onclick="resetExam(2, this)">Nouvelle tentative</button>
+          </div>
+
+          <div id="exam-2-correction" class="exam-correction-box" hidden></div>
+        </article>
+      </div>
+    </section>
+
+    <footer class="atelier-footer">
+      <span>Source : Support de cours SIE / EEIA « Télédétection spatiale 2026–2027 » — Pr. Z. El Morjani (FSA Taroudant), pages 83 à 96.</span>
+      <span class="mono">Telemetry Atelier · 7 schémas SVG unifiés</span>
+    </footer>
+  </main>
+
+  <api-shim></api-shim>
+
+  <script>
+    'use strict';
+
+    // =========================================================================
+    // STATE & PERSISTENCE (notebookAppApi only)
+    // =========================================================================
+    const appState = {
+      theme: 'light',
+      sim: { p: 20, v: 7000, n: 1000 },
+      qcmAnswers: {},
+      qcmFilter: 'all',
+      exam1: { drafts: ['', '', '', ''], submitted: false },
+      exam2: { drafts: ['', '', '', ''], submitted: false }
+    };
+
+    async function persistState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (err) {
+        // Silent guard inside sandbox
+      }
+    }
+
+    // =========================================================================
+    // THEME TOGGLE (Jour #FAF8F5 / Nuit #0B0F17)
+    // =========================================================================
+    function applyTheme(theme) {
+      const safeTheme = theme === 'dark' ? 'dark' : 'light';
+      appState.theme = safeTheme;
+      document.documentElement.setAttribute('data-theme', safeTheme);
+      const lbl = document.getElementById('theme-toggle-label');
+      if (lbl) lbl.textContent = safeTheme === 'dark' ? 'Mode Jour' : 'Mode Nuit';
+    }
+
+    function toggleTheme() {
+      applyTheme(appState.theme === 'dark' ? 'light' : 'dark');
+      persistState();
+    }
+
+    // =========================================================================
+    // SAFE MATH / SVG HELPERS (Zero NaN Guard)
+    // =========================================================================
+    function safeNum(val, fallback) {
+      const num = Number(val);
+      return Number.isFinite(num) ? num : fallback;
+    }
+
+    function setAttrSafe(el, attr, val) {
+      if (!el) return;
+      if (typeof val === 'number') {
+        if (!Number.isFinite(val)) return;
+        el.setAttribute(attr, String(Number(val.toFixed(3))));
+      } else {
+        el.setAttribute(attr, String(val));
+      }
+    }
+
+    function validateAllSvgs() {
+      const expectedIds = [
+        'svg-passif-actif',
+        'svg-photo-stereo',
+        'svg-radiometre',
+        'svg-mecanique',
+        'svg-barrette',
+        'svg-radar',
+        'svg-comparateur'
+      ];
+      let okCount = 0;
+      expectedIds.forEach(function (id) {
+        const svg = document.getElementById(id);
+        if (!svg) return;
+        const vb = svg.getAttribute('viewBox');
+        const ov = svg.getAttribute('overflow');
+        const hasDefs = Boolean(svg.querySelector('defs'));
+        if (vb && ov === 'hidden' && hasDefs) {
+          const parts = vb.split(/\s+/).map(Number);
+          if (parts.length === 4 && parts.every(Number.isFinite) && parts[2] > 0 && parts[3] > 0) {
+            okCount += 1;
+          }
+        }
+      });
+      const badge = document.getElementById('svg-health-badge');
+      if (badge) {
+        badge.textContent = okCount + '/7 SVG OK';
+        if (okCount === 7) {
+          badge.classList.remove('warn');
+        } else {
+          badge.classList.add('warn');
+        }
+      }
+      return okCount;
+    }
+
+    // =========================================================================
+    // UNIFIED SVG ANIMATION ENGINE (requestAnimationFrame + Pause/Play/Speed)
+    // =========================================================================
+    const animState = {
+      s1: { playing: true, speed: 1, t: 0, timeOfDay: 'day', clouds: false },
+      s2: { playing: true, speed: 1, t: 0, overlap: 50 },
+      s3: { playing: true, speed: 1, t: 0, bits: 8 },
+      s4: { playing: true, speed: 1, t: 0 },
+      s5: { playing: true, speed: 1, t: 0 },
+      s6: { playing: true, speed: 1, t: 0, env: 'day' },
+      s7: { playing: true, speed: 1, t: 0 }
+    };
+
+    const btnMap = {
+      s1: { play: 'btn-play-1', spd: 'btn-spd-1' },
+      s2: { play: 'btn-play-2', spd: 'btn-spd-2' },
+      s3: { play: 'btn-play-3', spd: 'btn-spd-3' },
+      s4: { play: 'btn-play-4', spd: 'btn-spd-4' },
+      s5: { play: 'btn-play-5', spd: 'btn-spd-5' },
+      s6: { play: 'btn-play-6', spd: 'btn-spd-6' },
+      s7: { play: 'btn-play-7', spd: 'btn-spd-7' }
+    };
+
+    function togglePlay(key) {
+      const st = animState[key];
+      if (!st) return;
+      st.playing = !st.playing;
+      const btn = document.getElementById(btnMap[key].play);
+      if (btn) btn.textContent = st.playing ? 'Pause' : 'Lecture';
+    }
+
+    function cycleSpeed(key, allowTurbo) {
+      const st = animState[key];
+      if (!st) return;
+      const steps = allowTurbo ? [0.5, 1, 2, 4] : [0.5, 1, 2];
+      const idx = steps.indexOf(st.speed);
+      st.speed = steps[(idx + 1) % steps.length];
+      const btn = document.getElementById(btnMap[key].spd);
+      if (btn) btn.textContent = 'Vitesse ×' + st.speed;
+      if (key === 's6') {
+        const turboBtn = document.getElementById('btn-turbo-6');
+        if (turboBtn) {
+          if (st.speed === 4) turboBtn.classList.add('is-active');
+          else turboBtn.classList.remove('is-active');
+        }
+      }
+    }
+
+    function setRadarTurbo() {
+      animState.s6.speed = 4;
+      animState.s6.playing = true;
+      const pBtn = document.getElementById('btn-play-6');
+      if (pBtn) pBtn.textContent = 'Pause';
+      const sBtn = document.getElementById('btn-spd-6');
+      if (sBtn) sBtn.textContent = 'Vitesse ×4';
+      const tBtn = document.getElementById('btn-turbo-6');
+      if (tBtn) tBtn.classList.add('is-active');
+    }
+
+    // --- Module 1 Controls & Inspection ---
+    function setS1Time(mode) {
+      animState.s1.timeOfDay = mode === 'night' ? 'night' : 'day';
+      const bDay = document.getElementById('btn-s1-day');
+      const bNight = document.getElementById('btn-s1-night');
+      if (bDay) bDay.classList.toggle('is-active', animState.s1.timeOfDay === 'day');
+      if (bNight) bNight.classList.toggle('is-active', animState.s1.timeOfDay === 'night');
+      updateS1Telemetry();
+    }
+
+    function toggleS1Cloud() {
+      animState.s1.clouds = !animState.s1.clouds;
+      const btn = document.getElementById('btn-s1-cloud');
+      if (btn) {
+        btn.textContent = animState.s1.clouds ? 'Nuages : ON' : 'Nuages : OFF';
+        btn.classList.toggle('is-active', animState.s1.clouds);
+      }
+      updateS1Telemetry();
+    }
+
+    function updateS1Telemetry() {
+      const isDay = animState.s1.timeOfDay === 'day';
+      const hasClouds = animState.s1.clouds;
+
+      const sky = document.getElementById('s1-sky');
+      const sunGroup = document.getElementById('s1-sun-group');
+      const sunRay = document.getElementById('s1-sun-ray');
+      const reflRay = document.getElementById('s1-refl-ray');
+      const pSun = document.getElementById('s1-photon-sun');
+      const pRefl = document.getElementById('s1-photon-refl');
+      const irtRay = document.getElementById('s1-irt-ray');
+      const pIrt = document.getElementById('s1-photon-irt');
+      const clouds = document.getElementById('s1-clouds');
+
+      if (sky) setAttrSafe(sky, 'fill', isDay ? 'var(--svg-bg)' : 'var(--svg-sky-night)');
+      if (sunGroup) setAttrSafe(sunGroup, 'opacity', isDay ? '1' : '0.12');
+      if (clouds) setAttrSafe(clouds, 'opacity', hasClouds ? '1' : '0');
+
+      const solarActive = isDay && !hasClouds;
+      const irtActive = !hasClouds;
+      setAttrSafe(sunRay, 'opacity', isDay ? (hasClouds ? '0.25' : '1') : '0');
+      setAttrSafe(reflRay, 'opacity', solarActive ? '1' : '0.1');
+      setAttrSafe(pSun, 'opacity', isDay ? '1' : '0');
+      setAttrSafe(pRefl, 'opacity', solarActive ? '1' : '0');
+      setAttrSafe(irtRay, 'opacity', irtActive ? '1' : '0.18');
+      setAttrSafe(pIrt, 'opacity', irtActive ? '1' : '0');
+
+      const stPass = document.getElementById('s1-passive-status');
+      if (stPass) {
+        if (!isDay && !hasClouds) stPass.textContent = 'Nuit : seul l\'IRT émis est capté';
+        else if (hasClouds) stPass.textContent = 'Nuages : flux optique bloqué';
+        else stPass.textContent = 'Réflexion solaire + IRT reçus';
+      }
+
+      const modeTag = document.getElementById('s1-mode-tag');
+      if (modeTag) modeTag.textContent = (isDay ? 'JOUR' : 'NUIT') + ' · ' + (hasClouds ? 'NUAGES' : 'CIEL CLAIR');
+      const roVis = document.getElementById('s1-ro-vis');
+      const roIrt = document.getElementById('s1-ro-irt');
+      const roSrc = document.getElementById('s1-ro-src');
+      if (roVis) roVis.textContent = solarActive ? 'ACTIF' : (isDay ? 'BLOQUÉ' : 'NUL (NUIT)');
+      if (roIrt) roIrt.textContent = irtActive ? 'ACTIF' : 'PERTURBÉ';
+      if (roSrc) roSrc.textContent = isDay ? 'Soleil + Cible' : 'Émission IRT + Radar';
+    }
+
+    const s1InspectData = {
+      passif: {
+        title: `Capteur passif (radiomètres, caméras, spectroradiomètres)`,
+        body: `Enregistre le rayonnement solaire réfléchi (le jour uniquement) ou le rayonnement infrarouge thermique émis naturellement par la cible (jour et nuit). Bloqué par les nuages.`
+      },
+      actif: {
+        title: `Capteur actif (radar, lidar, laser)`,
+        body: `Émet sa propre énergie pour illuminer la cible et mesure le rayonnement rétrodiffusé. Utilise les hyperfréquences qui traversent nuages, poussières, brume et pluie, jour et nuit.`
+      },
+      soleil: {
+        title: `Illumination solaire vs émission naturelle IRT`,
+        body: `Sans Soleil (le soir/la nuit), il n'y a plus d'énergie solaire réfléchie. Seule l'émission naturelle thermique (IRT) ou la source propre d'un capteur actif restent exploitables.`
+      }
+    };
+
+    function setActiveChip(detailId, fnPrefix, key) {
+      const box = document.getElementById(detailId);
+      if (!box || !box.parentElement) return;
+      const chips = box.parentElement.querySelectorAll('.chip-btn');
+      chips.forEach(function (btn) {
+        const oc = btn.getAttribute('onclick') || '';
+        btn.classList.toggle('active', oc.indexOf(fnPrefix + "('" + key + "')") !== -1);
+      });
+    }
+
+    function inspectS1(key) {
+      const box = document.getElementById('s1-detail');
+      const info = s1InspectData[key];
+      if (!box || !info) return;
+      setActiveChip('s1-detail', 'inspectS1', key);
+      box.innerHTML = '<strong>' + info.title + '</strong>' + info.body;
+    }
+
+    // --- Module 2 Controls & Inspection ---
+    function setS2Overlap(pct) {
+      animState.s2.overlap = pct === 60 ? 60 : 50;
+      const b50 = document.getElementById('btn-s2-ov50');
+      const b60 = document.getElementById('btn-s2-ov60');
+      if (b50) b50.classList.toggle('is-active', animState.s2.overlap === 50);
+      if (b60) b60.classList.toggle('is-active', animState.s2.overlap === 60);
+
+      const ovBadge = document.getElementById('s2-ov-badge');
+      const roOv = document.getElementById('s2-ro-ov');
+      if (ovBadge) ovBadge.textContent = 'RECOUVREMENT ' + animState.s2.overlap + ' %';
+      if (roOv) roOv.textContent = animState.s2.overlap + ' %';
+
+      const fp1x = 310;
+      const fpW = 180;
+      const ovW = (fpW * animState.s2.overlap) / 100;
+      const fp2x = fp1x + fpW - ovW;
+      const fp2 = document.getElementById('s2-fp2');
+      const ovRect = document.getElementById('s2-ov-rect');
+      const ovText = document.getElementById('s2-ov-text');
+      if (fp2) setAttrSafe(fp2, 'x', fp2x);
+      if (ovRect) {
+        setAttrSafe(ovRect, 'x', fp2x);
+        setAttrSafe(ovRect, 'width', ovW);
+      }
+      if (ovText) {
+        setAttrSafe(ovText, 'x', fp2x + ovW / 2);
+        ovText.textContent = animState.s2.overlap + ' %';
+      }
+    }
+
+    const s2InspectData = {
+      filtre: { title: `Filtre spectral`, body: `Ne laisse passer que la bande utile (visible ou proche infrarouge) ; les émulsions photographiques ne mesurent aucune longueur d'onde au-delà.` },
+      optique: { title: `Optique (distance focale)`, body: `Plus la distance focale est grande, plus la surface au sol est petite mais avec davantage de détails. Détermine aussi la couverture avec l'altitude.` },
+      diaphragme: { title: `Diaphragme`, body: `Régule la quantité de flux lumineux atteignant la pellicule ou le détecteur CCD.` },
+      obturateur: { title: `Obturateur`, body: `S'ouvre brièvement pour exposer la pellicule lors de la prise rapide de clichés successifs le long de l'axe de vol.` },
+      film: { title: `Pellicule / Émulsion ou CCD`, body: `Pellicule noir & blanc / panchromatique sensible au visible et PIR. Résolution pouvant atteindre 50 cm (supérieure aux capteurs électroniques classiques).` }
+    };
+
+    function inspectS2(key) {
+      const box = document.getElementById('s2-detail');
+      const info = s2InspectData[key];
+      if (!box || !info) return;
+      setActiveChip('s2-detail', 'inspectS2', key);
+      box.innerHTML = '<strong>' + info.title + '</strong>' + info.body;
+    }
+
+    // --- Module 3 Controls & Inspection ---
+    function setS3Bits(bits) {
+      animState.s3.bits = bits;
+      [6, 8, 12].forEach(function (b) {
+        const btn = document.getElementById('btn-s3-b' + b);
+        if (btn) btn.classList.toggle('is-active', b === bits);
+      });
+      const levels = Math.pow(2, bits);
+      const maxDn = levels - 1;
+      const sampleDn = Math.round(maxDn * 0.695);
+
+      const tag = document.getElementById('s3-bits-tag');
+      const roB = document.getElementById('s3-ro-bits');
+      const roL = document.getElementById('s3-ro-levels');
+      const roD = document.getElementById('s3-ro-dn');
+      const head = document.getElementById('s3-dn-head');
+      const val = document.getElementById('s3-dn-val');
+      const rng = document.getElementById('s3-dn-range');
+
+      if (tag) tag.textContent = 'CODAGE ' + bits + ' BITS';
+      if (roB) roB.textContent = bits + ' bits';
+      if (roL) roL.textContent = levels.toLocaleString('fr-FR');
+      if (roD) roD.textContent = String(sampleDn);
+      if (head) head.textContent = 'Codage ' + bits + ' bits';
+      if (val) val.textContent = 'DN = ' + sampleDn;
+      if (rng) rng.textContent = '0 (noir) .. ' + maxDn.toLocaleString('fr-FR');
+    }
+
+    const s3InspectData = {
+      luminance: { title: `Luminance entrante`, body: `Flux énergétique émis ou réfléchi par la cible au sol. Dépend de l'étendue de la surface (en m²) et de l'ouverture du champ de vision.` },
+      optique: { title: `Système optique`, body: `Focalise l'énergie électromagnétique en provenance de la cellule au sol sur le détecteur.` },
+      filtre: { title: `Filtre spectral`, body: `Ne garde que l'énergie comprise dans la bande spectrale spécifique du détecteur.` },
+      detecteur: { title: `Détecteur`, body: `Mesure l'énergie filtrée et la convertit en un signal électrique proportionnel.` },
+      ampli: { title: `Amplificateur`, body: `Amplifie le signal électrique produit par le détecteur avant sa numérisation.` },
+      dn: { title: `Codage numérique DN (6 à 12 bits)`, body: `Attribue une valeur numérique binaire à chaque pixel : sur 8 bits, 256 niveaux de gris de 0 (noir) à 255.` }
+    };
+
+    function inspectS3(key) {
+      const box = document.getElementById('s3-detail');
+      const info = s3InspectData[key];
+      if (!box || !info) return;
+      setActiveChip('s3-detail', 'inspectS3', key);
+      box.innerHTML = '<strong>' + info.title + '</strong>' + info.body;
+    }
+
+    // --- Module 4 Setup & Inspection (Miroir rotatif) ---
+    function initS4GroundCells() {
+      const g = document.getElementById('s4-ground-cells');
+      if (!g) return;
+      const widths = [68, 56, 48, 42, 38, 36, 38, 42, 48, 56, 68];
+      let x = 121;
+      let html = '';
+      for (let i = 0; i < widths.length; i++) {
+        const w = widths[i];
+        html += `<rect id="s4-cell-${i}" x="${x}" y="278" width="${w - 2}" height="28" fill="var(--surface-card)" stroke="var(--svg-ink)" stroke-width="1"/>`;
+        x += w;
+      }
+      g.innerHTML = html;
+    }
+
+    const s4InspectData = {
+      A: { title: `A — Miroir rotatif`, body: `Oscille perpendiculairement à la trajectoire pour balayer la surface d'un côté du capteur à l'autre, ligne après ligne.` },
+      B: { title: `B — Détecteurs spectraux internes`, body: `Séparent le rayonnement incident (UV, visible, PIR, IR) et convertissent chaque bande en signal électrique puis numérique.` },
+      C: { title: `C — CVI (Champ de Vision Instantané)`, body: `Angle élémentaire de visée du capteur qui, combiné à l'altitude de la plate-forme, détermine la cellule de résolution au sol D.` },
+      D: { title: `D — Cellule de résolution au sol`, body: `Pixel observé au sol ; subit un allongement géométrique en bord de fauchée sous l'effet du balayage oblique.` },
+      E: { title: `E — Champ de vision angulaire`, body: `Mesuré en degrés et déterminé par l'amplitude de balayage effectuée par le miroir rotatif.` },
+      F: { title: `F — Fauchée`, body: `Largeur totale balayée au sol perpendiculairement à la trajectoire par le champ de vision angulaire E.` }
+    };
+
+    function inspectS4(key) {
+      const box = document.getElementById('s4-detail');
+      const info = s4InspectData[key];
+      if (!box || !info) return;
+      setActiveChip('s4-detail', 'inspectS4', key);
+      box.innerHTML = '<strong>' + info.title + '</strong>' + info.body;
+    }
+
+    // --- Module 5 Setup & Inspection (Barrette CCD) ---
+    function initS5Grid() {
+      const g = document.getElementById('s5-grid-lines');
+      if (!g) return;
+      let html = '';
+      const cols = 12;
+      const rows = 4;
+      const x0 = 90;
+      const y0 = 242;
+      const cw = 580 / cols;
+      const rh = 96 / rows;
+      for (let r = 0; r < rows; r++) {
+        for (let c = 0; c < cols; c++) {
+          html += `<rect id="s5-px-${r}-${c}" x="${(x0 + c * cw).toFixed(1)}" y="${(y0 + r * rh).toFixed(1)}" width="${(cw - 1).toFixed(1)}" height="${(rh - 1).toFixed(1)}" fill="var(--surface-card)" stroke="var(--svg-grid)" stroke-width="0.8"/>`;
+        }
+      }
+      g.innerHTML = html;
+    }
+
+    const s5InspectData = {
+      barrette: { title: `Barrette fixe de détecteurs CCD`, body: `Chaque détecteur mesure individuellement l'énergie pour une cellule au sol et par bande spectrale, formant toute une ligne simultanément.` },
+      cvi: { title: `CVI & Fauchée`, body: `Le CVI détermine la résolution spatiale du système ; le temps de résidence accru (t = p/v) autorise un CVI plus petit sans perte de signal.` },
+      geom: { title: `Absence de déformation optique`, body: `Chaque pixel correspond à un détecteur identique disposé parallèlement au sol : aucune distorsion géométrique de balayage latéral.` },
+      hyper: { title: `Capteurs hyperspectraux (ex. 1480 × 228)`, body: `Évolution de la barrette CCD enregistrant des centaines de bandes spectrales très fines dans le visible, PIR et IR moyen (discrimination fine des roches).` }
+    };
+
+    function inspectS5(key) {
+      const box = document.getElementById('s5-detail');
+      const info = s5InspectData[key];
+      if (!box || !info) return;
+      setActiveChip('s5-detail', 'inspectS5', key);
+      box.innerHTML = '<strong>' + info.title + '</strong>' + info.body;
+    }
+
+    // --- Module 6 Controls & Inspection (Radar actif) ---
+    function setS6Env(env) {
+      animState.s6.env = env === 'night' ? 'night' : 'day';
+      const bDay = document.getElementById('btn-s6-day');
+      const bNight = document.getElementById('btn-s6-night');
+      if (bDay) bDay.classList.toggle('is-active', animState.s6.env === 'day');
+      if (bNight) bNight.classList.toggle('is-active', animState.s6.env === 'night');
+
+      const sky = document.getElementById('s6-sky');
+      const tag = document.getElementById('s6-env-tag');
+      if (sky) setAttrSafe(sky, 'fill', animState.s6.env === 'night' ? 'var(--svg-sky-night)' : 'var(--svg-bg)');
+      if (tag) tag.textContent = animState.s6.env === 'night' ? 'NUIT + NUAGES' : 'JOUR + PLUIE';
+    }
+
+    const s6InspectData = {
+      satellite: { title: `1. Satellite radar (ERS 1/2, Jason 1, Envisat)`, body: `Plate-forme orbitale autonome transportant sa propre source d'illumination micro-ondes pour opérer le jour comme la nuit.` },
+      antenne: { title: `2. Antenne émettrice / réceptrice`, body: `Émet des impulsions radio (hyperfréquences) dans plusieurs bandes d'ondes et capte les échos rétrodiffusés.` },
+      emis: { title: `3. Faisceau émis (micro-ondes)`, body: `Les ondes traversent les nuages et les poussières sans être diffusées par la brume ou la pluie ; la pénétration augmente avec la longueur d'onde.` },
+      cible: { title: `4. Cible terrestre`, body: `Surface qui interagit avec l'onde incidente ; le pouvoir de résolution (différenciation des cibles) est déterminé par la longueur d'onde transmise.` },
+      reflechi: { title: `5. Faisceau réfléchi (écho rétrodiffusé)`, body: `Portion de l'onde renvoyée vers l'antenne, permettant de détecter et caractériser la cible quelles que soient les conditions climatiques.` }
+    };
+
+    function inspectS6(key) {
+      const box = document.getElementById('s6-detail');
+      const info = s6InspectData[key];
+      if (!box || !info) return;
+      setActiveChip('s6-detail', 'inspectS6', key);
+      box.innerHTML = '<strong>' + info.title + '</strong>' + info.body;
+    }
+
+    // --- Module 7 Simulator (p, v, n) ---
+    function syncPFromSlider(val) {
+      const v = Math.min(100, Math.max(5, safeNum(val, 20)));
+      appState.sim.p = v;
+      const num = document.getElementById('input-p');
+      if (num) num.value = v;
+      updateSimOutputs();
+      persistState();
+    }
+    function syncPFromNumber(val) {
+      const v = Math.min(100, Math.max(5, safeNum(val, 20)));
+      appState.sim.p = v;
+      const sl = document.getElementById('slider-p');
+      if (sl) sl.value = v;
+      updateSimOutputs();
+      persistState();
+    }
+    function syncVFromSlider(val) {
+      const v = Math.min(9000, Math.max(2000, safeNum(val, 7000)));
+      appState.sim.v = v;
+      const num = document.getElementById('input-v');
+      if (num) num.value = v;
+      updateSimOutputs();
+      persistState();
+    }
+    function syncVFromNumber(val) {
+      const v = Math.min(9000, Math.max(2000, safeNum(val, 7000)));
+      appState.sim.v = v;
+      const sl = document.getElementById('slider-v');
+      if (sl) sl.value = v;
+      updateSimOutputs();
+      persistState();
+    }
+    function syncNFromSlider(val) {
+      const v = Math.min(3000, Math.max(100, safeNum(val, 1000)));
+      appState.sim.n = v;
+      const num = document.getElementById('input-n');
+      if (num) num.value = v;
+      updateSimOutputs();
+      persistState();
+    }
+    function syncNFromNumber(val) {
+      const v = Math.min(3000, Math.max(100, safeNum(val, 1000)));
+      appState.sim.n = v;
+      const sl = document.getElementById('slider-n');
+      if (sl) sl.value = v;
+      updateSimOutputs();
+      persistState();
+    }
+
+    function applySimPreset(p, v, n) {
+      appState.sim = { p: p, v: v, n: n };
+      const sp = document.getElementById('slider-p');
+      const ip = document.getElementById('input-p');
+      const sv = document.getElementById('slider-v');
+      const iv = document.getElementById('input-v');
+      const sn = document.getElementById('slider-n');
+      const ind = document.getElementById('input-n');
+      if (sp) sp.value = p;
+      if (ip) ip.value = p;
+      if (sv) sv.value = v;
+      if (iv) iv.value = v;
+      if (sn) sn.value = n;
+      if (ind) ind.value = n;
+      updateSimOutputs();
+      persistState();
+    }
+
+    function updateSimOutputs() {
+      const p = Math.max(1, safeNum(appState.sim.p, 20));
+      const v = Math.max(1, safeNum(appState.sim.v, 7000));
+      const n = Math.max(1, safeNum(appState.sim.n, 1000));
+
+      const tCcd = p / v; // seconds
+      const tMec = p / (n * v); // seconds
+      const tCcdMs = tCcd * 1000;
+      const tMecUs = tMec * 1e6;
+
+      const maxMs = 50; // 100m / 2000m/s = 50 ms
+      const wCcd = Math.min(600, Math.max(14, (tCcdMs / maxMs) * 600));
+      const wMec = Math.max(6, wCcd / Math.min(n, 80));
+
+      const barCcd = document.getElementById('s7-bar-ccd');
+      const barMec = document.getElementById('s7-bar-mec');
+      const txtCcd = document.getElementById('s7-txt-ccd');
+      const txtMec = document.getElementById('s7-txt-mec');
+      const rTxt = document.getElementById('s7-ratio-txt');
+
+      setAttrSafe(barCcd, 'width', wCcd);
+      setAttrSafe(barMec, 'width', wMec);
+      if (txtCcd) txtCcd.textContent = tCcdMs.toFixed(3) + ' ms';
+      if (txtMec) txtMec.textContent = tMecUs.toFixed(2) + ' µs';
+      if (rTxt) rTxt.textContent = 'Gain de temps de résidence barrette CCD : ×' + n;
+
+      const resCcd = document.getElementById('s7-res-ccd');
+      const resMec = document.getElementById('s7-res-mec');
+      const resRatio = document.getElementById('s7-res-ratio');
+      if (resCcd) resCcd.textContent = tCcdMs.toFixed(3) + ' ms';
+      if (resMec) resMec.textContent = tMecUs.toFixed(2) + ' µs';
+      if (resRatio) resRatio.textContent = n + ' ×';
+    }
+
+    // =========================================================================
+    // MAIN REQUESTANIMATIONFRAME LOOP (7 SVG Engines with try/catch & NaN guard)
+    // =========================================================================
+    let lastTs = 0;
+    let rafId = null;
+
+    function tickAnimations(ts) {
+      try {
+        if (!lastTs) lastTs = ts;
+        const rawDt = (ts - lastTs) / 1000;
+        const dt = Number.isFinite(rawDt) ? Math.min(0.05, Math.max(0, rawDt)) : 0.016;
+        lastTs = ts;
+
+        Object.keys(animState).forEach(function (k) {
+          if (animState[k].playing) {
+            animState[k].t += dt * animState[k].speed;
+          }
+        });
+
+        // 1. SVG Passif / Actif
+        const t1 = animState.s1.t;
+        const p1a = (t1 * 0.55) % 1;
+        const p1b = ((t1 * 0.55) + 0.5) % 1;
+        setAttrSafe(document.getElementById('s1-photon-sun'), 'cx', 104 + p1a * (195 - 104));
+        setAttrSafe(document.getElementById('s1-photon-sun'), 'cy', 84 + p1a * (286 - 84));
+        setAttrSafe(document.getElementById('s1-photon-refl'), 'cx', 198 + p1b * (235 - 198));
+        setAttrSafe(document.getElementById('s1-photon-refl'), 'cy', 286 + p1b * (72 - 286));
+        setAttrSafe(document.getElementById('s1-photon-irt'), 'cx', 255 + p1a * (245 - 255));
+        setAttrSafe(document.getElementById('s1-photon-irt'), 'cy', 288 + p1a * (74 - 288));
+        setAttrSafe(document.getElementById('s1-pulse-down'), 'cx', 564 + p1a * (540 - 564));
+        setAttrSafe(document.getElementById('s1-pulse-down'), 'cy', 80 + p1a * (286 - 80));
+        setAttrSafe(document.getElementById('s1-pulse-up'), 'cx', 546 + p1b * (578 - 546));
+        setAttrSafe(document.getElementById('s1-pulse-up'), 'cy', 286 + p1b * (82 - 286));
+
+        // 2. SVG Photo & Stereoscopie
+        const t2 = animState.s2.t;
+        const phase2 = (t2 * 0.35) % 1;
+        const ovOffset = animState.s2.overlap === 60 ? 472 : 490;
+        const px = 440 + phase2 * (ovOffset + 40 - 440);
+        const plane = document.getElementById('s2-plane');
+        if (plane) plane.setAttribute('transform', 'translate(' + px.toFixed(2) + ', 75)');
+        setAttrSafe(document.getElementById('s2-cone-l'), 'x1', px);
+        setAttrSafe(document.getElementById('s2-cone-r'), 'x1', px);
+        setAttrSafe(document.getElementById('s2-cone-l'), 'x2', px - 90);
+        setAttrSafe(document.getElementById('s2-cone-r'), 'x2', px + 90);
+        const shutOpen = Math.abs(Math.sin(t2 * 2.5)) > 0.7;
+        setAttrSafe(document.getElementById('s2-shutter-l'), 'x', shutOpen ? 60 : 80);
+        setAttrSafe(document.getElementById('s2-shutter-r'), 'x', shutOpen ? 154 : 134);
+
+        // 3. SVG Radiometre
+        const t3 = animState.s3.t;
+        const p3 = (t3 * 0.45) % 1;
+        setAttrSafe(document.getElementById('s3-packet'), 'cx', 116 + p3 * (576 - 116));
+        const maxDn3 = Math.pow(2, animState.s3.bits) - 1;
+        const normSig = 0.5 + 0.42 * Math.sin(t3 * 1.4);
+        const liveDn = Math.min(maxDn3, Math.max(0, Math.round(normSig * maxDn3)));
+        const dnValEl = document.getElementById('s3-dn-val');
+        const dnRoEl = document.getElementById('s3-ro-dn');
+        const dnSwEl = document.getElementById('s3-dn-swatch');
+        if (dnValEl) dnValEl.textContent = 'DN = ' + liveDn;
+        if (dnRoEl) dnRoEl.textContent = String(liveDn);
+        if (dnSwEl) {
+          setAttrSafe(dnSwEl, 'fill', 'var(--svg-ink)');
+          setAttrSafe(dnSwEl, 'opacity', 1 - (liveDn / Math.max(1, maxDn3)) * 0.9);
+        }
+
+        // 4. SVG Balayage Mecanique (Miroir rotatif)
+        const t4 = animState.s4.t;
+        const sweep = Math.sin(t4 * 1.4); // -1 to 1
+        const groundX = 391 + sweep * 265;
+        const angleDeg = sweep * 38;
+        const rad = (angleDeg * 0.35 * Math.PI) / 180;
+        const mx1 = 391 - Math.cos(rad) * 14;
+        const my1 = 60 + Math.sin(rad) * 14;
+        const mx2 = 391 + Math.cos(rad) * 14;
+        const my2 = 60 - Math.sin(rad) * 14;
+        const mirror = document.getElementById('s4-mirror');
+        setAttrSafe(mirror, 'x1', mx1);
+        setAttrSafe(mirror, 'y1', my1);
+        setAttrSafe(mirror, 'x2', mx2);
+        setAttrSafe(mirror, 'y2', my2);
+
+        const cviHalf = 14 + Math.abs(sweep) * 16;
+        const cone4 = document.getElementById('s4-cvi-cone');
+        if (cone4) {
+          cone4.setAttribute('points', '391,64 ' + (groundX - cviHalf).toFixed(1) + ',274 ' + (groundX + cviHalf).toFixed(1) + ',274');
+        }
+        setAttrSafe(document.getElementById('s4-cvi-ray'), 'x2', groundX);
+        setAttrSafe(document.getElementById('s4-c-lbl'), 'x', Math.min(680, Math.max(90, groundX + 14)));
+        setAttrSafe(document.getElementById('s4-d-lbl'), 'x', Math.min(680, Math.max(90, groundX)));
+
+        const cellIdx = Math.min(10, Math.max(0, Math.round(((sweep + 1) / 2) * 10)));
+        for (let i = 0; i < 11; i++) {
+          const cell = document.getElementById('s4-cell-' + i);
+          if (cell) setAttrSafe(cell, 'fill', i === cellIdx ? 'var(--primary)' : (i < cellIdx ? 'var(--primary-container)' : 'var(--surface-card)'));
+        }
+        const roPix = document.getElementById('s4-ro-pix');
+        const roAng = document.getElementById('s4-ro-ang');
+        const roDist = document.getElementById('s4-ro-dist');
+        if (roPix) roPix.textContent = (cellIdx + 1) + ' / 11';
+        if (roAng) roAng.textContent = angleDeg.toFixed(1) + '°';
+        if (roDist) roDist.textContent = (1 + Math.abs(sweep) * 0.89).toFixed(2) + '×';
+
+        // 5. SVG Barrette CCD
+        const t5 = animState.s5.t;
+        const p5 = (t5 * 0.25) % 1;
+        const satX = 140 + p5 * (620 - 140);
+        const satGrp = document.getElementById('s5-sat-group');
+        if (satGrp) satGrp.setAttribute('transform', 'translate(' + satX.toFixed(1) + ', 68)');
+        const activeCol = Math.min(11, Math.max(0, Math.floor(p5 * 12)));
+        for (let r = 0; r < 4; r++) {
+          for (let c = 0; c < 12; c++) {
+            const pxEl = document.getElementById('s5-px-' + r + '-' + c);
+            if (pxEl) {
+              setAttrSafe(pxEl, 'fill', c === activeCol ? 'var(--mint-stroke)' : (c < activeCol ? 'var(--mint-soft)' : 'var(--surface-card)'));
+            }
+          }
+        }
+        const roRow5 = document.getElementById('s5-ro-row');
+        if (roRow5) roRow5.textContent = (activeCol + 1) + ' / 12';
+
+        // 6. SVG Radar Actif (Wavefronts TX -> RX)
+        const t6 = animState.s6.t;
+        const txGrp = document.getElementById('s6-waves-tx');
+        const rxGrp = document.getElementById('s6-waves-rx');
+        const cyc = (t6 * 0.65) % 1;
+        if (txGrp && rxGrp) {
+          let txHtml = '';
+          let rxHtml = '';
+          for (let w = 0; w < 3; w++) {
+            const wp = (cyc + w * 0.22) % 1;
+            if (wp < 0.52) {
+              const frac = wp / 0.52;
+              const cx = 186 + frac * (520 - 186);
+              const cy = 105 + frac * (292 - 105);
+              const r = 10 + frac * 22;
+              txHtml += `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${r.toFixed(1)}" fill="none" stroke="var(--copper)" stroke-width="2" opacity="${(1 - frac * 0.4).toFixed(2)}"/>`;
+            } else {
+              const frac = (wp - 0.52) / 0.48;
+              const cx = 520 + frac * (186 - 520);
+              const cy = 292 + frac * (105 - 292);
+              const r = 10 + (1 - frac) * 18;
+              rxHtml += `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${r.toFixed(1)}" fill="none" stroke="var(--mint-stroke)" stroke-width="2" opacity="${(1 - frac * 0.35).toFixed(2)}"/>`;
+            }
+          }
+          txGrp.innerHTML = txHtml;
+          rxGrp.innerHTML = rxHtml;
+        }
+        const roPh6 = document.getElementById('s6-ro-phase');
+        if (roPh6) roPh6.textContent = cyc < 0.52 ? 'Impulsion TX' : 'Écho RX';
+
+        // 7. SVG Comparateur pulse
+        const t7 = animState.s7.t;
+        const barCcd = document.getElementById('s7-bar-ccd');
+        const barW = barCcd ? safeNum(barCcd.getAttribute('width'), 400) : 400;
+        const p7 = (t7 * 0.5) % 1;
+        setAttrSafe(document.getElementById('s7-pulse-ccd'), 'cx', 32 + p7 * barW);
+      } catch (err) {
+        // Protective try/catch guarantees loop resilience
+      }
+      rafId = requestAnimationFrame(tickAnimations);
+    }
+
+    // =========================================================================
+    // QCM (30 QUESTIONS GROUNDED IN PAGES 83-96 + TRAPS)
+    // =========================================================================
+    const qcmData = [
+      { q: `Quel est le rôle fondamental d'un capteur de télédétection ?`, opts: [`Émettre uniquement des ondes radar`, `Détecter les rayonnements émis ou réfléchis et les transformer en informations analysables`, `Corriger l'orbite du satellite`, `Remplacer l'atmosphère`], ans: 1, exp: `Le capteur détecte et enregistre les rayonnements électromagnétiques émis ou réfléchis et les transforme en informations perceptibles et analysables par l'Homme.` },
+      { q: `Un capteur passif enregistre :`, opts: [`Uniquement sa propre énergie réfléchie`, `L'énergie émise ou réfléchie par les objets lorsque le Soleil illumine la Terre (et l'émission IRT)`, `Uniquement des hyperfréquences artificielles`, `Uniquement les ultraviolets nocturnes`], ans: 1, exp: `Le capteur passif se contente d'enregistrer l'énergie que les objets émettent naturellement (IRT) ou réfléchissent (rayonnement solaire).` },
+      { q: `Lequel de ces rayonnements peut être enregistré le jour comme la nuit par un capteur passif ?`, opts: [`Le rayonnement solaire visible réfléchi`, `Le proche infrarouge réfléchi`, `L'infrarouge thermique émis naturellement`, `Les ultraviolets solaires`], ans: 2, exp: `Il n'y a pas d'énergie solaire réfléchie le soir, alors que l'énergie émise naturellement (infrarouge thermique) peut être enregistrée le jour ou la nuit.` },
+      { q: `Parmi ces instruments, lesquels sont des capteurs passifs cités dans le cours ?`, opts: [`Radar, lidar, laser`, `Radiomètres, balayeurs optiques, caméras, spectroradiomètres`, `ERS 1, Jason 1, Envisat`, `Uniquement les radars à synthèse d'ouverture`], ans: 1, exp: `Le cours cite comme capteurs passifs : radiomètres, balayeurs optiques, caméras et spectroradiomètres.` },
+      { q: `Qu'est-ce qui caractérise un capteur actif ?`, opts: [`Il attend l'illumination solaire`, `Il émet sa propre énergie pour illuminer la cible et mesure ce qui est réfléchi`, `Il n'utilise que des émulsions photographiques`, `Il ne fonctionne que de jour par temps clair`], ans: 1, exp: `Le capteur actif transporte et émet sa propre énergie (ex. radar, lidar, laser) et mesure la rétrodiffusion.` },
+      { q: `Pourquoi les capteurs radar utilisent-ils les hyperfréquences (micro-ondes) ?`, opts: [`Parce que le Soleil les produit en excès`, `Parce qu'elles ne sont pas produites en quantité suffisante par le Soleil`, `Parce qu'elles ne traversent pas l'atmosphère`, `Pour impressionner les pellicules noir et blanc`], ans: 1, exp: `Les capteurs actifs utilisent des longueurs d'onde non produites en quantité suffisante par le Soleil (hyperfréquences).` },
+      { q: `[Piège] Le radiomètre à balayage mécanique (miroir rotatif) est-il un radar ?`, opts: [`Oui, car il possède un miroir actif`, `Non, c'est un capteur optique/radiométrique`, `Oui, s'il fonctionne en infrarouge`, `Oui, sur les satellites NOAA`], ans: 1, exp: `Distinction stricte du cours : le balayage mécanique (miroir rotatif) et la barrette CCD sont des capteurs optiques/radiométriques, pas des radars.` },
+      { q: `[Piège] Une barrette CCD de type SPOT est-elle un capteur actif à micro-ondes ?`, opts: [`Oui, comme Envisat`, `Non, c'est un capteur optique/radiométrique`, `Oui, car son temps d'exposition vaut p/v`, `Oui, car elle est hyperspectrale`], ans: 1, exp: `La barrette CCD (SPOT, matrices 1480×228) est un capteur optique/radiométrique, distinct du radar actif à micro-ondes.` },
+      { q: `Quel est le système de télédétection le plus simple et le plus ancien ?`, opts: [`Le radar actif`, `La barrette CCD hyperspectrale`, `Les systèmes photographiques`, `Le spectroradiomètre spatial`], ans: 2, exp: `Les appareils photographiques constituent le système de télédétection le plus simple et le plus ancien pour observer la surface terrestre.` },
+      { q: `À quelles longueurs d'onde sont sensibles les émulsions photographiques ?`, opts: [`Visible, PIR et hyperfréquences`, `Visible et proche infrarouge uniquement`, `Infrarouge thermique et micro-ondes`, `Toutes les longueurs d'onde`], ans: 1, exp: `Il n'existe pas d'émulsions photographiques capables de mesurer d'autres longueurs d'onde que le visible et le proche infrarouge.` },
+      { q: `Quelle résolution peut atteindre un système photographique comparé aux capteurs électroniques classiques ?`, opts: [`50 m`, `5 m`, `50 cm (supérieure aux capteurs électroniques)`, `5 km`], ans: 2, exp: `Selon le cours, sa résolution est supérieure à celle des capteurs électroniques (jusqu'à 50 cm).` },
+      { q: `Si l'on augmente la distance focale de la lentille d'un appareil photographique :`, opts: [`La surface couverte au sol augmente et il y a moins de détails`, `La surface couverte au sol est plus petite mais il y a plus de détails`, `La surface et les détails restent constants`, `Le capteur devient actif`], ans: 1, exp: `Plus la distance focale est grande, plus la superficie couverte au sol est petite mais plus il y a beaucoup de détails.` },
+      { q: `En haute altitude de la plate-forme, l'appareil photographique :`, opts: [`Voit une plus petite surface avec plus de détails`, `Voit une plus grande surface au sol mais avec moins de détails`, `Ne peut plus faire de stéréoscopie`, `Passe en mode radar`], ans: 1, exp: `En haute altitude, l'appareil photographique « verra » une plus grande surface au sol mais il y aura moins de détails.` },
+      { q: `Quel est le pourcentage de chevauchement entre deux photographies aériennes successives le long de l'axe de vol ?`, opts: [`10 % à 20 %`, `25 % à 35 %`, `50 % à 60 %`, `85 % à 95 %`], ans: 2, exp: `Deux photos successives prises le long de l'axe de vol ont un pourcentage de chevauchement de 50 % à 60 %.` },
+      { q: `Que permet ce chevauchement entre deux photographies successives ?`, opts: [`D'éviter les nuages`, `La visualisation stéréoscopique (vue en 3D) via un stéréoscope`, `De mesurer les hyperfréquences`, `De doubler le codage en bits`], ans: 1, exp: `Ce chevauchement facilite la visualisation stéréoscopique à l'aide d'un stéréoscope pour obtenir une vue en trois dimensions.` },
+      { q: `Pourquoi les radiomètres satellitaires sont-ils qualifiés d'« imageurs » ?`, opts: [`Parce qu'ils utilisent une pellicule`, `Pour les distinguer des radiomètres et spectroradiomètres ponctuels au sol`, `Parce qu'ils produisent des vues stéréoscopiques`, `Parce qu'ils émettent des ondes radio`], ans: 1, exp: `Ils sont appelés « imageurs » pour les distinguer des radiomètres et spectroradiomètres ponctuels utilisés au sol (un seul point de l'espace).` },
+      { q: `Comment s'appelle le flux d'énergie en provenance de la surface terrestre mesuré par un radiomètre ?`, opts: [`Le pouvoir de résolution`, `La luminance`, `La fauchée`, `Le CVI`], ans: 1, exp: `Ce flux énergétique émis ou réfléchi mesuré par le radiomètre s'appelle la luminance.` },
+      { q: `Quel est le rôle du filtre spectral dans un radiomètre imageur ?`, opts: [`Amplifier le signal électrique`, `Focaliser l'énergie sur le miroir`, `Ne garder que l'énergie dans la bande spectrale du détecteur`, `Convertir les volts en bits`], ans: 2, exp: `Le filtre spectral permet de ne garder que l'énergie dans la bande spectrale propre au détecteur.` },
+      { q: `Sur quelle plage de bits sont codées les valeurs numériques DN des radiomètres imageurs selon le cours ?`, opts: [`1 à 4 bits`, `6 à 12 bits`, `16 à 32 bits`, `64 bits uniquement`], ans: 1, exp: `Le codage numérique DN s'effectue entre 6 et 12 bits.` },
+      { q: `Pour un capteur codant sur 8 bits, combien de niveaux de gris sont disponibles ?`, opts: [`64 niveaux (0 à 63)`, `128 niveaux (0 à 127)`, `256 niveaux (0 à 255)`, `512 niveaux (0 à 511)`], ans: 2, exp: `Pour un capteur utilisant 8 bits, le niveau de gris varie entre 0 et 255, soit $2^8 = 256$ niveaux d'intensité.` },
+      { q: `Dans une image codée en niveaux de gris (ex. 8 bits), quelle valeur numérique représente le noir ?`, opts: [`1`, `128`, `255`, `0`], ans: 3, exp: `Les données enregistrées sont affichées en tons de gris, avec le noir représentant une valeur numérique de « 0 ».` },
+      { q: `Dans un radiomètre à balayage mécanique, comment s'effectue le balayage du miroir rotatif ?`, opts: [`Parallèlement à l'axe de vol`, `Perpendiculairement à la trajectoire, d'un côté du capteur à l'autre`, `En spirale fixe`, `Par défilement sans pièce mobile`], ans: 1, exp: `Le balayage perpendiculaire à la trajectoire explore la Terre en une série de lignes à l'aide d'un miroir rotatif (A).` },
+      { q: `Dans le schéma du balayage mécanique, quels paramètres déterminent la dimension de la cellule de résolution au sol (D) ?`, opts: [`Uniquement la dimension de la pellicule`, `Le CVI (C) du capteur et l'altitude de la plate-forme`, `Uniquement l'angle E`, `La fréquence radio du radar`], ans: 1, exp: `Le CVI (C) du capteur et l'altitude de la plate-forme déterminent la dimension de la cellule de résolution au sol (D) et la résolution spatiale.` },
+      { q: `Qu'est-ce qui détermine le champ de vision angulaire (E) dans un radiomètre à balayage mécanique ?`, opts: [`Le balayage effectué par le miroir rotatif`, `La taille de la barrette CCD`, `Le recouvrement de 50 à 60 %`, `Le nombre de bits`], ans: 0, exp: `Le champ de vision angulaire (E) est mesuré en degrés et déterminé par le balayage effectué par le miroir.` },
+      { q: `Quelle est l'expression exacte du temps d'exposition $t$ pour un système à balayage mécanique avec miroir ?`, opts: [`t = p · v`, `t = p / v`, `t = p / (n · v)`, `t = n / (p · v)`], ans: 2, exp: `Pour un système à balayage avec un miroir : $t = \\frac{p}{n \\cdot v}$.` },
+      { q: `Comment l'image est-elle acquise dans un radiomètre à barrette de détecteurs CCD (type SPOT) ?`, opts: [`Par rotation d'un miroir latéral`, `Ligne par ligne grâce au défilement du satellite, chaque pixel de la ligne ayant son détecteur`, `Par flash stéréoscopique à 60 %`, `Par émission d'impulsions radar`], ans: 1, exp: `Chaque détecteur individuel mesure une cellule au sol simultanément ; le défilement du satellite forme l'image ligne par ligne.` },
+      { q: `Quelle est l'expression exacte du temps d'exposition $t$ pour le système à barrette CCD ?`, opts: [`t = p / v`, `t = p / (n · v)`, `t = v / p`, `t = n · p / v`], ans: 0, exp: `Ce temps d'exposition pour le système à barrette est exprimé par $t = \\frac{p}{v}$.` },
+      { q: `Quel est l'avantage géométrique majeur de la barrette CCD par rapport au balayage mécanique ?`, opts: [`Un étirement volontaire des pixels en bord de fauchée`, `L'absence de déformation due à l'optique de l'appareil`, `Un miroir plus grand`, `Une suppression du filtre spectral`], ans: 1, exp: `Absence de déformation due à l'optique de l'appareil : chaque pixel correspond à un détecteur identique disposé parallèlement au sol.` },
+      { q: `Pour différencier des classes très spécifiques comme différents types de roches, il faut :`, opts: [`Une pellicule noir et blanc`, `Une faible résolution spectrale`, `Un capteur ayant une résolution spectrale plus grande (ex. hyperspectral)`, `Uniquement un angle de balayage élevé`], ans: 2, exp: `Des classes spécifiques (types de roches) nécessitent des intervalles de longueurs d'onde très fins, donc une grande résolution spectrale (capteurs hyperspectraux).` },
+      { q: `Quelles affirmations s'appliquent au Radar actif (ERS 1/2, Jason 1, Envisat) ?`, opts: [`Il dépend du Soleil et est bloqué par la pluie`, `Il utilise des micro-ondes, traverse nuages/brume/pluie et opère jour et nuit`, `C'est un radiomètre à miroir rotatif`, `Sa pénétration diminue avec la longueur d'onde`], ans: 1, exp: `Le radar est un capteur actif à micro-ondes (ERS 1/2, Jason 1, Envisat) insensible aux nuages/brume/pluie, opérant jour et nuit ; sa pénétration augmente avec la longueur d'onde.` }
+    ];
+
+    function renderQcm() {
+      const container = document.getElementById('qcm-container');
+      if (!container) return;
+      const letters = ['A', 'B', 'C', 'D'];
+      let correctCount = 0;
+      let answeredCount = 0;
+      let html = '';
+
+      qcmData.forEach(function (item, idx) {
+        const chosen = appState.qcmAnswers[idx];
+        const isAnswered = typeof chosen === 'number';
+        const isCorrect = isAnswered && chosen === item.ans;
+        if (isAnswered) answeredCount += 1;
+        if (isCorrect) correctCount += 1;
+
+        if (appState.qcmFilter === 'todo' && isAnswered) return;
+        if (appState.qcmFilter === 'wrong' && (!isAnswered || isCorrect)) return;
+
+        html += `<article class="qcm-card" id="qcm-card-${idx}">`;
+        html += `<div class="qcm-q-head"><span class="label" style="color: var(--secondary);">Question ${idx + 1} / 30</span><span class="mono" style="font-size: var(--label-size);">${isAnswered ? (isCorrect ? 'CORRECT' : 'INCORRECT') : 'NON RÉPONDUE'}</span></div>`;
+        html += `<p class="prose" style="font-weight: 500;">${item.q}</p>`;
+        html += `<div class="qcm-options">`;
+        item.opts.forEach(function (optText, oIdx) {
+          let cls = 'qcm-opt-btn';
+          if (isAnswered) {
+            if (oIdx === item.ans) cls += ' opt-correct';
+            else if (oIdx === chosen) cls += ' opt-wrong';
+          }
+          html += `<button type="button" class="${cls}" ${isAnswered ? 'disabled' : ''} onclick="answerQcm(${idx}, ${oIdx})"><span class="mono">${letters[oIdx]}.</span><span>${optText}</span></button>`;
+        });
+        html += `</div>`;
+        if (isAnswered) {
+          html += `<div class="qcm-feedback ${isCorrect ? 'is-ok' : 'is-ko'}"><strong>${isCorrect ? 'Exact — ' : 'À revoir — '}</strong>${item.exp}</div>`;
+        }
+        html += `</article>`;
+      });
+
+      if (!html) {
+        html = `<div class="definition-block"><p class="prose">Aucune question ne correspond à ce filtre pour le moment.</p></div>`;
+      }
+      container.innerHTML = html;
+
+      const sDisp = document.getElementById('qcm-score-display');
+      const aDisp = document.getElementById('qcm-answered-display');
+      if (sDisp) sDisp.textContent = correctCount + ' / 30';
+      if (aDisp) aDisp.textContent = answeredCount + ' / 30';
+
+      if (typeof window.renderMathInElement === 'function') {
+        try {
+          window.renderMathInElement(container, {
+            delimiters: [{ left: '$$', right: '$$', display: true }, { left: '$', right: '$', display: false }]
+          });
+        } catch (e) {}
+      }
+    }
+
+    function answerQcm(qIdx, optIdx) {
+      if (typeof appState.qcmAnswers[qIdx] === 'number') return;
+      appState.qcmAnswers[qIdx] = optIdx;
+      renderQcm();
+      persistState();
+    }
+
+    function setQcmFilter(flt) {
+      appState.qcmFilter = flt;
+      ['all', 'todo', 'wrong'].forEach(function (f) {
+        const b = document.getElementById('qcm-flt-' + f);
+        if (b) b.classList.toggle('is-active', f === flt);
+      });
+      renderQcm();
+      persistState();
+    }
+
+    function resetQcm(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = 'Confirmer la remise à zéro';
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.textContent = 'Réinitialiser';
+      appState.qcmAnswers = {};
+      renderQcm();
+      persistState();
+    }
+
+    // =========================================================================
+    // WRITTEN EXAMS (DS & FINAL) — CORRECTIONS STRICTLY HIDDEN UNTIL SUBMISSION
+    // =========================================================================
+    const examCorrections = {
+      1: [
+        `<strong>Sujet 1 :</strong> Un capteur passif enregistre l'énergie solaire réfléchie (jour uniquement) ou l'émission naturelle infrarouge thermique (jour et nuit). Un capteur actif émet sa propre énergie (micro-ondes) et mesure la rétrodiffusion. Chambre photographique, miroir rotatif et barrette CCD sont des capteurs optiques/radiométriques (passifs) ; le radar est un capteur actif à micro-ondes.`,
+        `<strong>Sujet 2 :</strong> Une grande distance focale réduit la surface couverte au sol mais accroît les détails ; une haute altitude élargit la surface couverte mais réduit les détails. Le recouvrement longitudinal de 50 % à 60 % le long de l'axe de vol permet la vision 3D au stéréoscope.`,
+        `<strong>Sujet 3 :</strong> Chaîne : système optique (focalisation) → filtre spectral (sélection de bande) → détecteur (conversion en signal électrique) → amplificateur → codage numérique DN sur 6 à 12 bits. En 8 bits : $2^8 = 256$ niveaux de gris de 0 (noir) à 255.`,
+        `<strong>Sujet 4 :</strong> La barrette CCD expose chaque pixel pendant $t = p/v$, soit $n$ fois plus longtemps que le miroir rotatif ($t = p/(n\\cdot v)$). Chaque pixel correspondant à un détecteur identique parallèle au sol, les déformations optiques du balayage latéral sont supprimées.`
+      ],
+      2: [
+        `<strong>Sujet 1 :</strong> De nuit sous nuages denses, seul le radar actif à micro-ondes (ERS 1/2, Jason 1, Envisat) convient (source propre, insensible aux nuages). De jour par ciel clair pour discriminer des roches voisines, un capteur hyperspectral (haute résolution spectrale, centaines de bandes fines) est requis.`,
+        `<strong>Sujet 2 :</strong> A = miroir rotatif perpendiculaire à la trace ; B = détecteurs spectraux ; C = CVI ; D = cellule de résolution au sol ; E = champ de vision angulaire ; F = fauchée. Les distorsions latérales proviennent de l'inclinaison croissante du faisceau de balayage vers les bords de fauchée.`,
+        `<strong>Sujet 3 :</strong> Dans une barrette CCD (SPOT, matrice 1480×228), le temps de résidence accru ($t = p/v$) permet de capter plus d'énergie : on améliore la résolution radiométrique, ce qui autorise à réduire le CVI (meilleure résolution spatiale) et à rétrécir les bandes spectrales (meilleure résolution spectrale).`,
+        `<strong>Sujet 4 :</strong> Composants : satellite autonome → antenne → faisceau micro-ondes émis → cible au sol → faisceau rétrodiffusé (écho). Plus la longueur d'onde est grande, plus la pénétration des précipitations et des couches de surface augmente ; le pouvoir de résolution dépend directement de la longueur d'onde transmise.`
+      ]
+    };
+
+    function saveExamDraft(examNum, qIdx, val) {
+      const key = examNum === 1 ? 'exam1' : 'exam2';
+      if (appState[key].submitted) return;
+      appState[key].drafts[qIdx] = val;
+      persistState();
+    }
+
+    function submitExam(examNum) {
+      const key = examNum === 1 ? 'exam1' : 'exam2';
+      const drafts = appState[key].drafts;
+      const msgEl = document.getElementById('exam-' + examNum + '-msg');
+      const hasContent = drafts.every(function (d) { return d && d.trim().length >= 8; });
+      if (!hasContent) {
+        if (msgEl) {
+          msgEl.hidden = false;
+          msgEl.textContent = `Veuillez rédiger une réponse d'au moins 8 caractères pour chacun des 4 sujets avant de soumettre et débloquer le corrigé.`;
+        }
+        return;
+      }
+      if (msgEl) msgEl.hidden = true;
+      appState[key].submitted = true;
+      renderExamState(examNum);
+      persistState();
+    }
+
+    function resetExam(examNum, btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = 'Confirmer réinitialisation';
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.textContent = 'Nouvelle tentative';
+      const key = examNum === 1 ? 'exam1' : 'exam2';
+      appState[key] = { drafts: ['', '', '', ''], submitted: false };
+      renderExamState(examNum);
+      persistState();
+    }
+
+    function renderExamState(examNum) {
+      const key = examNum === 1 ? 'exam1' : 'exam2';
+      const st = appState[key];
+      const badge = document.getElementById('exam-' + examNum + '-badge');
+      const subBtn = document.getElementById('exam-' + examNum + '-submit');
+      const corrBox = document.getElementById('exam-' + examNum + '-correction');
+
+      for (let i = 0; i < 4; i++) {
+        const ta = document.getElementById('ex' + examNum + '-q' + (i + 1));
+        if (ta) {
+          ta.value = st.drafts[i] || '';
+          ta.disabled = Boolean(st.submitted);
+        }
+      }
+      if (badge) badge.textContent = st.submitted ? 'SOUMIS · CORRIGÉ DÉBLOQUÉ' : 'NON SOUMIS';
+      if (subBtn) subBtn.disabled = Boolean(st.submitted);
+
+      if (corrBox) {
+        if (st.submitted === true) {
+          corrBox.hidden = false;
+          let html = '<span class="label" style="color: var(--positive);">Corrigé officiel débloqué</span>';
+          examCorrections[examNum].forEach(function (line) {
+            html += '<div class="exam-correction-item">' + line + '</div>';
+          });
+          corrBox.innerHTML = html;
+          if (typeof window.renderMathInElement === 'function') {
+            try {
+              window.renderMathInElement(corrBox, {
+                delimiters: [{ left: '$$', right: '$$', display: true }, { left: '$', right: '$', display: false }]
+              });
+            } catch (e) {}
+          }
+        } else {
+          corrBox.hidden = true;
+          corrBox.innerHTML = '';
+        }
+      }
+    }
+
+    // =========================================================================
+    // SCROLL PROGRESS BAR & ACTIVE NAV TAB
+    // =========================================================================
+    function updateScrollProgress() {
+      const doc = document.documentElement;
+      const scrollTop = window.scrollY || doc.scrollTop || 0;
+      const maxScroll = Math.max(1, doc.scrollHeight - window.innerHeight);
+      const pct = Math.min(100, Math.max(0, (scrollTop / maxScroll) * 100));
+      const fill = document.getElementById('scroll-progress-fill');
+      if (fill) fill.style.width = pct.toFixed(1) + '%';
+
+      const navLinks = document.querySelectorAll('.nav-tab');
+      let currentId = '';
+      document.querySelectorAll('section.sensor-section').forEach(function (sec) {
+        const rect = sec.getBoundingClientRect();
+        if (rect.top <= 160) currentId = sec.id;
+      });
+      if (currentId) {
+        navLinks.forEach(function (a) {
+          a.classList.toggle('active', a.getAttribute('href') === '#' + currentId);
+        });
+      }
+    }
+
+    // =========================================================================
+    // BOOTSTRAP & LIFECYCLE
+    // =========================================================================
+    async function initApp() {
+      initS4GroundCells();
+      initS5Grid();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            if (saved.theme) appState.theme = saved.theme;
+            if (saved.sim) appState.sim = saved.sim;
+            if (saved.qcmAnswers) appState.qcmAnswers = saved.qcmAnswers;
+            if (saved.qcmFilter) appState.qcmFilter = saved.qcmFilter;
+            if (saved.exam1) appState.exam1 = saved.exam1;
+            if (saved.exam2) appState.exam2 = saved.exam2;
+          }
+        } catch (err) {}
+      }
+
+      applyTheme(appState.theme);
+      applySimPreset(appState.sim.p, appState.sim.v, appState.sim.n);
+      setS1Time('day');
+      setS2Overlap(50);
+      setS3Bits(8);
+      setS6Env('day');
+      setQcmFilter(appState.qcmFilter || 'all');
+      renderExamState(1);
+      renderExamState(2);
+      validateAllSvgs();
+
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+      if (typeof window.renderMathInElement === 'function') {
+        try {
+          window.renderMathInElement(document.body, {
+            delimiters: [
+              { left: '$$', right: '$$', display: true },
+              { left: '$', right: '$', display: false }
+            ]
+          });
+        } catch (e) {}
+      }
+
+      window.addEventListener('scroll', updateScrollProgress, { passive: true });
+      updateScrollProgress();
+
+      if (rafId) cancelAnimationFrame(rafId);
+      rafId = requestAnimationFrame(tickAnimations);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>

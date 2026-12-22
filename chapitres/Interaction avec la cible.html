@@ -1,0 +1,2481 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>Interaction du rayonnement avec la cible — Target Physics Lab (Slides 43–57)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/katex.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/katex.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/contrib/auto-render.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+      /* Surfaces */
+      --background: #F6F5F0;
+      --surface-container-low: #FFFFFF;
+      --surface-container: #EDEBE3;
+      --surface-container-high: #E2E0D8;
+      --surface-ink-subtle: #F9F8F4;
+
+      /* Ink */
+      --on-surface: #0F172A;
+      --on-surface-variant: #475569;
+
+      /* Rules */
+      --outline: #0F172A;
+      --outline-variant: #E2E0D8;
+
+      /* Semantic & Physics Tokens */
+      --primary: #0F172A;
+      --on-primary: #F6F5F0;
+      --primary-container: #F2B705;
+      --on-primary-container: #0F172A;
+      --secondary: #0369A1;
+      --tertiary: #B45309;
+      --error: #B42318;
+      --on-error: #FFFFFF;
+      --positive: #047857;
+      --warning: #B45309;
+
+      /* Target Physics Channels */
+      --absorb: #B45309;
+      --absorb-soft: #FEF3C7;
+      --transmit: #0369A1;
+      --transmit-soft: #E0F2FE;
+      --reflect: #047857;
+      --reflect-soft: #D1FAE5;
+      --solar-gold: #D97706;
+      --solar-glow: #FDE68A;
+      --water-deep: #0C4A6E;
+      --water-mid: #0284C7;
+      --water-turbid: #B45309;
+      --atom-core: #1E293B;
+      --space-void: #0F172A;
+      --space-text: #F8FAFC;
+      --earth-blue: #0284C7;
+      --earth-land: #059669;
+
+      /* Data series */
+      --data-1: #B45309;
+      --data-2: #0369A1;
+      --data-3: #047857;
+      --data-4: #B42318;
+      --data-context: #94A3B8;
+
+      /* Focus */
+      --focus: #0369A1;
+
+      /* Typography */
+      --font-headline: 'Source Serif 4', Georgia, serif;
+      --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      --display-size: clamp(1.85rem, 1.35rem + 2.2vw, 2.75rem);
+      --headline-size: clamp(1.35rem, 1.15rem + 0.8vw, 1.8rem);
+      --subhead-size: clamp(1.05rem, 1rem + 0.3vw, 1.25rem);
+      --body-size: clamp(0.95rem, 0.92rem + 0.15vw, 1.04rem);
+      --label-size: 0.75rem;
+
+      /* Shape & Rules */
+      --rounded: 0.375rem;
+      --rounded-lg: 0.625rem;
+      --rounded-full: 999px;
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+
+      /* Spacing */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    [data-theme="dark"] {
+      color-scheme: dark;
+      --background: #0C1210;
+      --surface-container-low: #131D1A;
+      --surface-container: #192622;
+      --surface-container-high: #22332D;
+      --surface-ink-subtle: #101815;
+
+      --on-surface: #F1F5F9;
+      --on-surface-variant: #94A3B8;
+
+      --outline: #CBD5E1;
+      --outline-variant: #273A34;
+
+      --primary: #F1F5F9;
+      --on-primary: #0C1210;
+      --primary-container: #F2B705;
+      --on-primary-container: #0F172A;
+      --secondary: #38BDF8;
+      --tertiary: #F59E0B;
+      --error: #F87171;
+      --on-error: #0C1210;
+      --positive: #34D399;
+      --warning: #F59E0B;
+
+      --absorb: #F59E0B;
+      --absorb-soft: #451A03;
+      --transmit: #38BDF8;
+      --transmit-soft: #082F49;
+      --reflect: #34D399;
+      --reflect-soft: #064E3B;
+      --solar-gold: #FBBF24;
+      --solar-glow: #78350F;
+      --water-deep: #082F49;
+      --water-mid: #0EA5E9;
+      --water-turbid: #D97706;
+      --atom-core: #E2E8F0;
+      --space-void: #050908;
+      --space-text: #F1F5F9;
+
+      --data-1: #F59E0B;
+      --data-2: #38BDF8;
+      --data-3: #34D399;
+      --data-4: #F87171;
+      --data-context: #475569;
+      --focus: #38BDF8;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      transition: background-color var(--dur-short) var(--ease-in-out), color var(--dur-short) var(--ease-in-out);
+    }
+    header { position: static !important; }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Compact Top Navigation + Progress Bar */
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--surface-container-low);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .top-bar-inner {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: var(--space-sm) var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .brand-cluster {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.7rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.2rem 0.5rem;
+      border-radius: 3px;
+    }
+    .brand-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--on-surface);
+    }
+    .nav-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .tab-btn {
+      min-height: 40px;
+      padding: 0.45rem 0.85rem;
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-ink-subtle);
+      color: var(--on-surface-variant);
+      font-family: var(--font-body);
+      font-size: 0.85rem;
+      font-weight: 600;
+      border-radius: var(--rounded);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .tab-btn:hover {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .tab-btn.active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .diag-badge {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      padding: 0.35rem 0.65rem;
+      border-radius: var(--rounded);
+      border: 1px solid var(--positive);
+      background: var(--reflect-soft);
+      color: var(--positive);
+      font-weight: 600;
+      cursor: pointer;
+      min-height: 36px;
+    }
+    .diag-badge.warn {
+      border-color: var(--error);
+      background: var(--absorb-soft);
+      color: var(--error);
+    }
+    .theme-btn {
+      min-height: 36px;
+      padding: 0.35rem 0.75rem;
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      border-radius: var(--rounded);
+      cursor: pointer;
+    }
+    .progress-track {
+      width: 100%;
+      height: 3px;
+      background: var(--surface-container-high);
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--absorb), var(--reflect), var(--transmit));
+      transition: width var(--dur-long) var(--ease-out);
+    }
+
+    /* Main Container */
+    .shell {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: var(--space-lg);
+    }
+    .shell * { min-width: 0; }
+
+    /* Hero Header (static) */
+    .hero-header {
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-lg);
+      margin-bottom: var(--space-xl);
+    }
+    .dossier-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    h1.hero-title {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 700;
+      line-height: 1.08;
+      letter-spacing: -0.025em;
+      margin: 0 0 var(--space-sm) 0;
+      color: var(--on-surface);
+    }
+    .hero-subtitle {
+      font-size: var(--subhead-size);
+      color: var(--secondary);
+      font-weight: 600;
+      margin: 0 0 var(--space-md) 0;
+      max-width: 72ch;
+    }
+    .channel-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .channel-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.3rem 0.7rem;
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+    }
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+    .dot-absorb { background: var(--absorb); }
+    .dot-transmit { background: var(--transmit); }
+    .dot-reflect { background: var(--reflect); }
+
+    /* Views */
+    .view-panel { display: none; }
+    .view-panel.active { display: block; }
+
+    /* Cards & Editorial Sections */
+    .section-block {
+      margin-bottom: var(--space-2xl);
+    }
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+    .section-head-left {
+      display: flex;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.85rem;
+      color: var(--tertiary);
+    }
+    .section-head h2 {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 700;
+      margin: 0;
+      letter-spacing: -0.02em;
+    }
+    .slide-ref {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      background: var(--surface-container);
+      padding: 0.2rem 0.55rem;
+      border-radius: var(--rounded);
+    }
+
+    .card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      margin-bottom: var(--space-lg);
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .callout {
+      background: var(--surface-container);
+      border-left: 4px solid var(--tertiary);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: 0 var(--rounded) var(--rounded) 0;
+      margin: var(--space-md) 0;
+    }
+    .callout.blue { border-left-color: var(--transmit); }
+    .callout.green { border-left-color: var(--reflect); }
+
+    .formula-card {
+      background: var(--surface-ink-subtle);
+      border: 1px solid var(--outline-variant);
+      border-top: 2px solid var(--primary);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      margin: var(--space-md) 0;
+    }
+    .formula-display {
+      overflow-x: auto;
+      padding: var(--space-xs) 0;
+    }
+
+    details.proof-box {
+      margin-top: var(--space-sm);
+      border-top: 1px dashed var(--outline-variant);
+      padding-top: var(--space-sm);
+    }
+    details.proof-box summary {
+      cursor: pointer;
+      font-family: var(--font-label);
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--secondary);
+      padding: 0.25rem 0;
+      list-style: none;
+    }
+    details.proof-box summary::before {
+      content: "▸ ";
+    }
+    details.proof-box[open] summary::before {
+      content: "▾ ";
+    }
+    .proof-body {
+      padding: var(--space-sm) 0 0 var(--space-md);
+      font-size: 0.93rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Interactive Lab Shell */
+    .lab-card {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      overflow: hidden;
+      margin: var(--space-lg) 0;
+    }
+    .lab-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding: var(--space-md) var(--space-lg);
+      background: var(--surface-container);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .lab-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.15rem;
+      margin: 0;
+    }
+    .lab-tag {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      color: var(--tertiary);
+      font-weight: 600;
+    }
+    .lab-body {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+    }
+    .svg-stage {
+      background: var(--surface-ink-subtle);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .svg-stage svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 4px;
+    }
+    .svg-hint {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      color: var(--on-surface-variant);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .lab-controls {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+    .control-label {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-label);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--secondary);
+      cursor: pointer;
+    }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+    .btn {
+      min-height: 38px;
+      padding: 0.4rem 0.75rem;
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: 0.82rem;
+      font-weight: 600;
+      border-radius: var(--rounded);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover { background: var(--surface-container); }
+    .btn.active, .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-primary:hover { opacity: 0.92; }
+    .readout-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .readout-box {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: 0.55rem 0.7rem;
+      border-top: 2px solid var(--outline-variant);
+    }
+    .readout-box.absorb { border-top-color: var(--absorb); }
+    .readout-box.reflect { border-top-color: var(--reflect); }
+    .readout-box.transmit { border-top-color: var(--transmit); }
+    .readout-k {
+      font-family: var(--font-label);
+      font-size: 0.7rem;
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+    }
+    .readout-v {
+      font-family: var(--font-label);
+      font-size: 0.95rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+    }
+    .explain-panel {
+      background: var(--surface-container);
+      border-left: 3px solid var(--secondary);
+      padding: 0.75rem 0.9rem;
+      border-radius: 0 var(--rounded) var(--rounded) 0;
+      font-size: 0.88rem;
+      line-height: 1.5;
+    }
+    .explain-panel strong {
+      display: block;
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      color: var(--secondary);
+      margin-bottom: 0.25rem;
+    }
+
+    /* SVG Interactive Elements */
+    .svg-clickable { cursor: pointer; }
+    .svg-clickable:hover { opacity: 0.85; }
+    .svg-label {
+      font-family: var(--font-label);
+      font-size: 11px;
+      fill: var(--on-surface);
+    }
+    .svg-label-light {
+      font-family: var(--font-label);
+      font-size: 11px;
+      fill: var(--space-text);
+    }
+
+    /* Exercises, QCM, Exams */
+    .exercise-card, .qcm-card, .exam-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      margin-bottom: var(--space-lg);
+    }
+    .input-inline {
+      padding: 0.45rem 0.65rem;
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-ink-subtle);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: 0.9rem;
+      border-radius: var(--rounded);
+      min-height: 40px;
+    }
+    .exam-textarea {
+      width: 100%;
+      min-height: 110px;
+      padding: 0.75rem;
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-ink-subtle);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      border-radius: var(--rounded);
+      resize: vertical;
+      margin-top: 0.4rem;
+    }
+    .qcm-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      margin-bottom: var(--space-lg);
+    }
+    .score-pill {
+      font-family: var(--font-label);
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .qcm-options {
+      display: grid;
+      gap: 0.5rem;
+      margin-top: var(--space-md);
+    }
+    .qcm-opt {
+      text-align: left;
+      min-height: 44px;
+      padding: 0.6rem 0.9rem;
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-ink-subtle);
+      color: var(--on-surface);
+      border-radius: var(--rounded);
+      font-family: var(--font-body);
+      font-size: 0.92rem;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .qcm-opt:hover:not(:disabled) { background: var(--surface-container); }
+    .qcm-opt.correct {
+      background: var(--reflect-soft);
+      border-color: var(--reflect);
+      color: var(--on-surface);
+    }
+    .qcm-opt.wrong {
+      background: var(--absorb-soft);
+      border-color: var(--error);
+      color: var(--on-surface);
+    }
+    .qcm-feedback {
+      margin-top: var(--space-sm);
+      padding: 0.65rem 0.85rem;
+      border-radius: var(--rounded);
+      font-size: 0.88rem;
+      background: var(--surface-container);
+      border-left: 3px solid var(--secondary);
+    }
+    .locked-solution {
+      margin-top: var(--space-md);
+      padding: var(--space-md);
+      border: 1px dashed var(--outline-variant);
+      border-radius: var(--rounded);
+      background: var(--surface-container);
+      font-family: var(--font-label);
+      font-size: 0.8rem;
+      color: var(--on-surface-variant);
+    }
+    .revealed-solution {
+      margin-top: var(--space-md);
+      padding: var(--space-md) var(--space-lg);
+      border-left: 4px solid var(--reflect);
+      background: var(--surface-container);
+      border-radius: 0 var(--rounded) var(--rounded) 0;
+    }
+
+    .diag-drawer {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      margin-bottom: var(--space-lg);
+      display: none;
+    }
+    .diag-drawer.open { display: block; }
+    .diag-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-sm);
+      margin-top: var(--space-sm);
+    }
+    .diag-item {
+      font-family: var(--font-label);
+      font-size: 0.78rem;
+      padding: 0.45rem 0.65rem;
+      border-radius: var(--rounded);
+      background: var(--surface-container);
+      border-left: 3px solid var(--positive);
+    }
+    .diag-item.fail { border-left-color: var(--error); }
+
+    @media (max-width: 860px) {
+      .lab-body { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .shell { padding: var(--space-md); }
+      .top-bar-inner { padding: var(--space-sm) var(--space-md); }
+      .readout-grid { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Compact Sticky Top Bar (not <header>) -->
+  <nav class="top-bar" aria-label="Navigation principale">
+    <div class="top-bar-inner">
+      <div class="brand-cluster">
+        <span class="dossier-pill">SIE &amp; EEIA</span>
+        <span class="brand-title">Target Physics Lab</span>
+      </div>
+      <div class="nav-tabs" role="tablist">
+        <button type="button" class="tab-btn active" id="tab-cours" onclick="switchTab('cours')">01 · Cours &amp; 7 Labos SVG</button>
+        <button type="button" class="tab-btn" id="tab-exercices" onclick="switchTab('exercices')">02 · Exercices (4)</button>
+        <button type="button" class="tab-btn" id="tab-qcm" onclick="switchTab('qcm')">03 · QCM (30)</button>
+        <button type="button" class="tab-btn" id="tab-examens" onclick="switchTab('examens')">04 · Examens Blancs</button>
+      </div>
+      <div class="top-actions">
+        <button type="button" class="diag-badge" id="diag-badge" onclick="toggleDiagDrawer()">Diagnostic…</button>
+        <button type="button" class="theme-btn" id="theme-toggle" onclick="toggleTheme()">Mode Nuit</button>
+      </div>
+    </div>
+    <div class="progress-track" aria-hidden="true">
+      <div class="progress-fill" id="progress-fill"></div>
+    </div>
+  </nav>
+
+  <main class="shell">
+    <!-- Static Page Header -->
+    <header class="hero-header">
+      <div class="dossier-meta-row">
+        <span>Slides 43–57</span>
+        <span>•</span>
+        <span>Pr. Zine El Abidine El Morjani — FSA Taroudant</span>
+        <span>•</span>
+        <span id="mastery-text">Progression : 0 %</span>
+      </div>
+      <h1 class="hero-title">Interaction du rayonnement avec la cible</h1>
+      <p class="hero-subtitle">Conservation énergétique, corps noir et corps gris, constante solaire, réflexion spéculaire/diffuse, physique quantique et pénétration aquatique.</p>
+      <div class="channel-legend">
+        <span class="channel-chip"><span class="dot dot-absorb"></span> Absorption &amp; Émission (A, ε, σT⁴)</span>
+        <span class="channel-chip"><span class="dot dot-reflect"></span> Réflexion &amp; Albédo (R)</span>
+        <span class="channel-chip"><span class="dot dot-transmit"></span> Transmission (T)</span>
+      </div>
+    </header>
+
+    <!-- Diagnostic Drawer -->
+    <section class="diag-drawer" id="diag-drawer" aria-label="Auto-diagnostic des animations SVG">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;">
+        <strong style="font-family:var(--font-label);font-size:0.85rem;">AUTO-DIAGNOSTIC DES 7 SCHÉMAS SVG &amp; BOUCLE D’ANIMATION</strong>
+        <button type="button" class="btn" onclick="runSvgDiagnostic(true)">Re-tester</button>
+      </div>
+      <div class="diag-list" id="diag-list"></div>
+    </section>
+
+    <!-- ==================== VIEW 1: COURS & 7 LABOS SVG ==================== -->
+    <section class="view-panel active" id="view-cours">
+
+      <!-- SECTION 1: BILAN ENERGETIQUE (Slides 43-45) -->
+      <article class="section-block" id="sec-bilan">
+        <div class="section-head">
+          <div class="section-head-left">
+            <span class="index-num">01</span>
+            <h2>Bilan énergétique &amp; Loi de Kirchhoff</h2>
+          </div>
+          <span class="slide-ref">Slides 43–45</span>
+        </div>
+
+        <div class="grid-3">
+          <div class="callout">
+            <strong>1) Absorption ($A$)</strong>
+            La surface absorbe l’énergie du rayonnement en modifiant son énergie interne et produit de la chaleur, réémise ensuite à une plus grande longueur d’onde.
+          </div>
+          <div class="callout blue">
+            <strong>2) Transmission ($T$)</strong>
+            L’énergie traverse la cible si celle-ci est plus ou moins transparente, avec changement de direction de propagation dû à la réfraction.
+          </div>
+          <div class="callout green">
+            <strong>3) Réflexion ($R$)</strong>
+            La cible redirige et réfléchit l’énergie incidente. En télédétection optique passive, c’est principalement le rayonnement réfléchi que l’on mesure.
+          </div>
+        </div>
+
+        <div class="formula-card">
+          <div class="formula-display">
+            $$A + R + T = 1 \qquad\text{avec}\qquad A = \frac{E_{\text{absorbée}}}{E_{\text{reçue}}},\quad R = \frac{E_{\text{réfléchie}}}{E_{\text{reçue}}},\quad T = \frac{E_{\text{transmise}}}{E_{\text{reçue}}},\quad E = \frac{E_{\text{émise}}}{E_{\text{reçue}}}$$
+          </div>
+          <p style="margin:0.4rem 0 0 0;font-size:0.92rem;"><strong>Loi du rayonnement de Kirchhoff :</strong> à l’équilibre thermique, l’émittance (ou émissivité) égale l’absorptance : $E = A$ (ou $\varepsilon = A$). Cas particuliers : objet <strong>opaque</strong> ($T = 0 \Rightarrow A + R = 1$), objet <strong>transparent</strong> ($R \approx 0 \Rightarrow A + T = 1$), <strong>corps noir</strong> ($A = 1, R = T = 0$).</p>
+          <details class="proof-box">
+            <summary>Démonstration &amp; étapes de conservation énergétique</summary>
+            <div class="proof-body">
+              1. Par conservation de l’énergie incidente totale $E_{\text{reçue}}$ frappant une surface :<br>
+              $$E_{\text{reçue}} = E_{\text{absorbée}} + E_{\text{réfléchie}} + E_{\text{transmise}}$$
+              2. En divisant chaque terme par $E_{\text{reçue}} > 0$ :<br>
+              $$\frac{E_{\text{absorbée}}}{E_{\text{reçue}}} + \frac{E_{\text{réfléchie}}}{E_{\text{reçue}}} + \frac{E_{\text{transmise}}}{E_{\text{reçue}}} = 1 \iff A + R + T = 1$$
+              3. Si un corps noir absorbe 100 % ($A = 1$), il ne réfléchit rien ($R = 0$) et ne transmet rien ($T = 0$). S’il restait en équilibre thermique sans réémettre autant d’énergie qu’il en absorbe, sa température divergerait ; d’où Kirchhoff : $\varepsilon = A$.
+            </div>
+          </details>
+        </div>
+
+        <!-- SVG 1: Bilan énergétique interactif -->
+        <div class="lab-card">
+          <div class="lab-header">
+            <h3 class="lab-title">Labo 1 — Bilan énergétique interactif ($A + R + T = 1$)</h3>
+            <span class="lab-tag">SVG 1/7 • Slides 43–45</span>
+          </div>
+          <div class="lab-body">
+            <div class="svg-stage">
+              <svg id="svg-1" viewBox="0 0 560 320" role="img" aria-label="Bilan énergétique interactif sur une cible">
+                <rect x="0" y="0" width="560" height="320" fill="var(--surface-ink-subtle)"/>
+                <!-- Target Slab -->
+                <rect id="s1-slab" x="220" y="145" width="170" height="54" rx="6" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="2" class="svg-clickable" onclick="explainLab1('kirchhoff')"/>
+                <text x="305" y="176" text-anchor="middle" class="svg-label" font-weight="700">CIBLE TERRESTRE</text>
+                <!-- Incident Beam -->
+                <line x1="65" y1="35" x2="255" y2="145" stroke="var(--solar-gold)" stroke-width="6" stroke-linecap="round" class="svg-clickable" onclick="explainLab1('incident')"/>
+                <polygon points="255,145 240,143 247,132" fill="var(--solar-gold)"/>
+                <text x="88" y="42" class="svg-label" font-weight="700">Incident (100 %)</text>
+                <!-- Reflected Beam -->
+                <line id="s1-ray-r" x1="255" y1="145" x2="455" y2="35" stroke="var(--reflect)" stroke-width="4" stroke-linecap="round" class="svg-clickable" onclick="explainLab1('reflect')"/>
+                <polygon id="s1-arr-r" points="455,35 440,37 446,48" fill="var(--reflect)"/>
+                <text id="s1-txt-r" x="405" y="34" class="svg-label" fill="var(--reflect)" font-weight="700">Réfléchi R</text>
+                <!-- Transmitted Beam (refracted) -->
+                <line id="s1-ray-t" x1="290" y1="199" x2="365" y2="295" stroke="var(--transmit)" stroke-width="3" stroke-linecap="round" class="svg-clickable" onclick="explainLab1('transmit')"/>
+                <polygon id="s1-arr-t" points="365,295 353,288 362,280" fill="var(--transmit)"/>
+                <text id="s1-txt-t" x="378" y="292" class="svg-label" fill="var(--transmit)" font-weight="700">Transmis T</text>
+                <!-- Thermal Re-emission (Kirchhoff) -->
+                <path id="s1-wave-e" d="M 270 142 Q 260 124 270 106 Q 280 88 270 70" fill="none" stroke="var(--absorb)" stroke-width="2.5" stroke-dasharray="4 3" class="svg-clickable" onclick="explainLab1('absorb')"/>
+                <text id="s1-txt-a" x="200" y="92" class="svg-label" fill="var(--absorb)" font-weight="700">Absorbé A → Émis ε</text>
+                <!-- Animated Photons Layer -->
+                <g id="s1-particles"></g>
+                <!-- Energy Bar Gauge -->
+                <rect x="20" y="275" width="210" height="16" rx="4" fill="var(--surface-container-high)"/>
+                <rect id="s1-bar-a" x="20" y="275" width="70" height="16" fill="var(--absorb)"/>
+                <rect id="s1-bar-r" x="90" y="275" width="70" height="16" fill="var(--reflect)"/>
+                <rect id="s1-bar-t" x="160" y="275" width="70" height="16" fill="var(--transmit)"/>
+                <text x="20" y="267" class="svg-label">Répartition A + R + T = 1</text>
+              </svg>
+              <div class="svg-hint">
+                <span>Cliquer sur un rayon ou la cible pour l’explication physique</span>
+                <span>Kirchhoff : ε = A</span>
+              </div>
+            </div>
+            <div class="lab-controls">
+              <div class="btn-row">
+                <button type="button" class="btn" onclick="presetLab1(0.4,0.4,0.2,'mix')">Mixte</button>
+                <button type="button" class="btn" onclick="presetLab1(0.65,0.35,0,'opaque')">Opaque (T=0)</button>
+                <button type="button" class="btn" onclick="presetLab1(0.15,0.05,0.8,'transp')">Eau claire</button>
+                <button type="button" class="btn" onclick="presetLab1(1,0,0,'black')">Corps noir (A=1)</button>
+              </div>
+              <div class="control-group">
+                <label class="control-label" for="s1-in-a"><span>Absorptance A (= Émissivité ε)</span><span id="s1-val-a">0.40</span></label>
+                <input type="range" id="s1-in-a" min="0" max="1" step="0.01" value="0.40" oninput="updateLab1('A', this.value)">
+              </div>
+              <div class="control-group">
+                <label class="control-label" for="s1-in-r"><span>Réflectance R</span><span id="s1-val-r">0.40</span></label>
+                <input type="range" id="s1-in-r" min="0" max="1" step="0.01" value="0.40" oninput="updateLab1('R', this.value)">
+              </div>
+              <div class="control-group">
+                <label class="control-label" for="s1-in-t"><span>Transmittance T</span><span id="s1-val-t">0.20</span></label>
+                <input type="range" id="s1-in-t" min="0" max="1" step="0.01" value="0.20" oninput="updateLab1('T', this.value)">
+              </div>
+              <div class="readout-grid">
+                <div class="readout-box absorb"><div class="readout-k">Émissivité ε</div><div class="readout-v" id="s1-out-e">0.40</div></div>
+                <div class="readout-box reflect"><div class="readout-k">Somme A+R+T</div><div class="readout-v" id="s1-out-sum">1.00</div></div>
+              </div>
+              <div class="explain-panel" id="s1-explain">
+                <strong>Conservation &amp; Kirchhoff</strong>
+                Ajustez A, R et T : les 3 coefficients sont normalisés pour vérifier $A + R + T = 1$. Plus $A$ est élevé, plus la cible chauffe et réémet dans l’infrarouge thermique ($\varepsilon = A$).
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- SECTION 2: CORPS NOIR, CORPS GRIS, WIEN & CONSTANTE SOLAIRE (Slides 46-52) -->
+      <article class="section-block" id="sec-corps-noir">
+        <div class="section-head">
+          <div class="section-head-left">
+            <span class="index-num">02</span>
+            <h2>Corps noir, Corps gris, Loi de Wien &amp; Constante solaire</h2>
+          </div>
+          <span class="slide-ref">Slides 46–52</span>
+        </div>
+
+        <div class="grid-2">
+          <div class="formula-card">
+            <strong>Loi de Stefan–Boltzmann (Exitance totale $M$)</strong>
+            <div class="formula-display">
+              $$M_{\text{corps noir}} = \sigma T^4 \qquad M_{\text{corps gris}} = \varepsilon \sigma T^4$$
+            </div>
+            <p style="font-size:0.9rem;margin:0;">$\sigma = 5{,}6698\times 10^{-8}\,\text{W}\cdot\text{m}^{-2}\cdot\text{K}^{-4}$, $T_K = T_{^\circ\text{C}} + 273{,}16$.<br>L’océan ($\varepsilon \approx 0{,}98$ à $10\,\mu\text{m}$) se comporte presque comme un corps noir. La Terre globale a $\varepsilon \approx 0{,}62$.</p>
+            <details class="proof-box">
+              <summary>Démonstration : passage corps noir → corps gris</summary>
+              <div class="proof-body">
+                Un corps naturel n’absorbe pas tout le rayonnement ($A &lt; 1$). Son émissivité est définie par $\varepsilon = \frac{M_{\text{surface}}}{M_{\text{corps noir}}(T)} \in [0, 1]$. Ainsi, à la même température $T$, il émet moins qu’un corps noir : $M = \varepsilon \sigma T^4$.
+              </div>
+            </details>
+          </div>
+
+          <div class="formula-card">
+            <strong>Loi de déplacement de Wien ($\lambda_{\max}$)</strong>
+            <div class="formula-display">
+              $$\lambda_{\max} = \frac{2{,}8978\times 10^{-3}}{T}\quad (\text{en mètres})$$
+            </div>
+            <p style="font-size:0.9rem;margin:0;">Plus $T$ augmente, plus le pic d’émission se déplace vers les courtes longueurs d’onde (métal chauffé : invisible $\to$ rouge foncé $\to$ orange $\to$ blanc).<br>Soleil ($5800\,\text{K}$) : $\lambda_{\max} \approx 0{,}50\,\mu\text{m}$ (visible). Terre ($288\,\text{K}$) : $\lambda_{\max} \approx 10{,}06\,\mu\text{m}$ (IRT).</p>
+            <details class="proof-box">
+              <summary>Démonstration numérique Soleil vs Terre</summary>
+              <div class="proof-body">
+                • Soleil ($T_\odot \approx 5800\,\text{K}$) : $\lambda_{\max} = \frac{2{,}8978\times 10^{-3}}{5800} = 4{,}996\times 10^{-7}\,\text{m} \approx 0{,}50\,\mu\text{m}$ (vert-jaune).<br>
+                • Terre ($T_T = 15\,^\circ\text{C} \approx 288{,}16\,\text{K}$) : $\lambda_{\max} = \frac{2{,}8978\times 10^{-3}}{288{,}16} = 1{,}006\times 10^{-5}\,\text{m} \approx 10{,}1\,\mu\text{m}$ (infrarouge thermique).
+              </div>
+            </details>
+          </div>
+        </div>
+
+        <!-- SVG 2: Laboratoire Corps Noir & Corps Gris -->
+        <div class="lab-card">
+          <div class="lab-header">
+            <h3 class="lab-title">Labo 2 — Courbes de Planck / Stefan–Boltzmann &amp; Wien (Corps Noir vs Corps Gris)</h3>
+            <span class="lab-tag">SVG 2/7 • Slides 46–52</span>
+          </div>
+          <div class="lab-body">
+            <div class="svg-stage">
+              <svg id="svg-2" viewBox="0 0 560 320" role="img" aria-label="Courbes d'émission spectrale corps noir et corps gris">
+                <rect x="0" y="0" width="560" height="320" fill="var(--surface-ink-subtle)"/>
+                <!-- Visible band highlight -->
+                <rect id="s2-vis-band" x="120" y="25" width="42" height="235" fill="var(--solar-glow)" opacity="0.35"/>
+                <text x="141" y="39" text-anchor="middle" class="svg-label" font-size="9">Visible</text>
+                <!-- Gridlines & Axes -->
+                <line x1="55" y1="260" x2="535" y2="260" stroke="var(--outline)" stroke-width="1.5"/>
+                <line x1="55" y1="25" x2="55" y2="260" stroke="var(--outline)" stroke-width="1.5"/>
+                <line x1="55" y1="142" x2="535" y2="142" stroke="var(--outline-variant)" stroke-dasharray="3 3"/>
+                <line x1="55" y1="83" x2="535" y2="83" stroke="var(--outline-variant)" stroke-dasharray="3 3"/>
+                <line x1="55" y1="201" x2="535" y2="201" stroke="var(--outline-variant)" stroke-dasharray="3 3"/>
+                <!-- Axis Labels -->
+                <text x="60" y="278" class="svg-label">0.1 µm</text>
+                <text x="141" y="278" text-anchor="middle" class="svg-label">0.5 µm</text>
+                <text x="240" y="278" text-anchor="middle" class="svg-label">2 µm</text>
+                <text x="355" y="278" text-anchor="middle" class="svg-label">10 µm (IRT)</text>
+                <text x="500" y="278" text-anchor="middle" class="svg-label">100 µm</text>
+                <text x="295" y="302" text-anchor="middle" class="svg-label" font-weight="700">Longueur d’onde λ (échelle log)</text>
+                <!-- Curves -->
+                <path id="s2-curve-bb" d="" fill="none" stroke="var(--absorb)" stroke-width="3" class="svg-clickable" onclick="explainLab2('bb')"/>
+                <path id="s2-curve-gb" d="" fill="none" stroke="var(--transmit)" stroke-width="2.5" stroke-dasharray="6 3" class="svg-clickable" onclick="explainLab2('gb')"/>
+                <!-- Wien Peak Marker -->
+                <line id="s2-wien-line" x1="200" y1="45" x2="200" y2="260" stroke="var(--reflect)" stroke-width="1.5" stroke-dasharray="4 3"/>
+                <circle id="s2-wien-dot" cx="200" cy="45" r="5" fill="var(--reflect)" class="svg-clickable" onclick="explainLab2('wien')"/>
+                <text id="s2-wien-txt" x="208" y="52" class="svg-label" fill="var(--reflect)" font-weight="700">λmax</text>
+                <!-- Heated metal swatch -->
+                <circle id="s2-glow" cx="505" cy="52" r="18" fill="var(--absorb)" stroke="var(--outline)" stroke-width="1.5" class="svg-clickable" onclick="explainLab2('metal')"/>
+                <text x="505" y="84" text-anchor="middle" class="svg-label" font-size="9">Aspect</text>
+              </svg>
+              <div class="svg-hint">
+                <span>Trait plein : Corps noir (ε = 1) • Tirets : Corps gris (ε ≤ 1)</span>
+                <span>Cliquer sur λmax ou la pastille d’aspect</span>
+              </div>
+            </div>
+            <div class="lab-controls">
+              <div class="btn-row">
+                <button type="button" class="btn" onclick="presetLab2(3, 1, 'Fond cosmique')">3 K</button>
+                <button type="button" class="btn" onclick="presetLab2(288, 0.62, 'Terre')">288 K (Terre)</button>
+                <button type="button" class="btn" onclick="presetLab2(300, 0.98, 'Océan')">300 K (Océan)</button>
+                <button type="button" class="btn" onclick="presetLab2(1800, 0.85, 'Lave / Métal')">1800 K</button>
+                <button type="button" class="btn" onclick="presetLab2(5770, 1.0, 'Soleil')">5770 K (Soleil)</button>
+              </div>
+              <div class="control-group">
+                <label class="control-label" for="s2-in-t"><span>Température T (K)</span><span id="s2-val-t">288 K</span></label>
+                <input type="range" id="s2-in-t" min="3" max="6000" step="1" value="288" oninput="updateLab2()">
+              </div>
+              <div class="control-group">
+                <label class="control-label" for="s2-in-e"><span>Émissivité ε (Corps gris)</span><span id="s2-val-e">0.98</span></label>
+                <input type="range" id="s2-in-e" min="0.05" max="1" step="0.01" value="0.98" oninput="updateLab2()">
+              </div>
+              <div class="readout-grid">
+                <div class="readout-box absorb"><div class="readout-k">Exitance CN (σT⁴)</div><div class="readout-v" id="s2-out-mbb">390 W/m²</div></div>
+                <div class="readout-box transmit"><div class="readout-k">Exitance Gris (εσT⁴)</div><div class="readout-v" id="s2-out-mgb">382 W/m²</div></div>
+                <div class="readout-box reflect"><div class="readout-k">λmax (Wien)</div><div class="readout-v" id="s2-out-wien">10.06 µm</div></div>
+                <div class="readout-box"><div class="readout-k">Domaine spectral</div><div class="readout-v" id="s2-out-dom">IRT</div></div>
+              </div>
+              <div class="explain-panel" id="s2-explain">
+                <strong>Corps noir vs Corps gris</strong>
+                À $288\,\text{K}$ ($15\,^\circ\text{C}$), l’exitance corps noir vaut $\approx 390\,\text{W}\cdot\text{m}^{-2}$ avec un pic à $10{,}06\,\mu\text{m}$. L’océan ($\varepsilon = 0{,}98$ à $10\,\mu\text{m}$) est quasi corps noir.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Constante solaire + SVG 3 -->
+        <div class="formula-card">
+          <strong>Constante solaire — Démonstration géométrique (Slide 51)</strong>
+          <div class="formula-display">
+            $$E_{\text{reçue}} = \frac{E_{\odot}\cdot 4\pi R_{\odot}^2}{4\pi D_{TS}^2} = E_{\odot}\left(\frac{R_{\odot}}{D_{TS}}\right)^2 \approx 6{,}28\times 10^7 \times \left(\frac{6{,}96\times 10^8}{1{,}49\times 10^{11}}\right)^2 \approx 1371\,\text{W}\cdot\text{m}^{-2}$$
+          </div>
+          <p style="font-size:0.9rem;margin:0;">Les mesures satellitaires les plus précises situent la constante solaire moyenne à <strong>$1367\,\text{W}\cdot\text{m}^{-2}$</strong>.</p>
+          <details class="proof-box">
+            <summary>Étapes détaillées du calcul de dilution sphérique</summary>
+            <div class="proof-body">
+              1. Flux surfacique émis à la photosphère du Soleil ($T_\odot \approx 5770\text{–}5800\,\text{K}$) :<br>
+              $E_\odot = \sigma T_\odot^4 \approx 6{,}28\times 10^7\,\text{W}\cdot\text{m}^{-2}$.<br>
+              2. Puissance totale émise par la sphère solaire de rayon $R_\odot = 6{,}96\times 10^8\,\text{m}$ :<br>
+              $P_{\text{totale}} = E_\odot \times 4\pi R_\odot^2 \approx 3{,}82\times 10^{26}\,\text{W}$.<br>
+              3. En conservant cette puissance à travers une sphère fictive de rayon $D_{TS} = 1{,}49\times 10^{11}\,\text{m}$, on divise par $4\pi D_{TS}^2$ :<br>
+              $S_0 = \frac{6{,}28\times 10^7 \times (6{,}96\times 10^8)^2}{(1{,}49\times 10^{11})^2} = 6{,}28\times 10^7 \times 2{,}182\times 10^{-5} \approx 1371\,\text{W}\cdot\text{m}^{-2}$.
+            </div>
+          </details>
+        </div>
+
+        <!-- SVG 3: Simulateur Constante Solaire -->
+        <div class="lab-card">
+          <div class="lab-header">
+            <h3 class="lab-title">Labo 3 — Simulateur géométrique de la Constante Solaire</h3>
+            <span class="lab-tag">SVG 3/7 • Slide 51</span>
+          </div>
+          <div class="lab-body">
+            <div class="svg-stage">
+              <svg id="svg-3" viewBox="0 0 560 300" role="img" aria-label="Géométrie sphérique Soleil-Terre et dilution du flux">
+                <rect x="0" y="0" width="560" height="300" fill="var(--space-void)"/>
+                <!-- Expanding Spherical Wavefronts -->
+                <circle id="s3-wave-1" cx="95" cy="150" r="70" fill="none" stroke="var(--solar-gold)" stroke-width="1" stroke-dasharray="4 4" opacity="0.5"/>
+                <circle id="s3-wave-2" cx="95" cy="150" r="140" fill="none" stroke="var(--solar-gold)" stroke-width="1" stroke-dasharray="4 4" opacity="0.4"/>
+                <circle id="s3-sphere" cx="95" cy="150" r="320" fill="none" stroke="var(--solar-glow)" stroke-width="1.5" stroke-dasharray="6 4" class="svg-clickable" onclick="explainLab3('sphere')"/>
+                <!-- Sun -->
+                <circle cx="95" cy="150" r="38" fill="var(--solar-gold)" class="svg-clickable" onclick="explainLab3('sun')"/>
+                <text x="95" y="154" text-anchor="middle" class="svg-label" font-weight="700">Soleil</text>
+                <!-- Flux cone -->
+                <polygon id="s3-cone" points="95,112 415,134 415,166 95,188" fill="var(--solar-gold)" opacity="0.16"/>
+                <!-- Earth -->
+                <circle id="s3-earth" cx="415" cy="150" r="16" fill="var(--earth-blue)" stroke="var(--space-text)" stroke-width="1.5" class="svg-clickable" onclick="explainLab3('earth')"/>
+                <text id="s3-earth-lbl" x="415" y="184" text-anchor="middle" class="svg-label-light">Terre (D_TS)</text>
+                <!-- Distance Arrow -->
+                <line x1="95" y1="245" x2="415" y2="245" stroke="var(--space-text)" stroke-width="1.2"/>
+                <text id="s3-dist-lbl" x="255" y="236" text-anchor="middle" class="svg-label-light">D_TS = 1.49 × 10¹¹ m (1.00 UA)</text>
+                <text x="20" y="28" class="svg-label-light">Repère mesuré : 1367 W·m⁻²</text>
+              </svg>
+              <div class="svg-hint">
+                <span>Cliquer sur le Soleil, la sphère de dilution ou la Terre</span>
+                <span>Loi en 1/D²</span>
+              </div>
+            </div>
+            <div class="lab-controls">
+              <div class="control-group">
+                <label class="control-label" for="s3-in-d"><span>Distance Soleil–Cible (UA)</span><span id="s3-val-d">1.00 UA</span></label>
+                <input type="range" id="s3-in-d" min="0.4" max="2.0" step="0.05" value="1.00" oninput="updateLab3()">
+              </div>
+              <div class="control-group">
+                <label class="control-label" for="s3-in-e"><span>Exitance photosphère E☉ (×10⁷ W/m²)</span><span id="s3-val-e">6.28</span></label>
+                <input type="range" id="s3-in-e" min="5.5" max="6.8" step="0.02" value="6.28" oninput="updateLab3()">
+              </div>
+              <div class="btn-row">
+                <button type="button" class="btn" onclick="presetLab3(1.00, 6.28)">Terre (1 UA)</button>
+                <button type="button" class="btn" onclick="presetLab3(0.72, 6.28)">Vénus (0.72 UA)</button>
+                <button type="button" class="btn" onclick="presetLab3(1.52, 6.28)">Mars (1.52 UA)</button>
+              </div>
+              <div class="readout-grid">
+                <div class="readout-box absorb"><div class="readout-k">Flux calculé (modèle)</div><div class="readout-v" id="s3-out-flux">1371 W/m²</div></div>
+                <div class="readout-box transmit"><div class="readout-k">Constante mesurée (Terre)</div><div class="readout-v">1367 W/m²</div></div>
+              </div>
+              <div class="explain-panel" id="s3-explain">
+                <strong>Dilution surfacique sphérique</strong>
+                La puissance solaire totale est conservée sur toute sphère concentrique de surface $4\pi D^2$. À $D_{TS} = 1{,}49\times 10^{11}\,\text{m}$, le flux chute de $6{,}28\times 10^7\,\text{W}\cdot\text{m}^{-2}$ à $1371\,\text{W}\cdot\text{m}^{-2}$.
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- SECTION 3: REFLEXION, ALBEDO, QUANTIQUE & TRANSMISSION AQUATIQUE (Slides 53-57) -->
+      <article class="section-block" id="sec-surfaces">
+        <div class="section-head">
+          <div class="section-head-left">
+            <span class="index-num">03</span>
+            <h2>Réflexion spéculaire vs diffuse, Physique quantique &amp; Eau</h2>
+          </div>
+          <span class="slide-ref">Slides 53–57</span>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3 style="margin-top:0;font-family:var(--font-headline);">Albédo &amp; Rugosité relative (Slides 53–55)</h3>
+            <p>Lorsque l’énergie reçue est solaire sur une surface terrestre, la réflectance $R$ s’appelle <strong>albédo</strong> ($0 &lt; R &lt; 1$). Le régime de réflexion dépend du rapport entre la taille des aspérités de la surface et la longueur d’onde $\lambda$ :</p>
+            <ul>
+              <li><strong>Réflexion spéculaire :</strong> aspérités inférieures à $\lambda$ (eau calme, miroir) $\Rightarrow$ toute l’énergie part dans une même direction (loi de Descartes : $\theta_i = \theta_r$).</li>
+              <li><strong>Réflexion diffuse (Lambertienne) :</strong> rugosité supérieure ou du même ordre que $\lambda$ $\Rightarrow$ redirection uniforme dans toutes les directions.</li>
+              <li><strong>Piège classique :</strong> une surface de rugosité centimétrique est <em>lisse (spéculaire)</em> en hyperfréquences ($\lambda \sim \text{dm}$), mais <em>rugueuse (diffuse)</em> dans le visible ($\lambda \sim 0{,}5\,\mu\text{m}$).</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3 style="margin-top:0;font-family:var(--font-headline);">Absorption quantique &amp; Eau (Slides 46, 56–57)</h3>
+            <p>Lorsqu’un photon est absorbé par une molécule/atome, il transfère son énergie $\Delta E = E_2 - E_1 = h\nu$, faisant passer un électron de son état initial $E_1$ à un niveau excité $E_2$. L’énergie interne augmente et est convertie en chaleur, réémise ensuite à plus grande longueur d’onde.</p>
+            <p style="margin-bottom:0;"><strong>Transmission dans l’eau :</strong> limitée au visible, maximale dans le <strong>bleu et le vert</strong>. En <strong>eau turbide</strong> (sédiments en suspension), la transmission chute, la réflexion augmente sur tout le spectre (notamment orange–rouge) et l’eau paraît plus brillante — pouvant être confondue avec de l’eau peu profonde et claire.</p>
+          </div>
+        </div>
+
+        <!-- SVG 4: Réflexion spéculaire vs diffuse & albédo -->
+        <div class="lab-card">
+          <div class="lab-header">
+            <h3 class="lab-title">Labo 4 — Réflexion spéculaire vs diffuse &amp; rugosité relative ($\text{rugosité}/\lambda$)</h3>
+            <span class="lab-tag">SVG 4/7 • Slides 53–55</span>
+          </div>
+          <div class="lab-body">
+            <div class="svg-stage">
+              <svg id="svg-4" viewBox="0 0 560 300" role="img" aria-label="Réflexion spéculaire vs diffuse selon la rugosité relative">
+                <rect x="0" y="0" width="560" height="300" fill="var(--surface-ink-subtle)"/>
+                <!-- Normal line -->
+                <line x1="280" y1="50" x2="280" y2="220" stroke="var(--outline-variant)" stroke-dasharray="4 4"/>
+                <text x="285" y="64" class="svg-label">Normale</text>
+                <!-- Incident ray -->
+                <line x1="115" y1="65" x2="280" y2="220" stroke="var(--solar-gold)" stroke-width="4" class="svg-clickable" onclick="explainLab4('incident')"/>
+                <text x="112" y="55" class="svg-label" font-weight="700">Rayon incident (θi)</text>
+                <!-- Surface micro-relief -->
+                <path id="s4-surface" d="" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="2" class="svg-clickable" onclick="explainLab4('surface')"/>
+                <!-- Reflected rays group -->
+                <g id="s4-rays" class="svg-clickable" onclick="explainLab4('rays')"></g>
+                <!-- Animated wave dots -->
+                <g id="s4-dots"></g>
+              </svg>
+              <div class="svg-hint">
+                <span>Cliquer sur la surface ou les rayons réfléchis</span>
+                <span>Descartes vs Lambertienne</span>
+              </div>
+            </div>
+            <div class="lab-controls">
+              <div class="btn-row">
+                <button type="button" class="btn" onclick="presetLab4(0.05, 0.08, 'eau_calme')">Eau calme</button>
+                <button type="button" class="btn" onclick="presetLab4(0.45, 0.25, 'mixte')">Mixte</button>
+                <button type="button" class="btn" onclick="presetLab4(0.95, 0.38, 'roche_vis')">Roche (Visible)</button>
+                <button type="button" class="btn" onclick="presetLab4(0.08, 0.20, 'roche_radar')">Roche (Radar)</button>
+              </div>
+              <div class="control-group">
+                <label class="control-label" for="s4-in-r"><span>Rugosité relative (aspérité / λ)</span><span id="s4-val-r">0.10</span></label>
+                <input type="range" id="s4-in-r" min="0" max="1" step="0.01" value="0.10" oninput="updateLab4()">
+              </div>
+              <div class="control-group">
+                <label class="control-label" for="s4-in-alb"><span>Albédo R</span><span id="s4-val-alb">0.25</span></label>
+                <input type="range" id="s4-in-alb" min="0.05" max="0.90" step="0.01" value="0.25" oninput="updateLab4()">
+              </div>
+              <div class="readout-grid">
+                <div class="readout-box reflect"><div class="readout-k">Régime dominant</div><div class="readout-v" id="s4-out-mode">Spéculaire</div></div>
+                <div class="readout-box"><div class="readout-k">Albédo R</div><div class="readout-v" id="s4-out-alb">0.25</div></div>
+              </div>
+              <div class="explain-panel" id="s4-explain">
+                <strong>Règle de rugosité relative</strong>
+                Lorsque $\text{rugosité} \ll \lambda$, la surface paraît lisse et obéit à Descartes (réflexion spéculaire). Lorsque $\text{rugosité} \ge \lambda$, la diffusion omnidirectionnelle domine.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SVG 5: Physique quantique de l'absorption & émission -->
+        <div class="lab-card">
+          <div class="lab-header">
+            <h3 class="lab-title">Labo 5 — Physique quantique de l’absorption &amp; réémission thermique</h3>
+            <span class="lab-tag">SVG 5/7 • Slides 46 &amp; 56</span>
+          </div>
+          <div class="lab-body">
+            <div class="svg-stage">
+              <svg id="svg-5" viewBox="0 0 560 300" role="img" aria-label="Transition électronique entre E1 et E2 par absorption d'un photon">
+                <rect x="0" y="0" width="560" height="300" fill="var(--surface-ink-subtle)"/>
+                <!-- Nucleus -->
+                <circle cx="250" cy="155" r="14" fill="var(--atom-core)" class="svg-clickable" onclick="explainLab5('nucleus')"/>
+                <text x="250" y="159" text-anchor="middle" fill="var(--surface-container-low)" font-size="10" font-family="var(--font-label)">+</text>
+                <!-- Orbit E1 and E2 -->
+                <circle cx="250" cy="155" r="54" fill="none" stroke="var(--transmit)" stroke-width="2" class="svg-clickable" onclick="explainLab5('e1')"/>
+                <text x="250" y="224" text-anchor="middle" class="svg-label" fill="var(--transmit)" font-weight="700">Niveau E₁ (fondamental)</text>
+                <circle cx="250" cy="155" r="98" fill="none" stroke="var(--absorb)" stroke-width="2" stroke-dasharray="5 4" class="svg-clickable" onclick="explainLab5('e2')"/>
+                <text x="250" y="272" text-anchor="middle" class="svg-label" fill="var(--absorb)" font-weight="700">Niveau E₂ (excité)</text>
+                <!-- Energy Level Ladder on right -->
+                <line x1="420" y1="210" x2="520" y2="210" stroke="var(--transmit)" stroke-width="3"/>
+                <text x="470" y="228" text-anchor="middle" class="svg-label">E₁</text>
+                <line x1="420" y1="90" x2="520" y2="90" stroke="var(--absorb)" stroke-width="3"/>
+                <text x="470" y="78" text-anchor="middle" class="svg-label">E₂ = E₁ + hν</text>
+                <line id="s5-jump-arrow" x1="470" y1="205" x2="470" y2="96" stroke="var(--solar-gold)" stroke-width="2.5"/>
+                <!-- Electron & Photons -->
+                <circle id="s5-electron" cx="304" cy="155" r="7" fill="var(--transmit)"/>
+                <path id="s5-photon-in" d="M 35 120 Q 50 105 65 120 Q 80 135 95 120" fill="none" stroke="var(--solar-gold)" stroke-width="3" class="svg-clickable" onclick="explainLab5('in')"/>
+                <path id="s5-photon-out" d="M 350 120 Q 375 95 400 120" fill="none" stroke="var(--absorb)" stroke-width="2.5" opacity="0" class="svg-clickable" onclick="explainLab5('out')"/>
+              </svg>
+              <div class="svg-hint">
+                <span>Cliquer sur les orbites E₁, E₂ ou les photons</span>
+                <span>ΔE = E₂ - E₁ = hν</span>
+              </div>
+            </div>
+            <div class="lab-controls">
+              <div class="btn-row">
+                <button type="button" class="btn btn-primary" onclick="triggerLab5Cycle()">Envoyer un photon hν</button>
+                <button type="button" class="btn" onclick="toggleLab5Auto()" id="s5-auto-btn">Auto : ON</button>
+              </div>
+              <div class="readout-grid">
+                <div class="readout-box transmit"><div class="readout-k">État atomique</div><div class="readout-v" id="s5-out-state">Fondamental (E₁)</div></div>
+                <div class="readout-box absorb"><div class="readout-k">Énergie ΔE</div><div class="readout-v">E₂ − E₁ = hν</div></div>
+              </div>
+              <div class="explain-panel" id="s5-explain">
+                <strong>Transition quantique &amp; chaleur</strong>
+                Le photon incident transfère $\Delta E = h\nu$ à l’électron, le propulsant de $E_1$ vers $E_2$. L’énergie interne absorbée produit de la chaleur, réémise sous forme de rayonnement à plus grande longueur d’onde.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SVG 6: Transmission aquatique & turbidité -->
+        <div class="lab-card">
+          <div class="lab-header">
+            <h3 class="lab-title">Labo 6 — Transmission aquatique selon $\lambda$ &amp; effet de la turbidité</h3>
+            <span class="lab-tag">SVG 6/7 • Slide 57</span>
+          </div>
+          <div class="lab-body">
+            <div class="svg-stage">
+              <svg id="svg-6" viewBox="0 0 560 310" role="img" aria-label="Pénétration lumineuse dans l'eau claire vs eau turbide">
+                <rect x="0" y="0" width="560" height="80" fill="var(--surface-ink-subtle)"/>
+                <rect id="s6-water" x="0" y="80" width="560" height="230" fill="var(--water-mid)" opacity="0.32" class="svg-clickable" onclick="explainLab6('water')"/>
+                <line x1="0" y1="80" x2="560" y2="80" stroke="var(--transmit)" stroke-width="2.5"/>
+                <text x="16" y="70" class="svg-label">Surface de l’eau</text>
+                <!-- Depth markers -->
+                <text x="16" y="135" class="svg-label">-5 m</text>
+                <text x="16" y="205" class="svg-label">-15 m</text>
+                <text x="16" y="280" class="svg-label">-30 m</text>
+                <!-- Spectral penetration columns -->
+                <line id="s6-beam-b" x1="150" y1="25" x2="150" y2="275" stroke="var(--transmit)" stroke-width="7" stroke-linecap="round" class="svg-clickable" onclick="explainLab6('blue')"/>
+                <text x="150" y="20" text-anchor="middle" class="svg-label">Bleu</text>
+                <line id="s6-beam-g" x1="235" y1="25" x2="235" y2="245" stroke="var(--reflect)" stroke-width="7" stroke-linecap="round" class="svg-clickable" onclick="explainLab6('green')"/>
+                <text x="235" y="20" text-anchor="middle" class="svg-label">Vert</text>
+                <line id="s6-beam-r" x1="320" y1="25" x2="320" y2="125" stroke="var(--error)" stroke-width="7" stroke-linecap="round" class="svg-clickable" onclick="explainLab6('red')"/>
+                <text x="320" y="20" text-anchor="middle" class="svg-label">Rouge</text>
+                <line id="s6-beam-ir" x1="405" y1="25" x2="405" y2="95" stroke="var(--absorb)" stroke-width="7" stroke-linecap="round" class="svg-clickable" onclick="explainLab6('ir')"/>
+                <text x="405" y="20" text-anchor="middle" class="svg-label">PIR</text>
+                <!-- Backscattered reflection arrow in turbid water -->
+                <line id="s6-backscatter" x1="485" y1="120" x2="485" y2="25" stroke="var(--absorb)" stroke-width="3" opacity="0.25" class="svg-clickable" onclick="explainLab6('turbid')"/>
+                <text id="s6-back-txt" x="485" y="20" text-anchor="middle" class="svg-label">Rétrodiffusion</text>
+                <!-- Suspended sediment particles -->
+                <g id="s6-sediments"></g>
+              </svg>
+              <div class="svg-hint">
+                <span>Cliquer sur les faisceaux Bleu, Vert, Rouge, PIR ou Rétrodiffusion</span>
+                <span>Slide 57</span>
+              </div>
+            </div>
+            <div class="lab-controls">
+              <div class="btn-row">
+                <button type="button" class="btn active" id="s6-btn-clear" onclick="setLab6Turbidity(0.05)">Eau claire</button>
+                <button type="button" class="btn" id="s6-btn-turbid" onclick="setLab6Turbidity(0.85)">Eau turbide (sédiments)</button>
+              </div>
+              <div class="control-group">
+                <label class="control-label" for="s6-in-turb"><span>Charge en sédiments (Turbidité)</span><span id="s6-val-turb">5 %</span></label>
+                <input type="range" id="s6-in-turb" min="0" max="1" step="0.05" value="0.05" oninput="updateLab6()">
+              </div>
+              <div class="readout-grid">
+                <div class="readout-box transmit"><div class="readout-k">Transmission (Bleu/Vert)</div><div class="readout-v" id="s6-out-t">Élevée</div></div>
+                <div class="readout-box absorb"><div class="readout-k">Réflectance &amp; Luminosité</div><div class="readout-v" id="s6-out-r">Faible (sombre)</div></div>
+              </div>
+              <div class="explain-panel" id="s6-explain">
+                <strong>Eau claire vs Eau turbide</strong>
+                En eau claire, le bleu et le vert pénètrent profondément. Quand les sédiments en suspension augmentent, la transmission chute, la réflexion grimpe (surtout vers l’orange–rouge) et l’eau paraît plus brillante.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SVG 7: Tableau de bord multi-cibles -->
+        <div class="lab-card">
+          <div class="lab-header">
+            <h3 class="lab-title">Labo 7 — Tableau de bord multi-cibles (Synthèse Slides 43–57)</h3>
+            <span class="lab-tag">SVG 7/7 • Synthèse</span>
+          </div>
+          <div class="lab-body">
+            <div class="svg-stage">
+              <svg id="svg-7" viewBox="0 0 560 300" role="img" aria-label="Synthèse radiative multi-cibles">
+                <rect x="0" y="0" width="560" height="300" fill="var(--surface-ink-subtle)"/>
+                <!-- Target Icon Sphere -->
+                <circle id="s7-orb" cx="150" cy="145" r="72" fill="var(--earth-blue)" stroke="var(--outline)" stroke-width="2" class="svg-clickable" onclick="explainLab7('orb')"/>
+                <circle id="s7-pulse" cx="150" cy="145" r="88" fill="none" stroke="var(--absorb)" stroke-width="2" stroke-dasharray="6 4"/>
+                <text id="s7-orb-name" x="150" y="150" text-anchor="middle" fill="var(--space-text)" font-family="var(--font-headline)" font-size="18" font-weight="700">Océan</text>
+                <!-- A, R, T Bars -->
+                <text x="275" y="65" class="svg-label" font-weight="700">Coefficients radiatifs (A + R + T = 1)</text>
+                <text x="275" y="96" class="svg-label">Absorptance A (≈ ε)</text>
+                <rect x="275" y="102" width="245" height="16" rx="4" fill="var(--surface-container-high)"/>
+                <rect id="s7-bar-a" x="275" y="102" width="220" height="16" rx="4" fill="var(--absorb)"/>
+                <text x="275" y="144" class="svg-label">Réflectance R (Albédo)</text>
+                <rect x="275" y="150" width="245" height="16" rx="4" fill="var(--surface-container-high)"/>
+                <rect id="s7-bar-r" x="275" y="150" width="20" height="16" rx="4" fill="var(--reflect)"/>
+                <text x="275" y="192" class="svg-label">Transmittance T</text>
+                <rect x="275" y="198" width="245" height="16" rx="4" fill="var(--surface-container-high)"/>
+                <rect id="s7-bar-t" x="275" y="198" width="5" height="16" rx="4" fill="var(--transmit)"/>
+                <text id="s7-foot" x="275" y="250" class="svg-label">λmax ≈ 10 µm • Réflexion spéculaire (eau calme)</text>
+              </svg>
+              <div class="svg-hint">
+                <span>Sélectionner une cible pour comparer A, R, T, ε et λmax</span>
+                <span>Synthèse complète</span>
+              </div>
+            </div>
+            <div class="lab-controls">
+              <div class="btn-row" id="s7-target-btns">
+                <button type="button" class="btn" onclick="selectLab7('soleil')">Soleil</button>
+                <button type="button" class="btn" onclick="selectLab7('terre')">Terre</button>
+                <button type="button" class="btn active" onclick="selectLab7('ocean')">Océan</button>
+                <button type="button" class="btn" onclick="selectLab7('feuillage')">Feuillage</button>
+                <button type="button" class="btn" onclick="selectLab7('roche')">Roche / Sable</button>
+                <button type="button" class="btn" onclick="selectLab7('corpsnoir')">Corps noir</button>
+              </div>
+              <div class="readout-grid">
+                <div class="readout-box absorb"><div class="readout-k">Émissivité ε</div><div class="readout-v" id="s7-out-e">0.98</div></div>
+                <div class="readout-box reflect"><div class="readout-k">Réflexion</div><div class="readout-v" id="s7-out-ref">Spéculaire (calme)</div></div>
+                <div class="readout-box transmit"><div class="readout-k">Pic de Wien λmax</div><div class="readout-v" id="s7-out-wien">9.7 µm</div></div>
+                <div class="readout-box"><div class="readout-k">Température T</div><div class="readout-v" id="s7-out-temp">~300 K</div></div>
+              </div>
+              <div class="explain-panel" id="s7-explain">
+                <strong>Océan (à 10 µm)</strong>
+                L’océan possède une émissivité $\varepsilon \approx 0{,}98$ à $10\,\mu\text{m}$ et tend à se comporter comme un corps noir. Eau calme : réflexion spéculaire ; eau claire : transmission maximale dans le bleu–vert.
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- ==================== VIEW 2: 4 EXERCICES INTERACTIFS ==================== -->
+    <section class="view-panel" id="view-exercices">
+      <div class="section-head">
+        <div class="section-head-left">
+          <span class="index-num">02</span>
+          <h2>Exercices d’application &amp; Corrigés pas à pas</h2>
+        </div>
+        <span class="slide-ref">4 Exercices</span>
+      </div>
+      <div id="exercises-container"></div>
+    </section>
+
+    <!-- ==================== VIEW 3: QCM 30 QUESTIONS ==================== -->
+    <section class="view-panel" id="view-qcm">
+      <div class="qcm-toolbar">
+        <div>
+          <strong style="font-family:var(--font-headline);font-size:1.2rem;">QCM — 30 Questions (Slides 43–57 &amp; pièges d’examen)</strong>
+          <div style="font-size:0.85rem;color:var(--on-surface-variant);">Correction immédiate avec explication et sauvegarde automatique.</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:0.75rem;flex-wrap:wrap;">
+          <span class="score-pill" id="qcm-score">Score : 0 / 30</span>
+          <button type="button" class="btn" id="qcm-reset-btn" onclick="resetQcm(this)">Réinitialiser QCM</button>
+        </div>
+      </div>
+      <div id="qcm-container"></div>
+    </section>
+
+    <!-- ==================== VIEW 4: EXAMENS BLANCS ÉCRITS ==================== -->
+    <section class="view-panel" id="view-examens">
+      <div class="section-head">
+        <div class="section-head-left">
+          <span class="index-num">04</span>
+          <h2>Examens Blancs Écrits (DS &amp; Final — Sans QCM)</h2>
+        </div>
+        <span class="slide-ref">Corrigés masqués jusqu’à soumission</span>
+      </div>
+      <div id="exams-container"></div>
+    </section>
+  </main>
+
+  <api-shim></api-shim>
+
+  <script>
+    const SIGMA = 5.6698e-8;
+    const WIEN_B = 2.8978e-3;
+    const R_SUN = 6.96e8;
+    const D_TS = 1.49e11;
+
+    let appState = {
+      tab: 'cours',
+      theme: 'light',
+      qcmAnswers: {},
+      exam1Drafts: ['', '', '', ''],
+      exam1Submitted: false,
+      exam2Drafts: ['', '', '', ''],
+      exam2Submitted: false,
+      visitedTabs: ['cours']
+    };
+
+    const labState = {
+      l1: { a: 0.40, r: 0.40, t: 0.20 },
+      l2: { t: 288, e: 0.98 },
+      l3: { d_au: 1.00, e_sun: 6.28 },
+      l4: { rough: 0.10, alb: 0.25 },
+      l5: { phase: 0, auto: true, timer: 0 },
+      l6: { turb: 0.05 },
+      l7: 'ocean'
+    };
+
+    let animTime = 0;
+    let animFrameId = null;
+    let lastError = null;
+
+    function safeRenderMath(rootEl) {
+      try {
+        if (typeof renderMathInElement === 'function' && rootEl) {
+          renderMathInElement(rootEl, {
+            delimiters: [
+              { left: '$$', right: '$$', display: true },
+              { left: '$', right: '$', display: false },
+              { left: '\\[', right: '\\]', display: true },
+              { left: '\\(', right: '\\)', display: false }
+            ],
+            throwOnError: false
+          });
+        }
+      } catch (e) {
+        lastError = e;
+      }
+    }
+
+    async function persistState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (e) {
+        lastError = e;
+      }
+      updateProgressBar();
+    }
+
+    function updateProgressBar() {
+      const qCount = Object.keys(appState.qcmAnswers).length;
+      const tabScore = Math.min(4, appState.visitedTabs.length) * 10;
+      const qcmScore = (qCount / 30) * 40;
+      const exScore = (appState.exam1Submitted ? 10 : 0) + (appState.exam2Submitted ? 10 : 0);
+      const pct = Math.min(100, Math.round(tabScore + qcmScore + exScore));
+      const fill = document.getElementById('progress-fill');
+      const txt = document.getElementById('mastery-text');
+      if (fill) fill.style.width = `${pct}%`;
+      if (txt) txt.textContent = `Progression : ${pct} %`;
+    }
+
+    function switchTab(tabName) {
+      appState.tab = tabName;
+      if (!appState.visitedTabs.includes(tabName)) appState.visitedTabs.push(tabName);
+      ['cours', 'exercices', 'qcm', 'examens'].forEach(t => {
+        const btn = document.getElementById(`tab-${t}`);
+        const view = document.getElementById(`view-${t}`);
+        if (btn) btn.classList.toggle('active', t === tabName);
+        if (view) view.classList.toggle('active', t === tabName);
+      });
+      persistState();
+    }
+
+    function toggleTheme() {
+      appState.theme = appState.theme === 'dark' ? 'light' : 'dark';
+      applyTheme();
+      persistState();
+    }
+
+    function applyTheme() {
+      const isDark = appState.theme === 'dark';
+      document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
+      const btn = document.getElementById('theme-toggle');
+      if (btn) btn.textContent = isDark ? 'Mode Jour' : 'Mode Nuit';
+    }
+
+    function toggleDiagDrawer() {
+      const d = document.getElementById('diag-drawer');
+      if (d) d.classList.toggle('open');
+      runSvgDiagnostic(true);
+    }
+
+    /* ==================== LAB 1: BILAN ENERGETIQUE ==================== */
+    function presetLab1(a, r, t, mode) {
+      labState.l1 = { a, r, t };
+      const ia = document.getElementById('s1-in-a');
+      const ir = document.getElementById('s1-in-r');
+      const it = document.getElementById('s1-in-t');
+      if (ia) ia.value = a.toFixed(2);
+      if (ir) ir.value = r.toFixed(2);
+      if (it) it.value = t.toFixed(2);
+      renderLab1();
+      explainLab1(mode);
+    }
+
+    function updateLab1(changed, rawVal) {
+      let val = Math.max(0, Math.min(1, parseFloat(rawVal) || 0));
+      const s = labState.l1;
+      s[changed.toLowerCase()] = val;
+      const others = ['a', 'r', 't'].filter(k => k !== changed.toLowerCase());
+      const rem = Math.max(0, 1 - val);
+      const sumOthers = s[others[0]] + s[others[1]];
+      if (sumOthers > 0.0001) {
+        s[others[0]] = rem * (s[others[0]] / sumOthers);
+        s[others[1]] = rem * (s[others[1]] / sumOthers);
+      } else {
+        s[others[0]] = rem / 2;
+        s[others[1]] = rem / 2;
+      }
+      const ia = document.getElementById('s1-in-a');
+      const ir = document.getElementById('s1-in-r');
+      const it = document.getElementById('s1-in-t');
+      if (ia) ia.value = s.a.toFixed(2);
+      if (ir) ir.value = s.r.toFixed(2);
+      if (it) it.value = s.t.toFixed(2);
+      renderLab1();
+    }
+
+    function renderLab1() {
+      const { a, r, t } = labState.l1;
+      const va = document.getElementById('s1-val-a');
+      const vr = document.getElementById('s1-val-r');
+      const vt = document.getElementById('s1-val-t');
+      const oe = document.getElementById('s1-out-e');
+      const os = document.getElementById('s1-out-sum');
+      if (va) va.textContent = a.toFixed(2);
+      if (vr) vr.textContent = r.toFixed(2);
+      if (vt) vt.textContent = t.toFixed(2);
+      if (oe) oe.textContent = a.toFixed(2);
+      if (os) os.textContent = (a + r + t).toFixed(2);
+
+      const rayR = document.getElementById('s1-ray-r');
+      const rayT = document.getElementById('s1-ray-t');
+      const waveE = document.getElementById('s1-wave-e');
+      const barA = document.getElementById('s1-bar-a');
+      const barR = document.getElementById('s1-bar-r');
+      const barT = document.getElementById('s1-bar-t');
+      if (rayR) { rayR.setAttribute('stroke-width', String(1 + r * 6)); rayR.setAttribute('opacity', String(0.15 + r * 0.85)); }
+      if (rayT) { rayT.setAttribute('stroke-width', String(1 + t * 6)); rayT.setAttribute('opacity', String(0.1 + t * 0.9)); }
+      if (waveE) { waveE.setAttribute('opacity', String(0.15 + a * 0.85)); }
+      const wA = a * 210, wR = r * 210, wT = t * 210;
+      if (barA) barA.setAttribute('width', wA.toFixed(1));
+      if (barR) { barR.setAttribute('x', (20 + wA).toFixed(1)); barR.setAttribute('width', wR.toFixed(1)); }
+      if (barT) { barT.setAttribute('x', (20 + wA + wR).toFixed(1)); barT.setAttribute('width', wT.toFixed(1)); }
+    }
+
+    function explainLab1(key) {
+      const el = document.getElementById('s1-explain');
+      if (!el) return;
+      const map = {
+        incident: `<strong>Rayonnement incident</strong>Énergie totale reçue ($E_{\\text{reçue}}$) atteignant la cible avant toute séparation en flux absorbé, réfléchi et transmis.`,
+        absorb: `<strong>Absorption &amp; Réémission thermique</strong>La fraction $A = ${labState.l1.a.toFixed(2)}$ modifie l’énergie interne en chaleur, réémise à plus grande $\\lambda$ selon Kirchhoff ($\\varepsilon = A$).`,
+        reflect: `<strong>Réflexion ($R = ${labState.l1.r.toFixed(2)}$)</strong>Fraction redirigée sans changement de $\\lambda$. En télédétection optique passive, c’est le signal mesuré par le capteur.`,
+        transmit: `<strong>Transmission ($T = ${labState.l1.t.toFixed(2)}$)</strong>Fraction traversant la cible avec réfraction (ex. eau claire dans le visible bleu–vert). Nulle pour un objet opaque.`,
+        kirchhoff: `<strong>Loi de Kirchhoff ($\\varepsilon = A$)</strong>À l’équilibre thermique, un bon absorbeur est un bon émetteur : $\\varepsilon = A = ${labState.l1.a.toFixed(2)}$.`,
+        opaque: `<strong>Cas particulier : Objet opaque ($T = 0$)</strong>Aucune transmission ($T=0$), donc $A + R = 1$. Sols, roches et végétation dense suivent cette loi.`,
+        transp: `<strong>Cas particulier : Milieu transparent</strong>La transmission domine ($T = 0{,}80$), la réflexion en surface reste faible ($R = 0{,}05$).`,
+        black: `<strong>Cas idéal : Corps noir ($A = 1$)</strong>$R = 0$ et $T = 0$ : il absorbe tout le rayonnement reçu et émet le maximum thermique possible ($\\varepsilon = 1$).`,
+        mix: `<strong>Cas général ($A + R + T = 1$)</strong>Les trois mécanismes coexistent et leur somme vaut exactement l’unité.`
+      };
+      el.innerHTML = map[key] || map.mix;
+      safeRenderMath(el);
+    }
+
+    /* ==================== LAB 2: CORPS NOIR & CORPS GRIS ==================== */
+    function presetLab2(t, e, label) {
+      labState.l2 = { t, e };
+      const it = document.getElementById('s2-in-t');
+      const ie = document.getElementById('s2-in-e');
+      if (it) it.value = t;
+      if (ie) ie.value = e;
+      updateLab2();
+      const el = document.getElementById('s2-explain');
+      if (el) {
+        const lmax = (WIEN_B / t) * 1e6;
+        el.innerHTML = `<strong>Profil : ${label} ($T = ${t}\\,\\text{K}$, $\\varepsilon = ${e.toFixed(2)}$)</strong>Pic de Wien à $\\lambda_{\\max} = ${lmax.toFixed(2)}\\,\\mu\\text{m}$. Exitance corps gris : $M = \\varepsilon\\sigma T^4$.`;
+        safeRenderMath(el);
+      }
+    }
+
+    function updateLab2() {
+      const it = document.getElementById('s2-in-t');
+      const ie = document.getElementById('s2-in-e');
+      const T = Math.max(3, parseFloat(it ? it.value : 288) || 288);
+      const eps = Math.max(0.05, Math.min(1, parseFloat(ie ? ie.value : 0.98) || 0.98));
+      labState.l2 = { t: T, e: eps };
+
+      const vt = document.getElementById('s2-val-t');
+      const ve = document.getElementById('s2-val-e');
+      if (vt) vt.textContent = `${T} K`;
+      if (ve) ve.textContent = eps.toFixed(2);
+
+      const mBB = SIGMA * Math.pow(T, 4);
+      const mGB = eps * mBB;
+      const lmaxUm = (WIEN_B / T) * 1e6;
+
+      const fmt = v => v >= 1e5 ? `${(v / 1e6).toFixed(2)} MW/m²` : (v >= 10 ? `${v.toFixed(0)} W/m²` : `${v.toFixed(3)} W/m²`);
+      const ombb = document.getElementById('s2-out-mbb');
+      const omgb = document.getElementById('s2-out-mgb');
+      const owien = document.getElementById('s2-out-wien');
+      const odom = document.getElementById('s2-out-dom');
+      if (ombb) ombb.textContent = fmt(mBB);
+      if (omgb) omgb.textContent = fmt(mGB);
+      if (owien) owien.textContent = lmaxUm >= 100 ? `${(lmaxUm / 1000).toFixed(2)} mm` : `${lmaxUm.toFixed(2)} µm`;
+
+      let dom = 'IRT / IRL';
+      if (lmaxUm < 0.4) dom = 'UV';
+      else if (lmaxUm <= 0.7) dom = 'Visible';
+      else if (lmaxUm <= 4) dom = 'PIR / IRM';
+      else if (lmaxUm <= 100) dom = 'IRT';
+      else dom = 'Hyperfréquences';
+      if (odom) odom.textContent = dom;
+
+      // Plot normalized Planck curves on log10(lambda) from 0.1 um to 100 um (-1 to 2)
+      const xFromLam = um => 55 + ((Math.log10(um) - (-1)) / 3) * 480;
+      const planckVal = (um, temp) => {
+        const l = um * 1e-6;
+        const expo = Math.min(700, 1.4388e-2 / (l * temp));
+        return 1 / (Math.pow(l, 5) * (Math.exp(expo) - 1));
+      };
+      const peakVal = planckVal(lmaxUm, T) || 1;
+      let dBB = '', dGB = '';
+      for (let i = 0; i <= 80; i++) {
+        const logL = -1 + (i / 80) * 3;
+        const um = Math.pow(10, logL);
+        const x = 55 + (i / 80) * 480;
+        const norm = Math.min(1, planckVal(um, T) / peakVal);
+        const yBB = 260 - norm * 205;
+        const yGB = 260 - (norm * eps) * 205;
+        dBB += `${i === 0 ? 'M' : 'L'} ${x.toFixed(1)} ${yBB.toFixed(1)} `;
+        dGB += `${i === 0 ? 'M' : 'L'} ${x.toFixed(1)} ${yGB.toFixed(1)} `;
+      }
+      const cbb = document.getElementById('s2-curve-bb');
+      const cgb = document.getElementById('s2-curve-gb');
+      if (cbb) cbb.setAttribute('d', dBB);
+      if (cgb) cgb.setAttribute('d', dGB);
+
+      const xWien = Math.max(55, Math.min(535, xFromLam(lmaxUm)));
+      const wl = document.getElementById('s2-wien-line');
+      const wd = document.getElementById('s2-wien-dot');
+      const wt = document.getElementById('s2-wien-txt');
+      if (wl) { wl.setAttribute('x1', xWien.toFixed(1)); wl.setAttribute('x2', xWien.toFixed(1)); }
+      if (wd) { wd.setAttribute('cx', xWien.toFixed(1)); wd.setAttribute('cy', '55'); }
+      if (wt) { wt.setAttribute('x', Math.min(485, xWien + 6).toFixed(1)); wt.textContent = `λmax ${lmaxUm < 100 ? lmaxUm.toFixed(1) + 'µm' : 'mm'}`; }
+
+      const glow = document.getElementById('s2-glow');
+      if (glow) {
+        if (T < 700) glow.setAttribute('fill', 'var(--atom-core)');
+        else if (T < 1400) glow.setAttribute('fill', 'var(--error)');
+        else if (T < 3500) glow.setAttribute('fill', 'var(--absorb)');
+        else glow.setAttribute('fill', 'var(--solar-glow)');
+      }
+    }
+
+    function explainLab2(part) {
+      const el = document.getElementById('s2-explain');
+      if (!el) return;
+      const msgs = {
+        bb: `<strong>Courbe Corps Noir ($\\varepsilon = 1$)</strong>L’aire totale sous la courbe est proportionnelle à $\\sigma T^4$ (Stefan–Boltzmann).`,
+        gb: `<strong>Courbe Corps Gris ($\\varepsilon = ${labState.l2.e.toFixed(2)}$)</strong>Pour une même température, le corps gris émet une fraction $\\varepsilon$ de l’énergie du corps noir : $M = \\varepsilon\\sigma T^4$.`,
+        wien: `<strong>Pic de Wien ($\\lambda_{\\max}$)</strong>Inversement proportionnel à $T$ : plus le corps est chaud, plus son maximum d’émission migre vers les courtes longueurs d’onde.`,
+        metal: `<strong>Analogie du métal chauffé</strong>À froid il n’émet pas dans le visible (pic en IRT), puis en chauffant il passe au rouge foncé, à l’orange et au blanc vers $5800\\,\\text{K}$.`
+      };
+      el.innerHTML = msgs[part] || msgs.bb;
+      safeRenderMath(el);
+    }
+
+    /* ==================== LAB 3: CONSTANTE SOLAIRE ==================== */
+    function presetLab3(dAu, eSun) {
+      labState.l3 = { d_au: dAu, e_sun: eSun };
+      const id = document.getElementById('s3-in-d');
+      const ie = document.getElementById('s3-in-e');
+      if (id) id.value = dAu;
+      if (ie) ie.value = eSun;
+      updateLab3();
+    }
+
+    function updateLab3() {
+      const id = document.getElementById('s3-in-d');
+      const ie = document.getElementById('s3-in-e');
+      const dAu = Math.max(0.4, parseFloat(id ? id.value : 1) || 1);
+      const eSun = parseFloat(ie ? ie.value : 6.28) || 6.28;
+      labState.l3 = { d_au: dAu, e_sun: eSun };
+
+      const vd = document.getElementById('s3-val-d');
+      const ve = document.getElementById('s3-val-e');
+      if (vd) vd.textContent = `${dAu.toFixed(2)} UA`;
+      if (ve) ve.textContent = eSun.toFixed(2);
+
+      const D = dAu * D_TS;
+      const flux = (eSun * 1e7) * Math.pow(R_SUN / D, 2);
+      const oflux = document.getElementById('s3-out-flux');
+      if (oflux) oflux.textContent = `${flux.toFixed(0)} W/m²`;
+
+      const earthX = 95 + dAu * 210;
+      const earth = document.getElementById('s3-earth');
+      const lbl = document.getElementById('s3-earth-lbl');
+      const cone = document.getElementById('s3-cone');
+      const sph = document.getElementById('s3-sphere');
+      const dlbl = document.getElementById('s3-dist-lbl');
+      if (earth) earth.setAttribute('cx', earthX.toFixed(1));
+      if (lbl) lbl.setAttribute('x', earthX.toFixed(1));
+      if (cone) cone.setAttribute('points', `95,112 ${earthX.toFixed(1)},134 ${earthX.toFixed(1)},166 95,188`);
+      if (sph) sph.setAttribute('r', (earthX - 95).toFixed(1));
+      if (dlbl) dlbl.textContent = `D = ${(D / 1e11).toFixed(2)} × 10¹¹ m (${dAu.toFixed(2)} UA)`;
+    }
+
+    function explainLab3(part) {
+      const el = document.getElementById('s3-explain');
+      if (!el) return;
+      const msgs = {
+        sun: `<strong>Source solaire ($R_\\odot = 6{,}96\\times 10^8\\,\\text{m}$)</strong>Assimilé à un corps noir à $\\sim 5800\\,\\text{K}$, le Soleil émet $E_\\odot = \\sigma T^4 \\approx 6{,}28\\times 10^7\\,\\text{W}\\cdot\\text{m}^{-2}$ sur toute sa surface $4\\pi R_\\odot^2$.`,
+        sphere: `<strong>Sphère de dilution ($4\\pi D_{TS}^2$)</strong>L’énergie totale traverse une sphère fictive de rayon $D_{TS} = 1{,}49\\times 10^{11}\\,\\text{m}$, d’où la dilution en $(R_\\odot / D_{TS})^2$.`,
+        earth: `<strong>Constante solaire à l’entrée de l’atmosphère</strong>Calcul théorique du cours : $1371\\,\\text{W}\\cdot\\text{m}^{-2}$. Mesure satellitaire précise moyenne : $1367\\,\\text{W}\\cdot\\text{m}^{-2}$.`
+      };
+      el.innerHTML = msgs[part] || msgs.sphere;
+      safeRenderMath(el);
+    }
+
+    /* ==================== LAB 4: REFLEXION SPECULAIRE VS DIFFUSE ==================== */
+    function presetLab4(rough, alb, key) {
+      const labels = {
+        eau_calme: 'Eau calme / Miroir',
+        mixte: 'Sol mixte',
+        roche_vis: 'Sable / Roche (Visible)',
+        roche_radar: 'Roche (Hyperfréquences)'
+      };
+      const label = labels[key] || key;
+      labState.l4 = { rough, alb };
+      const ir = document.getElementById('s4-in-r');
+      const ia = document.getElementById('s4-in-alb');
+      if (ir) ir.value = rough;
+      if (ia) ia.value = alb;
+      updateLab4();
+      const el = document.getElementById('s4-explain');
+      if (el) {
+        el.innerHTML = `<strong>Cible : ${label}</strong>Rugosité relative $= ${rough.toFixed(2)}$ ; albédo $R = ${alb.toFixed(2)}$. Une même roche paraît lisse au radar ($\\lambda$ longue) et rugueuse dans le visible ($\\lambda$ courte).`;
+        safeRenderMath(el);
+      }
+    }
+
+    function updateLab4() {
+      const ir = document.getElementById('s4-in-r');
+      const ia = document.getElementById('s4-in-alb');
+      const rough = parseFloat(ir ? ir.value : 0.1) || 0;
+      const alb = parseFloat(ia ? ia.value : 0.25) || 0.25;
+      labState.l4 = { rough, alb };
+
+      const vr = document.getElementById('s4-val-r');
+      const va = document.getElementById('s4-val-alb');
+      const om = document.getElementById('s4-out-mode');
+      const oa = document.getElementById('s4-out-alb');
+      if (vr) vr.textContent = rough.toFixed(2);
+      if (va) va.textContent = alb.toFixed(2);
+      if (oa) oa.textContent = alb.toFixed(2);
+      if (om) om.textContent = rough < 0.25 ? 'Spéculaire' : (rough < 0.65 ? 'Mixte' : 'Diffuse (Lambert)');
+
+      // Micro-relief path
+      let d = 'M 40 220 ';
+      const amp = rough * 22;
+      for (let x = 40; x <= 520; x += 12) {
+        const y = 220 + Math.sin(x * 0.18) * amp * 0.6 + Math.cos(x * 0.43) * amp * 0.4;
+        d += `L ${x} ${y.toFixed(1)} `;
+      }
+      d += 'L 520 275 L 40 275 Z';
+      const surf = document.getElementById('s4-surface');
+      if (surf) surf.setAttribute('d', d);
+
+      // Reflected rays
+      const g = document.getElementById('s4-rays');
+      if (g) {
+        let html = '';
+        const specWeight = Math.max(0.1, 1 - rough);
+        html += `<line x1="280" y1="220" x2="445" y2="65" stroke="var(--reflect)" stroke-width="${(1.5 + specWeight * 4).toFixed(1)}" opacity="${(0.2 + specWeight * 0.8).toFixed(2)}"/>`;
+        if (rough >= 0.15) {
+          const angles = [-65, -40, -15, 10, 35, 65];
+          angles.forEach(ang => {
+            const rad = (ang * Math.PI) / 180;
+            const len = 70 + rough * 75 * (0.4 + alb * 0.6);
+            const x2 = 280 + Math.sin(rad) * len;
+            const y2 = 220 - Math.cos(rad) * len;
+            html += `<line x1="280" y1="220" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="var(--reflect)" stroke-width="2" opacity="${(rough * 0.85).toFixed(2)}"/>`;
+          });
+        }
+        g.innerHTML = html;
+      }
+    }
+
+    function explainLab4(part) {
+      const el = document.getElementById('s4-explain');
+      if (!el) return;
+      const msgs = {
+        incident: `<strong>Rayonnement solaire incident</strong>L’angle d’incidence $\\theta_i$ est mesuré par rapport à la normale à la surface.`,
+        surface: `<strong>Micro-relief &amp; $\\lambda$</strong>Si la taille des aspérités est inférieure à $\\lambda$, la surface est optiquement lisse (réflexion spéculaire).`,
+        rays: `<strong>Lois de Descartes vs Diffusion</strong>En spéculaire, $\\theta_r = \\theta_i$. En réflexion diffuse, l’énergie est redistribuée dans toutes les directions.`
+      };
+      el.innerHTML = msgs[part] || msgs.surface;
+      safeRenderMath(el);
+    }
+
+    /* ==================== LAB 5: PHYSIQUE QUANTIQUE ==================== */
+    function triggerLab5Cycle() {
+      labState.l5.timer = 0.01;
+    }
+
+    function toggleLab5Auto() {
+      labState.l5.auto = !labState.l5.auto;
+      const btn = document.getElementById('s5-auto-btn');
+      if (btn) btn.textContent = `Auto : ${labState.l5.auto ? 'ON' : 'OFF'}`;
+    }
+
+    function explainLab5(part) {
+      const el = document.getElementById('s5-explain');
+      if (!el) return;
+      const msgs = {
+        nucleus: `<strong>Noyau &amp; Configuration électronique</strong>Lors de l’absorption, la molécule ou l’atome change de configuration électronique.`,
+        e1: `<strong>État fondamental $E_1$</strong>Niveau d’énergie initial de l’électron avant collision avec le photon.`,
+        e2: `<strong>État excité $E_2$</strong>Niveau supérieur atteint après absorption : $\\Delta E = E_2 - E_1 = h\\nu$.`,
+        in: `<strong>Photon incident ($h\\nu$)</strong>Transfère son énergie quantifiée à un électron, augmentant l’énergie interne (chaleur).`,
+        out: `<strong>Réémission thermique</strong>La chaleur est réémise sous forme d’un rayonnement à plus grande longueur d’onde (infrarouge thermique).`
+      };
+      el.innerHTML = msgs[part] || msgs.in;
+      safeRenderMath(el);
+    }
+
+    /* ==================== LAB 6: TRANSMISSION AQUATIQUE ==================== */
+    function setLab6Turbidity(val) {
+      const inp = document.getElementById('s6-in-turb');
+      if (inp) inp.value = val;
+      updateLab6();
+    }
+
+    function updateLab6() {
+      const inp = document.getElementById('s6-in-turb');
+      const turb = parseFloat(inp ? inp.value : 0.05) || 0;
+      labState.l6.turb = turb;
+      const vt = document.getElementById('s6-val-turb');
+      if (vt) vt.textContent = `${Math.round(turb * 100)} %`;
+
+      const bClear = document.getElementById('s6-btn-clear');
+      const bTurb = document.getElementById('s6-btn-turbid');
+      if (bClear) bClear.classList.toggle('active', turb < 0.4);
+      if (bTurb) bTurb.classList.toggle('active', turb >= 0.4);
+
+      const bb = document.getElementById('s6-beam-b');
+      const bg = document.getElementById('s6-beam-g');
+      const br = document.getElementById('s6-beam-r');
+      const bir = document.getElementById('s6-beam-ir');
+      const back = document.getElementById('s6-backscatter');
+      const water = document.getElementById('s6-water');
+
+      if (bb) bb.setAttribute('y2', (275 - turb * 165).toFixed(1));
+      if (bg) bg.setAttribute('y2', (245 - turb * 135).toFixed(1));
+      if (br) br.setAttribute('y2', (125 - turb * 35).toFixed(1));
+      if (bir) bir.setAttribute('y2', (95 - turb * 10).toFixed(1));
+      if (back) {
+        back.setAttribute('opacity', (0.2 + turb * 0.8).toFixed(2));
+        back.setAttribute('stroke-width', (2 + turb * 5).toFixed(1));
+      }
+      if (water) water.setAttribute('fill', turb > 0.45 ? 'var(--water-turbid)' : 'var(--water-mid)');
+
+      const ot = document.getElementById('s6-out-t');
+      const or = document.getElementById('s6-out-r');
+      if (ot) ot.textContent = turb < 0.3 ? 'Élevée (Bleu/Vert)' : 'Réduite (bloquée)';
+      if (or) or.textContent = turb < 0.3 ? 'Faible (eau sombre)' : 'Forte (brillante, orange–rouge)';
+    }
+
+    function explainLab6(part) {
+      const el = document.getElementById('s6-explain');
+      if (!el) return;
+      const msgs = {
+        blue: `<strong>Bande Bleue</strong>Meilleure pénétration en eau claire : permet de cartographier les fonds marins peu profonds.`,
+        green: `<strong>Bande Verte</strong>Bonne transmission en eau claire, sensible également à la chlorophylle (phytoplancton).`,
+        red: `<strong>Bande Rouge</strong>Rapidement atténuée en eau claire, mais fortement réfléchie dès que l’eau devient turbide.`,
+        ir: `<strong>Proche Infrarouge (PIR)</strong>Quasiment totalement absorbé dans les premiers centimètres d’eau claire : idéal pour délimiter le trait de côte.`,
+        turbid: `<strong>Effet de la turbidité (Slide 57)</strong>Les sédiments en suspension réduisent la transmission et augmentent la réflexion sur toutes les $\\lambda$ (décalage vers l’orange–rouge). Risque de confusion avec de l’eau peu profonde et claire !`,
+        water: `<strong>Colonne d’eau</strong>La transmission est essentiellement limitée au spectre visible.`
+      };
+      el.innerHTML = msgs[part] || msgs.turbid;
+      safeRenderMath(el);
+    }
+
+    /* ==================== LAB 7: TABLEAU DE BORD MULTI-CIBLES ==================== */
+    const TARGET_PROFILES = {
+      soleil: { name: 'Soleil', a: 1.00, r: 0.00, t: 0.00, eps: '≈ 1.00', ref: 'Émetteur primaire', wien: '0.50 µm (Vis)', temp: '5770–5800 K', color: 'var(--solar-gold)', note: `Assimilé à un corps noir à $5770\\text{–}5800\\,\\text{K}$, son exitance vaut $\\sim 6{,}28\\times 10^7\\,\\text{W}\\cdot\\text{m}^{-2}$ et son pic de Wien se situe dans le visible ($0{,}50\\,\\mu\\text{m}$).` },
+      terre: { name: 'Terre', a: 0.62, r: 0.38, t: 0.00, eps: '≈ 0.62', ref: 'Albédo global ~0.30–0.38', wien: '10.06 µm (IRT)', temp: '288 K (15 °C)', color: 'var(--earth-blue)', note: `Corps gris global émettant $\\sim 1{,}23\\times 10^{17}\\,\\text{W}$ contre $1{,}99\\times 10^{17}\\,\\text{W}$ pour un corps noir à $288\\,\\text{K}$, soit $\\varepsilon \\approx 0{,}62$.` },
+      ocean: { name: 'Océan', a: 0.90, r: 0.06, t: 0.04, eps: '0.98 (à 10 µm)', ref: 'Spéculaire (calme)', wien: '9.66 µm (IRT)', temp: '~300 K', color: 'var(--water-deep)', note: `L’océan a une émissivité voisine de $0{,}98$ à $10\\,\\mu\\text{m}$ et tend à se comporter comme un corps noir. Eau calme : réflexion spéculaire ; eau claire : transmission bleu–vert.` },
+      feuillage: { name: 'Feuillage', a: 0.72, r: 0.23, t: 0.05, eps: '≈ 0.96 (IRT)', ref: 'Diffuse (Lambert)', wien: '9.7 µm (IRT)', temp: '~298 K', color: 'var(--reflect)', note: `Forte absorption dans le bleu et le rouge (chlorophylle), forte réflexion diffuse et transmission cellulaire dans le proche infrarouge.` },
+      roche: { name: 'Roche / Sable', a: 0.68, r: 0.32, t: 0.00, eps: '≈ 0.90', ref: 'Diffuse (Vis) / Lisse (Radar)', wien: '9.3 µm (IRT)', temp: '~310 K', color: 'var(--absorb)', note: `Objet opaque ($T=0 \\Rightarrow A+R=1$). Sa rugosité centimétrique le rend diffus dans le visible mais spéculaire dans les hyperfréquences.` },
+      corpsnoir: { name: 'Corps noir', a: 1.00, r: 0.00, t: 0.00, eps: '1.00', ref: 'Nulle (R = 0)', wien: '2898 / T (µm)', temp: 'Variable T', color: 'var(--atom-core)', note: `Modèle théorique idéal : absorbe 100 % du rayonnement reçu ($A=1, R=T=0$) et émet selon $M = \\sigma T^4$ indépendamment du matériau.` }
+    };
+
+    function selectLab7(key) {
+      labState.l7 = key;
+      const p = TARGET_PROFILES[key];
+      if (!p) return;
+      const btns = document.querySelectorAll('#s7-target-btns .btn');
+      btns.forEach(b => b.classList.toggle('active', b.getAttribute('onclick').includes(key)));
+
+      const orb = document.getElementById('s7-orb');
+      const name = document.getElementById('s7-orb-name');
+      const ba = document.getElementById('s7-bar-a');
+      const br = document.getElementById('s7-bar-r');
+      const bt = document.getElementById('s7-bar-t');
+      const foot = document.getElementById('s7-foot');
+      const oe = document.getElementById('s7-out-e');
+      const oref = document.getElementById('s7-out-ref');
+      const ow = document.getElementById('s7-out-wien');
+      const ot = document.getElementById('s7-out-temp');
+      const ex = document.getElementById('s7-explain');
+
+      if (orb) orb.setAttribute('fill', p.color);
+      if (name) name.textContent = p.name;
+      if (ba) ba.setAttribute('width', (p.a * 245).toFixed(1));
+      if (br) br.setAttribute('width', (p.r * 245).toFixed(1));
+      if (bt) bt.setAttribute('width', (p.t * 245).toFixed(1));
+      if (foot) foot.textContent = `${p.wien} • ${p.ref}`;
+      if (oe) oe.textContent = p.eps;
+      if (oref) oref.textContent = p.ref;
+      if (ow) ow.textContent = p.wien;
+      if (ot) ot.textContent = p.temp;
+      if (ex) {
+        ex.innerHTML = `<strong>${p.name}</strong>${p.note}`;
+        safeRenderMath(ex);
+      }
+    }
+
+    function explainLab7() {
+      selectLab7(labState.l7);
+    }
+
+    /* ==================== SINGLE ANIMATION LOOP FOR ALL 7 SVGS ==================== */
+    function animateLabs() {
+      try {
+        animTime += 0.025;
+        // SVG 1 particles
+        const g1 = document.getElementById('s1-particles');
+        if (g1) {
+          const p = (animTime * 0.5) % 1;
+          const ix = 65 + p * 190, iy = 35 + p * 110;
+          const rx = 255 + p * 195, ry = 145 - p * 107;
+          const tx = 290 + p * 72, ty = 199 + p * 92;
+          let html = `<circle cx="${ix.toFixed(1)}" cy="${iy.toFixed(1)}" r="4.5" fill="var(--solar-gold)"/>`;
+          if (labState.l1.r > 0.02) html += `<circle cx="${rx.toFixed(1)}" cy="${ry.toFixed(1)}" r="${(2 + labState.l1.r * 3).toFixed(1)}" fill="var(--reflect)"/>`;
+          if (labState.l1.t > 0.02) html += `<circle cx="${tx.toFixed(1)}" cy="${ty.toFixed(1)}" r="${(2 + labState.l1.t * 3).toFixed(1)}" fill="var(--transmit)"/>`;
+          g1.innerHTML = html;
+        }
+        // SVG 3 wavefront pulse
+        const w1 = document.getElementById('s3-wave-1');
+        const w2 = document.getElementById('s3-wave-2');
+        if (w1 && w2) {
+          const r1 = 45 + ((animTime * 22) % 140);
+          const r2 = 45 + (((animTime * 22) + 70) % 140);
+          w1.setAttribute('r', r1.toFixed(1));
+          w2.setAttribute('r', r2.toFixed(1));
+        }
+        // SVG 4 animated wave dots
+        const g4 = document.getElementById('s4-dots');
+        if (g4) {
+          const p = (animTime * 0.55) % 1;
+          const ix = 115 + p * 165, iy = 65 + p * 155;
+          const rx = 280 + p * 165, ry = 220 - p * 155;
+          g4.innerHTML = `<circle cx="${ix.toFixed(1)}" cy="${iy.toFixed(1)}" r="4" fill="var(--solar-gold)"/>` +
+            `<circle cx="${rx.toFixed(1)}" cy="${ry.toFixed(1)}" r="4" fill="var(--reflect)" opacity="${(0.25 + (1 - labState.l4.rough) * 0.75).toFixed(2)}"/>`;
+        }
+        // SVG 5 quantum cycle
+        if (labState.l5.auto && labState.l5.timer === 0 && Math.floor(animTime * 10) % 90 === 0) {
+          labState.l5.timer = 0.01;
+        }
+        const el5 = document.getElementById('s5-electron');
+        const pin5 = document.getElementById('s5-photon-in');
+        const pout5 = document.getElementById('s5-photon-out');
+        const st5 = document.getElementById('s5-out-state');
+        if (el5 && pin5 && pout5) {
+          let rad = 54;
+          let angle = animTime * 1.6;
+          if (labState.l5.timer > 0) {
+            labState.l5.timer += 0.015;
+            const t = labState.l5.timer;
+            if (t < 0.8) {
+              pin5.setAttribute('opacity', '1');
+              pin5.setAttribute('transform', `translate(${(t * 160).toFixed(1)}, 0)`);
+              if (st5) st5.textContent = 'Absorption hν…';
+            } else if (t < 2.2) {
+              pin5.setAttribute('opacity', '0');
+              rad = 98;
+              el5.setAttribute('fill', 'var(--absorb)');
+              if (st5) st5.textContent = 'Excité (E₂)';
+            } else if (t < 3.2) {
+              rad = 54;
+              el5.setAttribute('fill', 'var(--transmit)');
+              pout5.setAttribute('opacity', '1');
+              pout5.setAttribute('transform', `translate(${((t - 2.2) * 110).toFixed(1)}, 0)`);
+              if (st5) st5.textContent = 'Réémission IR';
+            } else {
+              labState.l5.timer = 0;
+              pout5.setAttribute('opacity', '0');
+              if (st5) st5.textContent = 'Fondamental (E₁)';
+            }
+          } else {
+            pin5.setAttribute('opacity', '0');
+            pout5.setAttribute('opacity', '0');
+            el5.setAttribute('fill', 'var(--transmit)');
+          }
+          el5.setAttribute('cx', (250 + Math.cos(angle) * rad).toFixed(1));
+          el5.setAttribute('cy', (155 + Math.sin(angle) * rad).toFixed(1));
+        }
+        // SVG 6 sediment drift
+        const g6 = document.getElementById('s6-sediments');
+        if (g6) {
+          const count = Math.round(labState.l6.turb * 28);
+          let html = '';
+          for (let i = 0; i < count; i++) {
+            const x = 40 + ((i * 73 + animTime * 12) % 490);
+            const y = 95 + ((i * 37 + Math.sin(animTime + i) * 8) % 190);
+            html += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="2.8" fill="var(--absorb)" opacity="0.75"/>`;
+          }
+          g6.innerHTML = html;
+        }
+        // SVG 7 pulse
+        const p7 = document.getElementById('s7-pulse');
+        if (p7) {
+          const r = 82 + Math.sin(animTime * 2) * 6;
+          p7.setAttribute('r', r.toFixed(1));
+        }
+      } catch (e) {
+        lastError = e;
+      }
+      animFrameId = requestAnimationFrame(animateLabs);
+    }
+
+    /* ==================== DIAGNOSTIC 7/7 SVG ==================== */
+    function runSvgDiagnostic(renderList) {
+      const ids = ['svg-1', 'svg-2', 'svg-3', 'svg-4', 'svg-5', 'svg-6', 'svg-7'];
+      const names = [
+        'SVG 1 : Bilan énergétique',
+        'SVG 2 : Corps noir & gris',
+        'SVG 3 : Constante solaire',
+        'SVG 4 : Réflexion & rugosité',
+        'SVG 5 : Quantique E₁ → E₂',
+        'SVG 6 : Eau & turbidité',
+        'SVG 7 : Tableau multi-cibles'
+      ];
+      let okCount = 0;
+      const items = ids.map((id, idx) => {
+        const el = document.getElementById(id);
+        const hasVb = el && el.getAttribute('viewBox');
+        const hasChildren = el && el.children && el.children.length >= 3;
+        const noNaN = el && !el.innerHTML.includes('NaN');
+        const ok = Boolean(el && hasVb && hasChildren && noNaN && !lastError);
+        if (ok) okCount++;
+        return { name: names[idx], ok };
+      });
+      const badge = document.getElementById('diag-badge');
+      if (badge) {
+        badge.textContent = `${okCount}/7 SVG OK`;
+        badge.classList.toggle('warn', okCount !== 7);
+      }
+      if (renderList) {
+        const list = document.getElementById('diag-list');
+        if (list) {
+          list.innerHTML = items.map(it =>
+            `<div class="diag-item ${it.ok ? '' : 'fail'}">${it.ok ? '✓' : '✕'} ${it.name}</div>`
+          ).join('');
+        }
+      }
+    }
+
+    /* ==================== 4 EXERCICES INTERACTIFS ==================== */
+    const EXERCISES = [
+      {
+        id: 1,
+        title: `Exercice 1 — Bilan énergétique et cas limites (Slides 43–45)`,
+        prompt: `Une cible opaque reçoit un rayonnement incident $E_{\\text{reçue}} = 800\\,\\text{W}\\cdot\\text{m}^{-2}$ et réfléchit $E_{\\text{réfléchie}} = 240\\,\\text{W}\\cdot\\text{m}^{-2}$. Calculez sa réflectance $R$, son absorptance $A$, son émissivité $\\varepsilon$ et dites ce qu’il advient pour un corps noir idéal.`,
+        inputLabel: `Votre valeur de A (entre 0 et 1)`,
+        expected: 0.70,
+        tol: 0.02,
+        solution: `
+          1. Réflectance : $R = \\frac{E_{\\text{réfléchie}}}{E_{\\text{reçue}}} = \\frac{240}{800} = 0{,}30$.<br>
+          2. Cible opaque $\\Rightarrow T = 0$, donc $A + R = 1 \\implies A = 1 - 0{,}30 = \\mathbf{0{,}70}$ (soit $560\\,\\text{W}\\cdot\\text{m}^{-2}$ absorbés).<br>
+          3. Loi de Kirchhoff : $\\varepsilon = A = \\mathbf{0{,}70}$.<br>
+          4. Cas limites : si la cible était transparente sans réflexion ($R=0$), $A+T=1$. Pour un corps noir parfait, $A = 1$, $R = 0$ et $T = 0$.`
+      },
+      {
+        id: 2,
+        title: `Exercice 2 — Loi de Wien et Stefan–Boltzmann (Slides 48–50)`,
+        prompt: `Calculez la longueur d’onde du maximum d’émission $\\lambda_{\\max}$ (en $\\mu\\text{m}$) et l’exitance $M$ d’un corps noir pour : (a) le Soleil ($5800\\,\\text{K}$), (b) la Terre ($288\\,\\text{K}$), et (c) une surface urbaine à $300\\,\\text{K}$ ($\\approx 26{,}8\\,^\\circ\\text{C}$).`,
+        inputLabel: `Votre valeur de λmax pour 300 K (en µm)`,
+        expected: 9.66,
+        tol: 0.15,
+        solution: `
+          • <strong>Soleil ($5800\\,\\text{K}$) :</strong> $\\lambda_{\\max} = \\frac{2{,}8978\\times 10^{-3}}{5800} = 0{,}50\\,\\mu\\text{m}$ (visible) ; $M = 5{,}6698\\times 10^{-8}\\times 5800^4 \\approx 6{,}42\\times 10^7\\,\\text{W}\\cdot\\text{m}^{-2}$.<br>
+          • <strong>Terre ($288\\,\\text{K}$) :</strong> $\\lambda_{\\max} = \\frac{2{,}8978\\times 10^{-3}}{288} = 10{,}06\\,\\mu\\text{m}$ (IRT) ; $M = 5{,}6698\\times 10^{-8}\\times 288^4 \\approx 390{,}1\\,\\text{W}\\cdot\\text{m}^{-2}$.<br>
+          • <strong>Surface à $300\\,\\text{K}$ :</strong> $\\lambda_{\\max} = \\frac{2{,}8978\\times 10^{-3}}{300} = \\mathbf{9{,}66\\,\\mu\\text{m}}$ (IRT) ; $M = 5{,}6698\\times 10^{-8}\\times 300^4 \\approx 459{,}3\\,\\text{W}\\cdot\\text{m}^{-2}$.`
+      },
+      {
+        id: 3,
+        title: `Exercice 3 — Émissivité d’un corps gris : cas de la Terre (Slide 52)`,
+        prompt: `À une température moyenne de $288\\,\\text{K}$, la Terre émet effectivement une puissance totale de $1{,}23\\times 10^{17}\\,\\text{W}$, alors qu’un corps noir de même rayon et à la même température émettrait $1{,}99\\times 10^{17}\\,\\text{W}$. Déterminez l’émissivité globale $\\varepsilon$ de la Terre.`,
+        inputLabel: `Votre valeur d’émissivité ε`,
+        expected: 0.62,
+        tol: 0.02,
+        solution: `
+          L’émissivité d’un corps gris est le rapport entre l’énergie effectivement émise par la surface naturelle et celle émise par le corps noir à la même température :<br>
+          $$\\varepsilon = \\frac{E_{\\text{émise, Terre}}}{E_{\\text{corps noir}}(288\\,\\text{K})} = \\frac{1{,}23\\times 10^{17}}{1{,}99\\times 10^{17}} \\approx \\mathbf{0{,}618 \\approx 0{,}62}$$
+          La Terre se comporte donc comme un corps gris ($\\varepsilon < 1$).`
+      },
+      {
+        id: 4,
+        title: `Exercice 4 — Rugosité relative et turbidité de l’eau (Slides 54–57)`,
+        prompt: `Une plage de graviers présente des aspérités de $2\\,\\text{cm}$. Comment se comporte-t-elle face à un capteur optique visible ($\\lambda = 0{,}55\\,\\mu\\text{m}$) et face à un radar en bande C ($\\lambda = 5{,}6\\,\\text{cm}$) ? Par ailleurs, quel biais provoque une forte turbidité sur l’estimation de la profondeur d’eau ?`,
+        inputLabel: `Rapport rugosité / λ dans le visible (ordre de grandeur, ex: 36364)`,
+        expected: 36364,
+        tol: 5000,
+        solution: `
+          1. <strong>Visible ($\\lambda = 0{,}55\\times 10^{-6}\\,\\text{m}$) :</strong> $\\frac{\\text{rugosité}}{\\lambda} = \\frac{0{,}02}{0{,}55\\times 10^{-6}} \\approx 36\\,364 \\gg 1$. La surface est très rugueuse par rapport à $\\lambda$ $\\Rightarrow$ <strong>réflexion diffuse</strong>.<br>
+          2. <strong>Radar ($\\lambda = 5{,}6\\,\\text{cm}$) :</strong> $\\text{rugosité} = 2\\,\\text{cm} &lt; \\lambda$. La surface tend vers un comportement beaucoup plus lisse (composante <strong>spéculaire</strong>).<br>
+          3. <strong>Turbidité de l’eau :</strong> les sédiments diminuent la transmission et augmentent la réflexion sur toutes les $\\lambda$ (notamment orange–rouge), rendant l’eau plus brillante — d’où une confusion fréquente avec une eau peu profonde et claire.`
+      }
+    ];
+
+    function renderExercises() {
+      const container = document.getElementById('exercises-container');
+      if (!container) return;
+      container.innerHTML = EXERCISES.map(ex => `
+        <article class="exercise-card">
+          <h3 style="margin-top:0;font-family:var(--font-headline);">${ex.title}</h3>
+          <p>${ex.prompt}</p>
+          <div style="display:flex;flex-wrap:wrap;align-items:end;gap:0.75rem;margin-top:0.75rem;">
+            <div style="display:flex;flex-direction:column;gap:0.25rem;">
+              <label for="ex-in-${ex.id}" style="font-family:var(--font-label);font-size:0.75rem;font-weight:600;">${ex.inputLabel}</label>
+              <input type="number" step="any" id="ex-in-${ex.id}" class="input-inline" placeholder="Ex: ${ex.expected}">
+            </div>
+            <button type="button" class="btn btn-primary" onclick="checkExercise(${ex.id})">Vérifier ma réponse</button>
+          </div>
+          <div id="ex-msg-${ex.id}" style="margin-top:0.6rem;font-size:0.88rem;"></div>
+          <details class="proof-box">
+            <summary>Afficher le corrigé pas à pas</summary>
+            <div class="proof-body">${ex.solution}</div>
+          </details>
+        </article>
+      `).join('');
+      safeRenderMath(container);
+    }
+
+    function checkExercise(id) {
+      const ex = EXERCISES.find(e => e.id === id);
+      const inp = document.getElementById(`ex-in-${id}`);
+      const msg = document.getElementById(`ex-msg-${id}`);
+      if (!ex || !inp || !msg) return;
+      const val = parseFloat(inp.value);
+      if (Number.isNaN(val)) {
+        msg.innerHTML = `<span style="color:var(--error);font-weight:600;">Veuillez saisir une valeur numérique valide.</span>`;
+        return;
+      }
+      const ok = Math.abs(val - ex.expected) <= ex.tol;
+      msg.innerHTML = ok
+        ? `<span style="color:var(--reflect);font-weight:700;">Exact ! Valeur attendue : ${ex.expected}.</span>`
+        : `<span style="color:var(--absorb);font-weight:700;">Écart détecté (saisi : ${val}, attendu : ${ex.expected}). Consultez le corrigé ci-dessous.</span>`;
+    }
+
+    /* ==================== QCM : EXACTEMENT 30 QUESTIONS ==================== */
+    const QCM_DATA = [
+      { q: `Quels sont les trois modes d’interaction d’un rayonnement incident avec une cible terrestre ?`, opts: [`Absorption, transmission et réflexion`, `Diffusion de Rayleigh, réfraction et diffraction`, `Ionisation, polarisation et scintillation`, `Convection, conduction et advection`], ans: 0, exp: `Slide 43 : l’énergie incidente se répartit en absorption ($A$), transmission ($T$) et réflexion ($R$).` },
+      { q: `Quelle relation exprime la conservation de l’énergie pour un corps quelconque ?`, opts: [`$A + R - T = 1$`, `$A + R + T = 1$`, `$A \\times R \\times T = 1$`, `$E = R + T$`], ans: 1, exp: `Slide 44 : la somme des fractions absorbée, réfléchie et transmise vaut 1.` },
+      { q: `En télédétection optique passive, quelle composante mesurons-nous principalement lorsque la cible est illuminée par le Soleil ?`, opts: [`Le rayonnement transmis à travers la roche`, `Le rayonnement réfléchi par la cible`, `Le rayonnement gamma nucléaire`, `Le flux géothermique profond`], ans: 1, exp: `Slide 43 : « En télédétection, c’est le rayonnement réfléchi par la cible que nous mesurons. »` },
+      { q: `Que stipule la loi du rayonnement de Kirchhoff à l’équilibre thermique ?`, opts: [`Émission = Réflexion`, `Transmission = Absorption`, `Émission = Absorption ($E = A$)`, `Albédo = Émissivité`] , ans: 2, exp: `Slide 43–44 : un corps en équilibre thermique émet autant qu’il absorbe ($E = A$).` },
+      { q: `Pour un objet opaque, que vaut la transmittance $T$ et quelle relation en découle ?`, opts: [`$T = 1$, donc $A = R$`, `$T = 0$, donc $A + R = 1$`, `$T = 0$, donc $A = 1$`, `$T = 0{,}5$, donc $A + R = 0{,}5$`], ans: 1, exp: `Slide 45 : un objet opaque ne transmet pas ($T = 0$), d’où $A + R = 1$.` },
+      { q: `Quelles sont les valeurs de $(A, R, T)$ pour un corps noir idéal ?`, opts: [`$A = 0,\\; R = 1,\\; T = 0$`, `$A = 1,\\; R = 0,\\; T = 0$`, `$A = 0,\\; R = 0,\\; T = 1$`, `$A = 0{,}5,\\; R = 0{,}5,\\; T = 0$`], ans: 1, exp: `Un corps noir absorbe 100 % du rayonnement reçu ($A = 1$) sans rien réfléchir ni transmettre.` },
+      { q: `Lorsque la surface absorbe du rayonnement lumineux, comment est réémise la chaleur produite ?`, opts: [`À une plus courte longueur d’onde (UV)`, `À la même longueur d’onde exacte`, `À une plus grande longueur d’onde (infrarouge thermique)`, `Sous forme d’ondes acoustiques`] , ans: 2, exp: `Slide 43 : l’énergie radiative convertie en chaleur est réémise à une plus grande longueur d’onde.` },
+      { q: `Lors de la transmission à travers un milieu plus ou moins transparent, quel phénomène modifie la direction de propagation ?`, opts: [`La réfraction`, `La luminescence`, `L’effet Doppler`, `La rétrodiffusion radar`], ans: 0, exp: `Slide 43 : changement de direction dû à la réfraction.` },
+      { q: `De quoi dépend uniquement l’énergie totale émise par un corps noir ?`, opts: [`De sa masse volumique`, `De sa température absolue $T$`, `De sa couleur apparente`, `De son matériau constitutif`], ans: 1, exp: `Slide 47 : l’énergie émise par un corps noir est indépendante du matériau et dépend uniquement de $T$.` },
+      { q: `Quelle est l’expression exacte de la loi de Stefan–Boltzmann pour un corps noir ?`, opts: [`$M = \\sigma T^2$`, `$M = \\sigma T^4$`, `$M = \\frac{\\sigma}{T^4}$`, `$M = \\varepsilon T^3$`], ans: 1, exp: `Slide 47 : l’exitance totale croît proportionnellement à la puissance quatrième de la température absolue.` },
+      { q: `Quelle est l’unité de l’exitance totale $M$ dans la loi de Stefan–Boltzmann ?`, opts: [`$\\text{J}\\cdot\\text{K}^{-1}$`, `$\\text{W}\\cdot\\text{m}^{-2}$`, `$\\mu\\text{m}\\cdot\\text{K}$`, `$\\text{W}\\cdot\\text{sr}^{-1}$`], ans: 1, exp: `Slide 47 : énergie émise par unité de temps et de surface, en $\\text{W}\\cdot\\text{m}^{-2}$.` },
+      { q: `Comment convertit-on la température en degrés Celsius vers le Kelvin dans le cours ?`, opts: [`$T_K = T_{^\\circ\\text{C}} - 273{,}16$`, `$T_K = T_{^\\circ\\text{C}} + 273{,}16$`, `$T_K = 1{,}8\\,T_{^\\circ\\text{C}} + 32$`, `$T_K = T_{^\\circ\\text{C}} \\times 273{,}16$`], ans: 1, exp: `Slide 47 : $T_K = T_{^\\circ\\text{C}} + 273{,}16$.` },
+      { q: `Si la température absolue d’un corps noir est doublée ($2T$), son exitance totale $M$ est multipliée par :`, opts: [`$2$`, `$4$`, `$8$`, `$16$`], ans: 3, exp: `Piège classique : $M \\propto T^4$, donc $(2T)^4 = 16\\,T^4$.` },
+      { q: `Que permet de calculer la loi de déplacement de Wien ($\\lambda_{\\max} = 2{,}8978\\times 10^{-3} / T$) ?`, opts: [`La constante solaire`, `La longueur d’onde du maximum d’émission`, `Le coefficient de transmission de l’eau`, `L’angle de réfraction`], ans: 1, exp: `Slide 48–49 : elle donne $\\lambda_{\\max}$ (en m) en fonction de $T$ (en K).` },
+      { q: `Comment évolue $\\lambda_{\\max}$ lorsque la température d’un corps augmente ?`, opts: [`Elle se déplace vers les plus courtes longueurs d’onde`, `Elle se déplace vers les plus grandes longueurs d’onde`, `Elle reste constante`, `Elle devient nulle`], ans: 0, exp: `Slide 48 : $\\lambda_{\\max}$ est inversement proportionnelle à $T$.` },
+      { q: `Dans quelle gamme spectrale se situe le pic d’émission du Soleil ($\\sim 5800\\,\\text{K}$) ?`, opts: [`Infrarouge thermique ($\\sim 10\\,\\mu\\text{m}$)`, `Visible ($\\sim 0{,}50\\,\\mu\\text{m}$)`, `Hyperfréquences ($\\sim 1\\,\\text{cm}$)`, `Rayons X`], ans: 1, exp: `$\\lambda_{\\max} \\approx 2{,}8978\\times 10^{-3}/5800 \\approx 0{,}50\\,\\mu\\text{m}$ (spectre visible).` },
+      { q: `Dans quelle gamme spectrale se situe le pic d’émission de la Terre ($288\\,\\text{K}$) ?`, opts: [`Visible ($\\sim 0{,}5\\,\\mu\\text{m}$)`, `Ultraviolet ($\\sim 0{,}2\\,\\mu\\text{m}$)`, `Infrarouge thermique ($\\sim 10\\,\\mu\\text{m}$)`, `Proche infrarouge ($\\sim 0{,}8\\,\\mu\\text{m}$)`], ans: 2, exp: `$\\lambda_{\\max} \\approx 2{,}8978\\times 10^{-3}/288 \\approx 10{,}06\\,\\mu\\text{m}$ (IRT).` },
+      { q: `Quelle valeur théorique obtient-on pour la constante solaire dans l’exercice du cours (Slide 51) ?`, opts: [`$390\\,\\text{W}\\cdot\\text{m}^{-2}$`, `$1371\\,\\text{W}\\cdot\\text{m}^{-2}$ (mesure précise moyenne : $1367\\,\\text{W}\\cdot\\text{m}^{-2}$)`, `$6{,}28\\times 10^7\\,\\text{W}\\cdot\\text{m}^{-2}$`, `$342\\,\\text{W}\\cdot\\text{m}^{-2}$`], ans: 1, exp: `Slide 51 : le calcul géométrique donne $1371\\,\\text{W}\\cdot\\text{m}^{-2}$ et les mesures moyennes situent la constante à $1367\\,\\text{W}\\cdot\\text{m}^{-2}$.` },
+      { q: `Dans le calcul de la constante solaire, par quelle surface divise-t-on la puissance totale émise par le Soleil ?`, opts: [`La surface de la Terre $4\\pi R_T^2$`, `La surface d’une sphère fictive de rayon $D_{TS}$ ($4\\pi D_{TS}^2$)`, `La section d’un cylindre $\\pi R_{\\odot}^2$`, `Le volume de l’atmosphère`], ans: 1, exp: `Slide 51 : dilution sphérique sur la sphère de rayon égal à la distance Terre–Soleil.` },
+      { q: `Pourquoi la plupart des surfaces naturelles sont-elles qualifiées de « corps gris » ?`, opts: [`Parce qu’elles sont de couleur grise en image satellite`, `Parce qu’elles n’absorbent pas totalement le rayonnement reçu et ont $\\varepsilon < 1$`, `Parce qu’elles n’émettent aucun rayonnement thermique`, `Parce qu’elles violent la loi de Kirchhoff`], ans: 1, exp: `Slide 52 : elles réfléchissent ou transmettent une partie du flux ; leur exitance est $M = \\varepsilon\\sigma T^4$ avec $0 < \\varepsilon < 1$.` },
+      { q: `Quelle est la valeur approximative de l’émissivité de l’océan à $10\\,\\mu\\text{m}$ ?`, opts: [`$0{,}15$`, `$0{,}50$`, `$0{,}98$ (quasi corps noir)`, `$1{,}25$`], ans: 2, exp: `Slide 52 : $\\varepsilon \\approx 0{,}98$ pour l’océan à $10\\,\\mu\\text{m}$.` },
+      { q: `Comment appelle-t-on la réflectance d’une surface terrestre lorsqu’elle reçoit l’énergie solaire ?`, opts: [`L’émissivité`, `L’albédo`, `L’exitance`, `La transmittance`], ans: 1, exp: `Slide 53 : dans ce cas précis, le coefficient de réflexion $R$ est appelé albédo.` },
+      { q: `À quelle condition une surface produit-elle une réflexion spéculaire ?`, opts: [`Ses aspérités ont une taille inférieure à la longueur d’onde $\\lambda$ incidente`, `Ses aspérités sont beaucoup plus grandes que $\\lambda$`, `Son albédo est obligatoirement nul`, `Elle est uniquement composée de sable sec`], ans: 0, exp: `Slide 54 : si les aspérités sont plus petites que $\\lambda$, toute l’énergie est redirigée selon les lois de Descartes.` },
+      { q: `Piège d’examen : comment apparaît une surface ayant des rugosités de quelques centimètres ?`, opts: [`Lisse dans le visible et rugueuse en hyperfréquences`, `Lisse en hyperfréquences et rugueuse dans le visible`, `Lisse dans tout le spectre`, `Toujours absorbante à 100 %`], ans: 1, exp: `Slide 54 : quelques centimètres $\\ll \\lambda_{\\text{hyperfréquence}}$ (lisse), mais $\\gg \\lambda_{\\text{visible}}$ (rugueuse/diffuse).` },
+      { q: `Dans quel cas la réflexion diffuse domine-t-elle ?`, opts: [`Quand $\\lambda$ est beaucoup plus petite que la rugosité de la surface`, `Quand $\\lambda$ est très grande devant la rugosité`, `Sur un miroir parfait`, `Uniquement la nuit`], ans: 0, exp: `Slide 55 : si $\\lambda \\ll \\text{rugosité}$, le rayonnement est diffusé dans toutes les directions.` },
+      { q: `Que se passe-t-il au niveau atomique lorsqu’un photon d’énergie $h\\nu = E_2 - E_1$ est absorbé ?`, opts: [`Un électron saute du niveau initial $E_1$ vers le niveau supérieur $E_2$`, `Le noyau se scinde en deux atomes`, `La longueur d’onde incidente diminue de moitié`, `L’électron disparaît sans transfert d’énergie`], ans: 0, exp: `Slide 56 (et 46) : le photon transmet son énergie à l’électron, excitant l’atome/molécule.` },
+      { q: `Dans quelles bandes spectrales la transmission dans l’eau est-elle maximale ?`, opts: [`Infrarouge thermique et hyperfréquences`, `Visible, aux longueurs d’onde bleues et vertes`, `Proche infrarouge et moyen infrarouge`, `Ultraviolet lointain uniquement`], ans: 1, exp: `Slide 57 : la transmission est essentiellement limitée au visible, maximale dans le bleu et le vert.` },
+      { q: `Comment évoluent la transmission et la réflexion lorsque l’eau contient des sédiments en suspension (eau turbide) ?`, opts: [`La transmission augmente et la réflexion diminue`, `La transmission diminue, la réflexion augmente et l’eau paraît plus brillante`, `Les deux deviennent nulles`, `La réflexion diminue uniquement dans le rouge`], ans: 1, exp: `Slide 57 : les sédiments bloquent la transmission et renvoient davantage de lumière.` },
+      { q: `Vers quelles couleurs se déplace la teinte apparente d’une eau fortement turbide ?`, opts: [`Vers l’ultraviolet`, `Vers les plus grandes longueurs d’onde (orange – rouge)`, `Vers le bleu profond`, `Vers le noir absolu`], ans: 1, exp: `Slide 57 : la réflexion augmente dans toutes les $\\lambda$ et notamment vers les grandes longueurs d’onde (orange–rouge).` },
+      { q: `Avec quel autre type d’eau risque-t-on parfois de confondre une eau chargée en sédiments en suspension ?`, opts: [`Une eau océanique abyssale très profonde`, `Une eau peu profonde et claire`, `De la glace pure en altitude`, `Une nappe pétrolifère épaisse`], ans: 1, exp: `Slide 57 : dans les deux cas la luminance réfléchie est élevée, créant un risque de confusion.` }
+    ];
+
+    function renderQcm() {
+      const container = document.getElementById('qcm-container');
+      if (!container) return;
+      container.innerHTML = QCM_DATA.map((item, idx) => {
+        const chosen = appState.qcmAnswers[idx];
+        const answered = chosen !== undefined;
+        return `
+          <article class="qcm-card" id="qcm-card-${idx}">
+            <div style="font-family:var(--font-label);font-size:0.75rem;color:var(--tertiary);margin-bottom:0.35rem;">QUESTION ${idx + 1} / 30</div>
+            <div style="font-weight:600;">${item.q}</div>
+            <div class="qcm-options">
+              ${item.opts.map((opt, oIdx) => {
+                let cls = 'qcm-opt';
+                if (answered) {
+                  if (oIdx === item.ans) cls += ' correct';
+                  else if (oIdx === chosen) cls += ' wrong';
+                }
+                return `<button type="button" class="${cls}" ${answered ? 'disabled' : ''} onclick="answerQcm(${idx}, ${oIdx})"><strong>${String.fromCharCode(65 + oIdx)}.</strong><span>${opt}</span></button>`;
+              }).join('')}
+            </div>
+            ${answered ? `<div class="qcm-feedback"><strong>${chosen === item.ans ? 'Correct' : 'Incorrect'} :</strong> ${item.exp}</div>` : ''}
+          </article>
+        `;
+      }).join('');
+      updateQcmScore();
+      safeRenderMath(container);
+    }
+
+    function answerQcm(qIdx, optIdx) {
+      if (appState.qcmAnswers[qIdx] !== undefined) return;
+      appState.qcmAnswers[qIdx] = optIdx;
+      renderQcm();
+      persistState();
+    }
+
+    function updateQcmScore() {
+      let score = 0;
+      Object.keys(appState.qcmAnswers).forEach(k => {
+        const idx = parseInt(k, 10);
+        if (QCM_DATA[idx] && appState.qcmAnswers[idx] === QCM_DATA[idx].ans) score++;
+      });
+      const el = document.getElementById('qcm-score');
+      if (el) el.textContent = `Score : ${score} / 30`;
+    }
+
+    function resetQcm(btn) {
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = 'Cliquer encore pour confirmer';
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.textContent = 'Réinitialiser QCM';
+      appState.qcmAnswers = {};
+      renderQcm();
+      persistState();
+    }
+
+    /* ==================== EXAMENS BLANCS ECRITS (DS & FINAL, SANS QCM) ==================== */
+    const EXAMS = [
+      {
+        key: 'exam1',
+        title: 'Examen Blanc 1 — Devoir Surveillé (Écrit, 4 sujets rédactionnels/calculs)',
+        btnLabel: 'Soumettre le DS et révéler le corrigé',
+        questions: [
+          {
+            title: `Sujet 1 — Bilan énergétique et loi de Kirchhoff (5 pts)`,
+            prompt: `Énoncez le principe de conservation de l’énergie pour une cible recevant un flux incident $E_{\\text{reçue}}$. Définissez $A$, $R$, $T$ et $E$, puis établissez les relations pour une roche opaque et pour un corps noir idéal.`,
+            sol: `Par conservation de l’énergie : $A + R + T = 1$ avec $A = E_{\\text{absorbée}}/E_{\\text{reçue}}$, $R = E_{\\text{réfléchie}}/E_{\\text{reçue}}$, $T = E_{\\text{transmise}}/E_{\\text{reçue}}$ et $E = E_{\\text{émise}}/E_{\\text{reçue}}$. D’après Kirchhoff, $E = A$. Pour une roche opaque : $T = 0 \\implies A + R = 1$. Pour un corps noir : $A = 1$, $R = 0$, $T = 0$, et $E = \\varepsilon = 1$.`
+          },
+          {
+            title: `Sujet 2 — Température de brillance et loi de Wien (5 pts)`,
+            prompt: `Un incendie de forêt présente une zone active à $T_1 = 927\\,^\\circ\\text{C}$ tandis que le sol environnant est à $T_2 = 27\\,^\\circ\\text{C}$. Calculez $\\lambda_{\\max}$ et l’exitance corps noir $M$ pour ces deux cibles. Dans quelle bande faut-il observer pour détecter le feu ?`,
+            sol: `Conversions : $T_1 = 927 + 273{,}16 = 1200{,}16\\,\\text{K}$ ; $T_2 = 27 + 273{,}16 = 300{,}16\\,\\text{K}$.<br>• Feu : $\\lambda_{\\max,1} = 2{,}8978\\times 10^{-3}/1200{,}16 \\approx 2{,}41\\,\\mu\\text{m}$ (IRM, fenêtre $3\\text{–}5\\,\\mu\\text{m}$ très sensible) ; $M_1 = \\sigma T_1^4 \\approx 1{,}18\\times 10^5\\,\\text{W}\\cdot\\text{m}^{-2}$.<br>• Sol : $\\lambda_{\\max,2} \\approx 9{,}65\\,\\mu\\text{m}$ (IRT, fenêtre $8\\text{–}14\\,\\mu\\text{m}$) ; $M_2 \\approx 460{,}2\\,\\text{W}\\cdot\\text{m}^{-2}$.`
+          },
+          {
+            title: `Sujet 3 — Réflexion spéculaire vs diffuse multi-capteurs (5 pts)`,
+            prompt: `Expliquez rigoureusement pourquoi une même surface gravillonnaire ($2\\text{–}3\\,\\text{cm}$ d’aspérités) apparaît rugueuse sur une image satellite optique ($0{,}65\\,\\mu\\text{m}$) et lisse sur une image radar en bande L ($\\lambda = 23\\,\\text{cm}$). Précisez la loi géométrique de chaque cas.`,
+            sol: `Le régime de réflexion dépend de l’amplitude de la rugosité par rapport à $\\lambda$.<br>• Dans le visible ($\\lambda = 0{,}65\\,\\mu\\text{m} \\ll 2\\,\\text{cm}$), la surface est très rugueuse $\\Rightarrow$ réflexion diffuse dans toutes les directions.<br>• En bande L ($\\lambda = 23\\,\\text{cm} > 3\\,\\text{cm}$), les aspérités sont inférieures à $\\lambda$ $\\Rightarrow$ surface optiquement lisse, réflexion spéculaire obéissant aux lois de Descartes ($\\theta_i = \\theta_r$).`
+          },
+          {
+            title: `Sujet 4 — Télédétection côtière et turbidité (5 pts)`,
+            prompt: `Un estuaire reçoit d’importants apports sédimentaires après une crue. Décrivez l’impact sur la transmission, la réflectance spectrale et la couleur apparente de l’eau, ainsi que le piège d’interprétation bathymétrique.`,
+            sol: `En eau claire, la transmission est maximale dans le bleu–vert. Avec les sédiments en suspension (eau turbide), la transmission diminue et la réflexion augmente dans toutes les longueurs d’onde, notamment vers l’orange–rouge. L’eau paraît plus brillante, ce qui peut la faire confondre avec une eau peu profonde et claire.`
+          }
+        ]
+      },
+      {
+        key: 'exam2',
+        title: 'Examen Blanc 2 — Examen Final (Écrit, 4 problèmes complets)',
+        btnLabel: 'Soumettre l’Examen Final et révéler le corrigé',
+        questions: [
+          {
+            title: `Problème 1 — Constante solaire et bilan radiatif d’une exoplanète (5 pts)`,
+            prompt: `En reprenant la démonstration géométrique de la constante solaire ($R_\\odot = 6{,}96\\times 10^8\\,\\text{m}$, $E_\\odot = 6{,}28\\times 10^7\\,\\text{W}\\cdot\\text{m}^{-2}$), calculez le flux solaire reçu à $1{,}49\\times 10^{11}\\,\\text{m}$, puis le flux reçu à une distance double ($2\\,D_{TS}$). Comparez avec la valeur mesurée moyenne sur Terre.`,
+            sol: `• À $D_{TS}$ : $S_0 = E_\\odot \\frac{4\\pi R_\\odot^2}{4\\pi D_{TS}^2} = 6{,}28\\times 10^7 \\times \\left(\\frac{6{,}96\\times 10^8}{1{,}49\\times 10^{11}}\\right)^2 \\approx 1371\\,\\text{W}\\cdot\\text{m}^{-2}$ (mesure moyenne précise : $1367\\,\\text{W}\\cdot\\text{m}^{-2}$).<br>• À $2\\,D_{TS}$ : la surface sphérique est multipliée par $2^2 = 4$, donc le flux est divisé par 4 : $1371 / 4 \\approx 342{,}8\\,\\text{W}\\cdot\\text{m}^{-2}$.`
+          },
+          {
+            title: `Problème 2 — Corps gris océanique vs continental (5 pts)`,
+            prompt: `Comparez le comportement thermique d’un océan ($\\varepsilon = 0{,}98$ à $10\\,\\mu\\text{m}$, $T = 295\\,\\text{K}$) et d’un désert sableux ($\\varepsilon = 0{,}88$, $T = 320\\,\\text{K}$). Calculez leurs exitances respectives et leurs longueurs d’onde $\\lambda_{\\max}$.`,
+            sol: `• Océan : $M = 0{,}98 \\times 5{,}6698\\times 10^{-8} \\times 295^4 \\approx 420{,}7\\,\\text{W}\\cdot\\text{m}^{-2}$ ; $\\lambda_{\\max} = 2{,}8978\\times 10^{-3}/295 \\approx 9{,}82\\,\\mu\\text{m}$.<br>• Désert : $M = 0{,}88 \\times 5{,}6698\\times 10^{-8} \\times 320^4 \\approx 523{,}1\\,\\text{W}\\cdot\\text{m}^{-2}$ ; $\\lambda_{\\max} = 2{,}8978\\times 10^{-3}/320 \\approx 9{,}06\\,\\mu\\text{m}$. L’océan se rapproche davantage du corps noir ($\\varepsilon \\approx 0{,}98$).`
+          },
+          {
+            title: `Problème 3 — Mécanisme quantique d’absorption et loi de Kirchhoff (5 pts)`,
+            prompt: `Expliquez à l’échelle atomique comment un photon incident provoque l’échauffement d’une cible ($E_1 \\to E_2$), pourquoi le rayonnement réémis a une longueur d’onde plus grande que le rayonnement solaire absorbé, et reliez ce mécanisme à $E = A$.`,
+            sol: `Le photon transfère son énergie $\\Delta E = E_2 - E_1 = h\\nu$ à un électron qui passe de $E_1$ à $E_2$, augmentant l’énergie interne de la molécule. Cette énergie radiative absorbée est convertie en énergie thermique (chaleur) puis réémise selon la température de la cible ($\\sim 300\\,\\text{K}$, donc $\\lambda_{\\max} \\approx 10\\,\\mu\\text{m} \\gg 0{,}5\\,\\mu\\text{m}$ solaire). À l’équilibre thermique, tout flux absorbé est réémis : $E = A$.`
+          },
+          {
+            title: `Problème 4 — Synthèse télédétection : eau calme, eau turbide et albédo (5 pts)`,
+            prompt: `Un capteur optique observe une lagune présentant trois zones : (1) eau calme profonde et claire, (2) eau claire peu profonde sur fond sableux, (3) eau profonde très turbide. Analysez la réponse attendue (albédo, réflexion spéculaire/diffuse, pénétration spectrale) pour différencier ces zones.`,
+            sol: `• Zone 1 : transmission forte dans le bleu–vert, absorption totale en PIR, réflexion spéculaire en surface calme $\\Rightarrow$ très sombre hors reflet spéculaire (glint).<br>• Zone 2 : la lumière bleu–vert atteint le fond sableux et est réfléchie vers le capteur.<br>• Zone 3 : les sédiments bloquent la transmission et augmentent la réflexion sur tout le spectre (surtout orange–rouge), donnant un aspect brillant similaire à la zone 2 (piège d’interprétation).`
+          }
+        ]
+      }
+    ];
+
+    function renderExams() {
+      const container = document.getElementById('exams-container');
+      if (!container) return;
+      container.innerHTML = EXAMS.map(ex => {
+        const isSub = ex.key === 'exam1' ? appState.exam1Submitted : appState.exam2Submitted;
+        const drafts = ex.key === 'exam1' ? appState.exam1Drafts : appState.exam2Drafts;
+        return `
+          <article class="exam-card">
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.5rem;margin-bottom:1rem;">
+              <h3 style="margin:0;font-family:var(--font-headline);">${ex.title}</h3>
+              <span class="slide-ref">${isSub ? 'Soumis • Corrigé déverrouillé' : 'Corrigé verrouillé'}</span>
+            </div>
+            ${ex.questions.map((q, qIdx) => `
+              <div style="margin-bottom:1.25rem;padding-bottom:1rem;border-bottom:1px solid var(--outline-variant);">
+                <strong>${q.title}</strong>
+                <p style="margin:0.35rem 0;">${q.prompt}</p>
+                <label for="${ex.key}-q-${qIdx}" style="font-family:var(--font-label);font-size:0.75rem;color:var(--on-surface-variant);">Votre rédaction / calculs :</label>
+                <textarea id="${ex.key}-q-${qIdx}" class="exam-textarea" placeholder="Rédigez votre réponse complète avant de soumettre…" oninput="saveExamDraft('${ex.key}', ${qIdx}, this.value)">${drafts[qIdx] || ''}</textarea>
+                ${isSub
+                  ? `<div class="revealed-solution"><strong>Corrigé officiel :</strong><br>${q.sol}</div>`
+                  : `<div class="locked-solution">Corrigé strictement masqué jusqu’à la soumission de l’épreuve.</div>`
+                }
+              </div>
+            `).join('')}
+            <div style="display:flex;flex-wrap:wrap;align-items:center;gap:0.75rem;">
+              ${!isSub
+                ? `<button type="button" class="btn btn-primary" onclick="submitExam('${ex.key}')">${ex.btnLabel}</button>`
+                : `<button type="button" class="btn" onclick="resetExam('${ex.key}', this)">Reprendre l’épreuve (re-masquer corrigé)</button>`
+              }
+              <span id="${ex.key}-status" style="font-size:0.85rem;color:var(--tertiary);"></span>
+            </div>
+          </article>
+        `;
+      }).join('');
+      safeRenderMath(container);
+    }
+
+    function saveExamDraft(examKey, qIdx, val) {
+      if (examKey === 'exam1') appState.exam1Drafts[qIdx] = val;
+      else appState.exam2Drafts[qIdx] = val;
+      persistState();
+    }
+
+    function submitExam(examKey) {
+      const drafts = examKey === 'exam1' ? appState.exam1Drafts : appState.exam2Drafts;
+      const nonEmpty = drafts.filter(d => d && d.trim().length >= 5).length;
+      if (nonEmpty === 0) {
+        const st = document.getElementById(`${examKey}-status`);
+        if (st) st.textContent = 'Rédigez au moins une réponse avant de soumettre.';
+        return;
+      }
+      if (examKey === 'exam1') appState.exam1Submitted = true;
+      else appState.exam2Submitted = true;
+      renderExams();
+      persistState();
+    }
+
+    function resetExam(examKey, btn) {
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = 'Cliquer encore pour re-masquer';
+        return;
+      }
+      if (examKey === 'exam1') appState.exam1Submitted = false;
+      else appState.exam2Submitted = false;
+      renderExams();
+      persistState();
+    }
+
+    /* ==================== BOOTSTRAP ==================== */
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            appState = Object.assign(appState, saved);
+          }
+        }
+      } catch (e) {
+        lastError = e;
+      }
+      applyTheme();
+      switchTab(appState.tab || 'cours');
+      renderLab1();
+      updateLab2();
+      updateLab3();
+      updateLab4();
+      updateLab6();
+      selectLab7(labState.l7);
+      renderExercises();
+      renderQcm();
+      renderExams();
+      safeRenderMath(document.body);
+      updateProgressBar();
+
+      if (animFrameId) cancelAnimationFrame(animFrameId);
+      animFrameId = requestAnimationFrame(animateLabs);
+
+      setTimeout(() => runSvgDiagnostic(true), 120);
+
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+          window.notebookAppApi.notifyAppReady();
+        }
+      } catch (e) {
+        lastError = e;
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>

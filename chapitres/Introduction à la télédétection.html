@@ -1,0 +1,2083 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="artifact-type" content="narrative">
+<meta name="design-style" content="carbon">
+<title>Chapitre I : Introduction à la télédétection spatiale — Cours SIE &amp; EEIA</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+<style>
+:root {
+  color-scheme: light;
+
+  /* Earth Observation Studio — Mode Jour (Carbon structure + User palette) */
+  --background: #F4F7FA;
+  --surface-container-low: #FFFFFF;
+  --surface-container: #FFFFFF;
+  --surface-container-high: #EBF0F6;
+
+  /* Ink */
+  --on-surface: #1E293B;
+  --on-surface-variant: #475569;
+
+  /* Rules & Borders */
+  --outline: #94A3B8;
+  --outline-variant: #DCE3EC;
+
+  /* Accents */
+  --primary: #1D4ED8;
+  --on-primary: #FFFFFF;
+  --primary-container: #DBEAFE;
+  --on-primary-container: #1E3A8A;
+
+  --secondary: #475569;
+  --tertiary: #15803D;
+  --tertiary-container: #DCFCE7;
+  --on-tertiary-container: #14532D;
+
+  --warning: #D97706;
+  --warning-text: #B45309;
+  --warning-container: #FEF3C7;
+  --on-warning-container: #78350F;
+
+  --error: #DC2626;
+  --on-error: #FFFFFF;
+  --error-container: #FEE2E2;
+  --on-error-container: #7F1D1D;
+
+  --positive: #15803D;
+  --focus: #1D4ED8;
+
+  /* Data & Schematic series */
+  --data-1: #1D4ED8;
+  --data-2: #15803D;
+  --data-3: #D97706;
+  --data-4: #0F766E;
+  --data-context: #94A3B8;
+  --space-bg: #0F172A;
+  --space-ink: #E2E8F0;
+  --earth-ocean: #BAE6FD;
+  --earth-land: #BBF7D0;
+
+  /* Fonts */
+  --font-headline: 'IBM Plex Sans', sans-serif;
+  --font-body: 'IBM Plex Sans', sans-serif;
+  --font-label: 'IBM Plex Mono', monospace;
+
+  /* Type scale (Narrative) */
+  --display-size: clamp(2.1rem, 1.4rem + 2.8vw, 3.25rem);
+  --headline-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.05rem);
+  --subhead-size: clamp(1.125rem, 1.02rem + 0.45vw, 1.35rem);
+  --body-size: clamp(1rem, 0.96rem + 0.18vw, 1.0625rem);
+  --label-size: 0.75rem;
+
+  /* Spacing scale (4pt base) */
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2.5rem;
+  --space-2xl: 3.75rem;
+
+  /* Radii & Effects */
+  --rounded: 0.25rem;
+  --rounded-lg: 0.375rem;
+  --rounded-full: 9999px;
+  --rule: 1px solid var(--outline-variant);
+  --field-rule: 1.5px solid var(--outline);
+  --indicator: 2px solid var(--primary);
+  --shadow-1: 0 2px 8px color-mix(in srgb, var(--on-surface) 8%, transparent);
+  --nav-height: 60px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+  --dur-long: 420ms;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --background: #0B111A;
+  --surface-container-low: #111927;
+  --surface-container: #141E2E;
+  --surface-container-high: #1E2C42;
+
+  --on-surface: #F1F5F9;
+  --on-surface-variant: #94A3B8;
+
+  --outline: #64748B;
+  --outline-variant: #253349;
+
+  --primary: #60A5FA;
+  --on-primary: #0B111A;
+  --primary-container: #1E3A8A;
+  --on-primary-container: #DBEAFE;
+
+  --secondary: #94A3B8;
+  --tertiary: #4ADE80;
+  --tertiary-container: #14532D;
+  --on-tertiary-container: #DCFCE7;
+
+  --warning: #FBBF24;
+  --warning-text: #FCD34D;
+  --warning-container: #451A03;
+  --on-warning-container: #FDE68A;
+
+  --error: #F87171;
+  --on-error: #0B111A;
+  --error-container: #450A0A;
+  --on-error-container: #FECACA;
+
+  --positive: #4ADE80;
+  --focus: #60A5FA;
+
+  --data-1: #60A5FA;
+  --data-2: #4ADE80;
+  --data-3: #FBBF24;
+  --data-4: #2DD4BF;
+  --data-context: #475569;
+  --space-bg: #050911;
+  --space-ink: #E2E8F0;
+  --earth-ocean: #1E3A5F;
+  --earth-land: #14532D;
+  --shadow-1: 0 4px 16px color-mix(in srgb, var(--space-bg) 60%, transparent);
+}
+
+/* Base reset */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; overflow-x: clip; }
+body {
+  overflow-x: clip;
+  margin: 0;
+  padding: var(--nav-height) 0 0 0;
+  background-color: var(--background);
+  color: var(--on-surface);
+  font-family: var(--font-body);
+  font-size: var(--body-size);
+  line-height: 1.6;
+  transition: background-color var(--dur-short) var(--ease-in-out), color var(--dur-short) var(--ease-in-out);
+}
+header { position: static !important; }
+.page-grid {
+  display: grid;
+  gap: var(--space-xl);
+  padding: var(--space-lg);
+  max-width: 1200px;
+  margin: 0 auto;
+  overflow: hidden;
+}
+.page-grid * { min-width: 0; }
+
+/* Focus accessibility */
+:focus-visible {
+  outline: 2.5px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* Fixed Navigation + Progress Bar */
+.eos-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  background: var(--surface-container);
+  border-bottom: var(--rule);
+  box-shadow: var(--shadow-1);
+}
+.eos-nav-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: var(--space-xs) var(--space-lg);
+  min-height: 54px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+}
+.eos-brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--on-surface);
+  white-space: nowrap;
+}
+.eos-brand-dot {
+  width: 10px;
+  height: 10px;
+  background: var(--primary);
+  border-radius: var(--rounded);
+  display: inline-block;
+  flex-shrink: 0;
+}
+.eos-nav-links {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.eos-nav-links::-webkit-scrollbar { display: none; }
+.eos-nav-link {
+  color: var(--on-surface-variant);
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 500;
+  padding: 0.45rem 0.65rem;
+  min-height: 36px;
+  display: inline-flex;
+  align-items: center;
+  border-bottom: 2px solid transparent;
+  white-space: nowrap;
+  transition: color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+}
+.eos-nav-link:hover, .eos-nav-link.is-active {
+  color: var(--primary);
+  border-bottom-color: var(--primary);
+}
+.eos-nav-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  flex-shrink: 0;
+}
+.diag-badge {
+  font-family: var(--font-label);
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 0.25rem 0.55rem;
+  border-radius: var(--rounded);
+  background: var(--tertiary-container);
+  color: var(--on-tertiary-container);
+  border: 1px solid var(--tertiary);
+  white-space: nowrap;
+}
+.diag-badge.is-error {
+  background: var(--error-container);
+  color: var(--on-error-container);
+  border-color: var(--error);
+}
+.theme-btn {
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  min-height: 44px;
+  padding: 0 var(--space-md);
+  border-radius: var(--rounded);
+  border: 1px solid var(--outline-variant);
+  background: var(--surface-container-high);
+  color: var(--on-surface);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  transition: background-color var(--dur-micro) var(--ease-out);
+}
+.theme-btn:hover { background: var(--primary-container); color: var(--on-primary-container); }
+
+.progress-track {
+  height: 3px;
+  width: 100%;
+  background: var(--outline-variant);
+}
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--primary);
+  transition: width var(--dur-micro) linear;
+}
+
+/* Typography & Section Headings */
+.label-mono {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--on-surface-variant);
+}
+.eos-hero {
+  background: var(--surface-container);
+  border: var(--rule);
+  border-top: 4px solid var(--primary);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-xl);
+  display: grid;
+  gap: var(--space-md);
+}
+.hero-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+}
+.pill-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 600;
+  padding: 0.25rem 0.65rem;
+  border-radius: var(--rounded);
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+}
+.pill-tag.is-green {
+  background: var(--tertiary-container);
+  color: var(--on-tertiary-container);
+}
+.pill-tag.is-amber {
+  background: var(--warning-container);
+  color: var(--on-warning-container);
+}
+h1.hero-title {
+  margin: 0;
+  font-family: var(--font-headline);
+  font-size: var(--display-size);
+  font-weight: 300;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  color: var(--on-surface);
+}
+h1.hero-title strong { font-weight: 600; }
+.hero-sub {
+  margin: 0;
+  max-width: 68ch;
+  color: var(--on-surface-variant);
+  font-size: 1.05rem;
+}
+
+.section-block {
+  display: grid;
+  gap: var(--space-lg);
+  scroll-margin-top: calc(var(--nav-height) + 20px);
+}
+.section-head {
+  border-bottom: var(--rule);
+  padding-bottom: var(--space-sm);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-sm);
+}
+.section-head h2 {
+  margin: 0;
+  font-family: var(--font-headline);
+  font-size: var(--headline-size);
+  font-weight: 300;
+  line-height: 1.2;
+}
+.section-head h2 strong { font-weight: 600; }
+
+/* Cards, Grids, Collapsibles */
+.card {
+  background: var(--surface-container);
+  border: var(--rule);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-lg);
+  display: grid;
+  gap: var(--space-md);
+}
+.card-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+  gap: var(--space-lg);
+}
+.card-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+  gap: var(--space-md);
+}
+.callout-box {
+  background: var(--surface-container-high);
+  border-left: 4px solid var(--primary);
+  padding: var(--space-md) var(--space-lg);
+  border-radius: 0 var(--rounded) var(--rounded) 0;
+}
+.callout-box.is-green { border-left-color: var(--tertiary); }
+.callout-box.is-amber { border-left-color: var(--warning); }
+.callout-title {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--primary);
+  margin-bottom: var(--space-xs);
+}
+.callout-box.is-green .callout-title { color: var(--tertiary); }
+.callout-box.is-amber .callout-title { color: var(--warning-text); }
+
+/* Accordion / Details */
+details.eos-accordion {
+  background: var(--surface-container);
+  border: var(--rule);
+  border-radius: var(--rounded-lg);
+  overflow: hidden;
+}
+details.eos-accordion summary {
+  list-style: none;
+  cursor: pointer;
+  padding: var(--space-md) var(--space-lg);
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  min-height: 48px;
+  user-select: none;
+}
+details.eos-accordion summary::-webkit-details-marker { display: none; }
+details.eos-accordion summary:hover { background: var(--surface-container-high); }
+.accordion-body {
+  padding: 0 var(--space-lg) var(--space-lg) var(--space-lg);
+  border-top: var(--rule);
+  padding-top: var(--space-md);
+}
+
+/* Tooltip buttons */
+.term-tip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: 600;
+  color: var(--primary);
+  background: transparent;
+  border: none;
+  border-bottom: 1.5px dashed var(--primary);
+  padding: 0 2px;
+  cursor: pointer;
+}
+.tip-output {
+  margin-top: var(--space-sm);
+  padding: var(--space-sm) var(--space-md);
+  background: var(--surface-container-high);
+  border-left: 3px solid var(--primary);
+  border-radius: var(--rounded);
+  font-size: 0.92rem;
+}
+
+/* Interactive SVG Workbench Layout */
+.svg-workbench {
+  container-type: inline-size;
+  background: var(--surface-container);
+  border: var(--rule);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-lg);
+  display: grid;
+  gap: var(--space-md);
+}
+.workbench-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+}
+.workbench-head h3 {
+  margin: 0;
+  font-size: var(--subhead-size);
+  font-weight: 600;
+}
+.workbench-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  gap: var(--space-lg);
+  align-items: start;
+}
+@container (max-width: 760px) {
+  .workbench-grid { grid-template-columns: minmax(0, 1fr); }
+}
+.svg-stage {
+  background: var(--background);
+  border: var(--rule);
+  border-radius: var(--rounded);
+  padding: var(--space-sm);
+  overflow: hidden;
+}
+.svg-stage svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.svg-node {
+  cursor: pointer;
+  transition: opacity var(--dur-micro) var(--ease-out);
+}
+.svg-node:hover { opacity: 0.88; }
+.svg-node.is-selected .node-ring {
+  stroke: var(--warning);
+  stroke-width: 3;
+}
+.inspector-panel {
+  background: var(--surface-container-high);
+  border: var(--rule);
+  border-left: 3px solid var(--primary);
+  border-radius: var(--rounded);
+  padding: var(--space-md);
+  display: grid;
+  gap: var(--space-sm);
+}
+.inspector-panel.is-green { border-left-color: var(--tertiary); }
+.inspector-panel.is-amber { border-left-color: var(--warning); }
+.inspector-kicker {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--primary);
+  font-weight: 600;
+}
+.inspector-title {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--on-surface);
+}
+.inspector-desc {
+  margin: 0;
+  font-size: 0.94rem;
+  color: var(--on-surface-variant);
+}
+
+/* Segmented buttons & Filters */
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  align-items: center;
+}
+.eos-btn {
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  font-weight: 600;
+  min-height: 44px;
+  padding: 0 var(--space-md);
+  border-radius: var(--rounded);
+  border: 1px solid var(--outline-variant);
+  background: var(--surface-container-high);
+  color: var(--on-surface);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+  transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+}
+.eos-btn:hover { background: var(--primary-container); color: var(--on-primary-container); }
+.eos-btn.is-active, .eos-btn.is-primary {
+  background: var(--primary);
+  color: var(--on-primary);
+  border-color: var(--primary);
+}
+.eos-btn.is-primary:hover { opacity: 0.92; }
+
+/* Filter Bar & Data Table */
+.filter-bar {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+  gap: var(--space-md);
+  align-items: end;
+  background: var(--surface-container);
+  border: var(--rule);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-md) var(--space-lg);
+}
+.field-group {
+  display: grid;
+  gap: var(--space-xs);
+}
+.field-group label {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--on-surface-variant);
+  font-weight: 500;
+}
+.field-group select {
+  font-family: var(--font-body);
+  font-size: 0.92rem;
+  min-height: 44px;
+  padding: 0 var(--space-xl) 0 var(--space-md);
+  background: var(--background);
+  color: var(--on-surface);
+  border: 1px solid var(--outline-variant);
+  border-bottom: var(--field-rule);
+  border-radius: var(--rounded);
+}
+.table-wrap {
+  background: var(--surface-container);
+  border: var(--rule);
+  border-radius: var(--rounded-lg);
+  overflow-x: auto;
+}
+table.eos-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+table.eos-table th {
+  text-align: left;
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--on-surface-variant);
+  background: var(--surface-container-high);
+  padding: var(--space-sm) var(--space-md);
+  border-bottom: var(--rule);
+}
+table.eos-table td {
+  padding: var(--space-sm) var(--space-md);
+  border-bottom: var(--rule);
+  vertical-align: middle;
+}
+table.eos-table tr:last-child td { border-bottom: none; }
+table.eos-table tbody tr:hover { background: var(--surface-container-high); }
+.res-bar-track {
+  width: 100px;
+  height: 8px;
+  background: var(--outline-variant);
+  border-radius: var(--rounded);
+  overflow: hidden;
+  display: inline-block;
+  vertical-align: middle;
+  margin-right: var(--space-xs);
+}
+.res-bar-fill {
+  height: 100%;
+  background: var(--primary);
+}
+.res-bar-fill.is-thr { background: var(--tertiary); }
+
+/* Quiz & Mock Exams */
+.eval-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  border-bottom: var(--rule);
+  padding-bottom: var(--space-sm);
+}
+.quiz-panel { display: none; gap: var(--space-lg); }
+.quiz-panel.is-active { display: grid; }
+.q-card {
+  background: var(--surface-container);
+  border: var(--rule);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-lg);
+  display: grid;
+  gap: var(--space-md);
+}
+.q-title {
+  margin: 0;
+  font-weight: 600;
+  font-size: 1.02rem;
+}
+.q-options {
+  display: grid;
+  gap: var(--space-sm);
+}
+.q-opt {
+  text-align: left;
+  font-family: var(--font-body);
+  font-size: 0.94rem;
+  min-height: 44px;
+  padding: var(--space-sm) var(--space-md);
+  background: var(--background);
+  color: var(--on-surface);
+  border: 1px solid var(--outline-variant);
+  border-radius: var(--rounded);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+}
+.q-opt:hover:not(:disabled) {
+  background: var(--primary-container);
+  border-color: var(--primary);
+}
+.q-opt.is-picked {
+  background: var(--primary-container);
+  border-color: var(--primary);
+  color: var(--on-primary-container);
+  font-weight: 600;
+}
+.q-opt.is-correct {
+  background: var(--tertiary-container);
+  border-color: var(--tertiary);
+  color: var(--on-tertiary-container);
+  font-weight: 600;
+}
+.q-opt.is-wrong {
+  background: var(--error-container);
+  border-color: var(--error);
+  color: var(--on-error-container);
+}
+.q-feedback {
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--rounded);
+  font-size: 0.9rem;
+  background: var(--surface-container-high);
+  border-left: 3px solid var(--primary);
+}
+.q-feedback.is-ok { border-left-color: var(--tertiary); }
+.q-feedback.is-ko { border-left-color: var(--error); }
+
+.score-banner {
+  background: var(--surface-container);
+  border: var(--rule);
+  border-left: 4px solid var(--primary);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-md) var(--space-lg);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+}
+.score-num {
+  font-family: var(--font-label);
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--primary);
+}
+
+.eos-footer {
+  border-top: var(--rule);
+  padding: var(--space-lg) 0 var(--space-2xl);
+  color: var(--on-surface-variant);
+  font-size: 0.875rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-md);
+}
+
+@media (max-width: 640px) {
+  .page-grid { padding: var(--space-md); gap: var(--space-lg); }
+  .eos-nav-inner { padding: var(--space-xs) var(--space-md); }
+  .eos-brand-text { display: none; }
+  .eos-hero, .card, .svg-workbench { padding: var(--space-md); }
+  .workbench-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+<body>
+
+<nav class="eos-nav" aria-label="Navigation principale du chapitre">
+  <div class="eos-nav-inner">
+    <div class="eos-brand">
+      <span class="eos-brand-dot" aria-hidden="true"></span>
+      <span class="eos-brand-text">EO Studio · Chap. I</span>
+    </div>
+    <div class="eos-nav-links">
+      <a class="eos-nav-link" href="#notions">Notions</a>
+      <a class="eos-nav-link" href="#systemes">Systèmes</a>
+      <a class="eos-nav-link" href="#historique">Historique</a>
+      <a class="eos-nav-link" href="#interets">Intérêts</a>
+      <a class="eos-nav-link" href="#applications">Applications</a>
+      <a class="eos-nav-link" href="#indicateurs">Indicateurs</a>
+      <a class="eos-nav-link" href="#evaluation">Évaluation</a>
+    </div>
+    <div class="eos-nav-actions">
+      <span id="svg-diag-badge" class="diag-badge" aria-live="polite">Vérif SVG…</span>
+      <button type="button" id="theme-toggle" class="theme-btn" onclick="toggleTheme()" aria-pressed="false">
+        <i data-lucide="moon" style="width:16px;height:16px;" aria-hidden="true"></i>
+        <span id="theme-label">Mode Nuit</span>
+      </button>
+    </div>
+  </div>
+  <div class="progress-track" aria-hidden="true">
+    <div id="scroll-progress-bar" class="progress-fill"></div>
+  </div>
+</nav>
+
+<main class="page-grid">
+
+  <!-- HERO & NOTIONS FONDAMENTALES (Slides 1-3) -->
+  <header class="eos-hero" id="notions">
+    <div class="hero-meta-row">
+      <span class="pill-tag">COURS SIE &amp; EEIA · 2026–2027</span>
+      <span class="label-mono">Slides 1 à 9 · FSA Taroudant · Pr. Z. E. A. El Morjani</span>
+    </div>
+    <h1 class="hero-title">Chapitre I : <strong>Introduction à la télédétection spatiale</strong></h1>
+    <p class="hero-sub">
+      Synthèse interactive complète de l’observation de la Terre à distance : définition physique, comparaison entre vision naturelle et capteurs artificiels, chaîne d’acquisition, repères historiques de 1839 à 2014, applications multi-échelles et produits satellitaires.
+    </p>
+
+    <div class="card-grid-2">
+      <div class="callout-box">
+        <div class="callout-title">Définition de la télédétection (Slide 3)</div>
+        <p style="margin:0;">
+          La télédétection collecte l’information à distance. Elle englobe tout le processus qui consiste à <strong>capter et à enregistrer l’énergie d’un rayonnement électromagnétique émis ou réfléchi</strong>, à <strong>traiter et à analyser</strong> l’information pour en déduire la nature, les propriétés et l’état d’un objet, puis à <strong>mettre en application</strong> cette information.
+          <button type="button" class="term-tip" onclick="showTip('tip-rem', this)" aria-expanded="false">Rayonnement électromagnétique ?</button>
+        </p>
+        <div id="tip-rem" class="tip-output" hidden>
+          Ensemble des radiations (visible, infrarouge, hyperfréquences…) transportant l’énergie entre la source, la cible terrestre et le capteur sans contact matériel.
+        </div>
+      </div>
+
+      <div class="callout-box is-green">
+        <div class="callout-title">Condition d’un système artificiel (Slide 4)</div>
+        <p style="margin:0;">
+          Tout système d’acquisition d’information à distance artificiel créé par l’Homme repose obligatoirement sur trois piliers : une <strong>source émettrice</strong>, un <strong>capteur</strong> et une <strong>mémoire</strong> (ex. téléphone, radio, appareil photo, GPS).
+        </p>
+      </div>
+    </div>
+
+    <details class="eos-accordion">
+      <summary>
+        <span>Plan général du cours complet (Slide 2) — 4 grands chapitres</span>
+        <i data-lucide="chevron-down" style="width:18px;height:18px;" aria-hidden="true"></i>
+      </summary>
+      <div class="accordion-body">
+        <div class="card-grid-2">
+          <div>
+            <p style="margin:0 0 var(--space-xs) 0;"><strong>1. Introduction</strong> — Définition, systèmes naturel et artificiel, éléments intervenants, historique, intérêts, applications et indicateurs.</p>
+            <p style="margin:0;"><strong>2. Principes de télédétection</strong> — Les 6 étapes, rayonnement électromagnétique, radiométrie, interactions atmosphère/cible, signature spectrale.</p>
+          </div>
+          <div>
+            <p style="margin:0 0 var(--space-xs) 0;"><strong>3. Vecteurs et capteurs</strong> — Plates-formes orbitales/aéroportées, capteurs passifs et actifs, résolutions spatiale, spectrale, radiométrique et temporelle.</p>
+            <p style="margin:0;"><strong>4. Analyse d’images</strong> — Prétraitement radiométrique et géométrique, amélioration visuelle et classifications thématiques.</p>
+          </div>
+        </div>
+      </div>
+    </details>
+  </header>
+
+  <!-- SECTION 1 : SCHÉMAS 1 & 2 (Slides 4-5) -->
+  <section class="section-block" id="systemes" aria-labelledby="h-systemes">
+    <div class="section-head">
+      <h2 id="h-systemes">Systèmes d’acquisition et <strong>chaîne de télédétection</strong></h2>
+      <span class="label-mono">Slides 4 &amp; 5 · Schémas interactifs 1 &amp; 2</span>
+    </div>
+
+    <!-- SCHÉMA SVG #1 : Chaîne complète (Slide 5) -->
+    <div class="svg-workbench">
+      <div class="workbench-head">
+        <div>
+          <span class="pill-tag">SCHÉMA 1 / 7 · SLIDE 5</span>
+          <h3 style="margin-top:var(--space-xs);">Chaîne complète des éléments intervenant en télédétection</h3>
+        </div>
+        <span class="label-mono">Cliquez sur chaque élément du schéma</span>
+      </div>
+      <div class="workbench-grid">
+        <div class="svg-stage">
+          <svg id="svg-1-chaine" viewBox="0 0 680 310" role="img" aria-label="Schéma animé de la chaîne complète de télédétection : source d'énergie, rayonnement incident, cible, onde réfléchie et capteur satellite">
+            <rect x="0" y="0" width="680" height="82" fill="var(--space-bg)" rx="4"/>
+            <rect x="0" y="82" width="680" height="148" fill="var(--primary-container)" opacity="0.28"/>
+            <rect x="0" y="230" width="680" height="80" fill="var(--earth-land)" rx="4"/>
+            <text x="16" y="24" fill="var(--space-ink)" font-family="var(--font-label)" font-size="11">ESPACE ORBITAL (VECTEUR)</text>
+            <text x="16" y="102" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="11">ATMOSPHÈRE (MILIEU DE PROPAGATION)</text>
+            <text x="16" y="296" fill="var(--on-tertiary-container)" font-family="var(--font-label)" font-size="11">SURFACE TERRESTRE (CIBLE)</text>
+
+            <!-- Paths -->
+            <path id="s1-path-in" d="M 110 72 L 320 228" stroke="var(--warning)" stroke-width="2.5" stroke-dasharray="6 4" fill="none"/>
+            <path id="s1-path-out" d="M 352 228 L 555 72" stroke="var(--primary)" stroke-width="2.5" fill="none"/>
+            <path d="M 336 228 L 336 268" stroke="var(--tertiary)" stroke-width="2" stroke-dasharray="3 3" fill="none"/>
+
+            <!-- Animated Photons (JS driven) -->
+            <circle id="s1-p1" data-anim-node="1" cx="110" cy="72" r="5" fill="var(--warning)"/>
+            <circle id="s1-p2" data-anim-node="1" cx="110" cy="72" r="4" fill="var(--warning)" opacity="0.7"/>
+            <circle id="s1-p3" data-anim-node="1" cx="352" cy="228" r="5" fill="var(--primary)"/>
+            <circle id="s1-p4" data-anim-node="1" cx="352" cy="228" r="4" fill="var(--primary)" opacity="0.7"/>
+
+            <!-- Node 1: Source -->
+            <g class="svg-node is-selected" data-group="s1" data-id="source" tabindex="0" onclick="selectChainNode('source')" onkeydown="if(event.key==='Enter')selectChainNode('source')">
+              <circle class="node-ring" cx="95" cy="54" r="28" fill="var(--warning)" stroke="var(--space-ink)" stroke-width="2"/>
+              <text x="95" y="58" text-anchor="middle" fill="var(--on-warning-container)" font-family="var(--font-body)" font-size="11" font-weight="700">Soleil</text>
+              <text x="95" y="122" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-label)" font-size="10" font-weight="600">1. SOURCE</text>
+            </g>
+
+            <!-- Node 2: Incident Ray -->
+            <g class="svg-node" data-group="s1" data-id="incident" tabindex="0" onclick="selectChainNode('incident')" onkeydown="if(event.key==='Enter')selectChainNode('incident')">
+              <rect class="node-ring" x="148" y="126" width="118" height="32" rx="4" fill="var(--surface-container)" stroke="var(--warning)" stroke-width="1.5"/>
+              <text x="207" y="146" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-body)" font-size="11" font-weight="600">2. Rayon incident</text>
+            </g>
+
+            <!-- Node 3: Target -->
+            <g class="svg-node" data-group="s1" data-id="cible" tabindex="0" onclick="selectChainNode('cible')" onkeydown="if(event.key==='Enter')selectChainNode('cible')">
+              <rect class="node-ring" x="275" y="220" width="126" height="48" rx="6" fill="var(--tertiary)" stroke="var(--surface-container)" stroke-width="2"/>
+              <path d="M 294 252 Q 305 228 316 252 M 322 252 Q 335 224 348 252" stroke="var(--on-primary)" stroke-width="2" fill="none"/>
+              <text x="366" y="248" text-anchor="middle" fill="var(--on-primary)" font-family="var(--font-body)" font-size="11" font-weight="700">3. Cible</text>
+            </g>
+
+            <!-- Node 4: Reflected / Absorbed -->
+            <g class="svg-node" data-group="s1" data-id="reflechi" tabindex="0" onclick="selectChainNode('reflechi')" onkeydown="if(event.key==='Enter')selectChainNode('reflechi')">
+              <rect class="node-ring" x="408" y="126" width="136" height="32" rx="4" fill="var(--surface-container)" stroke="var(--primary)" stroke-width="1.5"/>
+              <text x="476" y="146" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-body)" font-size="11" font-weight="600">4. Onde réfléchie</text>
+            </g>
+
+            <!-- Node 5: Sensor on Platform -->
+            <g class="svg-node" data-group="s1" data-id="capteur" tabindex="0" onclick="selectChainNode('capteur')" onkeydown="if(event.key==='Enter')selectChainNode('capteur')">
+              <rect class="node-ring" x="518" y="26" width="120" height="46" rx="5" fill="var(--primary)" stroke="var(--space-ink)" stroke-width="2"/>
+              <rect x="492" y="42" width="24" height="14" fill="var(--data-4)"/>
+              <rect x="640" y="42" width="24" height="14" fill="var(--data-4)"/>
+              <text x="578" y="46" text-anchor="middle" fill="var(--on-primary)" font-family="var(--font-body)" font-size="11" font-weight="700">5. Capteur</text>
+              <text x="578" y="61" text-anchor="middle" fill="var(--on-primary)" font-family="var(--font-label)" font-size="9">PLATE-FORME</text>
+            </g>
+          </svg>
+        </div>
+        <aside class="inspector-panel is-amber" id="s1-inspector">
+          <div class="inspector-kicker" id="s1-kicker">Étape 1 · Émission</div>
+          <h4 class="inspector-title" id="s1-title">Source d’énergie</h4>
+          <p class="inspector-desc" id="s1-desc">
+            Premier maillon indispensable : elle éclaire ou illumine la cible avec un rayonnement électromagnétique (le Soleil en télédétection passive, ou un émetteur radar embarqué en télédétection active).
+          </p>
+          <div class="btn-row">
+            <button type="button" class="eos-btn" onclick="selectChainNode('source')">1. Source</button>
+            <button type="button" class="eos-btn" onclick="selectChainNode('incident')">2. Incident</button>
+            <button type="button" class="eos-btn" onclick="selectChainNode('cible')">3. Cible</button>
+            <button type="button" class="eos-btn" onclick="selectChainNode('reflechi')">4. Réfléchi</button>
+            <button type="button" class="eos-btn" onclick="selectChainNode('capteur')">5. Capteur</button>
+          </div>
+        </aside>
+      </div>
+    </div>
+
+    <!-- SCHÉMA SVG #2 : Système naturel vs artificiel (Slide 4) -->
+    <div class="svg-workbench">
+      <div class="workbench-head">
+        <div>
+          <span class="pill-tag is-green">SCHÉMA 2 / 7 · SLIDE 4</span>
+          <h3 style="margin-top:var(--space-xs);">Comparatif : Système naturel (Œil humain) vs Système artificiel</h3>
+        </div>
+        <div class="btn-row">
+          <button type="button" class="eos-btn is-active" id="dev-photo" onclick="setArtificialDevice('photo')">Appareil photo</button>
+          <button type="button" class="eos-btn" id="dev-gps" onclick="setArtificialDevice('gps')">GPS</button>
+          <button type="button" class="eos-btn" id="dev-tel" onclick="setArtificialDevice('tel')">Téléphone</button>
+          <button type="button" class="eos-btn" id="dev-radio" onclick="setArtificialDevice('radio')">Radio</button>
+        </div>
+      </div>
+      <div class="workbench-grid">
+        <div class="svg-stage">
+          <svg id="svg-2-systemes" viewBox="0 0 680 280" role="img" aria-label="Comparaison animée entre le système naturel de l'œil humain et un système artificiel de télédétection">
+            <!-- Top lane: Natural -->
+            <rect x="10" y="10" width="660" height="122" rx="6" fill="var(--tertiary-container)" opacity="0.35" stroke="var(--tertiary)" stroke-width="1"/>
+            <text x="24" y="32" fill="var(--tertiary)" font-family="var(--font-label)" font-size="11" font-weight="600">SYSTÈME NATUREL LE PLUS ANCIEN : VISION HUMAINE</text>
+            <line x1="150" y1="80" x2="555" y2="80" stroke="var(--tertiary)" stroke-width="2" stroke-dasharray="5 4"/>
+            <circle id="s2-nat-pulse" data-anim-node="1" cx="150" cy="80" r="5" fill="var(--tertiary)"/>
+
+            <g class="svg-node" tabindex="0" onclick="selectSysNode('nat-ray')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectSysNode('nat-ray');}">
+              <rect x="24" y="54" width="128" height="52" rx="4" fill="var(--surface-container)" stroke="var(--warning)" stroke-width="1.5"/>
+              <text x="88" y="76" text-anchor="middle" fill="var(--on-surface)" font-size="11" font-weight="600">Rayonnement</text>
+              <text x="88" y="93" text-anchor="middle" fill="var(--on-surface-variant)" font-size="10">visible réfléchi</text>
+            </g>
+            <g class="svg-node" tabindex="0" onclick="selectSysNode('nat-eye')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectSysNode('nat-eye');}">
+              <rect x="192" y="54" width="136" height="52" rx="4" fill="var(--surface-container)" stroke="var(--tertiary)" stroke-width="2"/>
+              <text x="260" y="76" text-anchor="middle" fill="var(--on-surface)" font-size="11" font-weight="700">Œil humain</text>
+              <text x="260" y="93" text-anchor="middle" fill="var(--on-surface-variant)" font-size="10">photorécepteurs</text>
+            </g>
+            <g class="svg-node" tabindex="0" onclick="selectSysNode('nat-nerf')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectSysNode('nat-nerf');}">
+              <rect x="364" y="54" width="122" height="52" rx="4" fill="var(--surface-container)" stroke="var(--tertiary)" stroke-width="1.5"/>
+              <text x="425" y="76" text-anchor="middle" fill="var(--on-surface)" font-size="11" font-weight="600">Impulsions</text>
+              <text x="425" y="93" text-anchor="middle" fill="var(--on-surface-variant)" font-size="10">électriques</text>
+            </g>
+            <g class="svg-node" tabindex="0" onclick="selectSysNode('nat-brain')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectSysNode('nat-brain');}">
+              <rect x="520" y="54" width="132" height="52" rx="4" fill="var(--tertiary)" stroke="var(--tertiary)" stroke-width="1.5"/>
+              <text x="586" y="76" text-anchor="middle" fill="var(--on-primary)" font-size="11" font-weight="700">Cerveau</text>
+              <text x="586" y="93" text-anchor="middle" fill="var(--on-primary)" font-size="10">interprétation</text>
+            </g>
+
+            <!-- Bottom lane: Artificial -->
+            <rect x="10" y="148" width="660" height="122" rx="6" fill="var(--primary-container)" opacity="0.35" stroke="var(--primary)" stroke-width="1"/>
+            <text x="24" y="170" fill="var(--primary)" font-family="var(--font-label)" font-size="11" font-weight="600">SYSTÈME ARTIFICIEL (INVENTION DE L’HOMME) : <tspan id="s2-dev-label">APPAREIL PHOTO</tspan></text>
+            <line x1="150" y1="218" x2="555" y2="218" stroke="var(--primary)" stroke-width="2" stroke-dasharray="5 4"/>
+            <circle id="s2-art-pulse" data-anim-node="1" cx="150" cy="218" r="5" fill="var(--primary)"/>
+
+            <g class="svg-node" tabindex="0" onclick="selectSysNode('art-src')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectSysNode('art-src');}">
+              <rect x="24" y="192" width="144" height="52" rx="4" fill="var(--surface-container)" stroke="var(--primary)" stroke-width="1.5"/>
+              <text x="96" y="214" text-anchor="middle" fill="var(--on-surface)" font-size="11" font-weight="600">Source émettrice</text>
+              <text x="96" y="231" text-anchor="middle" fill="var(--on-surface-variant)" font-size="10" id="s2-src-sub">Lumière / Flash</text>
+            </g>
+            <g class="svg-node" tabindex="0" onclick="selectSysNode('art-cap')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectSysNode('art-cap');}">
+              <rect x="248" y="192" width="166" height="52" rx="4" fill="var(--primary)" stroke="var(--primary)" stroke-width="1.5"/>
+              <text x="331" y="214" text-anchor="middle" fill="var(--on-primary)" font-size="11" font-weight="700">Capteur</text>
+              <text x="331" y="231" text-anchor="middle" fill="var(--on-primary)" font-size="10" id="s2-cap-sub">Matrice CCD / CMOS</text>
+            </g>
+            <g class="svg-node" tabindex="0" onclick="selectSysNode('art-mem')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectSysNode('art-mem');}">
+              <rect x="494" y="192" width="158" height="52" rx="4" fill="var(--surface-container)" stroke="var(--primary)" stroke-width="1.5"/>
+              <text x="573" y="214" text-anchor="middle" fill="var(--on-surface)" font-size="11" font-weight="600">Mémoire</text>
+              <text x="573" y="231" text-anchor="middle" fill="var(--on-surface-variant)" font-size="10" id="s2-mem-sub">Carte SD / Pellicule</text>
+            </g>
+          </svg>
+        </div>
+        <aside class="inspector-panel is-green" id="s2-inspector">
+          <div class="inspector-kicker" id="s2-kicker">Analogie naturelle &amp; artificielle</div>
+          <h4 class="inspector-title" id="s2-title">De l’œil humain à l’appareil photo</h4>
+          <p class="inspector-desc" id="s2-desc">
+            L’œil humain est le plus ancien capteur naturel : il intercepte le rayonnement visible réfléchi, le convertit via des cellules photoréceptrices en impulsions électriques transmises au cerveau. Un système artificiel reproduit cette logique avec une source émettrice, un capteur et une mémoire.
+          </p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2 : HISTORIQUE & COMPARATEUR RÉSOLUTIONS (Slide 6) -->
+  <section class="section-block" id="historique" aria-labelledby="h-historique">
+    <div class="section-head">
+      <h2 id="h-historique">Historique et <strong>évolution des résolutions (1839–2014)</strong></h2>
+      <span class="label-mono">Slide 6 · Frise interactive (Schéma 3) &amp; Tableau filtrable</span>
+    </div>
+
+    <!-- SCHÉMA SVG #3 : Frise chronologique 1839–2014 -->
+    <div class="svg-workbench">
+      <div class="workbench-head">
+        <div>
+          <span class="pill-tag">SCHÉMA 3 / 7 · SLIDE 6</span>
+          <h3 style="margin-top:var(--space-xs);">Frise chronologique interactive de la télédétection</h3>
+        </div>
+        <span class="label-mono">Cliquez sur un jalon temporel</span>
+      </div>
+      <div class="workbench-grid">
+        <div class="svg-stage">
+          <svg id="svg-3-frise" viewBox="0 0 680 240" role="img" aria-label="Frise chronologique interactive de 1839 à 2014 montrant l'évolution des capteurs de photographie aux satellites à très haute résolution">
+            <rect x="0" y="0" width="680" height="240" fill="var(--background)"/>
+            <!-- Era bands -->
+            <rect x="20" y="24" width="130" height="32" rx="4" fill="var(--warning-container)"/>
+            <text x="85" y="44" text-anchor="middle" fill="var(--on-warning-container)" font-family="var(--font-label)" font-size="10" font-weight="600">PHOTOGRAPHIE</text>
+            <rect x="158" y="24" width="180" height="32" rx="4" fill="var(--primary-container)"/>
+            <text x="248" y="44" text-anchor="middle" fill="var(--on-primary-container)" font-family="var(--font-label)" font-size="10" font-weight="600">PIONNIERS ORBITAUX</text>
+            <rect x="346" y="24" width="150" height="32" rx="4" fill="var(--surface-container-high)"/>
+            <text x="421" y="44" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-label)" font-size="10" font-weight="600">RADAR &amp; HYPER</text>
+            <rect x="504" y="24" width="156" height="32" rx="4" fill="var(--tertiary-container)"/>
+            <text x="582" y="44" text-anchor="middle" fill="var(--on-tertiary-container)" font-family="var(--font-label)" font-size="10" font-weight="600">TRÈS HAUTE RÉSOL.</text>
+
+            <!-- Main axis -->
+            <line x1="36" y1="125" x2="644" y2="125" stroke="var(--outline)" stroke-width="3"/>
+            <circle id="s3-scanner" data-anim-node="1" cx="36" cy="125" r="5" fill="var(--warning)"/>
+            <g id="s3-milestones"></g>
+          </svg>
+        </div>
+        <aside class="inspector-panel" id="s3-inspector">
+          <div class="inspector-kicker" id="s3-kicker">1972 · NASA</div>
+          <h4 class="inspector-title" id="s3-title">Landsat 1</h4>
+          <p class="inspector-desc" id="s3-desc">
+            Première plate-forme dédiée à l’observation systématique de la Terre lancée par la NASA (résolution spatiale ~80 m avec le capteur MSS).
+          </p>
+        </aside>
+      </div>
+    </div>
+
+    <!-- Comparateur interactif filtrable -->
+    <div class="filter-bar">
+      <div class="field-group">
+        <label for="flt-decade">Décennie / Période</label>
+        <select id="flt-decade" onchange="filterSatellites()">
+          <option value="all">Toutes les périodes</option>
+          <option value="pre80">1839 – 1979 (Pionniers)</option>
+          <option value="8090">1980 – 1999 (Multispectral &amp; Radar)</option>
+          <option value="2000">2000 – 2006 (Haute résolution)</option>
+          <option value="2007">2007 – 2014 (THR &amp; Constellations)</option>
+        </select>
+      </div>
+      <div class="field-group">
+        <label for="flt-agency">Agence / Opérateur</label>
+        <select id="flt-agency" onchange="filterSatellites()">
+          <option value="all">Toutes les agences</option>
+          <option value="NASA">NASA (États-Unis)</option>
+          <option value="CNES">CNES (France)</option>
+          <option value="ESA">ESA (Europe)</option>
+          <option value="NASDA">NASDA (Japon)</option>
+          <option value="ASC">ASC (Canada)</option>
+          <option value="Commercial">Commercial (DigitalGlobe, GeoEye, Infoterra…)</option>
+        </select>
+      </div>
+      <div class="field-group">
+        <label for="flt-res">Résolution spatiale</label>
+        <select id="flt-res" onchange="filterSatellites()">
+          <option value="all">Toutes résolutions</option>
+          <option value="thr">Très Haute (&lt; 1 m)</option>
+          <option value="hr">Haute (1 m – 5 m)</option>
+          <option value="mr">Moyenne (10 m – 80 m)</option>
+          <option value="other">Radar / Météo / Aéroporté</option>
+        </select>
+      </div>
+      <div class="field-group">
+        <span class="label-mono" id="sat-count-label">21 missions affichées</span>
+        <button type="button" class="eos-btn" onclick="resetSatFilters()">Réinitialiser</button>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table class="eos-table">
+        <thead>
+          <tr>
+            <th>Année</th>
+            <th>Plate-forme / Jalon</th>
+            <th>Agence / Opérateur</th>
+            <th>Résolution / Spécificité</th>
+            <th>Comparaison finesse</th>
+          </tr>
+        </thead>
+        <tbody id="sat-table-body"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- SECTION 3 : INTÉRÊTS & APPLICATIONS (Slides 7-8) -->
+  <section class="section-block" id="interets" aria-labelledby="h-interets">
+    <div class="section-head">
+      <h2 id="h-interets">Pourquoi utiliser la <strong>télédétection spatiale ?</strong></h2>
+      <span class="label-mono">Slide 7 · Schéma interactif 4</span>
+    </div>
+
+    <!-- SCHÉMA SVG #4 : Carte d'intérêts -->
+    <div class="svg-workbench">
+      <div class="workbench-head">
+        <div>
+          <span class="pill-tag is-amber">SCHÉMA 4 / 7 · SLIDE 7</span>
+          <h3 style="margin-top:var(--space-xs);">Les 4 intérêts majeurs de l’observation spatiale</h3>
+        </div>
+        <span class="label-mono">Sélectionnez un quadrant d’intérêt</span>
+      </div>
+      <div class="workbench-grid">
+        <div class="svg-stage">
+          <svg id="svg-4-interets" viewBox="0 0 680 260" role="img" aria-label="Diagramme des 4 intérêts de la télédétection : couverture répétitive, absence de cartes récentes, accès difficile et grande extension spatiale">
+            <rect x="0" y="0" width="680" height="260" fill="var(--background)"/>
+            <!-- Animated swath line -->
+            <line id="s4-swath" data-anim-node="1" x1="20" y1="20" x2="20" y2="240" stroke="var(--primary)" stroke-width="2" opacity="0.4"/>
+
+            <g class="svg-node is-selected" data-group="s4" data-id="repetitive" tabindex="0" onclick="selectInterest('repetitive')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectInterest('repetitive');}">
+              <rect class="node-ring" x="20" y="18" width="295" height="102" rx="6" fill="var(--surface-container)" stroke="var(--primary)" stroke-width="2"/>
+              <text x="36" y="44" fill="var(--primary)" font-family="var(--font-label)" font-size="11" font-weight="600">01 · COUVERTURE RÉPÉTITIVE</text>
+              <text x="36" y="68" fill="var(--on-surface)" font-size="12" font-weight="600">Zones considérables &amp; suivi périodique</text>
+              <text x="36" y="88" fill="var(--on-surface-variant)" font-size="11">Terre ou planètes · Dynamique temporelle</text>
+            </g>
+
+            <g class="svg-node" data-group="s4" data-id="cartes" tabindex="0" onclick="selectInterest('cartes')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectInterest('cartes');}">
+              <rect class="node-ring" x="365" y="18" width="295" height="102" rx="6" fill="var(--surface-container)" stroke="var(--tertiary)" stroke-width="1.5"/>
+              <text x="381" y="44" fill="var(--tertiary)" font-family="var(--font-label)" font-size="11" font-weight="600">02 · ABSENCE DE LEVÉS RÉCENTS</text>
+              <text x="381" y="68" fill="var(--on-surface)" font-size="12" font-weight="600">Régions sans cartes ni photos récentes</text>
+              <text x="381" y="88" fill="var(--on-surface-variant)" font-size="11">Mise à jour rapide des zones isolées</text>
+            </g>
+
+            <g class="svg-node" data-group="s4" data-id="acces" tabindex="0" onclick="selectInterest('acces')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectInterest('acces');}">
+              <rect class="node-ring" x="20" y="140" width="295" height="102" rx="6" fill="var(--surface-container)" stroke="var(--warning)" stroke-width="1.5"/>
+              <text x="36" y="166" fill="var(--warning-text)" font-family="var(--font-label)" font-size="11" font-weight="600">03 · ACCÈS DIFFICILE / IMPOSSIBLE</text>
+              <text x="36" y="190" fill="var(--on-surface)" font-size="12" font-weight="600">Contraintes politiques ou militaires</text>
+              <text x="36" y="210" fill="var(--on-surface-variant)" font-size="11">Observation sans pénétration au sol</text>
+            </g>
+
+            <g class="svg-node" data-group="s4" data-id="extension" tabindex="0" onclick="selectInterest('extension')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectInterest('extension');}">
+              <rect class="node-ring" x="365" y="140" width="295" height="102" rx="6" fill="var(--surface-container)" stroke="var(--data-4)" stroke-width="1.5"/>
+              <text x="381" y="166" fill="var(--data-4)" font-family="var(--font-label)" font-size="11" font-weight="600">04 · GRANDE EXTENSION SPATIALE</text>
+              <text x="381" y="190" fill="var(--on-surface)" font-size="12" font-weight="600">Phénomènes perçus dans leur totalité</text>
+              <text x="381" y="210" fill="var(--on-surface-variant)" font-size="11">Vision synoptique inaccessible au sol</text>
+            </g>
+
+            <!-- Center Satellite hub -->
+            <circle cx="340" cy="130" r="24" fill="var(--primary)" stroke="var(--background)" stroke-width="3"/>
+            <text x="340" y="134" text-anchor="middle" fill="var(--on-primary)" font-family="var(--font-label)" font-size="10" font-weight="700">SAT</text>
+          </svg>
+        </div>
+        <aside class="inspector-panel" id="s4-inspector">
+          <div class="inspector-kicker" id="s4-kicker">Intérêt 01</div>
+          <h4 class="inspector-title" id="s4-title">Couverture vaste &amp; répétitive</h4>
+          <p class="inspector-desc" id="s4-desc">
+            Les capteurs orbitaux observent des étendues considérables de la Terre ou d’autres planètes et assurent une couverture répétée dans le temps pour suivre l’évolution des phénomènes.
+          </p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4 : APPLICATIONS RÉGIONALES & GLOBALES (Slide 8) -->
+  <section class="section-block" id="applications" aria-labelledby="h-applications">
+    <div class="section-head">
+      <h2 id="h-applications">Utilités et applications : <strong>échelle régionale vs globale</strong></h2>
+      <span class="label-mono">Slide 8 · Schémas interactifs 5 &amp; 6</span>
+    </div>
+
+    <div class="card-grid-2">
+      <div class="callout-box is-green">
+        <div class="callout-title">Échelle régionale (Territoire, bassin, parcelle)</div>
+        <p style="margin:0;">
+          Privilégie une <strong>résolution spatiale fine à moyenne</strong> pour gérer les ressources locales et régionales : agriculture, foresterie, hydrologie, occupation du sol et topographie (MNT).
+        </p>
+      </div>
+      <div class="callout-box">
+        <div class="callout-title">Échelle globale (Planète entière)</div>
+        <p style="margin:0;">
+          Privilégie une <strong>couverture synoptique fréquente</strong> des grands systèmes terrestres : météorologie et climat, océanographie, ressources marines et changements globaux.
+        </p>
+      </div>
+    </div>
+
+    <!-- SCHÉMA SVG #5 : Échelle régionale (5 domaines) -->
+    <div class="svg-workbench">
+      <div class="workbench-head">
+        <div>
+          <span class="pill-tag is-green">SCHÉMA 5 / 7 · SLIDE 8</span>
+          <h3 style="margin-top:var(--space-xs);">Matrice des applications à l’échelle régionale (5 domaines)</h3>
+        </div>
+        <span class="label-mono">Cliquez sur un domaine régional</span>
+      </div>
+      <div class="workbench-grid">
+        <div class="svg-stage">
+          <svg id="svg-5-regional" viewBox="0 0 680 290" role="img" aria-label="Matrice radiale des 5 domaines d'application régionaux : Agriculture, Foresterie, Hydrologie, Occupation du sol et Topographie">
+            <rect x="0" y="0" width="680" height="290" fill="var(--background)"/>
+            <!-- Spokes -->
+            <line x1="340" y1="145" x2="120" y2="55" stroke="var(--tertiary)" stroke-width="2"/>
+            <line x1="340" y1="145" x2="560" y2="55" stroke="var(--tertiary)" stroke-width="2"/>
+            <line x1="340" y1="145" x2="110" y2="225" stroke="var(--primary)" stroke-width="2"/>
+            <line x1="340" y1="145" x2="340" y2="250" stroke="var(--warning)" stroke-width="2"/>
+            <line x1="340" y1="145" x2="570" y2="225" stroke="var(--data-4)" stroke-width="2"/>
+            <circle id="s5-pulse" data-anim-node="1" cx="340" cy="145" r="36" fill="none" stroke="var(--tertiary)" stroke-width="2" opacity="0.6"/>
+
+            <!-- Center Territory -->
+            <circle cx="340" cy="145" r="46" fill="var(--tertiary)" stroke="var(--background)" stroke-width="3"/>
+            <text x="340" y="141" text-anchor="middle" fill="var(--on-primary)" font-size="11" font-weight="700">TERRITOIRE</text>
+            <text x="340" y="157" text-anchor="middle" fill="var(--on-primary)" font-family="var(--font-label)" font-size="9">RÉGIONAL</text>
+
+            <g class="svg-node is-selected" data-group="s5" data-id="agri" tabindex="0" onclick="selectRegApp('agri')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectRegApp('agri');}">
+              <rect class="node-ring" x="24" y="24" width="186" height="58" rx="6" fill="var(--surface-container)" stroke="var(--tertiary)" stroke-width="2"/>
+              <text x="117" y="48" text-anchor="middle" fill="var(--on-surface)" font-size="12" font-weight="700">1. Agriculture</text>
+              <text x="117" y="67" text-anchor="middle" fill="var(--on-surface-variant)" font-size="10">Rendements &amp; contraintes</text>
+            </g>
+            <g class="svg-node" data-group="s5" data-id="foret" tabindex="0" onclick="selectRegApp('foret')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectRegApp('foret');}">
+              <rect class="node-ring" x="470" y="24" width="186" height="58" rx="6" fill="var(--surface-container)" stroke="var(--tertiary)" stroke-width="1.5"/>
+              <text x="563" y="48" text-anchor="middle" fill="var(--on-surface)" font-size="12" font-weight="700">2. Foresterie</text>
+              <text x="563" y="67" text-anchor="middle" fill="var(--on-surface-variant)" font-size="10">Carto, dendrométrie, défoliation</text>
+            </g>
+            <g class="svg-node" data-group="s5" data-id="hydro" tabindex="0" onclick="selectRegApp('hydro')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectRegApp('hydro');}">
+              <rect class="node-ring" x="24" y="196" width="186" height="58" rx="6" fill="var(--surface-container)" stroke="var(--primary)" stroke-width="1.5"/>
+              <text x="117" y="220" text-anchor="middle" fill="var(--on-surface)" font-size="12" font-weight="700">3. Hydrologie</text>
+              <text x="117" y="239" text-anchor="middle" fill="var(--on-surface-variant)" font-size="10">Pluies radar &amp; couvert végétal</text>
+            </g>
+            <g class="svg-node" data-group="s5" data-id="occ" tabindex="0" onclick="selectRegApp('occ')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectRegApp('occ');}">
+              <rect class="node-ring" x="247" y="222" width="186" height="58" rx="6" fill="var(--surface-container)" stroke="var(--warning)" stroke-width="1.5"/>
+              <text x="340" y="246" text-anchor="middle" fill="var(--on-surface)" font-size="12" font-weight="700">4. Occupation du sol</text>
+              <text x="340" y="265" text-anchor="middle" fill="var(--on-surface-variant)" font-size="10">Espèces &amp; cartographie</text>
+            </g>
+            <g class="svg-node" data-group="s5" data-id="topo" tabindex="0" onclick="selectRegApp('topo')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectRegApp('topo');}">
+              <rect class="node-ring" x="470" y="196" width="186" height="58" rx="6" fill="var(--surface-container)" stroke="var(--data-4)" stroke-width="1.5"/>
+              <text x="563" y="220" text-anchor="middle" fill="var(--on-surface)" font-size="12" font-weight="700">5. Topographie</text>
+              <text x="563" y="239" text-anchor="middle" fill="var(--on-surface-variant)" font-size="10">MNT par stéréoscopie</text>
+            </g>
+          </svg>
+        </div>
+        <aside class="inspector-panel is-green" id="s5-inspector">
+          <div class="inspector-kicker" id="s5-kicker">Domaine régional · 01</div>
+          <h4 class="inspector-title" id="s5-title">Agriculture</h4>
+          <p class="inspector-desc" id="s5-desc">
+            Suivi des rendements des cultures, détection précoce des réponses de la végétation aux contraintes (stress hydrique, maladies, carences) à l’échelle de la parcelle et de la région agricole.
+          </p>
+        </aside>
+      </div>
+    </div>
+
+    <!-- SCHÉMA SVG #6 : Échelle globale (3 axes) -->
+    <div class="svg-workbench">
+      <div class="workbench-head">
+        <div>
+          <span class="pill-tag">SCHÉMA 6 / 7 · SLIDE 8</span>
+          <h3 style="margin-top:var(--space-xs);">Matrice des applications à l’échelle globale (3 axes planétaires)</h3>
+        </div>
+        <span class="label-mono">Cliquez sur un axe planétaire</span>
+      </div>
+      <div class="workbench-grid">
+        <div class="svg-stage">
+          <svg id="svg-6-global" viewBox="0 0 680 260" role="img" aria-label="Schéma animé de la Terre illustrant les 3 applications globales : Météorologie et climat, Océanographie et ressources marines, Changements globaux">
+            <rect x="0" y="0" width="680" height="260" fill="var(--space-bg)" rx="4"/>
+            <!-- Globe -->
+            <circle cx="170" cy="130" r="88" fill="var(--earth-ocean)" stroke="var(--primary)" stroke-width="2"/>
+            <path d="M 122 88 Q 160 72 196 105 Q 184 148 140 165 Q 112 135 122 88 Z" fill="var(--tertiary)" opacity="0.82"/>
+            <path d="M 192 140 Q 225 132 238 166 Q 212 192 184 176 Z" fill="var(--tertiary)" opacity="0.75"/>
+            <!-- Animated cloud & orbit ring -->
+            <ellipse id="s6-orbit" data-anim-node="1" cx="170" cy="130" rx="116" ry="42" transform="rotate(-18 170 130)" fill="none" stroke="var(--warning)" stroke-width="1.8" stroke-dasharray="6 4"/>
+            <circle id="s6-sat" data-anim-node="1" cx="280" cy="100" r="6" fill="var(--warning)"/>
+
+            <!-- 3 Global Axes -->
+            <g class="svg-node is-selected" data-group="s6" data-id="meteo" tabindex="0" onclick="selectGlobApp('meteo')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectGlobApp('meteo');}">
+              <rect class="node-ring" x="330" y="24" width="326" height="62" rx="6" fill="var(--surface-container)" stroke="var(--primary)" stroke-width="2"/>
+              <text x="348" y="48" fill="var(--primary)" font-family="var(--font-label)" font-size="10" font-weight="600">AXE 1 · ATMOSPHÈRE</text>
+              <text x="348" y="69" fill="var(--on-surface)" font-size="13" font-weight="700">Météorologie &amp; climat (couverture nuageuse)</text>
+            </g>
+            <g class="svg-node" data-group="s6" data-id="ocean" tabindex="0" onclick="selectGlobApp('ocean')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectGlobApp('ocean');}">
+              <rect class="node-ring" x="330" y="100" width="326" height="62" rx="6" fill="var(--surface-container)" stroke="var(--data-4)" stroke-width="1.5"/>
+              <text x="348" y="124" fill="var(--data-4)" font-family="var(--font-label)" font-size="10" font-weight="600">AXE 2 · HYDROSPHÈRE</text>
+              <text x="348" y="145" fill="var(--on-surface)" font-size="13" font-weight="700">Océanographie &amp; ressources marines</text>
+            </g>
+            <g class="svg-node" data-group="s6" data-id="changement" tabindex="0" onclick="selectGlobApp('changement')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectGlobApp('changement');}">
+              <rect class="node-ring" x="330" y="176" width="326" height="62" rx="6" fill="var(--surface-container)" stroke="var(--tertiary)" stroke-width="1.5"/>
+              <text x="348" y="200" fill="var(--tertiary)" font-family="var(--font-label)" font-size="10" font-weight="600">AXE 3 · BIOSPHÈRE</text>
+              <text x="348" y="221" fill="var(--on-surface)" font-size="13" font-weight="700">Changements globaux &amp; biomes terrestres</text>
+            </g>
+          </svg>
+        </div>
+        <aside class="inspector-panel" id="s6-inspector">
+          <div class="inspector-kicker" id="s6-kicker">Échelle globale · Axe 1</div>
+          <h4 class="inspector-title" id="s6-title">Météorologie &amp; climat</h4>
+          <p class="inspector-desc" id="s6-desc">
+            Observation continue de la couverture nuageuse spatio-temporelle, des dépressions et des flux radiatifs pour la prévision météorologique et la modélisation climatique.
+          </p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 5 : INDICATEURS DE COUVERTURE DU SOL (Slide 9) -->
+  <section class="section-block" id="indicateurs" aria-labelledby="h-indicateurs">
+    <div class="section-head">
+      <h2 id="h-indicateurs">Tableau de bord des <strong>indicateurs de couverture du sol</strong></h2>
+      <span class="label-mono">Slide 9 · Schéma interactif 7</span>
+    </div>
+
+    <!-- SCHÉMA SVG #7 : 4 produits de la slide 9 -->
+    <div class="svg-workbench">
+      <div class="workbench-head">
+        <div>
+          <span class="pill-tag is-amber">SCHÉMA 7 / 7 · SLIDE 9</span>
+          <h3 style="margin-top:var(--space-xs);">Comparaison des 4 produits satellitaires : NDVI, Longwave Flux, Albédo et LAI (MODIS)</h3>
+        </div>
+        <div class="btn-row">
+          <button type="button" class="eos-btn is-active" id="ind-btn-ndvi" onclick="selectIndicator('ndvi')">NDVI</button>
+          <button type="button" class="eos-btn" id="ind-btn-flux" onclick="selectIndicator('flux')">Longwave Flux</button>
+          <button type="button" class="eos-btn" id="ind-btn-albedo" onclick="selectIndicator('albedo')">Albédo</button>
+          <button type="button" class="eos-btn" id="ind-btn-lai" onclick="selectIndicator('lai')">LAI (MODIS)</button>
+        </div>
+      </div>
+
+      <div class="workbench-grid">
+        <div class="svg-stage">
+          <svg id="svg-7-indicateurs" viewBox="0 0 680 300" role="img" aria-label="Tableau de bord SVG comparant 4 produits de couverture du sol : NDVI, Flux infrarouge thermique en W/m², Albédo de 0 à 0,4 et Indice foliaire LAI MODIS">
+            <rect x="0" y="0" width="680" height="300" fill="var(--background)"/>
+
+            <!-- Panel 1: NDVI -->
+            <g class="svg-node is-selected" data-group="s7" data-id="ndvi" tabindex="0" onclick="selectIndicator('ndvi')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectIndicator('ndvi');}">
+              <rect class="node-ring" x="16" y="16" width="316" height="126" rx="6" fill="var(--surface-container)" stroke="var(--tertiary)" stroke-width="2"/>
+              <text x="30" y="38" fill="var(--tertiary)" font-family="var(--font-label)" font-size="11" font-weight="600">1. NDVI [-1,0 à +1,0]</text>
+              <rect x="30" y="52" width="286" height="14" rx="3" fill="var(--outline-variant)"/>
+              <rect x="30" y="52" width="70" height="14" rx="3" fill="var(--primary)"/>
+              <rect x="100" y="52" width="75" height="14" fill="var(--warning)"/>
+              <rect x="175" y="52" width="141" height="14" rx="3" fill="var(--tertiary)"/>
+              <circle id="s7-ndvi-cursor" data-anim-node="1" cx="240" cy="59" r="6" fill="var(--on-surface)" stroke="var(--background)" stroke-width="2"/>
+              <text x="30" y="86" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="10">-1 Eau/Neige · 0 Sol nu · +0,8 Forêt dense</text>
+              <path d="M 30 122 L 95 118 L 155 106 L 220 92 L 295 88" fill="none" stroke="var(--tertiary)" stroke-width="2.5"/>
+            </g>
+
+            <!-- Panel 2: Longwave Flux -->
+            <g class="svg-node" data-group="s7" data-id="flux" tabindex="0" onclick="selectIndicator('flux')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectIndicator('flux');}">
+              <rect class="node-ring" x="348" y="16" width="316" height="126" rx="6" fill="var(--surface-container)" stroke="var(--warning)" stroke-width="1.5"/>
+              <text x="362" y="38" fill="var(--warning-text)" font-family="var(--font-label)" font-size="11" font-weight="600">2. FLUX IR THERMIQUE (W/m²)</text>
+              <path d="M 364 114 Q 430 62 505 84 T 646 96" fill="none" stroke="var(--warning)" stroke-width="2.5"/>
+              <circle id="s7-flux-dot" data-anim-node="1" cx="505" cy="84" r="5" fill="var(--warning)"/>
+              <text x="362" y="128" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="10">Longwave Flux émis · ~150 à 350 W/m²</text>
+            </g>
+
+            <!-- Panel 3: Albédo -->
+            <g class="svg-node" data-group="s7" data-id="albedo" tabindex="0" onclick="selectIndicator('albedo')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectIndicator('albedo');}">
+              <rect class="node-ring" x="16" y="158" width="316" height="126" rx="6" fill="var(--surface-container)" stroke="var(--primary)" stroke-width="1.5"/>
+              <text x="30" y="180" fill="var(--primary)" font-family="var(--font-label)" font-size="11" font-weight="600">3. ALBÉDO DE SURFACE [0 à 0,4]</text>
+              <rect x="30" y="196" width="52" height="58" fill="var(--primary)"/>
+              <rect x="96" y="212" width="52" height="42" fill="var(--tertiary)"/>
+              <rect x="162" y="204" width="52" height="50" fill="var(--data-4)"/>
+              <rect x="228" y="186" width="52" height="68" fill="var(--warning)"/>
+              <text x="56" y="270" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="9">Eau</text>
+              <text x="122" y="270" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="9">Forêt</text>
+              <text x="188" y="270" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="9">Sol</text>
+              <text x="254" y="270" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="9">Désert</text>
+            </g>
+
+            <!-- Panel 4: LAI MODIS -->
+            <g class="svg-node" data-group="s7" data-id="lai" tabindex="0" onclick="selectIndicator('lai')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectIndicator('lai');}">
+              <rect class="node-ring" x="348" y="158" width="316" height="126" rx="6" fill="var(--surface-container)" stroke="var(--data-4)" stroke-width="1.5"/>
+              <text x="362" y="180" fill="var(--data-4)" font-family="var(--font-label)" font-size="11" font-weight="600">4. INDICE FOLIAIRE LAI (MODIS)</text>
+              <rect x="362" y="242" width="286" height="12" rx="2" fill="var(--tertiary)" opacity="0.35"/>
+              <rect x="362" y="224" width="230" height="12" rx="2" fill="var(--tertiary)" opacity="0.6"/>
+              <rect x="362" y="206" width="165" height="12" rx="2" fill="var(--tertiary)" opacity="0.85"/>
+              <rect id="s7-lai-bar" data-anim-node="1" x="362" y="188" width="105" height="12" rx="2" fill="var(--data-4)"/>
+              <text x="362" y="272" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="10">Surface foliaire / surface sol (0 à 6+ m²/m²)</text>
+            </g>
+          </svg>
+        </div>
+        <aside class="inspector-panel is-amber" id="s7-inspector">
+          <div class="inspector-kicker" id="s7-kicker">Indicateur 1 · Végétation</div>
+          <h4 class="inspector-title" id="s7-title">NDVI (Indice de Végétation par Différence Normalisée)</h4>
+          <p class="inspector-desc" id="s7-desc">
+            Compris entre -1 et +1. Il exploite la forte réflectance de la végétation dans le Proche Infrarouge (PIR) et son absorption dans le Rouge. Les valeurs négatives signalent l’eau, la neige ou les nuages ; autour de 0, les sols nus ; au-dessus de 0,3 à 0,8, un couvert végétal actif.
+          </p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 6 : ÉVALUATION (QCM + 2 EXAMENS BLANCS) -->
+  <section class="section-block" id="evaluation" aria-labelledby="h-evaluation">
+    <div class="section-head">
+      <h2 id="h-evaluation">Évaluation : <strong>QCM &amp; Examens blancs</strong></h2>
+      <span class="label-mono">QCM immédiat (8 q.) · Examens 1 &amp; 2 (correction masquée)</span>
+    </div>
+
+    <div class="eval-tabs" role="tablist" aria-label="Modes d'évaluation">
+      <button type="button" class="eos-btn is-active" id="tab-qcm" onclick="switchEvalTab('qcm')">QCM de révision (8 questions)</button>
+      <button type="button" class="eos-btn" id="tab-ex1" onclick="switchEvalTab('ex1')">Examen blanc 1 — Progressif (5 q.)</button>
+      <button type="button" class="eos-btn" id="tab-ex2" onclick="switchEvalTab('ex2')">Examen blanc 2 — Avancé (5 q.)</button>
+    </div>
+
+    <!-- QCM -->
+    <div id="panel-qcm" class="quiz-panel is-active">
+      <div class="score-banner">
+        <div>
+          <div class="label-mono">Score QCM en direct</div>
+          <div class="score-num" id="qcm-score">0 / 8</div>
+        </div>
+        <button type="button" class="eos-btn" id="qcm-reset-btn" onclick="resetQcm(this)">Réinitialiser le QCM</button>
+      </div>
+      <div id="qcm-container" style="display:grid;gap:var(--space-md);"></div>
+    </div>
+
+    <!-- EXAMEN BLANC 1 -->
+    <div id="panel-ex1" class="quiz-panel">
+      <div class="score-banner">
+        <div>
+          <div class="label-mono">Examen blanc 1 · Niveau progressif</div>
+          <div class="score-num" id="ex1-score">Correction masquée avant soumission</div>
+        </div>
+        <div class="btn-row">
+          <button type="button" class="eos-btn is-primary" id="ex1-submit-btn" onclick="submitExam('ex1')">Soumettre l’Examen 1</button>
+          <button type="button" class="eos-btn" onclick="resetExam('ex1')">Réinitialiser</button>
+        </div>
+      </div>
+      <div id="ex1-container" style="display:grid;gap:var(--space-md);"></div>
+    </div>
+
+    <!-- EXAMEN BLANC 2 -->
+    <div id="panel-ex2" class="quiz-panel">
+      <div class="score-banner">
+        <div>
+          <div class="label-mono">Examen blanc 2 · Niveau avancé</div>
+          <div class="score-num" id="ex2-score">Correction masquée avant soumission</div>
+        </div>
+        <div class="btn-row">
+          <button type="button" class="eos-btn is-primary" id="ex2-submit-btn" onclick="submitExam('ex2')">Soumettre l’Examen 2</button>
+          <button type="button" class="eos-btn" onclick="resetExam('ex2')">Réinitialiser</button>
+        </div>
+      </div>
+      <div id="ex2-container" style="display:grid;gap:var(--space-md);"></div>
+    </div>
+  </section>
+
+  <footer class="eos-footer">
+    <span>Source : Cours SIE &amp; EEIA (2026–2027) — Pr. Zine El Abidine El Morjani, Faculté des Sciences Appliquées Taroudant (Chapitre I, diapositives 1 à 9).</span>
+    <span class="label-mono">Earth Observation Studio · Mode Jour / Nuit</span>
+  </footer>
+
+</main>
+
+<api-shim></api-shim>
+<script>
+// === DATA STORE (backtick literals only) ===
+const CHAIN_DATA = {
+  source: { k: `Étape 1 · Émission`, t: `Source d’énergie`, d: `Premier maillon indispensable : elle éclaire ou illumine la cible avec un rayonnement électromagnétique (le Soleil en télédétection passive, ou un émetteur radar embarqué en télédétection active).` },
+  incident: { k: `Étape 2 · Trajet descendant`, t: `Rayonnement incident`, d: `L’énergie se propage de la source vers la cible en traversant l’atmosphère, milieu qui peut absorber, diffuser ou réfléchir une fraction du signal.` },
+  cible: { k: `Étape 3 · Interaction`, t: `La cible terrestre`, d: `Objet ou surface observée (végétation, eau, sol, bâti). Selon ses propriétés physico-chimiques, elle absorbe, transmet ou réfléchit l’énergie incidente.` },
+  reflechi: { k: `Étape 4 · Signal retour`, t: `Rayonnement absorbé / Onde réfléchie`, d: `Une partie de l’énergie est absorbée par la cible ; l’autre est réfléchie ou émise vers l’espace et transporte l’information spectrale propre à la cible.` },
+  capteur: { k: `Étape 5 · Acquisition`, t: `Capteur sur plate-forme`, d: `Embarqué sur un vecteur (satellite, avion, ballon), le capteur capte et enregistre à distance le rayonnement reçu sous forme d’images numériques.` }
+};
+
+const SYS_DEVICES = {
+  photo: { label: `APPAREIL PHOTO`, src: `Lumière / Flash`, cap: `Matrice CCD / CMOS`, mem: `Carte SD / Pellicule`, desc: `L’appareil photo capte le rayonnement visible (ou PIR) réfléchi par la scène et l’enregistre sur une mémoire numérique ou pellicule.` },
+  gps: { label: `RÉCEPTEUR GPS`, src: `Satellites émetteurs`, cap: `Antenne RF L1/L2`, mem: `Mémoire de position`, desc: `Le récepteur GPS capte les signaux hyperfréquences émis par la constellation satellitaire et mémorise les coordonnées calculées.` },
+  tel: { label: `TÉLÉPHONE`, src: `Émetteur voix / onde`, cap: `Microphone & antenne`, mem: `Mémoire flash / SIM`, desc: `Le téléphone convertit l’onde acoustique ou radio reçue en signal électrique exploitable et stockable.` },
+  radio: { label: `RADIO`, src: `Station émettrice`, cap: `Antenne & syntoniseur`, mem: `Tampon / Enregistreur`, desc: `Le poste radio intercepte à distance les ondes électromagnétiques modulées par une station émettrice.` }
+};
+
+const SYS_NODES = {
+  'nat-ray': { k: `Système naturel · Entrée`, t: `Rayonnement visible réfléchi`, d: `La lumière solaire réfléchie par l’objet atteint l’œil sans contact physique direct.` },
+  'nat-eye': { k: `Système naturel · Capteur`, t: `Œil humain & photorécepteurs`, d: `Le plus ancien capteur naturel : des cellules photoréceptrices spécialisées interceptent la lumière visible.` },
+  'nat-nerf': { k: `Système naturel · Signal`, t: `Impulsions électriques`, d: `Les cellules photoréceptrices transforment le rayonnement lumineux en signaux électriques transmis par le nerf optique.` },
+  'nat-brain': { k: `Système naturel · Interprétation`, t: `Le cerveau humain`, d: `Il reçoit les impulsions, les interprète instantanément et en extrait l’information utile sur l’objet observé.` },
+  'art-src': { k: `Système artificiel · Pilier 1`, t: `Source émettrice`, d: `Condition nécessaire : un phénomène ou dispositif émet ou illumine la cible avec un signal mesurable.` },
+  'art-cap': { k: `Système artificiel · Pilier 2`, t: `Capteur artificiel`, d: `Instrument conçu par l’Homme pour intercepter le signal à distance et le convertir en grandeur mesurable.` },
+  'art-mem': { k: `Système artificiel · Pilier 3`, t: `Mémoire d’enregistrement`, d: `Troisième pilier obligatoire pour conserver l’information acquise avant son traitement et son analyse.` }
+};
+
+const SATELLITES = [
+  { year: 1839, name: `Photographie N&B et couleur`, agency: `Commercial`, decade: `pre80`, resCat: `other`, resLabel: `Aéroporté / Ballon`, resVal: 90, note: `Techniques photographiques historiques (1839–1960)` },
+  { year: 1960, name: `TIROS`, agency: `NASA`, decade: `pre80`, resCat: `other`, resLabel: `Météo (~km)`, resVal: 95, note: `Premier satellite météorologique` },
+  { year: 1972, name: `Landsat 1`, agency: `NASA`, decade: `pre80`, resCat: `mr`, resLabel: `80 m (MSS)`, resVal: 80, note: `Première plate-forme d’Observation de la Terre de la NASA` },
+  { year: 1975, name: `Landsat 2`, agency: `NASA`, decade: `pre80`, resCat: `mr`, resLabel: `80 m (MSS)`, resVal: 80, note: `Continuité de l’observation terrestre` },
+  { year: 1984, name: `Landsat 5`, agency: `NASA`, decade: `8090`, resCat: `mr`, resLabel: `30 m (TM)`, resVal: 45, note: `Longévité record en imagerie multispectrale` },
+  { year: 1986, name: `SPOT 1`, agency: `CNES`, decade: `8090`, resCat: `mr`, resLabel: `10 m / 20 m`, resVal: 30, note: `Système probatoire d’observation de la Terre (France)` },
+  { year: 1991, name: `ERS-1`, agency: `ESA`, decade: `8090`, resCat: `other`, resLabel: `Radar (~25 m)`, resVal: 38, note: `Premier satellite radar européen` },
+  { year: 1995, name: `ERS-2`, agency: `ESA`, decade: `8090`, resCat: `other`, resLabel: `Radar (~25 m)`, resVal: 38, note: `Successeur européen d’ERS-1` },
+  { year: 1999, name: `TERRA (ASTER)`, agency: `NASA`, decade: `8090`, resCat: `mr`, resLabel: `15 m – 90 m`, resVal: 34, note: `Plate-forme multi-capteurs (ASTER, MODIS)` },
+  { year: 2000, name: `IKONOS`, agency: `Commercial`, decade: `2000`, resCat: `hr`, resLabel: `1 m / 1 m`, resVal: 14, note: `Avènement de l’imagerie commerciale métrique` },
+  { year: 2001, name: `QuickBird`, agency: `Commercial`, decade: `2000`, resCat: `thr`, resLabel: `0,60 m / 0,60 m`, resVal: 9, note: `Imagerie sub-métrique commerciale` },
+  { year: 2002, name: `Envisat`, agency: `ESA`, decade: `2000`, resCat: `other`, resLabel: `Multi-capteurs ESA`, resVal: 36, note: `Observatoire environnemental européen` },
+  { year: 2006, name: `ALOS`, agency: `NASDA`, decade: `2000`, resCat: `hr`, resLabel: `2,5 m (PRISM)`, resVal: 18, note: `Observation terrestre avancée (Japon)` },
+  { year: 2007, name: `TerraSAR-X`, agency: `Commercial`, decade: `2007`, resCat: `hr`, resLabel: `1 m (Radar X)`, resVal: 14, note: `Radar haute résolution (Infoterra GmbH)` },
+  { year: 2007, name: `WorldView-1`, agency: `Commercial`, decade: `2007`, resCat: `thr`, resLabel: `0,55 m / 0,55 m`, resVal: 8, note: `DigitalGlobe très haute résolution panchromatique` },
+  { year: 2007, name: `Radarsat-2`, agency: `ASC`, decade: `2007`, resCat: `other`, resLabel: `3 m (Radar C)`, resVal: 20, note: `Satellite radar de l’Agence spatiale canadienne` },
+  { year: 2008, name: `GeoEye-1`, agency: `Commercial`, decade: `2007`, resCat: `thr`, resLabel: `0,41 m / 0,41 m`, resVal: 5, note: `Finesse sub-métrique record (GeoEye)` },
+  { year: 2009, name: `WorldView-2`, agency: `Commercial`, decade: `2007`, resCat: `thr`, resLabel: `0,46 m / 0,46 m`, resVal: 6, note: `Très haute résolution multispectrale (8 bandes)` },
+  { year: 2012, name: `SPOT 6`, agency: `CNES`, decade: `2007`, resCat: `hr`, resLabel: `1,5 m`, resVal: 16, note: `Continuité opérationnelle CNES / Airbus` },
+  { year: 2013, name: `Landsat 8`, agency: `NASA`, decade: `2007`, resCat: `mr`, resLabel: `15 m / 30 m`, resVal: 32, note: `Capteurs OLI et TIRS (NASA / USGS)` },
+  { year: 2014, name: `SPOT 7`, agency: `CNES`, decade: `2007`, resCat: `hr`, resLabel: `1,5 m`, resVal: 16, note: `Constellation jumelle avec SPOT 6` }
+];
+
+const INTERESTS = {
+  repetitive: { k: `Intérêt 01 · Couverture & fréquence`, t: `Couverture vaste et répétitive`, d: `La télédétection couvre des zones d’étendues considérables de la Terre ou des planètes et assure une couverture répétée du phénomène à étudier sur de vastes régions.` },
+  cartes: { k: `Intérêt 02 · Carences cartographiques`, t: `Absence de cartes ou photos récentes`, d: `Indispensable lorsque les régions étudiées ne sont couvertes ni par des levés cartographiques ni par des photographies aériennes récentes.` },
+  acces: { k: `Intérêt 03 · Contraintes de terrain`, t: `Accès difficile ou impossible`, d: `Permet d’acquérir l’information lorsque l’accès classique sur le terrain est difficile voire impossible pour des raisons politiques ou militaires.` },
+  extension: { k: `Intérêt 04 · Vision synoptique`, t: `Grande extension spatiale`, d: `Certains phénomènes naturels ou anthropiques ne peuvent être bien perçus dans leur totalité depuis le sol en raison de leur grande extension spatiale.` }
+};
+
+const REG_APPS = {
+  agri: { k: `Domaine régional · 01`, t: `Agriculture`, d: `Estimation des rendements des cultures et diagnostic des réponses de la végétation à certaines contraintes (stress hydrique, maladies, carences).` },
+  foret: { k: `Domaine régional · 02`, t: `Foresterie`, d: `Cartographie des peuplements forestiers, dendrométrie (mesure des hauteurs et volumes) et détection de la défoliation.` },
+  hydro: { k: `Domaine régional · 03`, t: `Hydrologie`, d: `Suivi de l’intensité des pluies par échos radar et cartographie de la couverture végétale influençant le bilan hydrologique.` },
+  occ: { k: `Domaine régional · 04`, t: `Occupation du sol`, d: `Identification des espèces végétales et cartographie thématique détaillée de l’occupation et de l’usage du sol.` },
+  topo: { k: `Domaine régional · 05`, t: `Topographie`, d: `Production de Modèles Numériques de Terrain (MNT) par stéréoscopie à partir de couples d’images satellitaires.` }
+};
+
+const GLOB_APPS = {
+  meteo: { k: `Échelle globale · Axe 1`, t: `Météorologie & climat`, d: `Suivi continu de la couverture nuageuse spatio-temporelle à l’échelle planétaire pour la prévision et l’étude climatique.` },
+  ocean: { k: `Échelle globale · Axe 2`, t: `Océanographie & ressources marines`, d: `Analyse de la dynamique des océans (courants, température) et estimation de la phytomasse marine.` },
+  changement: { k: `Échelle globale · Axe 3`, t: `Changements globaux`, d: `Observation des grands biomes terrestres, des échanges énergétiques surface-atmosphère et de leurs impacts globaux.` }
+};
+
+const INDICATORS = {
+  ndvi: { k: `Indicateur 1 · Végétation`, t: `NDVI (Indice de Végétation par Différence Normalisée)`, d: `Compris entre -1 et +1. Exploite le contraste entre le Rouge et le Proche Infrarouge : négatif pour l’eau, la neige ou les nuages ; proche de 0 pour les sols nus ; positif et élevé pour une végétation dense.` },
+  flux: { k: `Indicateur 2 · Bilan radiatif`, t: `Flux d’énergie émis en IR thermique (Longwave Flux)`, d: `Mesuré en W/m² (environ 150 à 350 W/m² selon les latitudes et la nébulosité), il quantifie l’énergie infrarouge de grande longueur d’onde émise par la Terre vers l’espace.` },
+  albedo: { k: `Indicateur 3 · Réflectivité`, t: `Albédo de surface (0 à 0,4)`, d: `Fraction du rayonnement solaire incident réfléchie par la surface. Faible sur les océans et forêts sombres (~0,05–0,15), plus élevé sur les sols clairs et déserts (~0,30–0,40).` },
+  lai: { k: `Indicateur 4 · Structure foliaire`, t: `Indice foliaire LAI (MODIS)`, d: `Leaf Area Index issu du capteur MODIS (plate-forme TERRA) : mesure la surface totale de feuilles par unité de surface au sol (m²/m²), reflet direct de la densité du couvert végétal.` }
+};
+
+const QCM_QS = [
+  { q: `1. Quel est le plus ancien système de télédétection naturel cité dans le cours ?`, opts: [`Le sonar des cétacés`, `L’œil humain`, `La chambre noire`, `Le radar atmosphérique`], ans: 1, exp: `L’œil humain intercepte le rayonnement visible réfléchi et le transmet via des impulsions électriques au cerveau (Slide 4).` },
+  { q: `2. Quels sont les 3 éléments obligatoires d’un système d’acquisition artificiel (Slide 4) ?`, opts: [`Batterie, écran, clavier`, `Source émettrice, capteur, mémoire`, `Radar, antenne, orbite`, `Lentille, prisme, carte mère`], ans: 1, exp: `Tout système artificiel de télédétection exige une source émettrice, un capteur et une mémoire.` },
+  { q: `3. Dans la définition de la télédétection (Slide 3), quelle énergie est captée et enregistrée ?`, opts: [`L’énergie gravitationnelle`, `L’énergie d’un rayonnement électromagnétique émis ou réfléchi`, `L’énergie sismique du sous-sol`, `La pression barométrique`], ans: 1, exp: `La télédétection mesure à distance le rayonnement électromagnétique émis ou réfléchi par la cible.` },
+  { q: `4. Quel satellite, lancé en 1972 par la NASA, est la première plate-forme d’Observation de la Terre ?`, opts: [`TIROS`, `SPOT 1`, `Landsat 1`, `IKONOS`], ans: 2, exp: `TIROS (1960) était le premier satellite météorologique ; Landsat 1 (1972) est la première plate-forme d’observation de la Terre.` },
+  { q: `5. Quel satellite commercial lancé en 2008 atteint une résolution spatiale de 0,41 m ?`, opts: [`QuickBird`, `GeoEye-1`, `SPOT 6`, `WorldView-1`], ans: 1, exp: `GeoEye-1 (2008) offre une résolution de 0,41 m ; WorldView-2 (2009) atteint 0,46 m et QuickBird (2001) 0,60 m.` },
+  { q: `6. Quel avantage justifie la télédétection dans une zone inaccessible politiquement ou militairement ?`, opts: [`L’absence de besoin de capteur`, `L’acquisition sans contact ni accès classique sur le terrain`, `La suppression de l’atmosphère`, `La gratuité des lancements`], ans: 1, exp: `La télédétection contourne les obstacles politiques ou militaires empêchant les levés classiques au sol (Slide 7).` },
+  { q: `7. Comment produit-on un Modèle Numérique de Terrain (MNT) en topographie régionale (Slide 8) ?`, opts: [`Par stéréoscopie satellitaire`, `Par mesure du NDVI uniquement`, `Par sondage océanique`, `Par spectroscopie gamma`], ans: 0, exp: `La topographie régionale génère des MNT par stéréoscopie à partir de couples d’images.` },
+  { q: `8. Sur la diapositive 9, quelle grandeur est mesurée en W/m² ?`, opts: [`L’indice foliaire LAI`, `Le NDVI`, `Le flux d’énergie émis en infrarouge thermique (Longwave Flux)`, `L’albédo de surface`], ans: 2, exp: `Le Longwave Flux (flux infrarouge thermique émis) s’exprime en W/m² ; le NDVI et l’albédo sont sans dimension.` }
+];
+
+const EXAM1_QS = [
+  { q: `1. [QCM] Quelle est la bonne séquence des étapes dans la chaîne de télédétection (Slide 5) ?`, opts: [`Capteur → Cible → Source → Atmosphère`, `Source d’énergie → Rayonnement → Cible → Onde réfléchie/émise → Capteur`, `Mémoire → Capteur → Cible → Soleil`, `Cerveau → Œil → Source → Mémoire`], ans: 1, exp: `La source illumine la cible ; le rayonnement réfléchi ou émis est ensuite capté à distance par le capteur embarqué.` },
+  { q: `2. [Vrai / Faux] L’année 1960 marque le lancement de TIROS, premier satellite dédié à l’observation terrestre haute résolution de la NASA.`, opts: [`Vrai`, `Faux`], ans: 1, exp: `Faux : TIROS (1960) était le premier satellite météorologique ; Landsat 1 (1972) fut la première plate-forme d’Observation de la Terre.` },
+  { q: `3. [Association] Associez correctement le satellite à son agence : SPOT (1986) / ERS-1 (1991) / ALOS (2006).`, opts: [`NASA / ASC / CNES`, `CNES / ESA / NASDA`, `ESA / CNES / NASA`, `GeoEye / NASDA / ESA`], ans: 1, exp: `SPOT est développé par le CNES (France), ERS-1 par l’ESA (Europe) et ALOS par la NASDA (Japon).` },
+  { q: `4. [QCM] Lequel de ces domaines relève de l’échelle RÉGIONALE et non globale (Slide 8) ?`, opts: [`Météorologie & couverture nuageuse planétaire`, `Dendrométrie et défoliation en foresterie`, `Dynamique des océans et phytomasse marine`, `Échanges énergétiques des grands biomes`], ans: 1, exp: `La foresterie (cartographie, dendrométrie, défoliation) appartient aux 5 domaines régionaux.` },
+  { q: `5. [QCM] Parmi ces produits (Slide 9), lequel varie théoriquement entre -1 et +1 ?`, opts: [`Albédo (0 à 0,4)`, `Longwave Flux (W/m²)`, `NDVI`, `LAI MODIS`], ans: 2, exp: `Le NDVI est compris entre -1 et +1 (négatif pour eau/neige/nuages, élevé pour la végétation).` }
+];
+
+const EXAM2_QS = [
+  { q: `1. [Association] Quel triplet (Année — Satellite — Résolution) est exact ?`, opts: [`2000 — IKONOS — 0,41 m`, `2001 — QuickBird — 0,60 m`, `2009 — WorldView-2 — 1,5 m`, `2008 — GeoEye-1 — 0,60 m`], ans: 1, exp: `QuickBird (2001) = 0,60 m ; IKONOS (2000) = 1 m ; GeoEye-1 (2008) = 0,41 m ; WorldView-2 (2009) = 0,46 m.` },
+  { q: `2. [Vrai / Faux] En hydrologie régionale (Slide 8), l’intensité des pluies peut être estimée grâce aux échos radar.`, opts: [`Vrai`, `Faux`], ans: 0, exp: `Vrai : la slide 8 cite explicitement l’intensité des pluies par échos radar et la couverture végétale.` },
+  { q: `3. [QCM] Quel capteur embarqué sur la plate-forme TERRA (1999) fournit le produit LAI de la slide 9 ?`, opts: [`MSS`, `MODIS`, `PRISM`, `SAR-X`], ans: 1, exp: `L’indice foliaire LAI présenté en slide 9 est un produit MODIS (embarqué sur TERRA).` },
+  { q: `4. [Association] Associez l’application à son échelle : (A) MNT par stéréoscopie — (B) Phytomasse marine — (C) Rendements des cultures.`, opts: [`A: Régionale, B: Globale, C: Régionale`, `A: Globale, B: Régionale, C: Globale`, `A: Régionale, B: Régionale, C: Globale`, `Toutes sont globales`], ans: 0, exp: `Topographie (MNT) et Agriculture (rendements) sont régionales ; l’Océanographie (phytomasse marine) est globale.` },
+  { q: `5. [Vrai / Faux] Dans la vision humaine, les cellules photoréceptrices jouent le rôle de mémoire de stockage à long terme.`, opts: [`Vrai`, `Faux`], ans: 1, exp: `Faux : elles jouent le rôle de transducteur/capteur convertissant le rayonnement visible en impulsions électriques vers le cerveau.` }
+];
+
+// === STATE ===
+let appState = {
+  theme: `light`,
+  qcmAnswers: {},
+  ex1Answers: {},
+  ex1Submitted: false,
+  ex2Answers: {},
+  ex2Submitted: false
+};
+
+async function persistState() {
+  if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+    try { await window.notebookAppApi.setAppState(appState); } catch (e) {}
+  }
+}
+
+// === THEME & UI ===
+function applyTheme(t) {
+  appState.theme = t;
+  document.documentElement.setAttribute(`data-theme`, t);
+  const btn = document.getElementById(`theme-toggle`);
+  const lbl = document.getElementById(`theme-label`);
+  if (btn) btn.setAttribute(`aria-pressed`, t === `dark` ? `true` : `false`);
+  if (lbl) lbl.textContent = t === `dark` ? `Mode Jour` : `Mode Nuit`;
+}
+
+function toggleTheme() {
+  applyTheme(appState.theme === `dark` ? `light` : `dark`);
+  persistState();
+}
+
+function showTip(id, btn) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.hidden = !el.hidden;
+  if (btn) btn.setAttribute(`aria-expanded`, el.hidden ? `false` : `true`);
+}
+
+function setGroupActive(groupName, targetId) {
+  document.querySelectorAll(`[data-group="${groupName}"]`).forEach(n => {
+    n.classList.toggle(`is-selected`, n.getAttribute(`data-id`) === targetId);
+  });
+}
+
+// === SVG INTERACTION HANDLERS ===
+function selectChainNode(id) {
+  const d = CHAIN_DATA[id];
+  if (!d) return;
+  setGroupActive(`s1`, id);
+  const k = document.getElementById(`s1-kicker`), t = document.getElementById(`s1-title`), p = document.getElementById(`s1-desc`);
+  if (k) k.textContent = d.k;
+  if (t) t.textContent = d.t;
+  if (p) p.textContent = d.d;
+}
+
+function setArtificialDevice(devKey) {
+  const d = SYS_DEVICES[devKey];
+  if (!d) return;
+  [`photo`, `gps`, `tel`, `radio`].forEach(k => {
+    const b = document.getElementById(`dev-${k}`);
+    if (b) b.classList.toggle(`is-active`, k === devKey);
+  });
+  const l = document.getElementById(`s2-dev-label`), s = document.getElementById(`s2-src-sub`), c = document.getElementById(`s2-cap-sub`), m = document.getElementById(`s2-mem-sub`);
+  if (l) l.textContent = d.label;
+  if (s) s.textContent = d.src;
+  if (c) c.textContent = d.cap;
+  if (m) m.textContent = d.mem;
+  const kt = document.getElementById(`s2-kicker`), tt = document.getElementById(`s2-title`), dd = document.getElementById(`s2-desc`);
+  if (kt) kt.textContent = `Système artificiel · Exemple`;
+  if (tt) tt.textContent = d.label;
+  if (dd) dd.textContent = d.desc;
+}
+
+function selectSysNode(id) {
+  const d = SYS_NODES[id];
+  if (!d) return;
+  const kt = document.getElementById(`s2-kicker`), tt = document.getElementById(`s2-title`), dd = document.getElementById(`s2-desc`);
+  if (kt) kt.textContent = d.k;
+  if (tt) tt.textContent = d.t;
+  if (dd) dd.textContent = d.d;
+}
+
+function selectInterest(id) {
+  const d = INTERESTS[id];
+  if (!d) return;
+  setGroupActive(`s4`, id);
+  const k = document.getElementById(`s4-kicker`), t = document.getElementById(`s4-title`), p = document.getElementById(`s4-desc`);
+  if (k) k.textContent = d.k;
+  if (t) t.textContent = d.t;
+  if (p) p.textContent = d.d;
+}
+
+function selectRegApp(id) {
+  const d = REG_APPS[id];
+  if (!d) return;
+  setGroupActive(`s5`, id);
+  const k = document.getElementById(`s5-kicker`), t = document.getElementById(`s5-title`), p = document.getElementById(`s5-desc`);
+  if (k) k.textContent = d.k;
+  if (t) t.textContent = d.t;
+  if (p) p.textContent = d.d;
+}
+
+function selectGlobApp(id) {
+  const d = GLOB_APPS[id];
+  if (!d) return;
+  setGroupActive(`s6`, id);
+  const k = document.getElementById(`s6-kicker`), t = document.getElementById(`s6-title`), p = document.getElementById(`s6-desc`);
+  if (k) k.textContent = d.k;
+  if (t) t.textContent = d.t;
+  if (p) p.textContent = d.d;
+}
+
+function selectIndicator(id) {
+  const d = INDICATORS[id];
+  if (!d) return;
+  setGroupActive(`s7`, id);
+  [`ndvi`, `flux`, `albedo`, `lai`].forEach(k => {
+    const b = document.getElementById(`ind-btn-${k}`);
+    if (b) b.classList.toggle(`is-active`, k === id);
+  });
+  const k = document.getElementById(`s7-kicker`), t = document.getElementById(`s7-title`), p = document.getElementById(`s7-desc`);
+  if (k) k.textContent = d.k;
+  if (t) t.textContent = d.t;
+  if (p) p.textContent = d.d;
+}
+
+// === TIMELINE SVG #3 BUILD & SELECTION ===
+const TIMELINE_PICKS = [
+  { idx: 0, yr: `1839`, label: `Photo` },
+  { idx: 1, yr: `1960`, label: `TIROS` },
+  { idx: 2, yr: `1972`, label: `Landsat 1` },
+  { idx: 3, yr: `1975`, label: `Landsat 2` },
+  { idx: 4, yr: `1984`, label: `Landsat 5` },
+  { idx: 5, yr: `1986`, label: `SPOT` },
+  { idx: 6, yr: `1991/95`, label: `ERS-1/2` },
+  { idx: 8, yr: `1999`, label: `TERRA` },
+  { idx: 9, yr: `2000`, label: `IKONOS` },
+  { idx: 10, yr: `2001`, label: `QuickBird` },
+  { idx: 11, yr: `2002`, label: `Envisat` },
+  { idx: 12, yr: `2006`, label: `ALOS` },
+  { idx: 14, yr: `2007`, label: `TSX/WV1/R2` },
+  { idx: 16, yr: `2008`, label: `GeoEye-1` },
+  { idx: 17, yr: `2009`, label: `WV-2` },
+  { idx: 18, yr: `2012`, label: `SPOT 6` },
+  { idx: 19, yr: `2013`, label: `Landsat 8` },
+  { idx: 20, yr: `2014`, label: `SPOT 7` }
+];
+
+function buildTimelineSvg() {
+  const host = document.getElementById(`s3-milestones`);
+  if (!host) return;
+  const startX = 40, endX = 640, step = (endX - startX) / (TIMELINE_PICKS.length - 1);
+  let html = ``;
+  TIMELINE_PICKS.forEach((m, i) => {
+    const x = Math.round(startX + i * step);
+    const up = i % 2 === 0;
+    const ly = up ? 92 : 164;
+    const yy = up ? 106 : 148;
+    html += `<g class="svg-node ${m.idx === 2 ? `is-selected` : ``}" data-group="s3" data-id="${m.idx}" tabindex="0" onclick="selectMilestone(${m.idx})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectMilestone(${m.idx});}">`;
+    html += `<line x1="${x}" y1="125" x2="${x}" y2="${up ? 112 : 138}" stroke="var(--outline)" stroke-width="1.5"/>`;
+    html += `<circle class="node-ring" cx="${x}" cy="125" r="7" fill="${m.idx >= 9 ? `var(--tertiary)` : `var(--primary)`}" stroke="var(--background)" stroke-width="2"/>`;
+    html += `<text x="${x}" y="${yy}" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-label)" font-size="8.5" font-weight="600">${m.yr}</text>`;
+    html += `<text x="${x}" y="${ly}" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-body)" font-size="8.5">${m.label}</text>`;
+    html += `</g>`;
+  });
+  host.innerHTML = html;
+}
+
+function selectMilestone(idx) {
+  const s = SATELLITES[idx];
+  if (!s) return;
+  setGroupActive(`s3`, String(idx));
+  const k = document.getElementById(`s3-kicker`), t = document.getElementById(`s3-title`), d = document.getElementById(`s3-desc`);
+  if (k) k.textContent = `${s.year} · ${s.agency}`;
+  if (t) t.textContent = `${s.name} (${s.resLabel})`;
+  if (d) d.textContent = s.note;
+}
+
+// === COMPARATEUR TABLEAU FILTRABLE ===
+function filterSatellites() {
+  const decEl = document.getElementById(`flt-decade`);
+  const agEl = document.getElementById(`flt-agency`);
+  const resEl = document.getElementById(`flt-res`);
+  const tbody = document.getElementById(`sat-table-body`);
+  const cnt = document.getElementById(`sat-count-label`);
+  if (!decEl || !agEl || !resEl || !tbody) return;
+
+  const dec = decEl.value, ag = agEl.value, res = resEl.value;
+  const rows = SATELLITES.filter(s =>
+    (dec === `all` || s.decade === dec) &&
+    (ag === `all` || s.agency === ag) &&
+    (res === `all` || s.resCat === res)
+  );
+
+  if (cnt) cnt.textContent = `${rows.length} mission${rows.length > 1 ? `s` : ``} affichée${rows.length > 1 ? `s` : ``}`;
+  if (!rows.length) {
+    tbody.innerHTML = `<tr><td colspan="5">Aucune mission ne correspond à cette combinaison de filtres. Cliquez sur Réinitialiser.</td></tr>`;
+    return;
+  }
+  tbody.innerHTML = rows.map(s => {
+    const pct = Math.max(6, Math.min(100, 105 - s.resVal));
+    return `<tr>
+      <td><strong>${s.year}</strong></td>
+      <td><strong>${s.name}</strong><br><span class="label-mono" style="text-transform:none;letter-spacing:0;">${s.note}</span></td>
+      <td><span class="pill-tag">${s.agency}</span></td>
+      <td>${s.resLabel}</td>
+      <td><span class="res-bar-track"><span class="res-bar-fill ${s.resCat === `thr` ? `is-thr` : ``}" style="width:${pct}%"></span></span><span class="label-mono">${s.resCat === `thr` ? `THR` : s.resCat === `hr` ? `HR` : `Std`}</span></td>
+    </tr>`;
+  }).join(``);
+}
+
+function resetSatFilters() {
+  const decEl = document.getElementById(`flt-decade`), agEl = document.getElementById(`flt-agency`), resEl = document.getElementById(`flt-res`);
+  if (decEl) decEl.value = `all`;
+  if (agEl) agEl.value = `all`;
+  if (resEl) resEl.value = `all`;
+  filterSatellites();
+}
+
+// === EVALUATION (QCM + EXAMENS BLANCS) ===
+function switchEvalTab(tab) {
+  [`qcm`, `ex1`, `ex2`].forEach(t => {
+    const btn = document.getElementById(`tab-${t}`);
+    const pnl = document.getElementById(`panel-${t}`);
+    if (btn) btn.classList.toggle(`is-active`, t === tab);
+    if (pnl) pnl.classList.toggle(`is-active`, t === tab);
+  });
+}
+
+function renderQcm() {
+  const host = document.getElementById(`qcm-container`);
+  const scoreEl = document.getElementById(`qcm-score`);
+  if (!host) return;
+  let score = 0;
+  host.innerHTML = QCM_QS.map((item, qi) => {
+    const picked = appState.qcmAnswers[qi];
+    const answered = typeof picked === `number`;
+    if (answered && picked === item.ans) score++;
+    const optsHtml = item.opts.map((opt, oi) => {
+      let cls = `q-opt`;
+      if (answered) {
+        if (oi === item.ans) cls += ` is-correct`;
+        else if (oi === picked) cls += ` is-wrong`;
+      }
+      return `<button type="button" class="${cls}" onclick="pickQcm(${qi}, ${oi})" ${answered ? `disabled` : ``}><span>${opt}</span></button>`;
+    }).join(``);
+    const fbHtml = answered ? `<div class="q-feedback ${picked === item.ans ? `is-ok` : `is-ko`}">${picked === item.ans ? `Correct — ` : `À revoir — `}${item.exp}</div>` : ``;
+    return `<div class="q-card"><p class="q-title">${item.q}</p><div class="q-options">${optsHtml}</div>${fbHtml}</div>`;
+  }).join(``);
+  if (scoreEl) scoreEl.textContent = `${score} / ${QCM_QS.length}`;
+}
+
+function pickQcm(qi, oi) {
+  if (typeof appState.qcmAnswers[qi] === `number`) return;
+  appState.qcmAnswers[qi] = oi;
+  renderQcm();
+  persistState();
+}
+
+function resetQcm(btn) {
+  if (btn.dataset.armed !== `true`) {
+    btn.dataset.armed = `true`;
+    btn.textContent = `Confirmer la réinitialisation`;
+    return;
+  }
+  btn.dataset.armed = `false`;
+  btn.textContent = `Réinitialiser le QCM`;
+  appState.qcmAnswers = {};
+  renderQcm();
+  persistState();
+}
+
+function renderExam(key) {
+  const qs = key === `ex1` ? EXAM1_QS : EXAM2_QS;
+  const answers = key === `ex1` ? appState.ex1Answers : appState.ex2Answers;
+  const submitted = key === `ex1` ? appState.ex1Submitted : appState.ex2Submitted;
+  const host = document.getElementById(`${key}-container`);
+  const scoreEl = document.getElementById(`${key}-score`);
+  if (!host) return;
+
+  let score = 0;
+  host.innerHTML = qs.map((item, qi) => {
+    const picked = answers[qi];
+    const hasPick = typeof picked === `number`;
+    if (submitted && hasPick && picked === item.ans) score++;
+    const optsHtml = item.opts.map((opt, oi) => {
+      let cls = `q-opt`;
+      if (!submitted && hasPick && oi === picked) cls += ` is-picked`;
+      if (submitted) {
+        if (oi === item.ans) cls += ` is-correct`;
+        else if (hasPick && oi === picked) cls += ` is-wrong`;
+      }
+      return `<button type="button" class="${cls}" onclick="pickExam('${key}', ${qi}, ${oi})" ${submitted ? `disabled` : ``}><span>${opt}</span></button>`;
+    }).join(``);
+    // STRICTLY HIDDEN until submitted
+    const fbHtml = submitted ? `<div class="q-feedback ${picked === item.ans ? `is-ok` : `is-ko`}">${picked === item.ans ? `Correct — ` : `Correction — `}${item.exp}</div>` : ``;
+    return `<div class="q-card"><p class="q-title">${item.q}</p><div class="q-options">${optsHtml}</div>${fbHtml}</div>`;
+  }).join(``);
+
+  if (scoreEl) {
+    scoreEl.textContent = submitted ? `Score final : ${score} / ${qs.length}` : `Correction masquée avant soumission`;
+  }
+}
+
+function pickExam(key, qi, oi) {
+  if (key === `ex1` && !appState.ex1Submitted) {
+    appState.ex1Answers[qi] = oi;
+    renderExam(`ex1`);
+    persistState();
+  } else if (key === `ex2` && !appState.ex2Submitted) {
+    appState.ex2Answers[qi] = oi;
+    renderExam(`ex2`);
+    persistState();
+  }
+}
+
+function submitExam(key) {
+  if (key === `ex1`) appState.ex1Submitted = true;
+  else appState.ex2Submitted = true;
+  renderExam(key);
+  persistState();
+}
+
+function resetExam(key) {
+  if (key === `ex1`) { appState.ex1Answers = {}; appState.ex1Submitted = false; }
+  else { appState.ex2Answers = {}; appState.ex2Submitted = false; }
+  renderExam(key);
+  persistState();
+}
+
+// === ANIMATION LOOP & AUTO-DIAGNOSTIC (7/7 SVG OK) ===
+let animFrameId = null;
+let animTickCount = 0;
+
+function tickAnimations(ts) {
+  const t = (ts || 0) * 0.00045;
+  const frac1 = t % 1;
+  const frac2 = (t + 0.5) % 1;
+
+  // SVG 1 particles
+  const p1 = document.getElementById(`s1-p1`), p2 = document.getElementById(`s1-p2`);
+  const p3 = document.getElementById(`s1-p3`), p4 = document.getElementById(`s1-p4`);
+  if (p1 && p2 && p3 && p4) {
+    p1.setAttribute(`cx`, (110 + 210 * frac1).toFixed(1));
+    p1.setAttribute(`cy`, (72 + 156 * frac1).toFixed(1));
+    p2.setAttribute(`cx`, (110 + 210 * frac2).toFixed(1));
+    p2.setAttribute(`cy`, (72 + 156 * frac2).toFixed(1));
+    p3.setAttribute(`cx`, (352 + 203 * frac1).toFixed(1));
+    p3.setAttribute(`cy`, (228 - 156 * frac1).toFixed(1));
+    p4.setAttribute(`cx`, (352 + 203 * frac2).toFixed(1));
+    p4.setAttribute(`cy`, (228 - 156 * frac2).toFixed(1));
+  }
+
+  // SVG 2 pulses
+  const natP = document.getElementById(`s2-nat-pulse`), artP = document.getElementById(`s2-art-pulse`);
+  if (natP && artP) {
+    natP.setAttribute(`cx`, (150 + 405 * frac1).toFixed(1));
+    artP.setAttribute(`cx`, (150 + 405 * frac2).toFixed(1));
+  }
+
+  // SVG 3 timeline scanner
+  const scan3 = document.getElementById(`s3-scanner`);
+  if (scan3) scan3.setAttribute(`cx`, (42 + 596 * ((t * 0.4) % 1)).toFixed(1));
+
+  // SVG 4 swath
+  const sw4 = document.getElementById(`s4-swath`);
+  if (sw4) {
+    const sx = (20 + 640 * ((t * 0.6) % 1)).toFixed(1);
+    sw4.setAttribute(`x1`, sx);
+    sw4.setAttribute(`x2`, sx);
+  }
+
+  // SVG 5 pulse
+  const p5 = document.getElementById(`s5-pulse`);
+  if (p5) p5.setAttribute(`r`, (46 + 18 * Math.abs(Math.sin(t * 4))).toFixed(1));
+
+  // SVG 6 orbital satellite
+  const sat6 = document.getElementById(`s6-sat`);
+  if (sat6) {
+    const ang = t * 4;
+    const x0 = 116 * Math.cos(ang), y0 = 42 * Math.sin(ang);
+    const rad = -18 * Math.PI / 180;
+    const xr = x0 * Math.cos(rad) - y0 * Math.sin(rad);
+    const yr = x0 * Math.sin(rad) + y0 * Math.cos(rad);
+    sat6.setAttribute(`cx`, (170 + xr).toFixed(1));
+    sat6.setAttribute(`cy`, (130 + yr).toFixed(1));
+  }
+
+  // SVG 7 indicators
+  const ndviC = document.getElementById(`s7-ndvi-cursor`);
+  const fluxD = document.getElementById(`s7-flux-dot`);
+  const laiB = document.getElementById(`s7-lai-bar`);
+  if (ndviC) ndviC.setAttribute(`cx`, (185 + 75 * Math.sin(t * 3)).toFixed(1));
+  if (fluxD) fluxD.setAttribute(`cy`, (84 + 12 * Math.sin(t * 4)).toFixed(1));
+  if (laiB) laiB.setAttribute(`width`, (95 + 35 * Math.abs(Math.sin(t * 2.5))).toFixed(1));
+
+  animTickCount++;
+  if (!window.matchMedia || !window.matchMedia(`(prefers-reduced-motion: reduce)`).matches) {
+    animFrameId = requestAnimationFrame(tickAnimations);
+  }
+}
+
+function runSvgSelfDiagnostic() {
+  const ids = [
+    `svg-1-chaine`, `svg-2-systemes`, `svg-3-frise`,
+    `svg-4-interets`, `svg-5-regional`, `svg-6-global`, `svg-7-indicateurs`
+  ];
+  let okCount = 0;
+  ids.forEach(id => {
+    const el = document.getElementById(id);
+    if (el && el.tagName.toLowerCase() === `svg`) {
+      const animNodes = el.querySelectorAll(`[data-anim-node]`);
+      let valid = true;
+      animNodes.forEach(node => {
+        [`cx`, `cy`, `x1`, `x2`, `r`, `width`].forEach(attr => {
+          const val = node.getAttribute(attr);
+          if (val !== null && Number.isNaN(Number(val))) valid = false;
+        });
+      });
+      if (valid) okCount++;
+    }
+  });
+  const badge = document.getElementById(`svg-diag-badge`);
+  if (badge) {
+    badge.textContent = `${okCount}/7 SVG OK`;
+    badge.classList.toggle(`is-error`, okCount !== 7);
+  }
+}
+
+function updateScrollProgress() {
+  const bar = document.getElementById(`scroll-progress-bar`);
+  if (!bar) return;
+  const docH = document.documentElement.scrollHeight - window.innerHeight;
+  const pct = docH > 0 ? Math.min(100, Math.max(0, (window.scrollY / docH) * 100)) : 0;
+  bar.style.width = `${pct.toFixed(1)}%`;
+
+  const links = document.querySelectorAll(`.eos-nav-link`);
+  let currentId = `notions`;
+  links.forEach(a => {
+    const id = a.getAttribute(`href`).slice(1);
+    const sec = document.getElementById(id);
+    if (sec && sec.getBoundingClientRect().top <= 130) currentId = id;
+  });
+  links.forEach(a => {
+    a.classList.toggle(`is-active`, a.getAttribute(`href`) === `#${currentId}`);
+  });
+}
+
+// === BOOTSTRAP ===
+window.addEventListener(`DOMContentLoaded`, async () => {
+  if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+    try {
+      const saved = await window.notebookAppApi.getAppState();
+      if (saved && typeof saved === `object`) {
+        appState = Object.assign(appState, saved);
+      }
+    } catch (e) {}
+  }
+
+  applyTheme(appState.theme || `light`);
+  buildTimelineSvg();
+  filterSatellites();
+  renderQcm();
+  renderExam(`ex1`);
+  renderExam(`ex2`);
+
+  if (animFrameId) cancelAnimationFrame(animFrameId);
+  tickAnimations(performance.now());
+  setTimeout(runSvgSelfDiagnostic, 120);
+
+  window.addEventListener(`scroll`, updateScrollProgress, { passive: true });
+  updateScrollProgress();
+
+  if (window.lucide && typeof window.lucide.createIcons === `function`) {
+    window.lucide.createIcons();
+  }
+  if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+    window.notebookAppApi.notifyAppReady();
+  }
+});
+</script>
+</body>
+</html>

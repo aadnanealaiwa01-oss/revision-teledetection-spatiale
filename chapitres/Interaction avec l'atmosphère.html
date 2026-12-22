@@ -1,0 +1,2480 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="artifact-type" content="narrative">
+<meta name="design-style" content="carbon">
+<title>Atmosphere Studio — Chapitre III : Interaction du rayonnement avec l'atmosphère</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/contrib/auto-render.min.js"></script>
+<style>
+:root {
+  color-scheme: light;
+  /* Palette Atmosphere Studio — Mode Jour */
+  --background: #F4F7FA;
+  --surface-container-low: #EEF2F6;
+  --surface-container: #FFFFFF;
+  --surface-container-high: #E6EDF5;
+  --on-surface: #1E293B;
+  --on-surface-variant: #475569;
+  --outline: #94A3B8;
+  --outline-variant: #DCE3EC;
+
+  --primary: #0284C7;
+  --on-primary: #FFFFFF;
+  --primary-container: #E0F2FE;
+  --on-primary-container: #0C4A6E;
+
+  --secondary: #0F766E;
+  --secondary-container: #CCFBF1;
+  --on-secondary-container: #134E4A;
+
+  --tertiary: #D97706;
+  --tertiary-container: #FEF3C7;
+  --on-tertiary-container: #78350F;
+
+  --error: #DC2626;
+  --on-error: #FFFFFF;
+  --error-container: #FEE2E2;
+  --on-error-container: #7F1D1D;
+
+  --positive: #0F766E;
+  --warning: #D97706;
+  --focus: #0284C7;
+
+  /* Data & Schémas SVG */
+  --data-1: #0284C7;
+  --data-2: #0F766E;
+  --data-3: #D97706;
+  --data-4: #7C3AED;
+  --data-5: #DC2626;
+  --data-context: #64748B;
+  --solar-gold: #F59E0B;
+  --solar-pale: #FDE68A;
+  --sky-blue: #38BDF8;
+  --sky-deep: #0369A1;
+  --earth-surface: #CBD5E1;
+  --earth-ground: #334155;
+  --cloud-fill: #E2E8F0;
+  --night-sky: #0F172A;
+  --sunset-sky: #EA580C;
+
+  /* Fonts */
+  --font-headline: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-label: 'JetBrains Mono', monospace;
+
+  /* Type scale */
+  --display-size: clamp(1.85rem, 1.35rem + 1.8vw, 2.5rem);
+  --headline-size: clamp(1.3rem, 1.1rem + 0.8vw, 1.65rem);
+  --subhead-size: clamp(1.05rem, 0.98rem + 0.35vw, 1.2rem);
+  --body-size: clamp(0.95rem, 0.92rem + 0.15vw, 1.02rem);
+  --label-size: 0.75rem;
+
+  /* Radii & Effects */
+  --rounded: 0.375rem;
+  --rounded-lg: 0.625rem;
+  --rounded-full: 9999px;
+  --shadow-1: 0 1px 3px rgb(15 23 42 / 0.06), 0 1px 2px rgb(15 23 42 / 0.04);
+  --shadow-2: 0 8px 24px rgb(15 23 42 / 0.10);
+  --rule: 1px solid var(--outline-variant);
+  --field-rule: 1px solid var(--outline);
+  --indicator: 2px solid var(--primary);
+
+  /* Spacing scale */
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2.5rem;
+  --space-2xl: 4rem;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+  --dur-long: 420ms;
+
+  --sidebar-w: 272px;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --background: #0B111A;
+  --surface-container-low: #111926;
+  --surface-container: #151F2E;
+  --surface-container-high: #1E293B;
+  --on-surface: #E2E8F0;
+  --on-surface-variant: #94A3B8;
+  --outline: #475569;
+  --outline-variant: #253346;
+
+  --primary: #38BDF8;
+  --on-primary: #082F49;
+  --primary-container: #0C4A6E;
+  --on-primary-container: #E0F2FE;
+
+  --secondary: #2DD4BF;
+  --secondary-container: #115E59;
+  --on-secondary-container: #CCFBF1;
+
+  --tertiary: #FBBF24;
+  --tertiary-container: #78350F;
+  --on-tertiary-container: #FEF3C7;
+
+  --error: #F87171;
+  --on-error: #450A0A;
+  --error-container: #7F1D1D;
+  --on-error-container: #FEE2E2;
+
+  --positive: #2DD4BF;
+  --warning: #FBBF24;
+  --focus: #38BDF8;
+
+  --data-1: #38BDF8;
+  --data-2: #2DD4BF;
+  --data-3: #FBBF24;
+  --data-4: #A78BFA;
+  --data-5: #F87171;
+  --data-context: #94A3B8;
+  --earth-surface: #1E293B;
+  --earth-ground: #0F172A;
+  --cloud-fill: #334155;
+  --shadow-1: 0 2px 6px rgb(0 0 0 / 0.35);
+  --shadow-2: 0 10px 28px rgb(0 0 0 / 0.45);
+}
+
+/* Base reset */
+*, *::before, *::after { box-sizing: border-box; }
+html, body {
+  overflow-x: clip;
+  margin: 0;
+  padding: 0;
+  background: var(--background);
+  color: var(--on-surface);
+  font-family: var(--font-body);
+  font-size: var(--body-size);
+  line-height: 1.6;
+  scroll-behavior: smooth;
+}
+header { position: static !important; }
+button, input, select, textarea { font-family: inherit; font-size: inherit; color: inherit; }
+
+/* Focus accessibility */
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* Progress Bar */
+.reading-progress {
+  position: fixed;
+  top: 0;
+  left: var(--sidebar-w);
+  right: 0;
+  height: 3px;
+  background: var(--outline-variant);
+  z-index: 40;
+}
+.reading-progress-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--primary);
+  transition: width var(--dur-micro) var(--ease-out);
+}
+
+/* Layout Shell */
+.app-shell {
+  display: grid;
+  grid-template-columns: var(--sidebar-w) minmax(0, 1fr);
+  min-height: 100vh;
+}
+
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: var(--sidebar-w);
+  background: var(--surface-container);
+  border-right: var(--rule);
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-lg) var(--space-md);
+  gap: var(--space-md);
+  overflow-y: auto;
+  z-index: 30;
+}
+
+.brand-block {
+  border-bottom: var(--rule);
+  padding-bottom: var(--space-md);
+}
+.brand-kicker {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--primary);
+  font-weight: 600;
+}
+.brand-title {
+  font-family: var(--font-headline);
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin: var(--space-xs) 0 0;
+  line-height: 1.25;
+}
+.brand-sub {
+  font-size: 0.8rem;
+  color: var(--on-surface-variant);
+  margin: var(--space-xs) 0 0;
+}
+
+.status-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  align-items: center;
+}
+.diag-badge {
+  font-family: var(--font-label);
+  font-size: 0.72rem;
+  padding: 0.25rem 0.5rem;
+  border-radius: var(--rounded);
+  border: var(--rule);
+  background: var(--secondary-container);
+  color: var(--on-secondary-container);
+  font-weight: 600;
+}
+.diag-badge.is-error {
+  background: var(--error-container);
+  color: var(--on-error-container);
+}
+
+.nav-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.nav-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  padding: 0.55rem 0.65rem;
+  border-radius: var(--rounded);
+  text-decoration: none;
+  color: var(--on-surface-variant);
+  font-size: 0.85rem;
+  font-weight: 500;
+  border-left: 2px solid transparent;
+  transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+  min-height: 44px;
+}
+.nav-link:hover {
+  background: var(--surface-container-high);
+  color: var(--on-surface);
+}
+.nav-link.is-active {
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+  border-left: 2px solid var(--primary);
+  font-weight: 600;
+}
+.nav-slide {
+  font-family: var(--font-label);
+  font-size: 0.7rem;
+  color: var(--on-surface-variant);
+  flex-shrink: 0;
+}
+
+.sidebar-footer {
+  margin-top: auto;
+  padding-top: var(--space-md);
+  border-top: var(--rule);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.main-area {
+  grid-column: 2;
+  min-width: 0;
+}
+.main-content {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: var(--space-xl) var(--space-lg) var(--space-2xl);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xl);
+}
+.main-content * { min-width: 0; }
+
+/* Mobile topbar */
+.mobile-bar {
+  display: none;
+  background: var(--surface-container);
+  border-bottom: var(--rule);
+  padding: var(--space-sm) var(--space-md);
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+}
+
+/* Typography & Hero */
+.hero-header {
+  background: var(--surface-container);
+  border: var(--rule);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-xl);
+  box-shadow: var(--shadow-1);
+}
+.kicker-mono {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--primary);
+  font-weight: 600;
+}
+.hero-title {
+  font-family: var(--font-headline);
+  font-size: var(--display-size);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  margin: var(--space-sm) 0 var(--space-md);
+}
+.hero-lead {
+  color: var(--on-surface-variant);
+  max-width: 65ch;
+  margin: 0 0 var(--space-lg);
+}
+.kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: var(--space-md);
+  border-top: var(--rule);
+  padding-top: var(--space-md);
+}
+.kpi-tile {
+  padding: var(--space-sm) var(--space-md);
+  background: var(--surface-container-low);
+  border: var(--rule);
+  border-radius: var(--rounded);
+}
+.kpi-label {
+  font-family: var(--font-label);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--on-surface-variant);
+}
+.kpi-val {
+  font-family: var(--font-label);
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: var(--on-surface);
+  margin-top: 2px;
+}
+
+/* Section & Card */
+.section-card {
+  background: var(--surface-container);
+  border: var(--rule);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-xl);
+  box-shadow: var(--shadow-1);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+  scroll-margin-top: 1.25rem;
+}
+.section-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--space-md);
+  border-bottom: var(--rule);
+  padding-bottom: var(--space-md);
+}
+.section-title {
+  font-family: var(--font-headline);
+  font-size: var(--headline-size);
+  font-weight: 700;
+  line-height: 1.2;
+  margin: var(--space-xs) 0 0;
+}
+.slide-pill {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  padding: 0.3rem 0.65rem;
+  border-radius: var(--rounded);
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.prose-col {
+  max-width: 68ch;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+/* Two-column interactive figure + inspector */
+.lab-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  gap: var(--space-lg);
+  align-items: start;
+}
+.svg-stage {
+  background: var(--surface-container-low);
+  border: var(--rule);
+  border-radius: var(--rounded);
+  padding: var(--space-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+.svg-stage svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.inspector-panel {
+  background: var(--surface-container-low);
+  border: var(--rule);
+  border-radius: var(--rounded);
+  padding: var(--space-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+.inspector-title {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--primary);
+  font-weight: 600;
+  margin: 0;
+}
+
+/* Controls & Buttons */
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  align-items: center;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+  min-height: 44px;
+  padding: 0.5rem 0.95rem;
+  border-radius: var(--rounded);
+  border: 1px solid var(--outline);
+  background: var(--surface-container);
+  color: var(--on-surface);
+  font-weight: 500;
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+}
+.btn:hover { background: var(--surface-container-high); }
+.btn.is-primary {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--on-primary);
+}
+.btn.is-primary:hover {
+  filter: brightness(0.92);
+}
+.btn.is-active {
+  background: var(--primary-container);
+  border-color: var(--primary);
+  color: var(--on-primary-container);
+  font-weight: 600;
+}
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.control-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+.control-label {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-label);
+  font-size: 0.78rem;
+  color: var(--on-surface-variant);
+}
+.control-label strong {
+  color: var(--on-surface);
+}
+input[type="range"] {
+  width: 100%;
+  accent-color: var(--primary);
+  min-height: 36px;
+  cursor: pointer;
+}
+input[type="number"], select, textarea {
+  width: 100%;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid var(--outline);
+  border-radius: var(--rounded);
+  background: var(--surface-container);
+  color: var(--on-surface);
+}
+textarea {
+  min-height: 96px;
+  resize: vertical;
+  line-height: 1.5;
+}
+
+/* Tables */
+.data-table-wrap {
+  overflow-x: auto;
+  border: var(--rule);
+  border-radius: var(--rounded);
+}
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+.data-table th {
+  font-family: var(--font-label);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  text-align: left;
+  padding: 0.65rem 0.75rem;
+  background: var(--surface-container-high);
+  color: var(--on-surface-variant);
+  border-bottom: var(--rule);
+}
+.data-table td {
+  padding: 0.6rem 0.75rem;
+  border-bottom: var(--rule);
+  vertical-align: top;
+}
+.data-table tr:last-child td { border-bottom: none; }
+.data-table tr.is-interactive { cursor: pointer; }
+.data-table tr.is-interactive:hover { background: var(--surface-container-high); }
+.data-table tr.is-selected { background: var(--primary-container); }
+.num-mono {
+  font-family: var(--font-label);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Callouts & Details */
+.callout {
+  border-left: 3px solid var(--primary);
+  background: var(--surface-container-low);
+  padding: var(--space-md);
+  border-radius: 0 var(--rounded) var(--rounded) 0;
+}
+.callout.is-amber { border-left-color: var(--tertiary); }
+.callout.is-emerald { border-left-color: var(--secondary); }
+
+details.explain-box {
+  border: var(--rule);
+  border-radius: var(--rounded);
+  background: var(--surface-container-low);
+  padding: 0.65rem var(--space-md);
+}
+details.explain-box summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--primary);
+  min-height: 36px;
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+details.explain-box[open] summary {
+  margin-bottom: var(--space-sm);
+  border-bottom: var(--rule);
+  padding-bottom: var(--space-xs);
+}
+
+/* Formula Cards */
+.formula-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: var(--space-md);
+}
+.formula-card {
+  background: var(--surface-container-low);
+  border: var(--rule);
+  border-radius: var(--rounded);
+  padding: var(--space-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+.math-display {
+  background: var(--surface-container);
+  border: var(--rule);
+  border-radius: var(--rounded);
+  padding: var(--space-md);
+  overflow-x: auto;
+  text-align: center;
+}
+
+/* Exercises, QCM, Exams */
+.exercise-card {
+  border: var(--rule);
+  border-radius: var(--rounded);
+  padding: var(--space-md);
+  background: var(--surface-container-low);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+.qcm-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+.qcm-item {
+  border: var(--rule);
+  border-radius: var(--rounded);
+  padding: var(--space-md);
+  background: var(--surface-container-low);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+.qcm-item.is-trap {
+  border-left: 3px solid var(--tertiary);
+}
+.qcm-opts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: var(--space-sm);
+}
+.qcm-opt {
+  text-align: left;
+  min-height: 44px;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid var(--outline);
+  border-radius: var(--rounded);
+  background: var(--surface-container);
+  cursor: pointer;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-sm);
+  transition: background-color var(--dur-micro) var(--ease-out);
+}
+.qcm-opt:hover:not(:disabled) { background: var(--surface-container-high); }
+.qcm-opt.is-correct {
+  background: var(--secondary-container);
+  border-color: var(--secondary);
+  color: var(--on-secondary-container);
+  font-weight: 600;
+}
+.qcm-opt.is-wrong {
+  background: var(--error-container);
+  border-color: var(--error);
+  color: var(--on-error-container);
+}
+.qcm-feedback {
+  font-size: 0.875rem;
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--rounded);
+  background: var(--surface-container);
+  border: var(--rule);
+}
+.exam-problem {
+  border: var(--rule);
+  border-radius: var(--rounded);
+  padding: var(--space-md);
+  background: var(--surface-container-low);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+.exam-solution {
+  border-top: 2px solid var(--secondary);
+  background: var(--surface-container);
+  padding: var(--space-md);
+  border-radius: var(--rounded);
+}
+[hidden] { display: none !important; }
+
+/* SVG Animations & Interactive Hover */
+.svg-interactive { cursor: pointer; transition: opacity var(--dur-micro) var(--ease-out); }
+.svg-interactive:hover { opacity: 0.84; }
+.flow-dash {
+  stroke-dasharray: 8 6;
+  animation: dashFlow 1.6s linear infinite;
+}
+.flow-dash-slow {
+  stroke-dasharray: 6 6;
+  animation: dashFlow 2.6s linear infinite;
+}
+.pulse-node {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: nodePulse 2.4s ease-in-out infinite;
+}
+.photon-wave {
+  transition: transform 0.65s var(--ease-out), opacity 0.4s var(--ease-out);
+}
+@keyframes dashFlow {
+  to { stroke-dashoffset: -28; }
+}
+@keyframes nodePulse {
+  0%, 100% { transform: scale(1); opacity: 0.9; }
+  50% { transform: scale(1.08); opacity: 1; }
+}
+
+/* Responsive */
+@media (max-width: 960px) {
+  .app-shell { grid-template-columns: 1fr; }
+  .sidebar {
+    position: fixed;
+    transform: translateX(-100%);
+    transition: transform var(--dur-short) var(--ease-out);
+    box-shadow: var(--shadow-2);
+  }
+  .sidebar.is-open { transform: translateX(0); }
+  .main-area { grid-column: 1; }
+  .reading-progress { left: 0; }
+  .mobile-bar { display: flex; }
+  .lab-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .main-content { padding: var(--space-md); gap: var(--space-lg); }
+  .section-card, .hero-header { padding: var(--space-md); }
+  .qcm-opts { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+<body>
+
+<div class="reading-progress" aria-hidden="true">
+  <div class="reading-progress-fill" id="progress-fill"></div>
+</div>
+
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar" aria-label="Navigation du Chapitre III">
+    <div class="brand-block">
+      <div class="brand-kicker">Atmosphere Studio</div>
+      <h1 class="brand-title">Chapitre III — Interaction Rayonnement &amp; Atmosphère</h1>
+      <p class="brand-sub">SIE &amp; EEIA • Pr. Z. E. El Morjani • Slides 32–42</p>
+    </div>
+
+    <div class="status-row">
+      <span class="diag-badge" id="svg-diag-badge">Vérification SVG…</span>
+      <span class="diag-badge" id="qcm-sidebar-score">QCM : 0/30</span>
+    </div>
+
+    <ul class="nav-list" id="nav-list">
+      <li><a class="nav-link is-active" href="#sec-intro"><span>Vue d'ensemble</span><span class="nav-slide">s.32–42</span></a></li>
+      <li><a class="nav-link" href="#sec-profil"><span>1. Structure &amp; Gaz</span><span class="nav-slide">s.32</span></a></li>
+      <li><a class="nav-link" href="#sec-bilan"><span>2. Bilan radiatif</span><span class="nav-slide">s.33</span></a></li>
+      <li><a class="nav-link" href="#sec-rayleigh"><span>3. Diffusion Rayleigh</span><span class="nav-slide">s.35–36</span></a></li>
+      <li><a class="nav-link" href="#sec-mie"><span>4. Diffusion Mie &amp; Bilan</span><span class="nav-slide">s.37–38</span></a></li>
+      <li><a class="nav-link" href="#sec-trajet"><span>5. Trajet &amp; Extinction</span><span class="nav-slide">s.34,39</span></a></li>
+      <li><a class="nav-link" href="#sec-quantique"><span>6. Absorption quantique</span><span class="nav-slide">s.40</span></a></li>
+      <li><a class="nav-link" href="#sec-fenetres"><span>7. Fenêtres atmosphériques</span><span class="nav-slide">s.41–42</span></a></li>
+      <li><a class="nav-link" href="#sec-maths"><span>Équations &amp; Démos</span><span class="nav-slide">KaTeX</span></a></li>
+      <li><a class="nav-link" href="#sec-exercices"><span>Exercices dirigés (4)</span><span class="nav-slide">TD</span></a></li>
+      <li><a class="nav-link" href="#sec-qcm"><span>QCM d'entraînement (30)</span><span class="nav-slide">/30</span></a></li>
+      <li><a class="nav-link" href="#sec-ds"><span>Examen blanc 1 — DS</span><span class="nav-slide">Écrit</span></a></li>
+      <li><a class="nav-link" href="#sec-final"><span>Examen blanc 2 — Final</span><span class="nav-slide">Écrit</span></a></li>
+    </ul>
+
+    <div class="sidebar-footer">
+      <button type="button" class="btn" id="theme-toggle-btn" onclick="toggleTheme()">Passer en Mode Nuit</button>
+      <button type="button" class="btn" id="reset-progress-btn" onclick="resetAllProgress(this)">Réinitialiser la progression</button>
+    </div>
+  </aside>
+
+  <div class="main-area">
+    <div class="mobile-bar">
+      <button type="button" class="btn" onclick="toggleMobileSidebar()">Menu Chapitre III</button>
+      <span class="kicker-mono" id="mobile-progress-label">0% lu</span>
+      <button type="button" class="btn" onclick="toggleTheme()">Thème</button>
+    </div>
+
+    <main class="main-content">
+      <!-- HERO -->
+      <header class="hero-header" id="sec-intro">
+        <div class="kicker-mono">Télédétection Spatiale • FSA Taroudant • Chapitre III (Slides 32 à 42)</div>
+        <h2 class="hero-title">L'atmosphère agit comme un filtre sélectif qui diffuse, absorbe et biaise tout signal satellitaire</h2>
+        <p class="hero-lead">
+          Avant et après sa réflexion sur la surface terrestre, le rayonnement électromagnétique traverse une enveloppe stratifiée de gaz et d'aérosols. Maîtriser la diffusion de Rayleigh et de Mie, la géométrie du trajet optique, l'absorption quantique et les fenêtres atmosphériques permet de choisir les bonnes bandes spectrales et de corriger les images.
+        </p>
+        <div class="kpi-strip">
+          <div class="kpi-tile">
+            <div class="kpi-label">Énergie absorbée au sol</div>
+            <div class="kpi-val">50 %</div>
+          </div>
+          <div class="kpi-tile">
+            <div class="kpi-label">Albédo planétaire (PDF)</div>
+            <div class="kpi-val">30 %</div>
+          </div>
+          <div class="kpi-tile">
+            <div class="kpi-label">Loi de Rayleigh</div>
+            <div class="kpi-val">I_diff ∝ λ⁻⁴</div>
+          </div>
+          <div class="kpi-tile">
+            <div class="kpi-label">Fenêtres IRT clés</div>
+            <div class="kpi-val">3–5 &amp; 8–14 µm</div>
+          </div>
+        </div>
+      </header>
+
+      <!-- SECTION 1 : PROFIL THERMIQUE & COMPOSITION -->
+      <section class="section-card" id="sec-profil">
+        <div class="section-head">
+          <div>
+            <div class="kicker-mono">Schéma 1 / 7 • Structure verticale</div>
+            <h2 class="section-title">Profil thermique (0–100 km) et composition gazeuse de l'atmosphère</h2>
+          </div>
+          <span class="slide-pill">Slide 32</span>
+        </div>
+
+        <div class="prose-col">
+          <p>
+            L'atmosphère est un milieu stratifié dont les gaz et particules varient dans l'espace et dans le temps. Sa structure thermique la subdivise en quatre couches principales séparées par des pauses (tropopause, stratopause, mésopause). L'azote et l'oxygène constituent près de 99 % de l'air sec, tandis que des gaz minoritaires (<span class="num-mono">CO₂, O₃, H₂O</span>) pilotent l'absorption spectrale.
+          </p>
+        </div>
+
+        <div class="lab-grid">
+          <div class="svg-stage">
+            <svg id="svg-1-profil" viewBox="0 0 640 420" role="img" aria-label="Profil thermique vertical et couches atmosphériques de 0 à 100 km">
+              <defs>
+                <linearGradient id="ozoneBandGrad" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="var(--data-2)" stop-opacity="0.18"/>
+                  <stop offset="100%" stop-color="var(--data-1)" stop-opacity="0.06"/>
+                </linearGradient>
+              </defs>
+              <!-- Background frame -->
+              <rect x="65" y="20" width="545" height="345" fill="var(--surface-container)" stroke="var(--outline-variant)" stroke-width="1"/>
+              <!-- Layer bands (z from 0 at y=365 to 100 km at y=20 => 3.45 px/km) -->
+              <!-- Thermosphere >80 km: y=20..89 -->
+              <rect class="svg-interactive" x="65" y="20" width="545" height="69" fill="var(--data-4)" fill-opacity="0.08" onclick="inspectLayer('thermosphere')"/>
+              <!-- Mesosphere 50-80 km: y=89..192.5 -->
+              <rect class="svg-interactive" x="65" y="89" width="545" height="103.5" fill="var(--data-1)" fill-opacity="0.06" onclick="inspectLayer('mesosphere')"/>
+              <!-- Stratosphere 12-50 km: y=192.5..323.6 -->
+              <rect class="svg-interactive" x="65" y="192.5" width="545" height="131.1" fill="var(--data-2)" fill-opacity="0.08" onclick="inspectLayer('stratosphere')"/>
+              <!-- Ozone layer highlight ~20-35 km: y=244..296 -->
+              <rect class="svg-interactive" x="65" y="244" width="545" height="52" fill="url(#ozoneBandGrad)" stroke="var(--data-2)" stroke-dasharray="4 4" stroke-width="1" onclick="inspectLayer('ozone')"/>
+              <!-- Troposphere 0-12 km: y=323.6..365 -->
+              <rect class="svg-interactive" x="65" y="323.6" width="545" height="41.4" fill="var(--data-3)" fill-opacity="0.14" onclick="inspectLayer('troposphere')"/>
+
+              <!-- Horizontal pause lines -->
+              <line x1="65" y1="323.6" x2="610" y2="323.6" stroke="var(--outline)" stroke-dasharray="5 4" stroke-width="1"/>
+              <line x1="65" y1="192.5" x2="610" y2="192.5" stroke="var(--outline)" stroke-dasharray="5 4" stroke-width="1"/>
+              <line x1="65" y1="89" x2="610" y2="89" stroke="var(--outline)" stroke-dasharray="5 4" stroke-width="1"/>
+
+              <!-- Vertical temperature grid (-100 C to +40 C => 65..610, width=545, 3.89 px/C) -->
+              <line x1="142.8" y1="20" x2="142.8" y2="365" stroke="var(--outline-variant)" stroke-dasharray="2 3"/>
+              <line x1="259.6" y1="20" x2="259.6" y2="365" stroke="var(--outline-variant)" stroke-dasharray="2 3"/>
+              <line x1="454.3" y1="20" x2="454.3" y2="365" stroke="var(--outline)" stroke-width="1"/>
+              <line x1="532.1" y1="20" x2="532.1" y2="365" stroke="var(--outline-variant)" stroke-dasharray="2 3"/>
+
+              <!-- Axes labels -->
+              <text x="34" y="195" transform="rotate(-90 34 195)" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="11">Altitude z (km)</text>
+              <text x="58" y="368" text-anchor="end" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="11">0</text>
+              <text x="58" y="327" text-anchor="end" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="11">12</text>
+              <text x="58" y="270" text-anchor="end" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="11">28</text>
+              <text x="58" y="196" text-anchor="end" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="11">50</text>
+              <text x="58" y="93" text-anchor="end" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="11">80</text>
+              <text x="58" y="26" text-anchor="end" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="11">100</text>
+
+              <text x="142.8" y="384" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="11">-80°C</text>
+              <text x="259.6" y="384" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="11">-50°C</text>
+              <text x="454.3" y="384" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-label)" font-size="11" font-weight="600">0°C</text>
+              <text x="532.1" y="384" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="11">+20°C</text>
+              <text x="338" y="405" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="11">Température T(z) en °C (cliquez sur une couche)</text>
+
+              <!-- Layer labels -->
+              <text x="598" y="349" text-anchor="end" fill="var(--on-surface)" font-family="var(--font-body)" font-size="12" font-weight="600">Troposphère (0–12 km)</text>
+              <text x="598" y="274" text-anchor="end" fill="var(--secondary)" font-family="var(--font-label)" font-size="11" font-weight="600">Couche d'ozone O₃ (~20–35 km)</text>
+              <text x="598" y="216" text-anchor="end" fill="var(--on-surface)" font-family="var(--font-body)" font-size="12" font-weight="600">Stratosphère (12–50 km)</text>
+              <text x="598" y="145" text-anchor="end" fill="var(--on-surface)" font-family="var(--font-body)" font-size="12" font-weight="600">Mésosphère (50–80 km)</text>
+              <text x="598" y="56" text-anchor="end" fill="var(--on-surface)" font-family="var(--font-body)" font-size="12" font-weight="600">Thermosphère (&gt; 80 km)</text>
+
+              <!-- Animated Temperature Profile T(z):
+                   z=0km: +15C (x=512.7, y=365)
+                   z=12km: -56C (x=236.2, y=323.6)
+                   z=20km: -56C (x=236.2, y=296)
+                   z=50km: -2C (x=446.5, y=192.5)
+                   z=80km: -90C (x=103.9, y=89)
+                   z=100km: +10C (x=493.2, y=20) -->
+              <polyline id="temp-curve" points="512.7,365 236.2,323.6 236.2,296 446.5,192.5 103.9,89 493.2,20"
+                fill="none" stroke="var(--data-5)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+              <polyline points="512.7,365 236.2,323.6 236.2,296 446.5,192.5 103.9,89 493.2,20"
+                fill="none" stroke="var(--solar-gold)" stroke-width="1.5" class="flow-dash"/>
+
+              <!-- Interactive probe marker -->
+              <circle id="probe-dot" cx="512.7" cy="365" r="6" fill="var(--primary)" stroke="var(--surface-container)" stroke-width="2" class="pulse-node"/>
+              <text id="probe-label" x="498" y="357" text-anchor="end" fill="var(--primary)" font-family="var(--font-label)" font-size="11" font-weight="600">z=0 km | +15 °C</text>
+            </svg>
+
+            <div class="control-group">
+              <label class="control-label" for="alt-slider">
+                <span>Sonde altimétrique interactive</span>
+                <strong id="alt-readout">0 km (T ≈ +15 °C)</strong>
+              </label>
+              <input type="range" id="alt-slider" min="0" max="100" value="0" oninput="updateAltitudeProbe(this.value)">
+            </div>
+          </div>
+
+          <div class="inspector-panel">
+            <h3 class="inspector-title">Inspection couche &amp; gaz (Slide 32)</h3>
+            <div id="layer-inspector" class="callout">
+              <strong>Troposphère (0–12 km)</strong> : Température décroissante (~ −6,5 °C/km jusqu'à −56 °C). Concentre ~80 % de la masse atmosphérique, quasi toute la vapeur d'eau (H₂O), les nuages et les aérosols (diffusion de Mie).
+            </div>
+
+            <div class="data-table-wrap">
+              <table class="data-table" id="gas-table">
+                <thead>
+                  <tr>
+                    <th>Gaz</th>
+                    <th>Volume</th>
+                    <th>Rôle en TD</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="is-interactive is-selected" onclick="selectGasRow(this, 'N2')">
+                    <td class="num-mono"><strong>N₂</strong> (Azote)</td>
+                    <td class="num-mono">78,084 %</td>
+                    <td>Diffusion Rayleigh (particules &lt; λ)</td>
+                  </tr>
+                  <tr class="is-interactive" onclick="selectGasRow(this, 'O2')">
+                    <td class="num-mono"><strong>O₂</strong> (Oxygène)</td>
+                    <td class="num-mono">20,6476 %</td>
+                    <td>Rayleigh + raies d'absorption (~0,76 µm)</td>
+                  </tr>
+                  <tr class="is-interactive" onclick="selectGasRow(this, 'Ar')">
+                    <td class="num-mono"><strong>Ar</strong> (Argon)</td>
+                    <td class="num-mono">0,934 %</td>
+                    <td>Gaz inerte, faible contribution Rayleigh</td>
+                  </tr>
+                  <tr class="is-interactive" onclick="selectGasRow(this, 'CO2')">
+                    <td class="num-mono"><strong>CO₂</strong></td>
+                    <td class="num-mono">~0,035 %</td>
+                    <td>Forte absorption IRM / IRT (~4,3 et 15 µm)</td>
+                  </tr>
+                  <tr class="is-interactive" onclick="selectGasRow(this, 'O3')">
+                    <td class="num-mono"><strong>O₃</strong> (Ozone)</td>
+                    <td class="num-mono">Traces</td>
+                    <td>Bloque UV (&lt;0,3 µm) + bande IRT (~9,5 µm)</td>
+                  </tr>
+                  <tr class="is-interactive" onclick="selectGasRow(this, 'H2O')">
+                    <td class="num-mono"><strong>H₂O</strong> (Vapeur)</td>
+                    <td class="num-mono">0–4 % var.</td>
+                    <td>Absorbant majeur PIR/IRT + piège 22 µm–1 m</td>
+                  </tr>
+                  <tr class="is-interactive" onclick="selectGasRow(this, 'SO2NO2')">
+                    <td class="num-mono"><strong>SO₂, NO₂</strong></td>
+                    <td class="num-mono">Traces</td>
+                    <td>Gaz traces &amp; polluants (UV / visible)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div id="gas-detail" style="font-size:0.85rem;color:var(--on-surface-variant);">
+              Sélectionnez un gaz dans le tableau pour afficher son impact radiatif précis.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 2 : BILAN RADIATIF -->
+      <section class="section-card" id="sec-bilan">
+        <div class="section-head">
+          <div>
+            <div class="kicker-mono">Schéma 2 / 7 • Bilan énergétique solaire</div>
+            <h2 class="section-title">Bilan radiatif de l'atmosphère : répartition des 100 % incidents</h2>
+          </div>
+          <span class="slide-pill">Slide 33</span>
+        </div>
+
+        <div class="prose-col">
+          <p>
+            Sur 100 % du rayonnement solaire incident au sommet de l'atmosphère, seule la moitié atteint la surface terrestre et y est absorbée (<span class="num-mono">50 %</span>). Le reste est réfléchi vers l'espace par les nuages (<span class="num-mono">20 %</span>), rétrodiffusé par l'atmosphère (<span class="num-mono">6 %</span>), réfléchi par le sol (<span class="num-mono">4 %</span>), ou absorbé en vol par l'atmosphère (<span class="num-mono">15 %</span>) et les nuages (<span class="num-mono">5 %</span>).
+          </p>
+        </div>
+
+        <div class="lab-grid">
+          <div class="svg-stage">
+            <svg id="svg-2-bilan" viewBox="0 0 640 390" role="img" aria-label="Bilan radiatif de l'atmosphère selon le slide 33">
+              <!-- Sky & Ground bands -->
+              <rect x="0" y="0" width="640" height="310" fill="var(--surface-container)"/>
+              <rect x="0" y="310" width="640" height="80" fill="var(--earth-surface)"/>
+              <line x1="0" y1="310" x2="640" y2="310" stroke="var(--earth-ground)" stroke-width="2"/>
+              <text x="20" y="28" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="11">SOMMET DE L'ATMOSPHÈRE (TOA)</text>
+              <text x="20" y="346" fill="var(--on-surface)" font-family="var(--font-headline)" font-size="13" font-weight="600">SURFACE TERRESTRE</text>
+
+              <!-- Cloud mass -->
+              <g class="svg-interactive" onclick="inspectBudget('cloud')">
+                <path d="M120,175 Q130,145 165,150 Q190,128 230,145 Q265,142 275,168 Q295,180 280,200 L120,200 Q100,192 120,175 Z"
+                  fill="var(--cloud-fill)" stroke="var(--outline)" stroke-width="1.5"/>
+                <text x="195" y="178" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-body)" font-size="12" font-weight="600">Nuages</text>
+              </g>
+
+              <!-- 100% Incident Solar Arrow (Yellow thick) -->
+              <g class="svg-interactive" onclick="inspectBudget('incident')">
+                <line x1="340" y1="15" x2="340" y2="115" stroke="var(--solar-gold)" stroke-width="14"/>
+                <polygon points="324,112 356,112 340,134" fill="var(--solar-gold)"/>
+                <line x1="340" y1="15" x2="340" y2="115" stroke="var(--solar-pale)" stroke-width="4" class="flow-dash"/>
+                <rect x="364" y="26" width="195" height="36" rx="4" fill="var(--surface-container-low)" stroke="var(--solar-gold)"/>
+                <text x="372" y="42" fill="var(--on-surface)" font-family="var(--font-body)" font-size="11" font-weight="600">Radiation incidente</text>
+                <text x="372" y="56" fill="var(--tertiary)" font-family="var(--font-label)" font-size="12" font-weight="700">100 %</text>
+              </g>
+
+              <!-- 20% Reflected by clouds (Dashed blue/yellow upward) -->
+              <g class="svg-interactive" onclick="inspectBudget('cloud_ref')">
+                <path d="M195,148 L115,48" fill="none" stroke="var(--sky-deep)" stroke-width="5" class="flow-dash"/>
+                <polygon points="108,56 125,44 106,36" fill="var(--sky-deep)"/>
+                <text id="lbl-cloud-ref" x="64" y="75" fill="var(--sky-deep)" font-family="var(--font-label)" font-size="11" font-weight="700">20 % réfléchie (nuages)</text>
+              </g>
+
+              <!-- 5% Absorbed by clouds -->
+              <g class="svg-interactive" onclick="inspectBudget('cloud_abs')">
+                <line x1="322" y1="130" x2="255" y2="155" stroke="var(--tertiary)" stroke-width="3" class="flow-dash-slow"/>
+                <circle cx="238" cy="162" r="14" fill="var(--tertiary-container)" stroke="var(--tertiary)" class="pulse-node"/>
+                <text id="lbl-cloud-abs" x="238" y="166" text-anchor="middle" fill="var(--on-tertiary-container)" font-family="var(--font-label)" font-size="10" font-weight="700">5 %</text>
+                <text x="195" y="218" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="10">Absorbée par nuages</text>
+              </g>
+
+              <!-- 6% Scattered by atmosphere (Blue dashed outward) -->
+              <g class="svg-interactive" onclick="inspectBudget('atm_diff')">
+                <path d="M368,142 L485,54" fill="none" stroke="var(--data-1)" stroke-width="4" class="flow-dash"/>
+                <polygon points="478,46 492,62 500,43" fill="var(--data-1)"/>
+                <text id="lbl-atm-diff" x="455" y="92" fill="var(--data-1)" font-family="var(--font-label)" font-size="11" font-weight="700">6 % diffusée (atmosphère)</text>
+              </g>
+
+              <!-- 15% Absorbed by atmosphere -->
+              <g class="svg-interactive" onclick="inspectBudget('atm_abs')">
+                <path d="M352,135 L435,190" fill="none" stroke="var(--data-3)" stroke-width="5" class="flow-dash"/>
+                <rect x="435" y="176" width="175" height="44" rx="4" fill="var(--tertiary-container)" stroke="var(--tertiary)"/>
+                <text id="lbl-atm-abs" x="445" y="195" fill="var(--on-tertiary-container)" font-family="var(--font-label)" font-size="12" font-weight="700">15 % absorbée</text>
+                <text x="445" y="211" fill="var(--on-tertiary-container)" font-family="var(--font-body)" font-size="11">par l'atmosphère</text>
+              </g>
+
+              <!-- 50% Absorbed by Earth surface -->
+              <g class="svg-interactive" onclick="inspectBudget('surf_abs')">
+                <line x1="340" y1="138" x2="340" y2="294" stroke="var(--solar-gold)" stroke-width="9"/>
+                <polygon points="329,290 351,290 340,308" fill="var(--solar-gold)"/>
+                <line x1="340" y1="138" x2="340" y2="294" stroke="var(--solar-pale)" stroke-width="3" class="flow-dash"/>
+                <rect x="260" y="318" width="160" height="44" rx="4" fill="var(--secondary-container)" stroke="var(--secondary)"/>
+                <text id="lbl-surf-abs" x="340" y="337" text-anchor="middle" fill="var(--on-secondary-container)" font-family="var(--font-label)" font-size="12" font-weight="700">50 % absorbée</text>
+                <text x="340" y="353" text-anchor="middle" fill="var(--on-secondary-container)" font-family="var(--font-body)" font-size="11">par la surface</text>
+              </g>
+
+              <!-- 4% Reflected by Earth surface (Dashed upward) -->
+              <g class="svg-interactive" onclick="inspectBudget('surf_ref')">
+                <path d="M362,308 L545,130" fill="none" stroke="var(--data-2)" stroke-width="3.5" class="flow-dash"/>
+                <polygon points="536,125 552,138 556,119" fill="var(--data-2)"/>
+                <text id="lbl-surf-ref" x="458" y="264" fill="var(--secondary)" font-family="var(--font-label)" font-size="11" font-weight="700">4 % réfléchie (surface)</text>
+              </g>
+            </svg>
+
+            <div class="control-group">
+              <label class="control-label" for="cloud-slider">
+                <span>Simulation nébulosité / turbidité</span>
+                <strong id="cloud-readout">Référence PDF (100 % = 50 + 15 + 5 + 20 + 6 + 4)</strong>
+              </label>
+              <input type="range" id="cloud-slider" min="0" max="100" value="35" oninput="updateBudgetSim(this.value)">
+              <div class="btn-row">
+                <button type="button" class="btn" onclick="resetBudgetPDF()">Revenir aux valeurs exactes du PDF (slide 33)</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="inspector-panel">
+            <h3 class="inspector-title">Analyse du bilan (Conservation = 100 %)</h3>
+            <div id="budget-inspector" class="callout is-emerald">
+              <strong>Répartition de référence (Slide 33) :</strong><br>
+              • Absorbée au sol : <span class="num-mono">50 %</span><br>
+              • Absorbée atmosphère + nuages : <span class="num-mono">15 % + 5 % = 20 %</span><br>
+              • Rétrodiffusée / réfléchie vers l'espace (Albédo) : <span class="num-mono">20 % (nuages) + 6 % (air) + 4 % (sol) = 30 %</span>.
+            </div>
+            <details class="explain-box">
+              <summary>Note pédagogique sur les arrondis du slide 33</summary>
+              <p style="margin:0;font-size:0.875rem;">
+                Dans le schéma du cours, les pourcentages sont des moyennes planétaires annuelles arrondies à l'entier (<span class="num-mono">50 + 15 + 5 + 20 + 6 + 4 = 100 %</span>). Certaines versions littéraires citent 47–51 % au sol et 29–30 % d'albédo ; ici la somme est exactement conservée à 100 %. Notez aussi que la diffusion atmosphérique ne renvoie pas tout vers l'espace : une fraction importante est diffusée vers le bas et éclaire le sol (rayonnement diffus).
+              </p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 3 : DIFFUSION DE RAYLEIGH -->
+      <section class="section-card" id="sec-rayleigh">
+        <div class="section-head">
+          <div>
+            <div class="kicker-mono">Schéma 3 / 7 • Diffusion moléculaire sélective</div>
+            <h2 class="section-title">Diffusion de Rayleigh : pourquoi le ciel est bleu le jour, rouge au coucher, et les ombres visibles</h2>
+          </div>
+          <span class="slide-pill">Slides 35–36</span>
+        </div>
+
+        <div class="prose-col">
+          <p>
+            La diffusion de Rayleigh se produit lorsque le diamètre des molécules gazeuses (<span class="num-mono">O₂, N₂, CO₂</span>) ou des très fines poussières est <strong>très inférieur à la longueur d'onde</strong> (<span class="num-mono">d ≪ λ</span>). L'intensité diffusée varie en <span class="num-mono">I_diff ∝ 1/λ⁴</span> : les courtes longueurs d'onde (bleu ~0,45 µm) sont plus de 4 fois plus diffusées que le rouge (~0,65 µm).
+          </p>
+        </div>
+
+        <div class="lab-grid">
+          <div class="svg-stage">
+            <div class="btn-row">
+              <button type="button" class="btn is-active" id="btn-mode-midi" onclick="setRayleighMode('midi')">MIDI (trajet court)</button>
+              <button type="button" class="btn" id="btn-mode-coucher" onclick="setRayleighMode('coucher')">COUCHER DE SOLEIL (trajet long)</button>
+              <button type="button" class="btn" id="btn-mode-nuit" onclick="setRayleighMode('nuit')">NUIT (sans éclairement solaire)</button>
+            </div>
+
+            <svg id="svg-3-rayleigh" viewBox="0 0 640 350" role="img" aria-label="Schéma interactif de la diffusion de Rayleigh selon l'heure du jour">
+              <rect id="ray-sky-bg" x="0" y="0" width="640" height="270" fill="var(--primary-container)"/>
+              <rect x="0" y="270" width="640" height="80" fill="var(--earth-surface)"/>
+              <line x1="0" y1="270" x2="640" y2="270" stroke="var(--earth-ground)" stroke-width="2"/>
+
+              <!-- Sun position -->
+              <circle id="ray-sun" cx="150" cy="48" r="24" fill="var(--solar-gold)"/>
+              <text id="ray-sun-lbl" x="150" y="52" text-anchor="middle" fill="var(--on-tertiary-container)" font-family="var(--font-label)" font-size="10" font-weight="700">SOLEIL</text>
+
+              <!-- Molecule d << lambda -->
+              <g class="svg-interactive" onclick="inspectRayleigh('molecule')">
+                <circle cx="290" cy="135" r="7" fill="var(--surface-container)" stroke="var(--primary)" stroke-width="2"/>
+                <circle cx="305" cy="145" r="5" fill="var(--surface-container)" stroke="var(--primary)" stroke-width="2"/>
+                <text x="322" y="138" fill="var(--on-surface)" font-family="var(--font-label)" font-size="11" font-weight="600">Molécules (d ≪ λ)</text>
+              </g>
+
+              <!-- Blue scattered rays (strong) -->
+              <g id="ray-blue-group">
+                <line id="ray-inc-blue" x1="170" y1="62" x2="286" y2="132" stroke="var(--data-1)" stroke-width="3" class="flow-dash"/>
+                <line x1="290" y1="135" x2="230" y2="215" stroke="var(--data-1)" stroke-width="2.5" class="flow-dash"/>
+                <line x1="290" y1="135" x2="365" y2="215" stroke="var(--data-1)" stroke-width="2.5" class="flow-dash"/>
+                <line x1="290" y1="135" x2="395" y2="95" stroke="var(--data-1)" stroke-width="2.5" class="flow-dash"/>
+                <line x1="290" y1="135" x2="205" y2="105" stroke="var(--data-1)" stroke-width="2" class="flow-dash"/>
+                <text x="398" y="88" fill="var(--data-1)" font-family="var(--font-label)" font-size="10" font-weight="700">Bleu fortement diffusé (∝ 1/λ⁴)</text>
+              </g>
+
+              <!-- Red transmitted ray (weakly scattered) -->
+              <g id="ray-red-group">
+                <line id="ray-trans-red" x1="170" y1="66" x2="430" y2="268" stroke="var(--data-5)" stroke-width="3" class="flow-dash-slow"/>
+                <text id="ray-red-lbl" x1="355" x="385" y="232" fill="var(--data-5)" font-family="var(--font-label)" font-size="10" font-weight="700">Rouge transmis</text>
+              </g>
+
+              <!-- Obstacle & Shadow zone illuminated by diffuse light -->
+              <rect x="445" y="210" width="46" height="60" fill="var(--earth-ground)"/>
+              <polygon points="491,270 491,210 570,270" fill="var(--on-surface)" fill-opacity="0.18"/>
+              <text x="530" y="258" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-label)" font-size="10" font-weight="600">Zone d'ombre</text>
+              <!-- Diffuse ray reaching shadow -->
+              <path id="ray-shadow-diff" d="M365,215 Q470,180 520,248" fill="none" stroke="var(--data-1)" stroke-width="2" class="flow-dash"/>
+              <text x="502" y="196" text-anchor="middle" fill="var(--data-1)" font-family="var(--font-label)" font-size="10">Éclairée par diffus</text>
+
+              <!-- Observer -->
+              <circle cx="110" cy="252" r="10" fill="var(--secondary)"/>
+              <text x="110" y="290" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-label)" font-size="10">Observateur</text>
+            </svg>
+          </div>
+
+          <div class="inspector-panel">
+            <h3 class="inspector-title">Diagnostic optique (Slides 35–36)</h3>
+            <div id="rayleigh-inspector" class="callout">
+              <strong>Mode MIDI :</strong> L'épaisseur atmosphérique traversée est minimale. Le bleu (0,45 µm) est fortement diffusé dans toutes les directions : le ciel apparaît bleu et les zones d'ombre restent visibles grâce au rayonnement diffus.
+            </div>
+            <details class="explain-box" open>
+              <summary>Conséquence en télédétection</summary>
+              <p style="margin:0;font-size:0.875rem;">
+                Dans le domaine du visible (surtout bande bleue), le capteur reçoit une « brume atmosphérique » (luminance de chemin) qui s'ajoute au signal du sol et réduit le contraste. C'est pourquoi les images satellites nécessitent une correction atmosphérique des courtes longueurs d'onde.
+              </p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 4 : DIFFUSION DE MIE & COMPARATIF -->
+      <section class="section-card" id="sec-mie">
+        <div class="section-head">
+          <div>
+            <div class="kicker-mono">Schéma 4 / 7 • Diffusion par les aérosols &amp; nuages</div>
+            <h2 class="section-title">Diffusion de Mie et comparaison avec la diffusion de Rayleigh</h2>
+          </div>
+          <span class="slide-pill">Slides 37–38</span>
+        </div>
+
+        <div class="prose-col">
+          <p>
+            Lorsque les particules ont une taille <strong>comparable ou supérieure à la longueur d'onde</strong> (<span class="num-mono">d ≳ λ</span> : poussières, pollens, fumées, gouttelettes d'eau), la diffusion devient <strong>de Mie</strong>. Elle affecte surtout les basses couches (&lt; 5 km) et disperse toutes les longueurs d'onde du visible de façon similaire (« diffusion blanche »).
+          </p>
+        </div>
+
+        <div class="lab-grid">
+          <div class="svg-stage">
+            <svg id="svg-4-mie" viewBox="0 0 640 310" role="img" aria-label="Diffusion de Mie sur particule d >= lambda et comparaison des régimes">
+              <rect x="0" y="0" width="640" height="310" fill="var(--surface-container)"/>
+              <line x1="0" y1="265" x2="640" y2="265" stroke="var(--earth-ground)" stroke-width="2"/>
+              <text x="18" y="290" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="11">Basses couches atmosphériques (&lt; 5 km : aérosols, brume, nuages)</text>
+
+              <!-- Incoming white spectrum (B + G + R) -->
+              <line x1="30" y1="120" x2="235" y2="120" stroke="var(--data-1)" stroke-width="3" class="flow-dash"/>
+              <line x1="30" y1="130" x2="235" y2="130" stroke="var(--data-2)" stroke-width="3" class="flow-dash"/>
+              <line x1="30" y1="140" x2="235" y2="140" stroke="var(--data-5)" stroke-width="3" class="flow-dash"/>
+              <text x="30" y="102" fill="var(--on-surface)" font-family="var(--font-label)" font-size="11" font-weight="600">Lumière solaire (B + V + R)</text>
+
+              <!-- Particle scaled by slider -->
+              <circle id="mie-particle" cx="270" cy="130" r="28" fill="var(--cloud-fill)" stroke="var(--outline)" stroke-width="2"/>
+              <text id="mie-size-lbl" x="270" y="182" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-label)" font-size="11" font-weight="600">Particule d ≈ 2,0 µm (Mie)</text>
+
+              <!-- Forward white scattering lobe -->
+              <path id="mie-lobe" d="M298,130 C370,60 510,85 570,130 C510,175 370,200 298,130 Z"
+                fill="var(--primary)" fill-opacity="0.12" stroke="var(--primary)" stroke-dasharray="4 4"/>
+              <line x1="302" y1="118" x2="545" y2="95" stroke="var(--data-1)" stroke-width="2.5" class="flow-dash"/>
+              <line x1="302" y1="130" x2="565" y2="130" stroke="var(--data-2)" stroke-width="2.5" class="flow-dash"/>
+              <line x1="302" y1="142" x2="545" y2="165" stroke="var(--data-5)" stroke-width="2.5" class="flow-dash"/>
+              <text id="mie-regime-lbl" x="450" y="68" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-label)" font-size="11" font-weight="700">Diffusion blanche vers l'avant (B+V+R)</text>
+            </svg>
+
+            <div class="control-group">
+              <label class="control-label" for="mie-slider">
+                <span>Rapport taille de particule d / λ (pour λ = 0,55 µm)</span>
+                <strong id="mie-readout">d = 2,0 µm → Régime de Mie (non sélectif)</strong>
+              </label>
+              <input type="range" id="mie-slider" min="1" max="50" value="20" oninput="updateMieSim(this.value)">
+            </div>
+          </div>
+
+          <div class="inspector-panel">
+            <h3 class="inspector-title">Comparatif Rayleigh vs Mie (Slide 38)</h3>
+            <div class="data-table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Critère</th>
+                    <th>Rayleigh</th>
+                    <th>Mie</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Particules</strong></td>
+                    <td>Molécules gazeuses (O₂, N₂…)</td>
+                    <td>Aérosols, gouttelettes, poussières</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Taille (d)</strong></td>
+                    <td class="num-mono">d ≪ λ</td>
+                    <td class="num-mono">d ≳ λ (≈ 0,1 à 10 µm)</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Sélectivité</strong></td>
+                    <td>Très sélective (<span class="num-mono">∝ 1/λ⁴</span>)</td>
+                    <td>Peu/non sélective (« blanche »)</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Altitude</strong></td>
+                    <td>Toute l'atmosphère</td>
+                    <td>Basses couches (&lt; 5 km)</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Effet visuel</strong></td>
+                    <td>Ciel bleu / coucher rouge</td>
+                    <td>Nuages blancs / ciel pollué laiteux</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 5 : TRAJET OPTIQUE & EXTINCTION -->
+      <section class="section-card" id="sec-trajet">
+        <div class="section-head">
+          <div>
+            <div class="kicker-mono">Schéma 5 / 7 • Géométrie d'acquisition &amp; extinction</div>
+            <h2 class="section-title">Trajet optique Soleil → Cible → Capteur et atténuation atmosphérique</h2>
+          </div>
+          <span class="slide-pill">Slides 34 &amp; 39</span>
+        </div>
+
+        <div class="prose-col">
+          <p>
+            Le rayonnement subit une <strong>double traversée</strong> atmosphérique : du Soleil vers la cible (trajet descendant), puis de la cible vers le capteur (trajet montant). L'atténuation (ou extinction) augmente avec la longueur d'onde concernée, la densité de molécules/particules et l'épaisseur de la couche traversée (<span class="num-mono">∝ 1 / cos θ</span>).
+          </p>
+        </div>
+
+        <div class="lab-grid">
+          <div class="svg-stage">
+            <svg id="svg-5-trajet" viewBox="0 0 640 330" role="img" aria-label="Trajet optique descendant et montant avec extinction et diffusion parasite">
+              <rect x="0" y="0" width="640" height="270" fill="var(--surface-container)"/>
+              <rect x="0" y="270" width="640" height="60" fill="var(--earth-surface)"/>
+              <line x1="0" y1="270" x2="640" y2="270" stroke="var(--earth-ground)" stroke-width="2"/>
+              <line x1="0" y1="65" x2="640" y2="65" stroke="var(--outline)" stroke-dasharray="6 4"/>
+              <text x="16" y="55" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="10">LIMITE SUPÉRIEURE DE L'ATMOSPHÈRE</text>
+
+              <!-- Normal vertical line at target (x=320, y=270) -->
+              <line x1="320" y1="90" x2="320" y2="270" stroke="var(--outline)" stroke-dasharray="3 3"/>
+              <text x="325" y="135" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="10" id="zenith-lbl">θs = 30°</text>
+
+              <!-- Sun + Downward path -->
+              <circle id="traj-sun" cx="190" cy="40" r="18" fill="var(--solar-gold)"/>
+              <line id="traj-down" x1="190" y1="58" x2="320" y2="270" stroke="var(--solar-gold)" stroke-width="3.5" class="flow-dash"/>
+
+              <!-- Target -->
+              <rect x="295" y="264" width="50" height="12" rx="2" fill="var(--secondary)"/>
+              <text x="320" y="294" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-label)" font-size="11" font-weight="600">Cible terrestre</text>
+
+              <!-- Sensor + Upward useful path -->
+              <rect x="470" y="22" width="44" height="22" rx="3" fill="var(--primary)"/>
+              <text x="492" y="16" text-anchor="middle" fill="var(--primary)" font-family="var(--font-label)" font-size="10" font-weight="700">CAPTEUR</text>
+              <line x1="320" y1="270" x2="492" y2="44" stroke="var(--secondary)" stroke-width="3.5" class="flow-dash"/>
+              <text x="425" y="190" fill="var(--secondary)" font-family="var(--font-label)" font-size="10" font-weight="600">Signal utile réfléchi</text>
+
+              <!-- Parasitic atmospheric path radiance L_atm -->
+              <path id="traj-parasite" d="M235,132 Q360,115 485,44" fill="none" stroke="var(--data-5)" stroke-width="2.5" class="flow-dash"/>
+              <text x="360" y="102" text-anchor="middle" fill="var(--data-5)" font-family="var(--font-label)" font-size="10" font-weight="600">Parasite atmosphérique (L_atm)</text>
+            </svg>
+
+            <div class="control-group">
+              <label class="control-label" for="zenith-slider">
+                <span>Angle zénithal solaire θs</span>
+                <strong id="zenith-val">30° (Masse d'air m = 1,15)</strong>
+              </label>
+              <input type="range" id="zenith-slider" min="0" max="75" value="30" oninput="updateTrajetSim(this.value)">
+            </div>
+            <div class="control-group">
+              <label class="control-label" for="aerosol-slider">
+                <span>Charge en humidité &amp; aérosols (turbidité)</span>
+                <strong id="aerosol-val">Modérée (τ = 0,25)</strong>
+              </label>
+              <input type="range" id="aerosol-slider" min="5" max="80" value="25" oninput="updateAerosolSim(this.value)">
+            </div>
+          </div>
+
+          <div class="inspector-panel">
+            <h3 class="inspector-title">Impact sur le signal mesuré</h3>
+            <div id="trajet-inspector" class="callout is-amber">
+              <strong>Transmission totale :</strong> ~75 % | <strong>Masse d'air traversée :</strong> 1,15× la verticale.<br>
+              Plus l'angle zénithal θs augmente, plus le rayon traverse une couche épaisse (<span class="num-mono">m ≈ 1/cos θs</span>), accentuant à la fois l'extinction du signal utile et l'ajout de luminance parasite.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 6 : ABSORPTION QUANTIQUE -->
+      <section class="section-card" id="sec-quantique">
+        <div class="section-head">
+          <div>
+            <div class="kicker-mono">Schéma 6 / 7 • Mécanisme microscopique</div>
+            <h2 class="section-title">Absorption quantique moléculaire : niveaux d'énergie E₁ et E₂</h2>
+          </div>
+          <span class="slide-pill">Slide 40</span>
+        </div>
+
+        <div class="prose-col">
+          <p>
+            Contrairement à la diffusion qui dévie la lumière, l'<strong>absorption</strong> détruit le photon incident en transférant son énergie à une molécule (<span class="num-mono">O₃, CO₂, H₂O</span>). Ce processus est <strong>quantifié</strong> : la molécule n'absorbe le photon que si son énergie <span class="num-mono">hν</span> correspond exactement à la différence entre un niveau fondamental <span class="num-mono">E₁</span> et un niveau excité <span class="num-mono">E₂</span>.
+          </p>
+        </div>
+
+        <div class="lab-grid">
+          <div class="svg-stage">
+            <div class="btn-row">
+              <button type="button" class="btn is-primary" onclick="triggerQuantum('resonant')">Photon résonant (hν = ΔE)</button>
+              <button type="button" class="btn" onclick="triggerQuantum('nonresonant')">Photon non résonant (hν ≠ ΔE)</button>
+            </div>
+
+            <svg id="svg-6-quantique" viewBox="0 0 640 310" role="img" aria-label="Diagramme quantique d'absorption et désexcitation entre E1 et E2">
+              <rect x="0" y="0" width="640" height="310" fill="var(--surface-container)"/>
+
+              <!-- Energy Levels -->
+              <line x1="210" y1="85" x2="460" y2="85" stroke="var(--data-5)" stroke-width="3"/>
+              <text x="470" y="89" fill="var(--data-5)" font-family="var(--font-label)" font-size="12" font-weight="700">E₂ (État excité)</text>
+
+              <line x1="210" y1="230" x2="460" y2="230" stroke="var(--primary)" stroke-width="3"/>
+              <text x="470" y="234" fill="var(--primary)" font-family="var(--font-label)" font-size="12" font-weight="700">E₁ (État fondamental)</text>
+
+              <!-- Delta E bracket -->
+              <line x1="230" y1="88" x2="230" y2="227" stroke="var(--on-surface-variant)" stroke-dasharray="4 3"/>
+              <text x="150" y="160" fill="var(--on-surface)" font-family="var(--font-label)" font-size="12" font-weight="600">ΔE = E₂ − E₁</text>
+
+              <!-- Incoming photon -->
+              <path id="q-photon-in" d="M35,160 Q50,145 65,160 T95,160 T125,160 T155,160" fill="none" stroke="var(--solar-gold)" stroke-width="3"/>
+              <text x="95" y="136" text-anchor="middle" fill="var(--tertiary)" font-family="var(--font-label)" font-size="11" font-weight="700">Photon incident hν</text>
+
+              <!-- Electron / Molecule state -->
+              <circle id="q-electron" cx="335" cy="230" r="11" fill="var(--primary)" stroke="var(--surface-container)" stroke-width="2"/>
+              <!-- Transition arrow up -->
+              <line id="q-arrow-up" x1="335" y1="216" x2="335" y2="102" stroke="var(--tertiary)" stroke-width="2.5" stroke-dasharray="5 3" opacity="0.25"/>
+              <!-- Re-emission / thermal de-excitation arrow -->
+              <path id="q-photon-out" d="M360,115 Q430,130 510,165" fill="none" stroke="var(--data-2)" stroke-width="2.5" stroke-dasharray="5 4" opacity="0.25"/>
+              <text id="q-out-lbl" x="515" y="170" fill="var(--secondary)" font-family="var(--font-label)" font-size="10" opacity="0.4">Réémission / Chaleur</text>
+            </svg>
+          </div>
+
+          <div class="inspector-panel">
+            <h3 class="inspector-title">État de la molécule</h3>
+            <div id="quantum-inspector" class="callout">
+              Cliquez sur « Photon résonant » pour observer l'absorption (<span class="num-mono">ΔE = hν = hc/λ</span>) puis la désexcitation thermique ou radiative, ou testez un photon non résonant qui traverse la molécule sans être absorbé (fenêtre transparente).
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 7 : FENÊTRES ATMOSPHÉRIQUES -->
+      <section class="section-card" id="sec-fenetres">
+        <div class="section-head">
+          <div>
+            <div class="kicker-mono">Schéma 7 / 7 • Spectre de transmission &amp; sources</div>
+            <h2 class="section-title">Bandes d'absorption (N₂O, O₂/O₃, CO₂, H₂O) et fenêtres atmosphériques</h2>
+          </div>
+          <span class="slide-pill">Slides 41–42</span>
+        </div>
+
+        <div class="prose-col">
+          <p>
+            Les capteurs satellitaires ne peuvent observer la Terre qu'à travers les <strong>fenêtres atmosphériques</strong>, intervalles spectraux où la transmission est élevée. La courbe de rayonnement solaire (~6000 K) domine le visible et le PIR, tandis que l'émission propre terrestre (~300 K) culmine vers 10 µm dans l'infrarouge thermique.
+          </p>
+        </div>
+
+        <div class="lab-grid">
+          <div class="svg-stage">
+            <svg id="svg-7-fenetres" viewBox="0 0 660 400" role="img" aria-label="Courbes d'émission Soleil/Terre, bandes d'absorption des gaz et fenêtres atmosphériques">
+              <rect x="55" y="20" width="585" height="330" fill="var(--surface-container)" stroke="var(--outline-variant)"/>
+
+              <!-- Useful Windows Highlight (Interactive zones) -->
+              <!-- Visible 0.4-0.7 um: x=105..145 -->
+              <rect class="svg-interactive" x="105" y="20" width="40" height="330" fill="var(--data-1)" fill-opacity="0.14" onclick="inspectWindow('vis')"/>
+              <!-- PIR 0.7-1.6 um: x=145..215 -->
+              <rect class="svg-interactive" x="145" y="20" width="70" height="330" fill="var(--data-2)" fill-opacity="0.12" onclick="inspectWindow('pir')"/>
+              <!-- IRT 3-5 um: x=265..320 -->
+              <rect class="svg-interactive" x="265" y="20" width="55" height="330" fill="var(--data-3)" fill-opacity="0.14" onclick="inspectWindow('irt35')"/>
+              <!-- IRT 8-14 um: x=365..450 -->
+              <rect class="svg-interactive" x="365" y="20" width="85" height="330" fill="var(--data-3)" fill-opacity="0.18" onclick="inspectWindow('irt814')"/>
+              <!-- O3 band ~9.5 um marker: x=392 -->
+              <rect class="svg-interactive" x="387" y="220" width="12" height="130" fill="var(--data-4)" fill-opacity="0.35" onclick="inspectWindow('o3')"/>
+              <!-- H2O trap 22 um - 1m: x=475..555 -->
+              <rect class="svg-interactive" x="475" y="20" width="80" height="330" fill="var(--data-5)" fill-opacity="0.12" onclick="inspectWindow('h2o_trap')"/>
+              <!-- Microwaves 0.1 mm - 1 m: x=555..640 -->
+              <rect class="svg-interactive" x="555" y="20" width="85" height="330" fill="var(--data-2)" fill-opacity="0.14" onclick="inspectWindow('mw')"/>
+
+              <!-- Horizontal split: top = Sun/Earth radiation, bottom = Atmospheric Transmission -->
+              <line x1="55" y1="160" x2="640" y2="160" stroke="var(--outline)" stroke-width="1.2"/>
+              <text x="64" y="38" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="10">Émission corps noir : Soleil (6000 K) vs Terre (300 K)</text>
+              <text x="64" y="178" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="10">Transmission atmosphérique (%) &amp; bandes absorbantes (cliquez sur une zone)</text>
+
+              <!-- Sun curve (peaking at ~0.5 um -> x=122) -->
+              <path d="M85,155 Q105,40 128,42 Q175,65 250,145 L285,158" fill="none" stroke="var(--solar-gold)" stroke-width="2.5"/>
+              <text x="148" y="54" fill="var(--tertiary)" font-family="var(--font-label)" font-size="10" font-weight="700">Soleil (~0,5 µm)</text>
+
+              <!-- Earth curve (peaking at ~10 um -> x=398) -->
+              <path d="M275,158 Q350,120 398,75 Q450,115 510,157" fill="none" stroke="var(--data-5)" stroke-width="2.5"/>
+              <text x="415" y="82" fill="var(--data-5)" font-family="var(--font-label)" font-size="10" font-weight="700">Terre (~10 µm)</text>
+
+              <!-- Atmospheric transmission curve (high in windows, drops in O3, H2O, CO2 bands) -->
+              <path d="M55,340 L95,340 L105,195 L215,195 L228,325 L265,205 L320,205 L338,335 L365,200 L387,200 L393,260 L399,200 L450,200 L475,340 L555,340 L560,190 L640,190"
+                fill="none" stroke="var(--primary)" stroke-width="2.6"/>
+
+              <!-- Synchronized gas absorption strips (N2O, O2/O3, CO2, H2O - slide 42) -->
+              <g font-family="var(--font-label)" font-size="8.5" fill="var(--on-surface-variant)">
+                <text x="58" y="308">N₂O</text>
+                <rect x="278" y="301" width="12" height="8" fill="var(--data-4)" fill-opacity="0.65"/>
+                <rect x="330" y="301" width="14" height="8" fill="var(--data-4)" fill-opacity="0.65"/>
+                <text x="58" y="320">O₂/O₃</text>
+                <rect x="65" y="313" width="32" height="8" fill="var(--data-2)" fill-opacity="0.7"/>
+                <rect x="152" y="313" width="6" height="8" fill="var(--data-2)" fill-opacity="0.7"/>
+                <rect x="387" y="313" width="12" height="8" fill="var(--data-4)" fill-opacity="0.8"/>
+                <text x="58" y="332">CO₂</text>
+                <rect x="242" y="325" width="16" height="8" fill="var(--data-3)" fill-opacity="0.75"/>
+                <rect x="305" y="325" width="14" height="8" fill="var(--data-3)" fill-opacity="0.75"/>
+                <rect x="452" y="325" width="22" height="8" fill="var(--data-3)" fill-opacity="0.85"/>
+                <text x="58" y="344">H₂O</text>
+                <rect x="220" y="337" width="18" height="8" fill="var(--data-5)" fill-opacity="0.75"/>
+                <rect x="325" y="337" width="36" height="8" fill="var(--data-5)" fill-opacity="0.85"/>
+                <rect x="475" y="337" width="80" height="8" fill="var(--data-5)" fill-opacity="0.85"/>
+              </g>
+
+              <!-- Labels of windows & gases -->
+              <text x="125" y="218" text-anchor="middle" fill="var(--primary)" font-family="var(--font-label)" font-size="9" font-weight="700">VIS</text>
+              <text x="180" y="218" text-anchor="middle" fill="var(--secondary)" font-family="var(--font-label)" font-size="9" font-weight="700">PIR</text>
+              <text x="292" y="220" text-anchor="middle" fill="var(--tertiary)" font-family="var(--font-label)" font-size="9" font-weight="700">3–5 µm</text>
+              <text x="412" y="218" text-anchor="middle" fill="var(--tertiary)" font-family="var(--font-label)" font-size="9" font-weight="700">8–14 µm</text>
+              <text x="393" y="280" text-anchor="middle" fill="var(--data-4)" font-family="var(--font-label)" font-size="9" font-weight="700">O₃ 9,5</text>
+              <text x="515" y="295" text-anchor="middle" fill="var(--data-5)" font-family="var(--font-label)" font-size="9" font-weight="700">Piège H₂O</text>
+              <text x="598" y="212" text-anchor="middle" fill="var(--secondary)" font-family="var(--font-label)" font-size="9" font-weight="700">Hyperfréq.</text>
+
+              <text x="246" y="344" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="9">H₂O</text>
+              <text x="346" y="344" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="9">CO₂/H₂O</text>
+              <text x="78" y="344" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="9">UV(O₃)</text>
+
+              <!-- Wavelength Axis -->
+              <text x="105" y="370" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="10">0,4 µm</text>
+              <text x="145" y="370" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="10">0,7</text>
+              <text x="215" y="370" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="10">1,6</text>
+              <text x="292" y="370" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="10">3–5</text>
+              <text x="408" y="370" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="10">8–14 µm</text>
+              <text x="515" y="370" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="10">22 µm–1 mm</text>
+              <text x="598" y="370" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="10">0,1 mm–1 m</text>
+            </svg>
+            <div class="btn-row">
+              <button type="button" class="btn" onclick="inspectWindow('vis')">Visible (0,4–0,7 µm)</button>
+              <button type="button" class="btn" onclick="inspectWindow('pir')">PIR (0,7–1,6 µm)</button>
+              <button type="button" class="btn" onclick="inspectWindow('irt35')">IRT (3–5 µm)</button>
+              <button type="button" class="btn" onclick="inspectWindow('irt814')">IRT (8–14 µm)</button>
+              <button type="button" class="btn" onclick="inspectWindow('o3')">Bande O₃ (~9,5 µm)</button>
+              <button type="button" class="btn" onclick="inspectWindow('mw')">Hyperfréquences</button>
+            </div>
+          </div>
+
+          <div class="inspector-panel">
+            <h3 class="inspector-title">Fiche bande spectrale</h3>
+            <div id="window-inspector" class="callout is-emerald">
+              <strong>Fenêtre Visible (0,4–0,7 µm) :</strong> Transmission atmosphérique élevée, pic d'éclairement solaire. Idéale pour la couleur vraie, l'eau et les sols, mais sensible à la diffusion de Rayleigh (surtout dans le bleu).
+            </div>
+            <div style="font-size:0.85rem;color:var(--on-surface-variant);">
+              <strong>Rappel clé :</strong> Dans les hyperfréquences (<span class="num-mono">0,1 mm – 1 m</span>), l'absorption gazeuse est quasi inexistante et les radars percent les nuages (jour et nuit).
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 8 : ÉQUATIONS & DÉMONSTRATIONS -->
+      <section class="section-card" id="sec-maths">
+        <div class="section-head">
+          <div>
+            <div class="kicker-mono">Formalisme physique</div>
+            <h2 class="section-title">Équations fondamentales et démonstrations détaillées</h2>
+          </div>
+          <span class="slide-pill">KaTeX</span>
+        </div>
+
+        <div class="formula-grid">
+          <div class="formula-card">
+            <div class="kicker-mono">1. Loi de Rayleigh</div>
+            <div class="math-display">$$I_{\text{diff}} \propto \frac{1}{\lambda^4}$$</div>
+            <details class="explain-box" open>
+              <summary>Démonstration du ratio entre deux longueurs d'onde</summary>
+              <p style="font-size:0.875rem;">
+                Pour une même densité moléculaire et même intensité incidente $I_0$, on écrit $I_{\text{diff}}(\lambda) = \frac{k}{\lambda^4}$. Le rapport entre deux longueurs d'onde $\lambda_1$ et $\lambda_2$ élimine la constante $k$ :
+              </p>
+              <div class="math-display">$$\frac{I_{\text{diff}}(\lambda_1)}{I_{\text{diff}}(\lambda_2)} = \left(\frac{\lambda_2}{\lambda_1}\right)^4$$</div>
+            </details>
+          </div>
+
+          <div class="formula-card">
+            <div class="kicker-mono">2. Absorption quantique</div>
+            <div class="math-display">$$\Delta E = E_2 - E_1 = h\nu = \frac{hc}{\lambda}$$</div>
+            <details class="explain-box" open>
+              <summary>Constantes &amp; conversion en électron-volts (eV)</summary>
+              <p style="font-size:0.875rem;">
+                Avec $h = 6{,}626 \times 10^{-34}\ \text{J}\cdot\text{s}$, $c = 3{,}00 \times 10^8\ \text{m}\cdot\text{s}^{-1}$ et $1\ \text{eV} = 1{,}602 \times 10^{-19}\ \text{J}$ :
+              </p>
+              <div class="math-display">$$E_{\text{eV}} = \frac{hc}{e \cdot \lambda} \approx \frac{1{,}240\ \mu\text{m}\cdot\text{eV}}{\lambda(\mu\text{m})}$$</div>
+            </details>
+          </div>
+
+          <div class="formula-card">
+            <div class="kicker-mono">3. Bilan radiatif &amp; Conservation</div>
+            <div class="math-display">$$E_{\text{inc}} = A_{\text{sol}} + A_{\text{atm}} + A_{\text{nuages}} + R_{\text{nuages}} + D_{\text{atm}} + R_{\text{sol}}$$</div>
+            <details class="explain-box" open>
+              <summary>Vérification numérique du slide 33</summary>
+              <p style="font-size:0.875rem;">
+                En substituant les valeurs du PDF : $50\% + 15\% + 5\% + 20\% + 6\% + 4\% = 100\%$. L'albédo planétaire vaut $R_{\text{nuages}} + D_{\text{atm}} + R_{\text{sol}} = 30\%$.
+              </p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 9 : EXERCICES INTERACTIFS -->
+      <section class="section-card" id="sec-exercices">
+        <div class="section-head">
+          <div>
+            <div class="kicker-mono">Travaux dirigés interactifs</div>
+            <h2 class="section-title">4 exercices d'application avec corrigés détaillés</h2>
+          </div>
+          <span class="slide-pill">Exercices 1–4</span>
+        </div>
+
+        <div class="exercise-card">
+          <strong>Exercice 1 — Rapport de diffusion de Rayleigh (bleu vs rouge)</strong>
+          <p style="margin:0;">Calculez le rapport d'intensité diffusée par les molécules atmosphériques entre le bleu ($\lambda_B = 0{,}45\ \mu\text{m}$) et le rouge ($\lambda_R = 0{,}65\ \mu\text{m}$).</p>
+          <div class="btn-row">
+            <label for="ex1-input" class="kicker-mono">Votre estimation :</label>
+            <input type="number" step="0.01" id="ex1-input" style="max-width:160px;" placeholder="ex: 4.36">
+            <button type="button" class="btn is-primary" onclick="checkEx1()">Vérifier</button>
+          </div>
+          <div id="ex1-msg" style="font-size:0.875rem;"></div>
+          <details class="explain-box">
+            <summary>Afficher le corrigé détaillé</summary>
+            <p>D'après $I_{\text{diff}} \propto 1/\lambda^4$ :</p>
+            <div class="math-display">$$\frac{I_{\text{diff}}(0{,}45)}{I_{\text{diff}}(0{,}65)} = \left(\frac{0{,}65}{0{,}45}\right)^4 = (1{,}4444)^4 \approx 4{,}35$$</div>
+            <p>Le rayonnement bleu est donc diffusé environ <strong>4,35 fois plus</strong> que le rouge, ce qui explique la couleur bleue du ciel et la dominance du voile atmosphérique dans la bande bleue.</p>
+          </details>
+        </div>
+
+        <div class="exercise-card">
+          <strong>Exercice 2 — Énergie du photon dans la bande d'absorption de l'ozone ($\lambda \approx 9{,}5\ \mu\text{m}$)</strong>
+          <p style="margin:0;">Calculez l'énergie $\Delta E$ en Joules et en électron-volts d'un photon infrarouge thermique absorbé par l'ozone à $\lambda = 9{,}5\ \mu\text{m}$.</p>
+          <div class="btn-row">
+            <label for="ex2-input" class="kicker-mono">Énergie en eV :</label>
+            <input type="number" step="0.001" id="ex2-input" style="max-width:160px;" placeholder="ex: 0.131">
+            <button type="button" class="btn is-primary" onclick="checkEx2()">Vérifier</button>
+          </div>
+          <div id="ex2-msg" style="font-size:0.875rem;"></div>
+          <details class="explain-box">
+            <summary>Afficher le corrigé détaillé</summary>
+            <div class="math-display">$$\Delta E = \frac{hc}{\lambda} = \frac{6{,}626 \times 10^{-34} \times 3{,}00 \times 10^8}{9{,}5 \times 10^{-6}} \approx 2{,}092 \times 10^{-20}\ \text{J}$$</div>
+            <div class="math-display">$$\Delta E_{\text{eV}} = \frac{2{,}092 \times 10^{-20}}{1{,}602 \times 10^{-19}} \approx 0{,}131\ \text{eV}$$</div>
+            <p>Cette faible énergie correspond à une transition vibrationnelle de la molécule d'ozone dans la fenêtre 8–14 µm (d'où la nécessité d'éviter ou de corriger 9,5 µm pour mesurer la température de surface).</p>
+          </details>
+        </div>
+
+        <div class="exercise-card">
+          <strong>Exercice 3 — Analyse du bilan radiatif : ombres et biais de réflectance</strong>
+          <p style="margin:0;">Expliquez : (a) pourquoi les zones à l'ombre d'un bâtiment ou d'un nuage restent visibles sur une image optique ; (b) dans quel sens la luminance atmosphérique biaise la réflectance apparente d'un objet sombre (ex. eau profonde) dans le bleu.</p>
+          <details class="explain-box">
+            <summary>Afficher le corrigé détaillé</summary>
+            <p><strong>(a)</strong> Grâce à la diffusion atmosphérique (Rayleigh + Mie), une fraction du rayonnement solaire est redirigée dans toutes les directions vers la surface : cet <em>éclairement diffus</em> éclaire les zones d'ombre géométrique.</p>
+            <p><strong>(b)</strong> Le signal mesuré par le capteur s'écrit $L_{\text{capteur}} = \tau L_{\text{cible}} + L_{\text{atm}}$. Pour une cible sombre ($L_{\text{cible}}$ faible) dans le bleu (où $L_{\text{atm}}$ est maximal en $1/\lambda^4$), le terme additif $L_{\text{atm}}$ <strong>surestime fortement la réflectance apparente</strong>, donnant à l'eau une teinte plus claire/bleutée qu'elle ne l'est réellement.</p>
+          </details>
+        </div>
+
+        <div class="exercise-card">
+          <strong>Exercice 4 — Sélection de fenêtres atmosphériques selon la mission</strong>
+          <p style="margin:0;">Associez la meilleure fenêtre spectrale à chaque objectif : (1) Vigueur chlorophyllienne, (2) Température de surface de la mer (SST) nuit et jour, (3) Détection de nuages en présence de vapeur d'eau, (4) Altérations minérales / humidité des sols.</p>
+          <div class="qcm-opts" style="margin-top:0.25rem;">
+            <div class="control-group">
+              <label for="ex4-veg" class="control-label">1. Végétation (chlorophylle)</label>
+              <select id="ex4-veg">
+                <option value="">-- Choisir --</option>
+                <option value="vis-pir">Visible + PIR (0,4–1,3 µm)</option>
+                <option value="irt814">IRT (8–14 µm)</option>
+                <option value="mw">Hyperfréquences (0,1 mm–1 m)</option>
+              </select>
+            </div>
+            <div class="control-group">
+              <label for="ex4-sst" class="control-label">2. SST (Température mer)</label>
+              <select id="ex4-sst">
+                <option value="">-- Choisir --</option>
+                <option value="vis">Visible (0,4–0,7 µm)</option>
+                <option value="irt814">IRT (8–14 µm, hors bande O₃ 9,5 µm)</option>
+                <option value="uv">Ultraviolet (&lt; 0,3 µm)</option>
+              </select>
+            </div>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn is-primary" onclick="checkEx4()">Vérifier mes choix</button>
+          </div>
+          <div id="ex4-msg" style="font-size:0.875rem;"></div>
+          <details class="explain-box">
+            <summary>Afficher le corrigé complet (4 missions)</summary>
+            <ul style="margin:0;padding-left:1.2rem;">
+              <li><strong>Végétation :</strong> Visible (absorption chlorophylle bleu/rouge) + PIR 0,7–1,6 µm (forte réflectance cellulaire).</li>
+              <li><strong>SST :</strong> IRT 8–14 µm (pic d'émission terrestre à ~10 µm, fenêtres 10,5–12,5 µm en évitant l'ozone à 9,5 µm).</li>
+              <li><strong>Nuages / tous temps :</strong> IRT (3–5 &amp; 8–14 µm) pour la température des sommets nuageux ; Hyperfréquences (0,1 mm–1 m) pour traverser les nuages sans absorption gazeuse.</li>
+              <li><strong>Minéraux / humidité :</strong> Moyen infrarouge / PIR (1,5–2,5 µm, bandes autour de 1,6 et 2,2 µm) et hyperfréquences pour l'humidité.</li>
+            </ul>
+          </details>
+        </div>
+      </section>
+
+      <!-- SECTION 10 : QCM 30 QUESTIONS -->
+      <section class="section-card" id="sec-qcm">
+        <div class="section-head">
+          <div>
+            <div class="kicker-mono">Évaluation formative • 30 questions</div>
+            <h2 class="section-title">QCM complet du Chapitre III (avec pièges d'examen)</h2>
+          </div>
+          <span class="slide-pill" id="qcm-score-pill">Score : 0 / 30</span>
+        </div>
+
+        <div class="btn-row">
+          <button type="button" class="btn is-active" id="filter-all" onclick="filterQCM('all')">Toutes (30)</button>
+          <button type="button" class="btn" id="filter-traps" onclick="filterQCM('trap')">Pièges d'examen uniquement</button>
+          <button type="button" class="btn" onclick="resetQCM()">Recommencer le QCM</button>
+        </div>
+
+        <div class="qcm-list" id="qcm-container"></div>
+      </section>
+
+      <!-- SECTION 11 : EXAMEN BLANC 1 (DS ÉCRIT) -->
+      <section class="section-card" id="sec-ds">
+        <div class="section-head">
+          <div>
+            <div class="kicker-mono">Évaluation sommative écrite • Durée conseillée 45 min</div>
+            <h2 class="section-title">Examen blanc 1 — Devoir Surveillé (DS Écrit, sans QCM)</h2>
+          </div>
+          <span class="slide-pill" id="ds-status-pill">Non soumis</span>
+        </div>
+
+        <div class="callout is-amber">
+          <strong>Règle d'examen :</strong> Rédigez vos réponses et calculs dans les 4 champs ci-dessous. Le corrigé officiel reste <strong>strictement masqué</strong> jusqu'à ce que vous cliquiez sur « Soumettre le DS ».
+        </div>
+
+        <div id="ds-problems-wrap" class="prose-col" style="max-width:100%;gap:var(--space-md);">
+          <div class="exam-problem">
+            <strong>Sujet 1 (5 pts) — Structure thermique et couche d'ozone</strong>
+            <p style="margin:0;">Décrivez l'évolution du gradient thermique dans la troposphère et la stratosphère (slide 32). Expliquez le rôle physique de l'ozone stratosphérique et précisez l'autre bande spectrale (hors UV) où l'ozone absorbe faiblement le rayonnement.</p>
+            <label for="ds-ans-1" class="kicker-mono">Votre rédaction — Sujet 1</label>
+            <textarea id="ds-ans-1" placeholder="Rédigez votre réponse structurée ici..."></textarea>
+          </div>
+          <div class="exam-problem">
+            <strong>Sujet 2 (5 pts) — Bilan radiatif et éclairement des ombres</strong>
+            <p style="margin:0;">À partir du bilan énergétique du slide 33, détaillez le devenir des 100 % du rayonnement solaire incident. Calculez l'albédo planétaire et expliquez pourquoi une zone d'ombre reste discernable sur une photographie aérienne.</p>
+            <label for="ds-ans-2" class="kicker-mono">Votre rédaction — Sujet 2</label>
+            <textarea id="ds-ans-2" placeholder="Rédigez votre réponse et les pourcentages exacts..."></textarea>
+          </div>
+          <div class="exam-problem">
+            <strong>Sujet 3 (5 pts) — Calcul comparatif Rayleigh</strong>
+            <p style="margin:0;">Un capteur multispectral observe une cible dans le bleu ($\lambda_1 = 0{,}48\ \mu\text{m}$) et dans le proche infrarouge ($\lambda_2 = 0{,}84\ \mu\text{m}$). Calculez le rapport théorique d'intensité diffusée par diffusion de Rayleigh entre ces deux bandes et justifiez l'intérêt du PIR pour s'affranchir de la brume moléculaire.</p>
+            <label for="ds-ans-3" class="kicker-mono">Votre rédaction — Sujet 3</label>
+            <textarea id="ds-ans-3" placeholder="Posez l'équation, calculez le rapport et concluez..."></textarea>
+          </div>
+          <div class="exam-problem">
+            <strong>Sujet 4 (5 pts) — Comparaison Rayleigh vs Mie</strong>
+            <p style="margin:0;">Comparez la diffusion de Rayleigh et la diffusion de Mie selon quatre critères : taille des particules par rapport à $\lambda$, sélectivité spectrale, altitude préférentielle et aspect visuel du ciel.</p>
+            <label for="ds-ans-4" class="kicker-mono">Votre rédaction — Sujet 4</label>
+            <textarea id="ds-ans-4" placeholder="Comparez rigoureusement les deux régimes..."></textarea>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button type="button" class="btn is-primary" id="ds-submit-btn" onclick="submitExam('ds')">Soumettre le DS et révéler le corrigé</button>
+        </div>
+        <div id="ds-err-msg" style="color:var(--error);font-size:0.875rem;"></div>
+
+        <div id="ds-solution" class="exam-solution" hidden>
+          <h3 style="margin-top:0;color:var(--secondary);">Corrigé officiel — Examen blanc 1 (DS)</h3>
+          <p><strong>Sujet 1 :</strong> Troposphère (0–12 km) : T décroît avec l'altitude (~ −6,5 °C/km jusqu'à −56 °C). Stratosphère (12–50 km) : inversion thermique, T croît jusqu'à ~0 °C à la stratopause car l'ozone (O₃, max ~20–35 km) absorbe les UV solaires (&lt; 0,3 µm). L'ozone absorbe également une faible fraction dans l'IRT autour de $\lambda \approx 9{,}5\ \mu\text{m}$.</p>
+          <p><strong>Sujet 2 :</strong> Sur 100 % incident : 50 % absorbés par le sol, 15 % absorbés par l'atmosphère, 5 % par les nuages, 20 % réfléchis par les nuages, 6 % diffusés par l'atmosphère et 4 % réfléchis par la surface. Albédo planétaire = $20 + 6 + 4 = 30\%$. Les ombres restent visibles grâce à la composante diffuse (Rayleigh/Mie) qui redirige de la lumière sous tous les angles.</p>
+          <p><strong>Sujet 3 :</strong> $I_{\text{diff}}(\lambda_1)/I_{\text{diff}}(\lambda_2) = (0{,}84/0{,}48)^4 = (1{,}75)^4 \approx 9{,}38$. Le bleu subit ~9,4 fois plus de diffusion moléculaire que le PIR ; le PIR est donc quasi insensible à la diffusion de Rayleigh.</p>
+          <p><strong>Sujet 4 :</strong> Rayleigh ($d \ll \lambda$, molécules O₂/N₂, toute l'atmosphère, sélective en $1/\lambda^4$, ciel bleu/coucher rouge) vs Mie ($d \gtrsim \lambda$, aérosols/gouttelettes, basses couches &lt; 5 km, non sélective / diffusion blanche, nuages blancs et ciel pollué laiteux).</p>
+        </div>
+      </section>
+
+      <!-- SECTION 12 : EXAMEN BLANC 2 (FINAL ÉCRIT) -->
+      <section class="section-card" id="sec-final">
+        <div class="section-head">
+          <div>
+            <div class="kicker-mono">Évaluation finale écrite • Durée conseillée 1h15</div>
+            <h2 class="section-title">Examen blanc 2 — Examen Final (Problèmes complets, sans QCM)</h2>
+          </div>
+          <span class="slide-pill" id="final-status-pill">Non soumis</span>
+        </div>
+
+        <div class="callout is-amber">
+          <strong>Règle d'examen :</strong> Complétez les 4 problèmes ci-dessous. Le corrigé reste <strong>strictement masqué</strong> jusqu'à la soumission finale.
+        </div>
+
+        <div id="final-problems-wrap" class="prose-col" style="max-width:100%;gap:var(--space-md);">
+          <div class="exam-problem">
+            <strong>Problème 1 (5 pts) — Extinction, masse d'air et heure d'acquisition</strong>
+            <p style="margin:0;">Un satellite passe au-dessus de Taroudant à deux saisons : en juin ($\theta_s = 15^\circ$) et en décembre ($\theta_s = 55^\circ$). En supposant une atmosphère plane homogène où la masse d'air varie en $1/\cos\theta_s$, comparez la longueur du trajet descendant et expliquez qualitativement l'effet sur l'extinction directe et sur la couleur du soleil rasant.</p>
+            <label for="final-ans-1" class="kicker-mono">Votre rédaction — Problème 1</label>
+            <textarea id="final-ans-1" placeholder="Calculez 1/cos(15°) et 1/cos(55°) puis analysez..."></textarea>
+          </div>
+          <div class="exam-problem">
+            <strong>Problème 2 (5 pts) — Absorption quantique et effet de serre</strong>
+            <p style="margin:0;">Une bande d'absorption du CO₂ se situe à $\lambda = 15\ \mu\text{m}$. Calculez l'énergie $\Delta E$ du photon correspondant (en J et en eV). Expliquez pourquoi le CO₂ et la vapeur d'eau contribuent à l'effet de serre en reliant leur absorption aux courbes de rayonnement Soleil (6000 K) vs Terre (300 K).</p>
+            <label for="final-ans-2" class="kicker-mono">Votre rédaction — Problème 2</label>
+            <textarea id="final-ans-2" placeholder="Effectuez le calcul quantique puis expliquez l'effet de serre..."></textarea>
+          </div>
+          <div class="exam-problem">
+            <strong>Problème 3 (5 pts) — Conception d'un capteur thermique et pièges atmosphériques</strong>
+            <p style="margin:0;">Vous concevez un radiomètre pour cartographier la température terrestre. Pourquoi choisir la fenêtre 8–14 µm plutôt que 5–8 µm ou 22 µm–1 mm ? Quelle sous-bande devez-vous éviter vers 9,5 µm et pourquoi ?</p>
+            <label for="final-ans-3" class="kicker-mono">Votre rédaction — Problème 3</label>
+            <textarea id="final-ans-3" placeholder="Justifiez avec les bandes d'absorption H2O, CO2 et O3..."></textarea>
+          </div>
+          <div class="exam-problem">
+            <strong>Problème 4 (5 pts) — Stratégie tous-temps par hyperfréquences</strong>
+            <p style="margin:0;">En région équatoriale constamment nuageuse, un capteur optique échoue à imager le sol. Expliquez physiquement pourquoi un capteur radar en hyperfréquences ($0{,}1\ \text{mm} - 1\ \text{m}$) réussit à observer la surface de jour comme de nuit.</p>
+            <label for="final-ans-4" class="kicker-mono">Votre rédaction — Problème 4</label>
+            <textarea id="final-ans-4" placeholder="Reliez longueur d'onde, absorption gazeuse, diffusion Mie et capteur actif..."></textarea>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button type="button" class="btn is-primary" id="final-submit-btn" onclick="submitExam('final')">Soumettre l'examen final et révéler le corrigé</button>
+        </div>
+        <div id="final-err-msg" style="color:var(--error);font-size:0.875rem;"></div>
+
+        <div id="final-solution" class="exam-solution" hidden>
+          <h3 style="margin-top:0;color:var(--secondary);">Corrigé officiel — Examen blanc 2 (Final)</h3>
+          <p><strong>Problème 1 :</strong> En juin : $m = 1/\cos(15^\circ) \approx 1{,}035$. En décembre : $m = 1/\cos(55^\circ) \approx 1{,}743$ (trajet +68 % plus long). L'extinction (atténuation exponentielle) et la diffusion de Rayleigh augmentent fortement ; les courtes longueurs d'onde (bleu) sont dispersées hors du faisceau direct, laissant dominer le rouge-orangé au soleil rasant.</p>
+          <p><strong>Problème 2 :</strong> $\Delta E = hc/\lambda = (6{,}626\times 10^{-34}\times 3\times 10^8)/(15\times 10^{-6}) \approx 1{,}325 \times 10^{-20}\ \text{J} \approx 0{,}0827\ \text{eV}$. Le Soleil émet surtout dans le visible (~0,5 µm) où l'atmosphère est transparente, alors que la Terre émet dans l'IRT (~10–15 µm) où CO₂ et H₂O absorbent fortement la chaleur et la piègent dans l'atmosphère.</p>
+          <p><strong>Problème 3 :</strong> Entre 5 et 8 µm, la vapeur d'eau (H₂O) bloque le signal ; de 22 µm à 1 mm, le piège H₂O rend l'atmosphère opaque. La fenêtre 8–14 µm coïncide avec le pic d'émission terrestre (~10 µm) et une excellente transmission, mais il faut éviter ou corriger la bande étroite autour de ~9,5 µm due à l'absorption par l'ozone (O₃).</p>
+          <p><strong>Problème 4 :</strong> Dans les hyperfréquences (0,1 mm–1 m), l'absorption gazeuse est nulle (atmosphère totalement transparente) et les longueurs d'onde centimétriques dépassent largement le diamètre des gouttelettes de nuages/brume (pas de diffusion de Mie bloquante). De plus, le radar transporte sa propre source d'illumination (capteur actif), opérant de jour comme de nuit.</p>
+        </div>
+      </section>
+
+      <footer style="text-align:center;color:var(--on-surface-variant);font-size:0.82rem;padding:var(--space-md) 0;">
+        Source pédagogique : Support de cours Télédétection Spatiale (SIE &amp; EEIA 2026–2027), Pr. Zine El Abidine El Morjani, FSA Taroudant — Chapitre III, slides 32 à 42.
+      </footer>
+    </main>
+  </div>
+</div>
+
+<api-shim></api-shim>
+<script>
+/* ====== STATE & THEME ====== */
+const APP_STATE = {
+  theme: 'light',
+  qcmAnswers: {},
+  qcmFilter: 'all',
+  dsSubmitted: false,
+  dsTexts: ['', '', '', ''],
+  finalSubmitted: false,
+  finalTexts: ['', '', '', '']
+};
+
+function applyTheme(theme) {
+  APP_STATE.theme = theme === 'dark' ? 'dark' : 'light';
+  document.documentElement.setAttribute('data-theme', APP_STATE.theme);
+  const btn = document.getElementById('theme-toggle-btn');
+  if (btn) btn.textContent = APP_STATE.theme === 'dark' ? `Passer en Mode Jour` : `Passer en Mode Nuit`;
+}
+
+function toggleTheme() {
+  applyTheme(APP_STATE.theme === 'dark' ? 'light' : 'dark');
+  saveState();
+}
+
+function toggleMobileSidebar() {
+  const sb = document.getElementById('sidebar');
+  if (sb) sb.classList.toggle('is-open');
+}
+
+/* ====== SVG 1 : PROFIL THERMIQUE & GAZ ====== */
+const LAYER_DATA = {
+  troposphere: `<strong>Troposphère (0–12 km) :</strong> La température diminue avec l'altitude (~ −6,5 °C/km jusqu'à −56 °C). Elle contient ~80 % de la masse d'air, la quasi-totalité de la vapeur d'eau (H₂O) et les aérosols (diffusion de Mie).`,
+  stratosphere: `<strong>Stratosphère (12–50 km) :</strong> Inversion thermique : la température remonte de −56 °C jusqu'à ~0 °C à la stratopause grâce à l'absorption des UV par l'ozone.`,
+  ozone: `<strong>Couche d'ozone O₃ (~20–35 km) :</strong> Absorbe les rayons UV nocifs (< 0,3 µm) et une faible bande dans l'infrarouge thermique autour de λ ≈ 9,5 µm.`,
+  mesosphere: `<strong>Mésosphère (50–80 km) :</strong> La température rechute fortement jusqu'à environ −90 °C à la mésopause (couche la plus froide).`,
+  thermosphere: `<strong>Thermosphère (&gt; 80 km) :</strong> Absorption des rayonnements solaires très énergétiques (UV extrêmes, rayons X), faisant remonter la température cinétique.`
+};
+
+const GAS_DATA = {
+  N2: `Azote (78,084 %) : gaz diatomique transparent dans la majeure partie du spectre optique, principal responsable de la diffusion moléculaire de Rayleigh.`,
+  O2: `Oxygène (20,6476 %) : contribue à la diffusion de Rayleigh et présente des bandes d'absorption fines (ex. bande A vers 0,76 µm).`,
+  Ar: `Argon (0,934 %) : gaz rare monoatomique inerte, sans bandes d'absorption vibrationnelles en infrarouge.`,
+  CO2: `Dioxyde de carbone (~0,035 %) : gaz à effet de serre majeur ; absorbe fortement dans l'IRM et l'IRT (notamment vers 4,3 µm et 15 µm).`,
+  O3: `Ozone (traces variables) : écran UV vital (< 0,3 µm) dans la stratosphère ; absorbe aussi faiblement dans l'IRT vers 9,5 µm.`,
+  H2O: `Vapeur d'eau (0–4 % très variable dans la troposphère) : absorbant dominant du PIR/IRT, responsable de plusieurs bandes opaques et du piège 22 µm–1 m.`,
+  SO2NO2: `SO₂ et NO₂ (traces) : gaz trace anthropiques ou volcaniques étudiés par spectroscopie UV/visible.`
+};
+
+function inspectLayer(key) {
+  const el = document.getElementById('layer-inspector');
+  if (el && LAYER_DATA[key]) el.innerHTML = LAYER_DATA[key];
+}
+
+function selectGasRow(row, key) {
+  const rows = document.querySelectorAll('#gas-table tbody tr');
+  rows.forEach(function(r) { r.classList.remove('is-selected'); });
+  if (row) row.classList.add('is-selected');
+  const el = document.getElementById('gas-detail');
+  if (el && GAS_DATA[key]) el.innerHTML = GAS_DATA[key];
+}
+
+function interpTemp(z) {
+  if (z <= 12) return 15 + ((-56 - 15) * (z / 12));
+  if (z <= 20) return -56;
+  if (z <= 50) return -56 + (( -2 - (-56)) * ((z - 20) / 30));
+  if (z <= 80) return -2 + ((-90 - (-2)) * ((z - 50) / 30));
+  return -90 + ((10 - (-90)) * ((z - 80) / 20));
+}
+
+function updateAltitudeProbe(val) {
+  const z = Number(val);
+  if (Number.isNaN(z)) return;
+  const t = interpTemp(z);
+  const cx = 65 + ((t + 100) / 140) * 545;
+  const cy = 365 - (z / 100) * 345;
+  const dot = document.getElementById('probe-dot');
+  const lbl = document.getElementById('probe-label');
+  const read = document.getElementById('alt-readout');
+  if (dot) { dot.setAttribute('cx', cx.toFixed(1)); dot.setAttribute('cy', cy.toFixed(1)); }
+  const sign = t >= 0 ? `+` : ``;
+  if (lbl) {
+    lbl.setAttribute('x', (cx > 420 ? cx - 12 : cx + 12).toFixed(1));
+    lbl.setAttribute('text-anchor', cx > 420 ? `end` : `start`);
+    lbl.setAttribute('y', Math.max(32, cy - 8).toFixed(1));
+    lbl.textContent = `z=${z} km | ${sign}${Math.round(t)} °C`;
+  }
+  if (read) read.textContent = `${z} km (T ≈ ${sign}${Math.round(t)} °C)`;
+}
+
+/* ====== SVG 2 : BILAN RADIATIF ====== */
+const BUDGET_TEXTS = {
+  incident: `<strong>Radiation incidente (100 %) :</strong> Flux solaire total arrivant au sommet de l'atmosphère avant toute interaction.`,
+  cloud: `<strong>Rôle des nuages :</strong> Ils réfléchissent fortement le rayonnement incident (20 %) par diffusion de Mie non sélective et n'en absorbent qu'une faible part (5 %).`,
+  cloud_ref: `<strong>Réfléchie par les nuages (20 %) :</strong> Composante principale de l'albédo planétaire, renvoyée directement vers l'espace.`,
+  cloud_abs: `<strong>Absorbée par les nuages (5 %) :</strong> Énergie convertie en chaleur au sein des gouttelettes nuageuses.`,
+  atm_diff: `<strong>Diffusée par l'atmosphère (6 %) :</strong> Fraction du rayonnement rétrodiffusée vers l'espace par les molécules et aérosols (Rayleigh + Mie).`,
+  atm_abs: `<strong>Absorbée par l'atmosphère (15 %) :</strong> Énergie captée par O₃, H₂O, CO₂ et aérosols durant la traversée.`,
+  surf_abs: `<strong>Absorbée par la surface (50 %) :</strong> Seule la moitié du rayonnement solaire initial chauffe directement les continents et océans.`,
+  surf_ref: `<strong>Réfléchie par la surface (4 %) :</strong> Part renvoyée par le sol vers l'espace ; c'est ce faible signal utile que mesurent les capteurs optiques passifs !`
+};
+
+function inspectBudget(key) {
+  const el = document.getElementById('budget-inspector');
+  if (el && BUDGET_TEXTS[key]) el.innerHTML = BUDGET_TEXTS[key];
+}
+
+function updateBudgetSim(val) {
+  const n = Number(val);
+  if (Number.isNaN(n)) return;
+  const cloudRef = Math.round(5 + 0.42 * n);
+  const cloudAbs = Math.round(1 + 0.11 * n);
+  const atmDiff = 6;
+  const atmAbs = 15;
+  const remain = Math.max(4, 100 - cloudRef - cloudAbs - atmDiff - atmAbs);
+  const surfRef = Math.max(1, Math.round(remain * 0.075));
+  const surfAbs = remain - surfRef;
+
+  const setTxt = function(id, txt) { const e = document.getElementById(id); if (e) e.textContent = txt; };
+  setTxt('lbl-cloud-ref', `${cloudRef} % réfléchie (nuages)`);
+  setTxt('lbl-cloud-abs', `${cloudAbs} %`);
+  setTxt('lbl-atm-diff', `${atmDiff} % diffusée (atmosphère)`);
+  setTxt('lbl-atm-abs', `${atmAbs} % absorbée`);
+  setTxt('lbl-surf-abs', `${surfAbs} % absorbée`);
+  setTxt('lbl-surf-ref', `${surfRef} % réfléchie (surface)`);
+  setTxt('cloud-readout', `Nébulosité ${n}% → Sol : ${surfAbs}% | Albédo : ${cloudRef + atmDiff + surfRef}%`);
+}
+
+function resetBudgetPDF() {
+  const sl = document.getElementById('cloud-slider');
+  if (sl) sl.value = 35;
+  const setTxt = function(id, txt) { const e = document.getElementById(id); if (e) e.textContent = txt; };
+  setTxt('lbl-cloud-ref', `20 % réfléchie (nuages)`);
+  setTxt('lbl-cloud-abs', `5 %`);
+  setTxt('lbl-atm-diff', `6 % diffusée (atmosphère)`);
+  setTxt('lbl-atm-abs', `15 % absorbée`);
+  setTxt('lbl-surf-abs', `50 % absorbée`);
+  setTxt('lbl-surf-ref', `4 % réfléchie (surface)`);
+  setTxt('cloud-readout', `Référence PDF (100 % = 50 + 15 + 5 + 20 + 6 + 4)`);
+}
+
+/* ====== SVG 3 : RAYLEIGH ====== */
+function setRayleighMode(mode) {
+  ['midi', 'coucher', 'nuit'].forEach(function(m) {
+    const b = document.getElementById(`btn-mode-${m}`);
+    if (b) b.classList.toggle('is-active', m === mode);
+  });
+  const bg = document.getElementById('ray-sky-bg');
+  const sun = document.getElementById('ray-sun');
+  const sunLbl = document.getElementById('ray-sun-lbl');
+  const blueGrp = document.getElementById('ray-blue-group');
+  const redGrp = document.getElementById('ray-red-group');
+  const shDiff = document.getElementById('ray-shadow-diff');
+  const insp = document.getElementById('rayleigh-inspector');
+
+  if (mode === 'midi') {
+    if (bg) bg.setAttribute('fill', 'var(--primary-container)');
+    if (sun) { sun.setAttribute('cx', '150'); sun.setAttribute('cy', '48'); sun.setAttribute('opacity', '1'); }
+    if (sunLbl) { sunLbl.setAttribute('x', '150'); sunLbl.setAttribute('y', '52'); sunLbl.setAttribute('opacity', '1'); }
+    if (blueGrp) blueGrp.setAttribute('opacity', '1');
+    if (redGrp) redGrp.setAttribute('opacity', '0.85');
+    if (shDiff) shDiff.setAttribute('opacity', '1');
+    if (insp) insp.innerHTML = `<strong>Mode MIDI :</strong> L'épaisseur atmosphérique traversée est minimale. Le bleu (0,45 µm) est fortement diffusé dans toutes les directions : le ciel apparaît bleu et les zones d'ombre restent visibles grâce au diffus.`;
+  } else if (mode === 'coucher') {
+    if (bg) bg.setAttribute('fill', 'var(--tertiary-container)');
+    if (sun) { sun.setAttribute('cx', '58'); sun.setAttribute('cy', '225'); sun.setAttribute('opacity', '1'); }
+    if (sunLbl) { sunLbl.setAttribute('x', '58'); sunLbl.setAttribute('y', '229'); sunLbl.setAttribute('opacity', '1'); }
+    if (blueGrp) blueGrp.setAttribute('opacity', '0.4');
+    if (redGrp) redGrp.setAttribute('opacity', '1');
+    if (shDiff) shDiff.setAttribute('opacity', '0.45');
+    if (insp) insp.innerHTML = `<strong>Mode COUCHER DE SOLEIL :</strong> Le rayon traverse une couche atmosphérique beaucoup plus épaisse. La quasi-totalité du bleu est diffusée et éliminée du faisceau direct ; seules les grandes longueurs d'onde (orange/rouge) parviennent à l'observateur.`;
+  } else {
+    if (bg) bg.setAttribute('fill', 'var(--night-sky)');
+    if (sun) sun.setAttribute('opacity', '0.12');
+    if (sunLbl) sunLbl.setAttribute('opacity', '0.15');
+    if (blueGrp) blueGrp.setAttribute('opacity', '0.06');
+    if (redGrp) redGrp.setAttribute('opacity', '0.06');
+    if (shDiff) shDiff.setAttribute('opacity', '0.06');
+    if (insp) insp.innerHTML = `<strong>Mode NUIT :</strong> Sans éclairement solaire incident, il n'y a plus de diffusion Rayleigh du rayonnement solaire. Le ciel est sombre ; seuls les capteurs thermiques (IRT) ou actifs (radar) restent pleinement opérationnels.`;
+  }
+}
+
+function inspectRayleigh(part) {
+  const insp = document.getElementById('rayleigh-inspector');
+  if (insp && part === 'molecule') {
+    insp.innerHTML = `<strong>Molécules (O₂, N₂, CO₂) :</strong> Leur diamètre (~0,3 nm) est 1000 fois plus petit que la longueur d'onde visible (~500 nm), vérifiant strictement d ≪ λ.`;
+  }
+}
+
+/* ====== SVG 4 : MIE ====== */
+function updateMieSim(val) {
+  const d = Number(val) / 10;
+  if (Number.isNaN(d)) return;
+  const r = Math.max(5, Math.min(44, 4 + d * 10));
+  const p = document.getElementById('mie-particle');
+  const sl = document.getElementById('mie-size-lbl');
+  const rl = document.getElementById('mie-regime-lbl');
+  const rd = document.getElementById('mie-readout');
+  if (p) p.setAttribute('r', r.toFixed(1));
+  const isRayleigh = d < 0.35;
+  if (sl) sl.textContent = `Particule d = ${d.toFixed(1)} µm (${isRayleigh ? 'Rayleigh d≪λ' : 'Mie d≳λ'})`;
+  if (rl) rl.textContent = isRayleigh ? `Régime Rayleigh : bleu dominant` : `Diffusion blanche vers l'avant (B+V+R)`;
+  if (rd) rd.textContent = `d = ${d.toFixed(1)} µm → ${isRayleigh ? 'Rayleigh sélectif (1/λ⁴)' : 'Régime de Mie (non sélectif)'}`;
+}
+
+/* ====== SVG 5 : TRAJET OPTIQUE ====== */
+let currentTheta = 30;
+let currentTau = 0.25;
+
+function refreshTrajet() {
+  const rad = (currentTheta * Math.PI) / 180;
+  const m = 1 / Math.max(0.2, Math.cos(rad));
+  const trans = Math.exp(-currentTau * 2 * m) * 100;
+  const sunX = 320 - Math.sin(rad) * 235;
+  const sunY = Math.max(28, 270 - Math.cos(rad) * 235);
+
+  const sun = document.getElementById('traj-sun');
+  const line = document.getElementById('traj-down');
+  const zLbl = document.getElementById('zenith-lbl');
+  const zVal = document.getElementById('zenith-val');
+  const aVal = document.getElementById('aerosol-val');
+  const insp = document.getElementById('trajet-inspector');
+  const para = document.getElementById('traj-parasite');
+
+  if (sun) { sun.setAttribute('cx', sunX.toFixed(1)); sun.setAttribute('cy', sunY.toFixed(1)); }
+  if (line) { line.setAttribute('x1', sunX.toFixed(1)); line.setAttribute('y1', (sunY + 14).toFixed(1)); }
+  if (zLbl) zLbl.textContent = `θs = ${currentTheta}°`;
+  if (zVal) zVal.textContent = `${currentTheta}° (Masse d'air m = ${m.toFixed(2)})`;
+  if (aVal) aVal.textContent = `${currentTau < 0.2 ? 'Faible' : currentTau < 0.45 ? 'Modérée' : 'Élevée'} (τ = ${currentTau.toFixed(2)})`;
+  if (para) para.setAttribute('stroke-width', (1.5 + currentTau * 5).toFixed(1));
+  if (insp) {
+    insp.innerHTML = `<strong>Transmission aller-retour estimée :</strong> ${trans.toFixed(1)} % | <strong>Masse d'air :</strong> ${m.toFixed(2)}×.<br>Une augmentation de θs ou de la turbidité τ atténue le signal utile de la cible et amplifie le voile atmosphérique L_atm.`;
+  }
+}
+
+function updateTrajetSim(val) {
+  const n = Number(val);
+  if (!Number.isNaN(n)) { currentTheta = n; refreshTrajet(); }
+}
+
+function updateAerosolSim(val) {
+  const n = Number(val);
+  if (!Number.isNaN(n)) { currentTau = n / 100; refreshTrajet(); }
+}
+
+/* ====== SVG 6 : ABSORPTION QUANTIQUE ====== */
+function triggerQuantum(type) {
+  const el = document.getElementById('q-electron');
+  const up = document.getElementById('q-arrow-up');
+  const out = document.getElementById('q-photon-out');
+  const outLbl = document.getElementById('q-out-lbl');
+  const ph = document.getElementById('q-photon-in');
+  const insp = document.getElementById('quantum-inspector');
+
+  if (type === 'resonant') {
+    if (ph) ph.setAttribute('transform', 'translate(165, 0)');
+    if (up) up.setAttribute('opacity', '1');
+    if (el) { el.setAttribute('cy', '85'); el.setAttribute('fill', 'var(--data-5)'); }
+    if (out) out.setAttribute('opacity', '1');
+    if (outLbl) outLbl.setAttribute('opacity', '1');
+    if (insp) insp.innerHTML = `<strong>Absorption réussie !</strong> Le photon possédait exactement <span class="num-mono">hν = E₂ − E₁</span>. La molécule passe à l'état excité <span class="num-mono">E₂</span>, puis se désexcite (réémission isotrope ou conversion thermique), créant une bande d'absorption dans le spectre transmis.`;
+    setTimeout(function() {
+      if (el) { el.setAttribute('cy', '230'); el.setAttribute('fill', 'var(--primary)'); }
+      if (ph) ph.setAttribute('transform', 'translate(0, 0)');
+    }, 1100);
+  } else {
+    if (ph) ph.setAttribute('transform', 'translate(410, 0)');
+    if (up) up.setAttribute('opacity', '0.15');
+    if (el) { el.setAttribute('cy', '230'); el.setAttribute('fill', 'var(--primary)'); }
+    if (out) out.setAttribute('opacity', '0.15');
+    if (outLbl) outLbl.setAttribute('opacity', '0.25');
+    if (insp) insp.innerHTML = `<strong>Aucune absorption (Fenêtre atmosphérique) :</strong> Comme <span class="num-mono">hν ≠ E₂ − E₁</span>, le photon ne peut pas exciter la molécule et poursuit son trajet sans être absorbé.`;
+    setTimeout(function() {
+      if (ph) ph.setAttribute('transform', 'translate(0, 0)');
+    }, 1000);
+  }
+}
+
+/* ====== SVG 7 : FENÊTRES ATMOSPHÉRIQUES ====== */
+const WINDOW_INFO = {
+  vis: `<strong>Fenêtre Visible (0,4–0,7 µm) :</strong> Pic d'énergie solaire (~6000 K) et excellente transmission. Couleur vraie, sols, eau, chlorophylle ; sensible à la diffusion de Rayleigh dans le bleu.`,
+  pir: `<strong>Proche Infrarouge PIR (0,7–1,6 µm) :</strong> Très bonne transmission, quasi insensible à Rayleigh. Fondamentale pour la végétation (structure cellulaire) et la délimitation eau/terre.`,
+  irt35: `<strong>Infrarouge Thermique (3–5 µm) :</strong> Fenêtre mixte (réflexion solaire le jour + émission terrestre). Utile pour la détection des incendies et points chauds.`,
+  irt814: `<strong>Infrarouge Thermique (8–14 µm) :</strong> Fenêtre majeure coïncidant avec le pic d'émission propre de la Terre (~300 K vers 10 µm). Utilisée pour la température de surface (SST, LST) jour et nuit.`,
+  o3: `<strong>Bande d'absorption O₃ (~9,5 µm) :</strong> Au milieu de la fenêtre 8–14 µm, l'ozone stratosphérique absorbe faiblement vers 9,5 µm ; il faut éviter cette longueur d'onde pour mesurer la température du sol.`,
+  h2o_trap: `<strong>Piège vapeur d'eau (22 µm – 1 m) :</strong> Zone fortement opaque due à l'absorption totale par H₂O (infrarouge lointain / submillimétrique), inutilisable pour observer la surface.`,
+  mw: `<strong>Hyperfréquences (0,1 mm – 1 m) :</strong> Absorption gazeuse inexistante : l'atmosphère est totalement transparente. Les radars percent les nuages, la brume et la pluie, de jour comme de nuit.`
+};
+
+function inspectWindow(key) {
+  const el = document.getElementById('window-inspector');
+  if (el && WINDOW_INFO[key]) el.innerHTML = WINDOW_INFO[key];
+}
+
+/* ====== EXERCICES VERIFICATION ====== */
+function checkEx1() {
+  const v = Number(document.getElementById('ex1-input')?.value);
+  const msg = document.getElementById('ex1-msg');
+  if (!msg) return;
+  if (Number.isNaN(v) || v <= 0) { msg.textContent = `Entrez une valeur numérique positive.`; return; }
+  if (Math.abs(v - 4.355) <= 0.15) {
+    msg.innerHTML = `<span style="color:var(--secondary);font-weight:600;">Exact ! (0,65 / 0,45)⁴ ≈ 4,35.</span>`;
+  } else {
+    msg.innerHTML = `<span style="color:var(--error);">Pas tout à fait : vérifiez le calcul (0,65 / 0,45)⁴.</span>`;
+  }
+}
+
+function checkEx2() {
+  const v = Number(document.getElementById('ex2-input')?.value);
+  const msg = document.getElementById('ex2-msg');
+  if (!msg) return;
+  if (Number.isNaN(v) || v <= 0) { msg.textContent = `Entrez une valeur en eV.`; return; }
+  if (Math.abs(v - 0.1306) <= 0.01) {
+    msg.innerHTML = `<span style="color:var(--secondary);font-weight:600;">Exact ! ΔE ≈ 0,131 eV (2,09 × 10⁻²⁰ J).</span>`;
+  } else {
+    msg.innerHTML = `<span style="color:var(--error);">Vérifiez hc/(e·λ) avec λ = 9,5 × 10⁻⁶ m.</span>`;
+  }
+}
+
+function checkEx4() {
+  const veg = document.getElementById('ex4-veg')?.value;
+  const sst = document.getElementById('ex4-sst')?.value;
+  const msg = document.getElementById('ex4-msg');
+  if (!msg) return;
+  if (!veg || !sst) { msg.textContent = `Sélectionnez les deux réponses avant de vérifier.`; return; }
+  if (veg === 'vis-pir' && sst === 'irt814') {
+    msg.innerHTML = `<span style="color:var(--secondary);font-weight:600;">Parfait ! Visible+PIR pour la végétation et IRT 8–14 µm (hors 9,5 µm) pour la SST.</span>`;
+  } else {
+    msg.innerHTML = `<span style="color:var(--error);">Revoyez vos sélections : utilisez le PIR pour la chlorophylle/structure foliaire et l'IRT 8–14 µm pour l'émission thermique à 300 K.</span>`;
+  }
+}
+
+/* ====== QCM 30 QUESTIONS ====== */
+const QCM_BANK = [
+  { q: `Quelle est la proportion volumique approximative de l'azote (N₂) dans l'atmosphère sèche (slide 32) ?`, opts: [`20,65 %`, `78,084 %`, `0,934 %`, `0,035 %`], ans: 1, trap: false, exp: `L'azote N₂ représente 78,084 % du volume atmosphérique.` },
+  { q: `Combien de couches thermiques principales subdivisent l'atmosphère selon le slide 32 ?`, opts: [`2 couches`, `3 couches`, `4 couches`, `6 couches`], ans: 2, trap: false, exp: `4 couches : troposphère, stratosphère, mésosphère et thermosphère.` },
+  { q: `Dans quelle couche la concentration en ozone (O₃) atteint-elle son maximum ?`, opts: [`Troposphère (0–12 km)`, `Stratosphère (12–50 km)`, `Mésosphère (50–80 km)`, `Thermosphère (> 80 km)`], ans: 1, trap: false, exp: `La couche d'ozone se situe dans la stratosphère (~20–35 km).` },
+  { q: `[Piège] Pourquoi la température augmente-t-elle avec l'altitude dans la stratosphère ?`, opts: [`À cause de la diffusion de Mie`, `Parce que l'ozone absorbe les rayons UV solaires`, `Par conduction depuis le sol`, `À cause de l'argon`], ans: 1, trap: true, exp: `L'absorption des UV (< 0,3 µm) par O₃ chauffe la stratosphère.` },
+  { q: `Selon le bilan radiatif du slide 33, quel pourcentage du rayonnement solaire incident est absorbé par la surface terrestre ?`, opts: [`15 %`, `20 %`, `50 %`, `30 %`], ans: 2, trap: false, exp: `Exactement 50 % atteignent et sont absorbés par la surface.` },
+  { q: `Dans le bilan radiatif (slide 33), quelle part est réfléchie vers l'espace par les nuages ?`, opts: [`4 %`, `6 %`, `15 %`, `20 %`], ans: 3, trap: false, exp: `Les nuages réfléchissent 20 % (et absorbent 5 %).` },
+  { q: `[Piège] Dans le bilan radiatif du slide 33, quel pourcentage est directement réfléchi vers l'espace par la surface terrestre ?`, opts: [`4 %`, `20 %`, `30 %`, `50 %`], ans: 0, trap: true, exp: `Seuls 4 % sont réfléchis par le sol ; 30 % est l'albédo planétaire total (20+6+4).` },
+  { q: `Quelle fraction totale du rayonnement incident est absorbée par l'atmosphère claire (hors nuages) selon le slide 33 ?`, opts: [`5 %`, `6 %`, `15 %`, `25 %`], ans: 2, trap: false, exp: `15 % absorbés par l'atmosphère et 5 % par les nuages.` },
+  { q: `La diffusion de Rayleigh se produit lorsque la taille des particules diffusantes est :`, opts: [`Très supérieure à λ`, `Comparable à λ`, `Très inférieure à λ`, `Égale à 1 mm`], ans: 2, trap: false, exp: `Diffusion de Rayleigh : molécules gazeuses de taille d ≪ λ.` },
+  { q: `Comment varie l'intensité diffusée I_diff en régime de Rayleigh ?`, opts: [`Proportionnelle à λ⁴`, `Inversement proportionnelle à λ`, `Inversement proportionnelle à λ⁴`, `Indépendante de λ`], ans: 2, trap: false, exp: `Loi de Rayleigh : I_diff ∝ 1/λ⁴.` },
+  { q: `[Piège] Si l'on double la longueur d'onde (λ₂ = 2λ₁), l'intensité diffusée par effet Rayleigh est :`, opts: [`Divisée par 2`, `Divisée par 4`, `Divisée par 8`, `Divisée par 16`], ans: 3, trap: true, exp: `(1/2)⁴ = 1/16 ! La puissance 4 amplifie fortement la décroissance.` },
+  { q: `Pourquoi le ciel est-il bleu en milieu de journée ?`, opts: [`L'ozone réfléchit le bleu`, `Les molécules diffusent beaucoup plus les courtes longueurs d'onde (bleu) que le rouge`, `La vapeur d'eau émet dans le bleu`, `Le bleu est moins absorbé que le PIR`], ans: 1, trap: false, exp: `La diffusion de Rayleigh dévie fortement le bleu vers l'observateur.` },
+  { q: `Pourquoi le soleil couchant paraît-il rouge-orangé ?`, opts: [`Le soleil refroidit le soir`, `L'épaisseur atmosphérique traversée est plus grande, éliminant le bleu par diffusion`, `L'oxygène émet du rouge`, `La diffusion de Mie amplifie le rouge`], ans: 1, trap: false, exp: `Sur un long trajet optique, le bleu est totalement dispersé ; seul le rouge est transmis.` },
+  { q: `Pourquoi les zones d'ombre sont-elles visibles en télédétection optique ?`, opts: [`Grâce au rayonnement infrarouge du capteur`, `Parce que le rayonnement diffusé par l'atmosphère les éclaire`, `Parce que la surface est transparente`, `À cause de l'effet de serre nocturne`], ans: 1, trap: false, exp: `La diffusion redirige de la lumière dans toutes les directions, éclairant les ombres.` },
+  { q: `Quelles particules sont responsables de la diffusion de Mie ?`, opts: [`O₂ et N₂ uniquement`, `Aérosols, poussières, pollens et gouttelettes d'eau`, `Électrons libres`, `Ozone stratosphérique`], ans: 1, trap: false, exp: `Mie concerne les grosses particules (d ≳ λ) : aérosols et gouttelettes.` },
+  { q: `À quelle altitude se concentre principalement la diffusion de Mie ?`, opts: [`Au-dessus de 50 km`, `Dans la stratosphère`, `Dans les basses couches (< 5 km)`, `Uniquement dans la thermosphère`], ans: 2, trap: false, exp: `Aérosols et gouttelettes d'eau résident dans la basse troposphère (< 5 km).` },
+  { q: `Pourquoi appelle-t-on la diffusion de Mie la « diffusion blanche » ?`, opts: [`Elle ne se produit que sur la neige`, `Elle affecte de manière presque égale le bleu, le vert et le rouge (non sélective)`, `Elle absorbe le blanc`, `Elle dépend de 1/λ⁴`], ans: 1, trap: false, exp: `B + V + R diffusés ensemble donnent la lumière blanche (nuages, ciel pollué laiteux).` },
+  { q: `[Piège] En ciel très chargé en aérosols/pollution, pourquoi l'horizon paraît-il blanchâtre plutôt que bleu profond ?`, opts: [`Rayleigh est remplacé par la diffusion non sélective de Mie`, `L'azote disparaît`, `Le CO₂ devient blanc`, `Les UV deviennent visibles`], ans: 0, trap: true, exp: `Les aérosols (d ≳ λ) provoquent une diffusion blanche (Mie) qui masque le bleu de Rayleigh.` },
+  { q: `De quels facteurs dépend l'intensité globale de la diffusion atmosphérique ?`, opts: [`Uniquement de la température au sol`, `De λ, de la densité de particules/molécules et de l'épaisseur traversée`, `Uniquement de l'albédo du sol`, `De la vitesse du satellite`], ans: 1, trap: false, exp: `Slide 34 : λ, densité de particules/molécules et épaisseur de la couche traversée.` },
+  { q: `Comment la diffusion modifie-t-elle le faisceau direct ?`, opts: [`Elle l'amplifie dans la direction de propagation`, `Elle provoque une atténuation (extinction) dans la direction de propagation et augmente le diffus ailleurs`, `Elle ne change rien`, `Elle transforme la lumière en micro-ondes`], ans: 1, trap: false, exp: `Slide 39 : extinction dans la direction de propagation + augmentation dans toutes les directions.` },
+  { q: `Lors de l'absorption moléculaire, l'énergie du photon incident vaut :`, opts: [`ΔE = E₁ + E₂`, `ΔE = E₂ − E₁ = hν`, `ΔE = λ / hc`, `ΔE = 1 / λ⁴`], ans: 1, trap: false, exp: `Condition de résonance quantique (slide 40) : ΔE = E₂ − E₁ = hν = hc/λ.` },
+  { q: `Quels sont les trois principaux gaz absorbants mentionnés dans le cours (slide 40–41) ?`, opts: [`N₂, Ar, He`, `O₃, CO₂ et H₂O`, `Ne, Kr, Xe`, `H₂, CH₄, N₂`], ans: 1, trap: false, exp: `Ozone (O₃), bioxyde de carbone (CO₂) et vapeur d'eau (H₂O).` },
+  { q: `[Piège] En dehors des ultraviolets, à quelle longueur d'onde l'ozone absorbe-t-il faiblement le rayonnement ?`, opts: [`0,55 µm (vert)`, `1,6 µm (PIR)`, `~9,5 µm (IRT)`, `21 cm (radar)`], ans: 2, trap: true, exp: `Slide 41 : O₃ absorbe faiblement dans l'infrarouge thermique vers λ ≈ 9,5 µm.` },
+  { q: `Quel gaz contribue fortement à l'effet de serre en absorbant dans l'infrarouge thermique (slide 41) ?`, opts: [`L'argon`, `Le dioxyde de carbone (CO₂)`, `L'azote (N₂)`, `L'hélium`], ans: 1, trap: false, exp: `CO₂ (et H₂O) absorbent fortement dans l'IRT et emprisonnent la chaleur.` },
+  { q: `Qu'appelle-t-on une « fenêtre atmosphérique » ?`, opts: [`Une ouverture dans la couche d'ozone`, `Une bande spectrale où la transmission atmosphérique est élevée (faible absorption)`, `Un nuage transparent`, `Un capteur hyperspectral`], ans: 1, trap: false, exp: `Domaine de longueurs d'onde peu absorbé, exploitable par les capteurs satellitaires.` },
+  { q: `Quelles sont les deux fenêtres atmosphériques principales de l'infrarouge thermique (slide 42) ?`, opts: [`0,4–0,7 µm et 0,7–1,6 µm`, `3–5 µm et 8–14 µm`, `22 µm–1 m`, `0,1 mm–1 m`], ans: 1, trap: false, exp: `En IRM/IRT : 3–5 µm et 8–14 µm.` },
+  { q: `[Piège] Pourquoi l'intervalle 22 µm – 1 m est-il inutilisable en télédétection passive de surface ?`, opts: [`Le Soleil y émet trop fort`, `C'est une zone d'absorption quasi totale par la vapeur d'eau (piège H₂O)`, `C'est le domaine des UV`, `La diffusion de Rayleigh y est maximale`], ans: 1, trap: true, exp: `La vapeur d'eau bloque quasi totalement le rayonnement entre 22 µm et 1 mm/1 m (selon les bandes H₂O).` },
+  { q: `À quelle température de corps noir correspond approximativement le pic d'émission terrestre (~10 µm) ?`, opts: [`6000 K`, `1500 K`, `300 K`, `3 K`], ans: 2, trap: false, exp: `La Terre (~300 K) émet son maximum vers 10 µm, au cœur de la fenêtre 8–14 µm.` },
+  { q: `Que vaut l'absorption atmosphérique dans le domaine des hyperfréquences (0,1 mm – 1 m) selon le slide 42 ?`, opts: [`Totale (100 %)`, `Forte à cause de CO₂`, `Inexistante (transmission excellente)`, `Identique aux UV`], ans: 2, trap: false, exp: `Dans les hyperfréquences, l'absorption gazeuse est inexistante et l'atmosphère est transparente.` },
+  { q: `[Piège] Un capteur radar (hyperfréquences) est-il bloqué par la brume ou les nuages ?`, opts: [`Oui, par diffusion de Rayleigh`, `Oui, par la couche d'ozone`, `Non, ses grandes longueurs d'onde traversent nuages et brume, de jour comme de nuit`, `Uniquement la nuit`], ans: 2, trap: true, exp: `Le radar actif perce nuages/brume/pluie (λ centimétrique) et fournit sa propre illumination.` }
+];
+
+function renderQCM() {
+  const container = document.getElementById('qcm-container');
+  if (!container) return;
+  container.innerHTML = '';
+  let score = 0;
+
+  QCM_BANK.forEach(function(item, idx) {
+    const userAns = APP_STATE.qcmAnswers[idx];
+    if (userAns === item.ans) score++;
+    if (APP_STATE.qcmFilter === 'trap' && !item.trap) return;
+
+    const card = document.createElement('div');
+    card.className = `qcm-item${item.trap ? ' is-trap' : ''}`;
+
+    const qHead = document.createElement('div');
+    qHead.innerHTML = `<span class="kicker-mono">Question ${idx + 1}/30${item.trap ? ' • Piège d\'examen' : ''}</span><div style="font-weight:600;margin-top:4px;">${item.q}</div>`;
+    card.appendChild(qHead);
+
+    const optsDiv = document.createElement('div');
+    optsDiv.className = 'qcm-opts';
+    const answered = userAns !== undefined;
+
+    item.opts.forEach(function(optTxt, optIdx) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'qcm-opt';
+      if (answered) {
+        btn.disabled = true;
+        if (optIdx === item.ans) btn.classList.add('is-correct');
+        else if (optIdx === userAns) btn.classList.add('is-wrong');
+      }
+      btn.innerHTML = `<span class="num-mono" style="font-weight:600;">${String.fromCharCode(65 + optIdx)}.</span><span>${optTxt}</span>`;
+      btn.onclick = function() { answerQCM(idx, optIdx); };
+      optsDiv.appendChild(btn);
+    });
+    card.appendChild(optsDiv);
+
+    if (answered) {
+      const fb = document.createElement('div');
+      fb.className = 'qcm-feedback';
+      const ok = userAns === item.ans;
+      fb.innerHTML = `<strong style="color:${ok ? 'var(--secondary)' : 'var(--error)'};">${ok ? 'Bonne réponse' : 'Erreur'} :</strong> ${item.exp}`;
+      card.appendChild(fb);
+    }
+    container.appendChild(card);
+  });
+
+  const pill = document.getElementById('qcm-score-pill');
+  const side = document.getElementById('qcm-sidebar-score');
+  if (pill) pill.textContent = `Score : ${score} / 30`;
+  if (side) side.textContent = `QCM : ${score}/30`;
+}
+
+function answerQCM(qIdx, optIdx) {
+  APP_STATE.qcmAnswers[qIdx] = optIdx;
+  renderQCM();
+  saveState();
+}
+
+function filterQCM(mode) {
+  APP_STATE.qcmFilter = mode;
+  const bAll = document.getElementById('filter-all');
+  const bTrap = document.getElementById('filter-traps');
+  if (bAll) bAll.classList.toggle('is-active', mode === 'all');
+  if (bTrap) bTrap.classList.toggle('is-active', mode === 'trap');
+  renderQCM();
+}
+
+function resetQCM() {
+  APP_STATE.qcmAnswers = {};
+  renderQCM();
+  saveState();
+}
+
+/* ====== EXAMS (STRICTLY HIDDEN SOLUTIONS UNTIL SUBMIT) ====== */
+function submitExam(kind) {
+  const prefix = kind === 'ds' ? 'ds' : 'final';
+  const texts = [];
+  let filled = 0;
+  for (let i = 1; i <= 4; i++) {
+    const ta = document.getElementById(`${prefix}-ans-${i}`);
+    const val = ta ? ta.value.trim() : '';
+    texts.push(val);
+    if (val.length >= 10) filled++;
+  }
+  const errEl = document.getElementById(`${prefix}-err-msg`);
+  if (filled < 4) {
+    if (errEl) errEl.textContent = `Complétez les 4 sujets (au moins 10 caractères par réponse) avant de soumettre et révéler le corrigé.`;
+    return;
+  }
+  if (errEl) errEl.textContent = '';
+
+  if (kind === 'ds') {
+    APP_STATE.dsSubmitted = true;
+    APP_STATE.dsTexts = texts;
+  } else {
+    APP_STATE.finalSubmitted = true;
+    APP_STATE.finalTexts = texts;
+  }
+  revealExamUI(kind);
+  saveState();
+}
+
+function revealExamUI(kind) {
+  const prefix = kind === 'ds' ? 'ds' : 'final';
+  const sol = document.getElementById(`${prefix}-solution`);
+  const pill = document.getElementById(`${prefix}-status-pill`);
+  const btn = document.getElementById(`${prefix}-submit-btn`);
+  if (sol) sol.hidden = false;
+  if (pill) pill.textContent = `Soumis — Corrigé débloqué`;
+  if (btn) { btn.disabled = true; btn.textContent = `Copie soumise`; }
+}
+
+/* ====== PROGRESS BAR & SCROLL SPY ====== */
+function updateScrollProgress() {
+  const doc = document.documentElement;
+  const max = Math.max(1, doc.scrollHeight - window.innerHeight);
+  const pct = Math.min(100, Math.max(0, (window.scrollY / max) * 100));
+  const fill = document.getElementById('progress-fill');
+  const mob = document.getElementById('mobile-progress-label');
+  if (fill) fill.style.width = `${pct.toFixed(1)}%`;
+  if (mob) mob.textContent = `${Math.round(pct)}% lu`;
+
+  const links = document.querySelectorAll('.nav-link');
+  let activeId = 'sec-intro';
+  links.forEach(function(a) {
+    const targetId = a.getAttribute('href')?.slice(1);
+    const sec = targetId ? document.getElementById(targetId) : null;
+    if (sec && sec.getBoundingClientRect().top <= 140) activeId = targetId;
+  });
+  links.forEach(function(a) {
+    a.classList.toggle('is-active', a.getAttribute('href') === `#${activeId}`);
+  });
+}
+
+/* ====== SELF-DIAGNOSTIC 7/7 SVG ====== */
+function runSvgDiagnostic() {
+  const ids = [
+    'svg-1-profil', 'svg-2-bilan', 'svg-3-rayleigh',
+    'svg-4-mie', 'svg-5-trajet', 'svg-6-quantique', 'svg-7-fenetres'
+  ];
+  let okCount = 0;
+  ids.forEach(function(id) {
+    const svg = document.getElementById(id);
+    if (!svg) return;
+    const box = svg.getBoundingClientRect();
+    const vb = svg.getAttribute('viewBox');
+    const html = svg.innerHTML;
+    if (box.width >= 0 && vb && html.indexOf('NaN') === -1) okCount++;
+  });
+  const badge = document.getElementById('svg-diag-badge');
+  if (badge) {
+    if (okCount === 7) {
+      badge.textContent = `7/7 SVG OK`;
+      badge.classList.remove('is-error');
+    } else {
+      badge.textContent = `${okCount}/7 SVG`;
+      badge.classList.add('is-error');
+    }
+  }
+}
+
+/* ====== PERSISTENCE (SHIM API) ====== */
+async function saveState() {
+  if (!window.notebookAppApi || typeof window.notebookAppApi.setAppState !== 'function') return;
+  try {
+    for (let i = 1; i <= 4; i++) {
+      const dsTa = document.getElementById(`ds-ans-${i}`);
+      if (dsTa) APP_STATE.dsTexts[i - 1] = dsTa.value;
+      const fnTa = document.getElementById(`final-ans-${i}`);
+      if (fnTa) APP_STATE.finalTexts[i - 1] = fnTa.value;
+    }
+    await window.notebookAppApi.setAppState(APP_STATE);
+  } catch (e) { /* silent fallback */ }
+}
+
+async function restoreState() {
+  if (!window.notebookAppApi || typeof window.notebookAppApi.getAppState !== 'function') return;
+  try {
+    const saved = await window.notebookAppApi.getAppState();
+    if (!saved) return;
+    if (saved.theme) applyTheme(saved.theme);
+    if (saved.qcmAnswers) APP_STATE.qcmAnswers = saved.qcmAnswers;
+    if (saved.qcmFilter) APP_STATE.qcmFilter = saved.qcmFilter;
+    if (Array.isArray(saved.dsTexts)) {
+      APP_STATE.dsTexts = saved.dsTexts;
+      for (let i = 1; i <= 4; i++) {
+        const ta = document.getElementById(`ds-ans-${i}`);
+        if (ta && saved.dsTexts[i - 1]) ta.value = saved.dsTexts[i - 1];
+      }
+    }
+    if (saved.dsSubmitted) { APP_STATE.dsSubmitted = true; revealExamUI('ds'); }
+    if (Array.isArray(saved.finalTexts)) {
+      APP_STATE.finalTexts = saved.finalTexts;
+      for (let i = 1; i <= 4; i++) {
+        const ta = document.getElementById(`final-ans-${i}`);
+        if (ta && saved.finalTexts[i - 1]) ta.value = saved.finalTexts[i - 1];
+      }
+    }
+    if (saved.finalSubmitted) { APP_STATE.finalSubmitted = true; revealExamUI('final'); }
+  } catch (e) { /* silent fallback */ }
+}
+
+function resetAllProgress(btn) {
+  if (btn.dataset.armed !== 'true') {
+    btn.dataset.armed = 'true';
+    btn.textContent = `Confirmer la réinitialisation`;
+    return;
+  }
+  btn.dataset.armed = 'false';
+  btn.textContent = `Réinitialiser la progression`;
+  APP_STATE.qcmAnswers = {};
+  APP_STATE.dsSubmitted = false;
+  APP_STATE.finalSubmitted = false;
+  APP_STATE.dsTexts = ['', '', '', ''];
+  APP_STATE.finalTexts = ['', '', '', ''];
+  ['ds', 'final'].forEach(function(prefix) {
+    for (let i = 1; i <= 4; i++) {
+      const ta = document.getElementById(`${prefix}-ans-${i}`);
+      if (ta) ta.value = '';
+    }
+    const sol = document.getElementById(`${prefix}-solution`);
+    if (sol) sol.hidden = true;
+    const pill = document.getElementById(`${prefix}-status-pill`);
+    if (pill) pill.textContent = `Non soumis`;
+    const subBtn = document.getElementById(`${prefix}-submit-btn`);
+    if (subBtn) {
+      subBtn.disabled = false;
+      subBtn.textContent = prefix === 'ds' ? `Soumettre le DS et révéler le corrigé` : `Soumettre l'examen final et révéler le corrigé`;
+    }
+  });
+  renderQCM();
+  saveState();
+}
+
+/* ====== INIT ====== */
+document.addEventListener('DOMContentLoaded', async function() {
+  applyTheme('light');
+  await restoreState();
+  renderQCM();
+  runSvgDiagnostic();
+  updateScrollProgress();
+  window.addEventListener('scroll', updateScrollProgress, { passive: true });
+
+  for (let i = 1; i <= 4; i++) {
+    const d = document.getElementById(`ds-ans-${i}`);
+    if (d) d.addEventListener('input', saveState);
+    const f = document.getElementById(`final-ans-${i}`);
+    if (f) f.addEventListener('input', saveState);
+  }
+
+  if (typeof renderMathInElement === 'function') {
+    renderMathInElement(document.body, {
+      delimiters: [
+        { left: '$$', right: '$$', display: true },
+        { left: '$', right: '$', display: false }
+      ],
+      throwOnError: false
+    });
+  }
+  if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+    window.notebookAppApi.notifyAppReady();
+  }
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,2871 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="figure">
+  <title>Signature spectrale — Eau, Minéraux, Roches et Sols (Slides 68–82)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/contrib/auto-render.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+      --background: #F4F8FA;
+      --surface-card: #FFFFFF;
+      --surface-muted: #EBF2F6;
+      --surface-subtle: #F8FBFC;
+      --border: #D7E3EA;
+      --border-strong: #B6CAD6;
+      --on-surface: #0F172A;
+      --on-surface-variant: #475569;
+      --primary: #0284C7;
+      --on-primary: #FFFFFF;
+      --primary-soft: #E0F2FE;
+      --secondary: #0F766E;
+      --secondary-soft: #CCFBF1;
+      --tertiary: #9A3412;
+      --tertiary-soft: #FFEDD5;
+      --positive: #15803D;
+      --positive-soft: #DCFCE7;
+      --warning: #B45309;
+      --warning-soft: #FEF3C7;
+      --error: #B91C1C;
+      --error-soft: #FEE2E2;
+      --focus: #0284C7;
+
+      /* Series palette */
+      --data-water: #0284C7;
+      --data-chl-low: #0EA5E9;
+      --data-chl-mid: #0F766E;
+      --data-chl-high: #15803D;
+      --data-turbid: #D97706;
+      --data-veg: #65A30D;
+      --data-rock-light: #64748B;
+      --data-rock-dark: #1E293B;
+      --data-mineral: #9A3412;
+      --data-carb: #7C3AED;
+      --data-irt: #0F766E;
+      --data-context: #94A3B8;
+
+      --font-headline: 'Inter', system-ui, -apple-system, sans-serif;
+      --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+      --font-label: 'JetBrains Mono', monospace;
+
+      --display-size: clamp(1.65rem, 1.3rem + 1.5vw, 2.35rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.6rem);
+      --subhead-size: clamp(1.05rem, 0.98rem + 0.25vw, 1.2rem);
+      --body-size: clamp(0.95rem, 0.92rem + 0.15vw, 1.02rem);
+      --label-size: 0.75rem;
+
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.25rem;
+      --space-2xl: 3.5rem;
+
+      --rounded: 0.5rem;
+      --rounded-lg: 0.75rem;
+      --rounded-pill: 999px;
+
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+    }
+
+    html[data-theme="dark"] {
+      color-scheme: dark;
+      --background: #091217;
+      --surface-card: #0F1D24;
+      --surface-muted: #15262F;
+      --surface-subtle: #112129;
+      --border: #1F3542;
+      --border-strong: #2E4B5C;
+      --on-surface: #E6F1F5;
+      --on-surface-variant: #9CB2BE;
+      --primary: #38BDF8;
+      --on-primary: #06131A;
+      --primary-soft: #0C2D3E;
+      --secondary: #2DD4BF;
+      --secondary-soft: #0C2F2C;
+      --tertiary: #FB923C;
+      --tertiary-soft: #3B1B0E;
+      --positive: #4ADE80;
+      --positive-soft: #0B2E1A;
+      --warning: #FBBF24;
+      --warning-soft: #362709;
+      --error: #F87171;
+      --error-soft: #3B1214;
+      --focus: #38BDF8;
+
+      --data-water: #38BDF8;
+      --data-chl-low: #7DD3FC;
+      --data-chl-mid: #2DD4BF;
+      --data-chl-high: #4ADE80;
+      --data-turbid: #FBBF24;
+      --data-veg: #A3E635;
+      --data-rock-light: #CBD5E1;
+      --data-rock-dark: #64748B;
+      --data-mineral: #FB923C;
+      --data-carb: #C084FC;
+      --data-irt: #2DD4BF;
+      --data-context: #475569;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+
+    :focus-visible {
+      outline: 2.5px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .studio-header {
+      background: var(--surface-card);
+      border-bottom: 1px solid var(--border);
+      padding: var(--space-md) var(--space-lg) var(--space-sm);
+    }
+    .header-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .brand-block h1 {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.12;
+      color: var(--on-surface);
+    }
+    .brand-subtitle {
+      margin: var(--space-xs) 0 0;
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+    }
+    .brand-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--primary);
+      font-weight: 600;
+      margin-bottom: var(--space-xs);
+    }
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .svg-status-badge {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      padding: 0.35rem 0.65rem;
+      border-radius: var(--rounded);
+      border: 1px solid var(--border);
+      background: var(--positive-soft);
+      color: var(--positive);
+      font-weight: 600;
+    }
+    .svg-status-badge.warn {
+      background: var(--error-soft);
+      color: var(--error);
+    }
+    .theme-btn {
+      font-family: var(--font-body);
+      font-size: 0.85rem;
+      font-weight: 600;
+      min-height: 44px;
+      padding: 0.45rem 0.9rem;
+      border-radius: var(--rounded);
+      border: 1px solid var(--border-strong);
+      background: var(--surface-subtle);
+      color: var(--on-surface);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .theme-btn:hover { background: var(--surface-muted); }
+
+    .nav-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      padding-top: var(--space-xs);
+    }
+    .nav-tab {
+      text-decoration: none;
+      font-family: var(--font-label);
+      font-size: 0.78rem;
+      font-weight: 500;
+      padding: 0.5rem 0.8rem;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      border-radius: var(--rounded);
+      border: 1px solid transparent;
+      color: var(--on-surface-variant);
+      background: transparent;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .nav-tab:hover {
+      background: var(--surface-muted);
+      color: var(--on-surface);
+    }
+    .nav-tab.active {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-color: var(--primary);
+      font-weight: 600;
+    }
+
+    .progress-wrap {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .progress-track {
+      flex: 1;
+      height: 5px;
+      background: var(--surface-muted);
+      border-radius: var(--rounded-pill);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      transition: width var(--dur-short) var(--ease-out);
+    }
+    .progress-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      white-space: nowrap;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+    .page-grid * { min-width: 0; }
+
+    .module-section {
+      background: var(--surface-card);
+      border: 1px solid var(--border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: var(--space-sm);
+    }
+    .section-head h2 {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--on-surface);
+    }
+    .slide-tag {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      padding: 0.25rem 0.6rem;
+      border-radius: var(--rounded);
+      background: var(--surface-muted);
+      color: var(--on-surface-variant);
+      border: 1px solid var(--border);
+    }
+    .slide-tag.water { background: var(--primary-soft); color: var(--primary); border-color: transparent; }
+    .slide-tag.irt { background: var(--secondary-soft); color: var(--secondary); border-color: transparent; }
+    .slide-tag.litho { background: var(--tertiary-soft); color: var(--tertiary); border-color: transparent; }
+
+    .pedagogy-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .ped-card {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+    .ped-card.def { border-left: 4px solid var(--primary); }
+    .ped-card.rep { border-left: 4px solid var(--tertiary); }
+    .ped-card.irt-box { border-left: 4px solid var(--secondary); background: var(--secondary-soft); }
+    .ped-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      margin: 0 0 var(--space-xs);
+    }
+    .ped-card p, .ped-card ul {
+      margin: 0;
+      max-width: 68ch;
+    }
+    .ped-card ul {
+      padding-left: 1.2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    details.course-details {
+      border: 1px solid var(--border);
+      border-radius: var(--rounded);
+      background: var(--surface-subtle);
+      padding: 0.65rem var(--space-md);
+    }
+    details.course-details summary {
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--primary);
+      min-height: 36px;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .details-body {
+      margin-top: var(--space-sm);
+      padding-top: var(--space-sm);
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      max-width: 72ch;
+    }
+
+    .schema-panel {
+      border: 1px solid var(--border-strong);
+      border-radius: var(--rounded-lg);
+      background: var(--surface-card);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .schema-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-sm);
+    }
+    .schema-title {
+      margin: 0;
+      font-size: var(--subhead-size);
+      font-weight: 700;
+    }
+    .schema-sub {
+      margin: 0.15rem 0 0;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: end;
+      gap: var(--space-md);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--rounded);
+    }
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+    .control-group label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 500;
+    }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+    .ctrl-btn {
+      font-family: var(--font-body);
+      font-size: 0.84rem;
+      font-weight: 500;
+      min-height: 44px;
+      padding: 0.4rem 0.75rem;
+      border-radius: var(--rounded);
+      border: 1px solid var(--border-strong);
+      background: var(--surface-card);
+      color: var(--on-surface);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .ctrl-btn:hover { background: var(--surface-muted); }
+    .ctrl-btn.active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+      font-weight: 600;
+    }
+    .ctrl-btn.secondary.active {
+      background: var(--secondary);
+      border-color: var(--secondary);
+    }
+    .ctrl-btn.tertiary.active {
+      background: var(--tertiary);
+      border-color: var(--tertiary);
+    }
+    input[type="range"] {
+      min-height: 44px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+    select.ctrl-select {
+      min-height: 44px;
+      padding: 0.4rem 2rem 0.4rem 0.75rem;
+      border-radius: var(--rounded);
+      border: 1px solid var(--border-strong);
+      background: var(--surface-card);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: 0.88rem;
+    }
+
+    .schema-workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 2.2fr) minmax(240px, 1fr);
+      gap: var(--space-md);
+      align-items: start;
+    }
+    .svg-frame {
+      width: 100%;
+      min-height: 300px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--rounded);
+      padding: var(--space-xs);
+    }
+    .svg-frame svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      user-select: none;
+    }
+    .inspector-box {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .inspector-title {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--primary);
+      font-weight: 600;
+      margin: 0;
+    }
+    .inspector-readout {
+      font-family: var(--font-label);
+      font-size: 0.84rem;
+      font-variant-numeric: tabular-nums;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+    .readout-row {
+      display: flex;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-bottom: 0.25rem;
+      border-bottom: 1px dashed var(--border);
+    }
+    .inspector-note {
+      font-size: 0.88rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    /* SVG styles */
+    .svg-gridline { stroke: var(--border); stroke-width: 1; stroke-dasharray: 3 3; }
+    .svg-axis { stroke: var(--on-surface-variant); stroke-width: 1.25; }
+    .svg-tick { fill: var(--on-surface-variant); font-family: var(--font-label); font-size: 11px; }
+    .svg-axis-label { fill: var(--on-surface); font-family: var(--font-label); font-size: 11.5px; font-weight: 600; }
+    .svg-zone-label { font-family: var(--font-label); font-size: 10.5px; font-weight: 600; }
+    .svg-curve { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .svg-curve-label { font-family: var(--font-label); font-size: 11px; font-weight: 600; }
+    .svg-cursor-line { stroke: var(--on-surface); stroke-width: 1.2; stroke-dasharray: 4 3; }
+
+    /* Matrix table */
+    .matrix-table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: var(--rounded);
+    }
+    table.matrix-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+    table.matrix-table th {
+      text-align: left;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.7rem;
+      background: var(--surface-muted);
+      border-bottom: 2px solid var(--border-strong);
+    }
+    table.matrix-table td {
+      padding: 0.7rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    table.matrix-table tr.matrix-row { cursor: pointer; }
+    table.matrix-table tr.matrix-row:hover { background: var(--surface-subtle); }
+    table.matrix-table tr.matrix-row.selected { background: var(--primary-soft); }
+
+    /* Exercises, QCM, Exams */
+    .exercise-card, .qcm-card, .exam-card {
+      border: 1px solid var(--border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      background: var(--surface-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .qcm-header-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      padding: var(--space-md);
+      background: var(--surface-muted);
+      border-radius: var(--rounded);
+      border: 1px solid var(--border);
+    }
+    .score-pill {
+      font-family: var(--font-label);
+      font-size: 1rem;
+      font-weight: 700;
+      padding: 0.45rem 0.9rem;
+      border-radius: var(--rounded);
+      background: var(--surface-card);
+      border: 1px solid var(--border-strong);
+      color: var(--primary);
+    }
+    .qcm-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(360px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .qcm-opts {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+    .qcm-opt-btn {
+      text-align: left;
+      min-height: 44px;
+      padding: 0.55rem 0.75rem;
+      border-radius: var(--rounded);
+      border: 1px solid var(--border-strong);
+      background: var(--surface-card);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .qcm-opt-btn:hover:not(:disabled) { background: var(--surface-muted); }
+    .qcm-opt-btn.correct {
+      background: var(--positive-soft);
+      border-color: var(--positive);
+      color: var(--positive);
+      font-weight: 600;
+    }
+    .qcm-opt-btn.wrong {
+      background: var(--error-soft);
+      border-color: var(--error);
+      color: var(--error);
+    }
+    .qcm-feedback {
+      font-size: 0.86rem;
+      padding: 0.55rem 0.75rem;
+      border-radius: var(--rounded);
+      background: var(--surface-card);
+      border-left: 3px solid var(--primary);
+    }
+    .exam-textarea {
+      width: 100%;
+      min-height: 110px;
+      padding: 0.7rem;
+      border-radius: var(--rounded);
+      border: 1px solid var(--border-strong);
+      background: var(--surface-card);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: 0.92rem;
+      resize: vertical;
+    }
+    .exam-correction {
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      background: var(--positive-soft);
+      border: 1px solid var(--positive);
+      color: var(--on-surface);
+    }
+    .exam-locked-note {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--warning);
+      background: var(--warning-soft);
+      padding: 0.5rem 0.75rem;
+      border-radius: var(--rounded);
+    }
+    .hidden-block { display: none; }
+
+    @media (max-width: 820px) {
+      .schema-workspace { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .page-grid { padding: var(--space-sm); gap: var(--space-lg); }
+      .module-section { padding: var(--space-md); }
+      .studio-header { padding: var(--space-sm) var(--space-md); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header class="studio-header">
+  <div class="header-inner">
+    <div class="header-top">
+      <div class="brand-block">
+        <div class="brand-kicker">SIE / EEIA — Pr. Z. El Morjani (FSA Taroudant) · Slides 68–82</div>
+        <h1>Signature spectrale — Eau, Minéraux, Roches et Sols</h1>
+        <p class="brand-subtitle">Studio interactif de révision conforme au support de cours : courbes spectrales, biais de surface, matrice de diagnostic, 4 exercices, 30 QCM et 2 examens blancs écrits.</p>
+      </div>
+      <div class="header-actions">
+        <span id="svg-health-badge" class="svg-status-badge" aria-live="polite">0/6 SVG OK</span>
+        <button type="button" id="theme-toggle" class="theme-btn" onclick="toggleTheme()">Mode Nuit</button>
+      </div>
+    </div>
+
+    <nav class="nav-tabs" aria-label="Sections du cours">
+      <a href="#sec-eau" class="nav-tab active" data-section="sec-eau" onclick="selectNavTab(this)">1. Eau (68–72)</a>
+      <a href="#sec-mineraux" class="nav-tab" data-section="sec-mineraux" onclick="selectNavTab(this)">2. Minéraux (73–76)</a>
+      <a href="#sec-roches" class="nav-tab" data-section="sec-roches" onclick="selectNavTab(this)">3. Roches (77–81)</a>
+      <a href="#sec-sols" class="nav-tab" data-section="sec-sols" onclick="selectNavTab(this)">4. Sols (82)</a>
+      <a href="#sec-matrice" class="nav-tab" data-section="sec-matrice" onclick="selectNavTab(this)">5. Matrice</a>
+      <a href="#sec-exercices" class="nav-tab" data-section="sec-exercices" onclick="selectNavTab(this)">Exercices (4)</a>
+      <a href="#sec-qcm" class="nav-tab" data-section="sec-qcm" onclick="selectNavTab(this)">QCM (30)</a>
+      <a href="#sec-examens" class="nav-tab" data-section="sec-examens" onclick="selectNavTab(this)">Examens (2)</a>
+    </nav>
+
+    <div class="progress-wrap">
+      <div class="progress-track" aria-hidden="true">
+        <div id="global-progress-fill" class="progress-fill"></div>
+      </div>
+      <span id="global-progress-label" class="progress-label">Progression : 0 % (0/30 QCM · 0/2 Examens)</span>
+    </div>
+  </div>
+</header>
+
+<main class="page-grid">
+
+  <!-- SECTION 1 : EAU (SLIDES 68-72) -->
+  <section id="sec-eau" class="module-section">
+    <div class="section-head">
+      <h2>1. Signature spectrale de l’eau</h2>
+      <span class="slide-tag water">Slides 68–72 · Visible, PIR &amp; IRT</span>
+    </div>
+
+    <div class="pedagogy-grid">
+      <article class="ped-card def">
+        <p class="ped-label">Définition</p>
+        <p>L’eau absorbe les plus grandes longueurs d’onde du rayonnement visible et du proche infrarouge (PIR). En eau claire, elle paraît bleue ou bleu-vert car elle réfléchit davantage les petites longueurs d’onde (diffusion de Rayleigh), et paraît encore plus foncée dans le rouge et le PIR.</p>
+      </article>
+      <article class="ped-card rep">
+        <p class="ped-label">Repères du cours</p>
+        <ul>
+          <li><strong>Composants modifiant la signature :</strong> molécules d’eau + éléments dissous ou en suspension (organismes phytoplanctoniques, sédiments, substances jaunes).</li>
+          <li><strong>Chlorophylle (eau de mer) :</strong> repères mesurés à $0{,}4$, $3{,}1$ et $15{,}3\;\text{mg}\cdot\text{m}^{-3}$ — hausse de réflectance dans le vert.</li>
+          <li><strong>Turbidité / sédiments :</strong> hausse globale de réflectance + décalage vers l’orange-rouge.</li>
+          <li><strong>Confusion classique :</strong> eau &amp; végétation similaires dans le visible (vert/jaune), différenciation nette dans l’infrarouge ; eau turbide confondue avec eau peu profonde et claire.</li>
+        </ul>
+      </article>
+      <article class="ped-card irt-box">
+        <p class="ped-label">Encadré Infrarouge Thermique (IRT)</p>
+        <p>Dans l’infrarouge thermique, l’émissivité de l’eau est très élevée. Ce domaine spectral est donc particulièrement bien adapté à la mesure de la température des surfaces d’eau.</p>
+      </article>
+    </div>
+
+    <details class="course-details">
+      <summary>Explications détaillées — Pénétration optique, phytoplancton, turbidité et pièges d’interprétation</summary>
+      <div class="details-body">
+        <p><strong>1. Eau claire vs végétation :</strong> dans le visible (vert et jaune), une nappe d’eau et un couvert végétal peuvent présenter des réflectances proches. Dans le proche infrarouge (PIR), la végétation réfléchit fortement tandis que l’eau absorbe presque totalement le rayonnement : la séparation devient nette.</p>
+        <p><strong>2. Effet du phytoplancton :</strong> lorsque la couche de surface contient de fortes concentrations en phytoplancton, la chlorophylle absorbe davantage le bleu et réfléchit davantage le vert : l’eau paraît plus verte (courbes à $0{,}4$, $3{,}1$ et $15{,}3\;\text{mg}\cdot\text{m}^{-3}$).</p>
+        <p><strong>3. Effet des sédiments en suspension (eau turbide) :</strong> la réflexion augmente dans toutes les longueurs d’onde, notamment vers les plus grandes longueurs d’onde du visible, déplaçant la couleur vers l’orange-rouge. En télédétection optique, on confond parfois l’eau chargée en sédiments en suspension avec une eau peu profonde et claire (dont le fond réfléchit).</p>
+      </div>
+    </details>
+
+    <!-- SCHEMA 1 : COLONNE D'EAU -->
+    <div class="schema-panel">
+      <div class="schema-header">
+        <div>
+          <h3 class="schema-title">Schéma 1 — Colonne d’eau &amp; pénétration optique (Slides 68–70)</h3>
+          <p class="schema-sub">Pénétration du rayonnement selon λ (UV, Visible bleu/vert/rouge, PIR) et émission IRT</p>
+        </div>
+      </div>
+      <div class="controls-bar">
+        <div class="control-group">
+          <label>État de la colonne d’eau</label>
+          <div class="btn-row">
+            <button type="button" class="ctrl-btn active" data-wmode="clear" onclick="setWaterColMode('clear', this)">Eau claire</button>
+            <button type="button" class="ctrl-btn" data-wmode="phyto" onclick="setWaterColMode('phyto', this)">Phytoplancton</button>
+            <button type="button" class="ctrl-btn" data-wmode="turbid" onclick="setWaterColMode('turbid', this)">Eau turbide (sédiments)</button>
+            <button type="button" class="ctrl-btn" data-wmode="yellow" onclick="setWaterColMode('yellow', this)">Substances jaunes</button>
+          </div>
+        </div>
+        <div class="control-group">
+          <label for="s1-lambda">Longueur d’onde inspectée : <span id="s1-lambda-val">0.48 µm (Bleu)</span></label>
+          <input type="range" id="s1-lambda" min="0.35" max="1.10" step="0.01" value="0.48" oninput="updateSchema1Lambda(this.value)">
+        </div>
+      </div>
+      <div class="schema-workspace">
+        <div id="svg-wrap-1" class="svg-frame"></div>
+        <aside class="inspector-box" aria-live="polite">
+          <p class="inspector-title">Inspecteur Colonne d’eau</p>
+          <div id="s1-readout" class="inspector-readout"></div>
+          <p id="s1-note" class="inspector-note"></p>
+        </aside>
+      </div>
+    </div>
+
+    <!-- SCHEMA 2 : COURBES SPECTRALES DE L'EAU -->
+    <div class="schema-panel">
+      <div class="schema-header">
+        <div>
+          <h3 class="schema-title">Schéma 2 — Courbes spectrales de l’eau &amp; chlorophylle (Slides 68–72)</h3>
+          <p class="schema-sub">Comparaison eau claire, teneur en chlorophylle (0,4 / 3,1 / 15,3 mg·m⁻³), eau turbide et végétation</p>
+        </div>
+      </div>
+      <div class="controls-bar">
+        <div class="control-group">
+          <label>Séries affichées</label>
+          <div class="btn-row">
+            <button type="button" class="ctrl-btn active" id="btn-s2-chl" onclick="toggleS2Layer('chl', this)">Chlorophylle (0,4 / 3,1 / 15,3)</button>
+            <button type="button" class="ctrl-btn active" id="btn-s2-turbid" onclick="toggleS2Layer('turbid', this)">Eau turbide</button>
+            <button type="button" class="ctrl-btn" id="btn-s2-shallow" onclick="toggleS2Layer('shallow', this)">Piège : Eau peu profonde claire</button>
+            <button type="button" class="ctrl-btn" id="btn-s2-veg" onclick="toggleS2Layer('veg', this)">Végétation (Visible vs IR)</button>
+          </div>
+        </div>
+        <div class="control-group">
+          <label for="s2-lambda">Curseur $\lambda$ : <span id="s2-lambda-val">0.55 µm</span></label>
+          <input type="range" id="s2-lambda" min="0.40" max="1.10" step="0.01" value="0.55" oninput="updateSchema2Lambda(this.value)">
+        </div>
+      </div>
+      <div class="schema-workspace">
+        <div id="svg-wrap-2" class="svg-frame"></div>
+        <aside class="inspector-box" aria-live="polite">
+          <p class="inspector-title">Inspecteur Réflectance Eau</p>
+          <div id="s2-readout" class="inspector-readout"></div>
+          <p id="s2-note" class="inspector-note"></p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2 : MINÉRAUX (SLIDES 73-76) -->
+  <section id="sec-mineraux" class="module-section">
+    <div class="section-head">
+      <h2>2. Signature spectrale des minéraux</h2>
+      <span class="slide-tag litho">Slides 73–76 · Silicates, minéraux sombres &amp; carbonates</span>
+    </div>
+
+    <div class="pedagogy-grid">
+      <article class="ped-card def">
+        <p class="ped-label">Définition</p>
+        <p>La signature spectrale d’un minéral dépend de sa nature chimique et de son réseau cristallin. Toutefois, des paramètres comme le <strong>mode de cristallisation</strong> entraînent des variations considérables, rendant parfois difficile la reconnaissance d’un minéral par sa seule courbe.</p>
+      </article>
+      <article class="ped-card rep">
+        <p class="ped-label">Repères du cours</p>
+        <ul>
+          <li><strong>Silicates / minéraux clairs :</strong> feldspaths, quartz (réflectance globalement plus élevée que les minéraux ferromagnésiens sombres).</li>
+          <li><strong>Minéraux sombres :</strong> diopside, chlorite, hornblende, biotite (réflectance faible, absorptions caractéristiques).</li>
+          <li><strong>Carbonates :</strong> calcite, dolomite, sidérite (forte différenciation dans le visible/PIR selon la composition, notamment le fer pour la sidérite).</li>
+          <li><strong>Bandes pratiques clés :</strong> maximum de différenciation entre $0{,}55$ et $0{,}65\;\mu\text{m}$ (orangé-rouge) et autour de $0{,}9$–$1\;\mu\text{m}$ (IR).</li>
+        </ul>
+      </article>
+    </div>
+
+    <details class="course-details">
+      <summary>Explications détaillées — Pourquoi opérer entre 0,55–0,65 µm et autour de 0,9–1 µm ?</summary>
+      <div class="details-body">
+        <p>Dans la pratique, les courbes de réflectance des minéraux et des roches riches en minéraux de base présentent un maximum de différenciation dans deux fenêtres spectrales privilégiées : entre $0{,}55$ et $0{,}65\;\mu\text{m}$ (orangé-rouge) et autour de $0{,}9$–$1\;\mu\text{m}$ (proche infrarouge).</p>
+        <p>Le cours souligne néanmoins une limite méthodologique essentielle : il peut être difficile d’identifier un minéral ou une roche uniquement par sa signature spectrale, car le mode de cristallisation modifie sensiblement la forme et l’amplitude de la courbe.</p>
+      </div>
+    </details>
+
+    <!-- SCHEMA 3 : MINÉRAUX -->
+    <div class="schema-panel">
+      <div class="schema-header">
+        <div>
+          <h3 class="schema-title">Schéma 3 — Minéraux &amp; familles spectrales (Slides 73–76)</h3>
+          <p class="schema-sub">Silicates/feldspaths/quartz, minéraux sombres (diopside, chlorite, hornblende, biotite) et carbonates (calcite, dolomite, sidérite)</p>
+        </div>
+      </div>
+      <div class="controls-bar">
+        <div class="control-group">
+          <label>Famille minérale</label>
+          <div class="btn-row">
+            <button type="button" class="ctrl-btn tertiary active" data-minfam="all" onclick="setMineralFamily('all', this)">Toutes familles</button>
+            <button type="button" class="ctrl-btn tertiary" data-minfam="silicates" onclick="setMineralFamily('silicates', this)">Silicates (Quartz / Feldspaths)</button>
+            <button type="button" class="ctrl-btn tertiary" data-minfam="dark" onclick="setMineralFamily('dark', this)">Minéraux sombres</button>
+            <button type="button" class="ctrl-btn tertiary" data-minfam="carb" onclick="setMineralFamily('carb', this)">Carbonates</button>
+          </div>
+        </div>
+        <div class="control-group">
+          <label for="s3-lambda">Curseur $\lambda$ : <span id="s3-lambda-val">0.60 µm</span></label>
+          <input type="range" id="s3-lambda" min="0.40" max="2.40" step="0.02" value="0.60" oninput="updateSchema3Lambda(this.value)">
+        </div>
+      </div>
+      <div class="schema-workspace">
+        <div id="svg-wrap-3" class="svg-frame"></div>
+        <aside class="inspector-box" aria-live="polite">
+          <p class="inspector-title">Inspecteur Minéraux</p>
+          <div id="s3-readout" class="inspector-readout"></div>
+          <p id="s3-note" class="inspector-note"></p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3 : ROCHES (SLIDES 77-81) -->
+  <section id="sec-roches" class="module-section">
+    <div class="section-head">
+      <h2>3. Signature spectrale des roches &amp; biais de surface</h2>
+      <span class="slide-tag litho">Slides 77–81 · Patine, lichens, végétation, silice IRT &amp; Cuprite</span>
+    </div>
+
+    <div class="pedagogy-grid">
+      <article class="ped-card def">
+        <p class="ped-label">Définition</p>
+        <p>La réflectance d’une roche dépend de sa composition en minéraux de base, mais elle n’est <strong>pas uniquement une combinaison des signatures de ses minéraux</strong> : le degré d’altération, la patine, les lichens et la végétation la modifient fortement.</p>
+      </article>
+      <article class="ped-card rep">
+        <p class="ped-label">Repères du cours</p>
+        <ul>
+          <li><strong>Roches sombres vs claires :</strong> les roches sombres ont une réflectance plus faible que les roches claires ; les roches colorées ont une dominante spectrale dans leur couleur propre et surtout dans le PIR.</li>
+          <li><strong>Meilleures bandes de différenciation :</strong> $0{,}6$–$0{,}65\;\mu\text{m}$ (orangé-rouge) et PIR.</li>
+          <li><strong>Patine (altération de surface) :</strong> sur roche sombre (basalte), la patine <strong>augmente</strong> la réflectance ; sur roche claire, elle la <strong>diminue</strong>.</li>
+          <li><strong>Lichens &amp; eau d’altération :</strong> bandes d’absorption de l’eau à $1{,}4\;\mu\text{m}$ et $1{,}9\;\mu\text{m}$.</li>
+          <li><strong>Émission thermique (silice) :</strong> dans les fenêtres $3$–$5\;\mu\text{m}$ et $8$–$14\;\mu\text{m}$, l’émission thermique renseigne sur la teneur en silice.</li>
+          <li><strong>Cas d’étude &amp; bases :</strong> mine de Cuprite (capteur hyperspectral AVIRIS) et bibliothèques spectrales (USGS, RELAB, Purdue/LARS, ASTER).</li>
+        </ul>
+      </article>
+    </div>
+
+    <details class="course-details">
+      <summary>Explications détaillées — Labo vs avion, patine, couvert végétal et bibliothèques spectrales</summary>
+      <div class="details-body">
+        <p><strong>Laboratoire vs avion :</strong> les courbes mesurées en laboratoire et celles acquises par avion pour des objets identiques sont très voisines, avec toutefois une atténuation atmosphérique et l’intégration de l’état de surface réel.</p>
+        <p><strong>Rôle de la végétation :</strong> les roches sont souvent recouvertes de végétation (autre que les lichens), empêchant l’observation directe de la roche nue ; on parvient cependant parfois à les différencier indirectement par l’étude de la végétation qui leur est associée.</p>
+        <p><strong>Bibliothèques spectrales &amp; Cuprite :</strong> l’identification minéralogique et lithologique s’appuie sur des bibliothèques de référence (USGS, RELAB, Purdue/LARS, ASTER) et des capteurs hyperspectraux comme AVIRIS (exemple de la mine de Cuprite).</p>
+      </div>
+    </details>
+
+    <!-- SCHEMA 4 : ROCHES & BIAIS -->
+    <div class="schema-panel">
+      <div class="schema-header">
+        <div>
+          <h3 class="schema-title">Schéma 4 — Altération des roches &amp; biais de surface (Slides 77–81)</h3>
+          <p class="schema-sub">Basalte sombre vs roche claire, effet inversé de la patine, lichens (1,4 &amp; 1,9 µm), végétation et fenêtres IRT silice (3–5 &amp; 8–14 µm)</p>
+        </div>
+      </div>
+      <div class="controls-bar">
+        <div class="control-group">
+          <label>Perturbateurs de surface &amp; mode IRT</label>
+          <div class="btn-row">
+            <button type="button" class="ctrl-btn tertiary" id="btn-s4-patine" onclick="toggleS4Flag('patine', this)">+ Patine (altération)</button>
+            <button type="button" class="ctrl-btn tertiary" id="btn-s4-lichen" onclick="toggleS4Flag('lichen', this)">+ Lichens (1,4 &amp; 1,9 µm)</button>
+            <button type="button" class="ctrl-btn tertiary" id="btn-s4-veg" onclick="toggleS4Flag('veg', this)">+ Couvert végétal</button>
+            <button type="button" class="ctrl-btn secondary" id="btn-s4-irt" onclick="toggleS4Flag('irt', this)">Vue IRT Silice (3–5 &amp; 8–14 µm)</button>
+          </div>
+        </div>
+        <div class="control-group">
+          <label for="s4-lambda">Curseur $\lambda$ : <span id="s4-lambda-val">1.40 µm</span></label>
+          <input type="range" id="s4-lambda" min="0.40" max="2.40" step="0.02" value="1.40" oninput="updateSchema4Lambda(this.value)">
+        </div>
+      </div>
+      <div class="schema-workspace">
+        <div id="svg-wrap-4" class="svg-frame"></div>
+        <aside class="inspector-box" aria-live="polite">
+          <p class="inspector-title">Inspecteur Roches &amp; Biais</p>
+          <div id="s4-readout" class="inspector-readout"></div>
+          <p id="s4-note" class="inspector-note"></p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4 : SOLS (SLIDE 82) -->
+  <section id="sec-sols" class="module-section">
+    <div class="section-head">
+      <h2>4. Signature spectrale des sols</h2>
+      <span class="slide-tag litho">Slide 82 · Structure, texture &amp; teneur en eau</span>
+    </div>
+
+    <div class="pedagogy-grid">
+      <article class="ped-card def">
+        <p class="ped-label">Définition</p>
+        <p>La signature spectrale d’un sol nu dépend principalement de sa <strong>structure</strong>, de sa <strong>texture</strong> et de son <strong>humidité (teneur en eau)</strong>. Un sol humide réfléchit nettement moins qu’un sol sec sur l’ensemble du spectre optique.</p>
+      </article>
+      <article class="ped-card rep">
+        <p class="ped-label">Repères du cours (Limon sableux)</p>
+        <ul>
+          <li><strong>Gradient d’humidité étudié :</strong> de $0{,}8\;\%$ (sec) à $20{,}2\;\%$ (très humide), avec paliers intermédiaires ($6{,}4\;\%$, $12{,}5\;\%$).</li>
+          <li><strong>Règle générale :</strong> lorsque la teneur en eau augmente, la réflectance diminue dans tout le domaine visible–PIR–IRM et les bandes d’absorption de l’eau ($1{,}45\;\mu\text{m}$, $1{,}95\;\mu\text{m}$) s’accentuent.</li>
+          <li><strong>Structure &amp; texture :</strong> une surface fine/lisse ou des agrégats fins augmentent la réflectance par rapport à une structure grossière et rugueuse (ombres portées).</li>
+        </ul>
+      </article>
+    </div>
+
+    <details class="course-details">
+      <summary>Explications détaillées — Pourquoi l’humidité baisse-t-elle la réflectance du sol ?</summary>
+      <div class="details-body">
+        <p>Sur le limon sableux présenté dans le support de cours, passer d’une teneur en eau de $0{,}8\;\%$ à $20{,}2\;\%$ abaisse fortement la courbe de réflectance, de façon quasi homothétique dans le visible et le proche infrarouge, tout en creusant les bandes d’absorption de l’eau autour de $1{,}45\;\mu\text{m}$ et $1{,}95\;\mu\text{m}$.</p>
+        <p>La texture (proportion sable/limon/argile) et la structure (taille des agrégats, rugosité de surface) modulent le niveau global de rétrodiffusion lumineuse : un sol plus rugueux piège davantage de photons dans les micro-cavités et paraît plus sombre.</p>
+      </div>
+    </details>
+
+    <!-- SCHEMA 5 : SOLS -->
+    <div class="schema-panel">
+      <div class="schema-header">
+        <div>
+          <h3 class="schema-title">Schéma 5 — Sols &amp; teneur en eau : limon sableux (Slide 82)</h3>
+          <p class="schema-sub">Évolution de la réflectance selon l’humidité (0,8 % à 20,2 %), la texture et la structure</p>
+        </div>
+      </div>
+      <div class="controls-bar">
+        <div class="control-group">
+          <label for="s5-moist">Teneur en eau (Limon sableux)</label>
+          <select id="s5-moist" class="ctrl-select" onchange="updateSchema5()">
+            <option value="all">Afficher les 4 courbes (0,8 % → 20,2 %)</option>
+            <option value="0.8">0,8 % (Sol sec)</option>
+            <option value="6.4">6,4 % (Faiblement humide)</option>
+            <option value="12.5">12,5 % (Humide)</option>
+            <option value="20.2">20,2 % (Saturé / très humide)</option>
+          </select>
+        </div>
+        <div class="control-group">
+          <label for="s5-texture">Texture</label>
+          <select id="s5-texture" class="ctrl-select" onchange="updateSchema5()">
+            <option value="limon">Limon sableux (référence PDF)</option>
+            <option value="sable">Sableux (plus clair)</option>
+            <option value="argile">Argileux (plus sombre)</option>
+          </select>
+        </div>
+        <div class="control-group">
+          <label for="s5-struct">Structure</label>
+          <select id="s5-struct" class="ctrl-select" onchange="updateSchema5()">
+            <option value="fine">Fine / lisse</option>
+            <option value="rugueuse">Grossière / rugueuse</option>
+          </select>
+        </div>
+        <div class="control-group">
+          <label for="s5-lambda">Curseur $\lambda$ : <span id="s5-lambda-val">1.45 µm</span></label>
+          <input type="range" id="s5-lambda" min="0.45" max="2.40" step="0.02" value="1.45" oninput="updateSchema5Lambda(this.value)">
+        </div>
+      </div>
+      <div class="schema-workspace">
+        <div id="svg-wrap-5" class="svg-frame"></div>
+        <aside class="inspector-box" aria-live="polite">
+          <p class="inspector-title">Inspecteur Sols</p>
+          <div id="s5-readout" class="inspector-readout"></div>
+          <p id="s5-note" class="inspector-note"></p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 5 : MATRICE DE DÉCISION THÉMATIQUE -->
+  <section id="sec-matrice" class="module-section">
+    <div class="section-head">
+      <h2>5. Matrice de décision thématique (Synthèse d’examen)</h2>
+      <span class="slide-tag">Slides 68–82 · Cible → Bande clé → Piège à éviter</span>
+    </div>
+
+    <div class="schema-panel">
+      <div class="schema-header">
+        <div>
+          <h3 class="schema-title">Schéma 6 — Carte spectrale décisionnelle interactive</h3>
+          <p class="schema-sub">Cliquez sur un cas d’examen (dans le schéma SVG ou dans le tableau) pour localiser sa bande clé et le piège associé</p>
+        </div>
+      </div>
+      <div class="controls-bar">
+        <div class="control-group">
+          <label>Filtrer par thème</label>
+          <div class="btn-row">
+            <button type="button" class="ctrl-btn active" onclick="filterMatrix('all', this)">Tous (7 cas)</button>
+            <button type="button" class="ctrl-btn" onclick="filterMatrix('eau', this)">Eau &amp; IRT</button>
+            <button type="button" class="ctrl-btn tertiary" onclick="filterMatrix('litho', this)">Minéraux, Roches &amp; Sols</button>
+          </div>
+        </div>
+      </div>
+      <div class="schema-workspace">
+        <div id="svg-wrap-6" class="svg-frame"></div>
+        <aside class="inspector-box" aria-live="polite">
+          <p class="inspector-title">Fiche Décisionnelle Active</p>
+          <div id="s6-readout" class="inspector-readout"></div>
+          <p id="s6-note" class="inspector-note"></p>
+        </aside>
+      </div>
+      <div class="matrix-table-wrap">
+        <table class="matrix-table">
+          <thead>
+            <tr>
+              <th>Cas d’examen</th>
+              <th>Bande(s) clé(s)</th>
+              <th>Comportement spectral</th>
+              <th>Piège à éviter</th>
+            </tr>
+          </thead>
+          <tbody id="matrix-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 6 : 4 EXERCICES CORRIGÉS PAS À PAS -->
+  <section id="sec-exercices" class="module-section">
+    <div class="section-head">
+      <h2>6. Exercices corrigés pas à pas</h2>
+      <span class="slide-tag">4 cas pratiques · Correction dépliable</span>
+    </div>
+    <div id="exercises-container" class="pedagogy-grid"></div>
+  </section>
+
+  <!-- SECTION 7 : QCM 30 QUESTIONS -->
+  <section id="sec-qcm" class="module-section">
+    <div class="section-head">
+      <h2>7. QCM d’entraînement complet (30 questions)</h2>
+      <span class="slide-tag">Slides 68–82 + Pièges d’examen</span>
+    </div>
+    <div class="qcm-header-bar">
+      <div>
+        <strong>Correction immédiate :</strong> cliquez sur une proposition pour vérifier votre réponse et afficher la justification issue du cours.
+      </div>
+      <div class="btn-row" style="align-items:center;">
+        <span id="qcm-score-pill" class="score-pill">Score : 0 / 30</span>
+        <button type="button" id="btn-reset-qcm" class="ctrl-btn" onclick="resetQcmInline(this)">Réinitialiser le QCM</button>
+      </div>
+    </div>
+    <div id="qcm-container" class="qcm-grid"></div>
+  </section>
+
+  <!-- SECTION 8 : EXAMENS BLANCS 1 (DS) ET 2 (FINAL) -->
+  <section id="sec-examens" class="module-section">
+    <div class="section-head">
+      <h2>8. Examens blancs écrits — DS &amp; Final</h2>
+      <span class="slide-tag irt">Rédaction libre · Corrigés strictement masqués avant soumission</span>
+    </div>
+    <p>Rédigez vos réponses aux 4 sujets de chaque épreuve. Les corrigés officiels restent <strong>strictement verrouillés</strong> jusqu’à la soumission explicite de votre copie.</p>
+    <div id="exams-container" class="pedagogy-grid"></div>
+  </section>
+
+</main>
+
+<api-shim></api-shim>
+
+<script>
+// =====================================================================
+// DONNÉES DU COURS (STRICTEMENT CONFORMES AUX SLIDES 68-82 DU PDF)
+// =====================================================================
+
+const WATER_CURVES = {
+  clear: [
+    [0.40, 4.8], [0.45, 5.2], [0.50, 4.4], [0.55, 3.0], [0.60, 1.5],
+    [0.65, 0.7], [0.70, 0.3], [0.80, 0.1], [0.95, 0.05], [1.10, 0.05]
+  ],
+  chl04: [
+    [0.40, 5.5], [0.45, 5.0], [0.50, 4.2], [0.55, 3.4], [0.60, 1.6],
+    [0.65, 0.8], [0.70, 0.4], [0.80, 0.15], [0.95, 0.08], [1.10, 0.05]
+  ],
+  chl31: [
+    [0.40, 3.4], [0.45, 3.6], [0.50, 4.4], [0.55, 5.4], [0.60, 2.5],
+    [0.65, 1.3], [0.70, 0.8], [0.80, 0.25], [0.95, 0.1], [1.10, 0.05]
+  ],
+  chl153: [
+    [0.40, 2.0], [0.45, 2.3], [0.50, 4.8], [0.55, 7.8], [0.60, 3.8],
+    [0.65, 2.1], [0.70, 1.6], [0.80, 0.5], [0.95, 0.15], [1.10, 0.08]
+  ],
+  turbid: [
+    [0.40, 8.5], [0.45, 10.5], [0.50, 13.5], [0.55, 16.5], [0.60, 18.2],
+    [0.65, 17.0], [0.70, 13.0], [0.80, 6.2], [0.95, 1.8], [1.10, 0.5]
+  ],
+  shallow: [
+    [0.40, 9.2], [0.45, 11.4], [0.50, 14.0], [0.55, 15.6], [0.60, 13.8],
+    [0.65, 9.5], [0.70, 4.5], [0.80, 1.2], [0.95, 0.3], [1.10, 0.1]
+  ],
+  veg: [
+    [0.40, 4.0], [0.45, 4.2], [0.50, 7.0], [0.55, 13.0], [0.60, 7.5],
+    [0.65, 4.5], [0.70, 22.0], [0.80, 46.0], [0.95, 48.0], [1.10, 45.0]
+  ]
+};
+
+const MINERAL_CURVES = {
+  quartz: {
+    name: `Quartz (Silicate clair)`,
+    fam: `silicates`,
+    colorVar: `--data-mineral`,
+    pts: [[0.40, 58], [0.55, 65], [0.65, 69], [0.90, 74], [1.00, 76], [1.40, 78], [1.90, 75], [2.20, 72], [2.40, 70]]
+  },
+  feldspath: {
+    name: `Feldspath (Silicate)`,
+    fam: `silicates`,
+    colorVar: `--data-turbid`,
+    pts: [[0.40, 46], [0.55, 55], [0.65, 60], [0.90, 65], [1.00, 67], [1.40, 66], [1.90, 62], [2.20, 58], [2.40, 56]]
+  },
+  diopside: {
+    name: `Diopside (Minéral sombre)`,
+    fam: `dark`,
+    colorVar: `--data-rock-dark`,
+    pts: [[0.40, 18], [0.55, 25], [0.65, 28], [0.90, 24], [1.00, 19], [1.40, 27], [1.90, 29], [2.20, 26], [2.40, 22]]
+  },
+  chlorite: {
+    name: `Chlorite (Minéral sombre)`,
+    fam: `dark`,
+    colorVar: `--data-chl-high`,
+    pts: [[0.40, 12], [0.55, 20], [0.65, 17], [0.90, 14], [1.00, 13], [1.40, 19], [1.90, 21], [2.25, 14], [2.40, 12]]
+  },
+  hornblende: {
+    name: `Hornblende (Minéral sombre)`,
+    fam: `dark`,
+    colorVar: `--data-irt`,
+    pts: [[0.40, 9], [0.55, 13], [0.65, 15], [0.90, 12], [1.00, 11], [1.40, 16], [1.90, 18], [2.20, 15], [2.40, 13]]
+  },
+  biotite: {
+    name: `Biotite (Minéral sombre)`,
+    fam: `dark`,
+    colorVar: `--data-context`,
+    pts: [[0.40, 6], [0.55, 8], [0.65, 10], [0.90, 11], [1.00, 12], [1.40, 14], [1.90, 16], [2.20, 15], [2.40, 14]]
+  },
+  calcite: {
+    name: `Calcite (Carbonate)`,
+    fam: `carb`,
+    colorVar: `--data-carb`,
+    pts: [[0.40, 68], [0.55, 74], [0.65, 77], [0.90, 81], [1.00, 82], [1.40, 80], [1.90, 76], [2.33, 52], [2.40, 58]]
+  },
+  dolomite: {
+    name: `Dolomite (Carbonate)`,
+    fam: `carb`,
+    colorVar: `--data-water`,
+    pts: [[0.40, 60], [0.55, 67], [0.65, 70], [0.90, 73], [1.00, 74], [1.40, 72], [1.90, 68], [2.32, 46], [2.40, 51]]
+  },
+  siderite: {
+    name: `Sidérite (Carbonate ferrifère)`,
+    fam: `carb`,
+    colorVar: `--error`,
+    pts: [[0.40, 16], [0.55, 29], [0.65, 36], [0.90, 22], [1.00, 15], [1.40, 32], [1.90, 40], [2.33, 28], [2.40, 30]]
+  }
+};
+
+const ROCK_BASE = {
+  dark: [
+    [0.40, 7], [0.55, 9], [0.65, 11], [0.85, 12], [1.00, 13], [1.40, 14], [1.65, 15], [1.90, 15], [2.20, 14], [2.40, 13]
+  ],
+  light: [
+    [0.40, 38], [0.55, 45], [0.65, 50], [0.85, 55], [1.00, 57], [1.40, 59], [1.65, 60], [1.90, 58], [2.20, 55], [2.40, 52]
+  ]
+};
+
+const SOIL_MOIST_BASE = {
+  '0.8': [
+    [0.45, 22], [0.55, 30], [0.65, 36], [0.85, 42], [1.10, 47], [1.35, 50], [1.45, 43], [1.65, 52], [1.95, 41], [2.20, 49], [2.40, 46]
+  ],
+  '6.4': [
+    [0.45, 17], [0.55, 24], [0.65, 29], [0.85, 35], [1.10, 39], [1.35, 41], [1.45, 30], [1.65, 42], [1.95, 27], [2.20, 38], [2.40, 35]
+  ],
+  '12.5': [
+    [0.45, 12], [0.55, 18], [0.65, 22], [0.85, 27], [1.10, 31], [1.35, 32], [1.45, 18], [1.65, 31], [1.95, 15], [2.20, 27], [2.40, 24]
+  ],
+  '20.2': [
+    [0.45, 8], [0.55, 12], [0.65, 15], [0.85, 19], [1.10, 22], [1.35, 22], [1.45, 9], [1.65, 20], [1.95, 7], [2.20, 16], [2.40, 14]
+  ]
+};
+
+const MATRIX_CASES = [
+  {
+    id: `eau-claire`,
+    cat: `eau`,
+    cas: `Eau claire (profonde)`,
+    bande: `Bleu (0,45 µm) vs Rouge/PIR (>0,65 µm)`,
+    bandRange: [0.42, 0.90],
+    comportement: `Diffusion de Rayleigh dans le bleu/bleu-vert ; absorption très forte dans le rouge et le PIR.`,
+    piege: `Confusion possible avec la végétation dans le visible (vert/jaune) ; toujours vérifier le PIR.`
+  },
+  {
+    id: `phytoplancton`,
+    cat: `eau`,
+    cas: `Eau riche en phytoplancton`,
+    bande: `Vert (0,55 µm) vs Bleu (0,45 µm)`,
+    bandRange: [0.45, 0.60],
+    comportement: `La chlorophylle absorbe davantage de bleu et réfléchit davantage de vert (repères 0,4 / 3,1 / 15,3 mg·m⁻³).`,
+    piege: `Ne pas attribuer la hausse dans le vert à des sédiments sans vérifier le décalage vers l’orange-rouge.`
+  },
+  {
+    id: `turbidite`,
+    cat: `eau`,
+    cas: `Eau turbide (sédiments en suspension)`,
+    bande: `Visible global + Orange-Rouge (0,60–0,65 µm)`,
+    bandRange: [0.50, 0.72],
+    comportement: `Hausse globale de réflectance et déplacement de la couleur vers les plus grandes longueurs d’onde (orange-rouge).`,
+    piege: `Confusion fréquente avec une eau peu profonde et claire (où le fond réfléchit le rayonnement).`
+  },
+  {
+    id: `eau-irt`,
+    cat: `eau`,
+    cas: `Température des surfaces d’eau`,
+    bande: `Infrarouge thermique (IRT : 8–14 µm)`,
+    bandRange: [8.0, 14.0],
+    comportement: `Très forte émissivité de l’eau dans l’IRT : flux émis directement exploitable pour la température de surface.`,
+    piege: `L’IRT mesure l’énergie émise (température), non la réflectance solaire du visible.`
+  },
+  {
+    id: `mineraux-base`,
+    cat: `litho`,
+    cas: `Minéraux de base & roches saines`,
+    bande: `0,55–0,65 µm (orangé-rouge) & 0,9–1 µm (IR)`,
+    bandRange: [0.55, 1.00],
+    comportement: `Maximum de différenciation pratique entre roches claires (silicates) et sombres (ferromagnésiens) et carbonates.`,
+    piege: `Le mode de cristallisation modifie fortement la signature ; une roche n’est pas la simple somme de ses minéraux.`
+  },
+  {
+    id: `roche-alteree`,
+    cat: `litho`,
+    cas: `Roche altérée (patine, lichens, silice)`,
+    bande: `1,4 µm & 1,9 µm (lichens) · 3–5 & 8–14 µm (silice)`,
+    bandRange: [1.35, 2.00],
+    comportement: `Patine : hausse de réflectance sur basalte sombre, baisse sur roche claire. Eau des lichens absorbée à 1,4 et 1,9 µm.`,
+    piege: `La végétation masque la roche (différenciation indirecte possible) ; l’IRT (3–5 et 8–14 µm) révèle la silice.`
+  },
+  {
+    id: `sol-humide`,
+    cat: `litho`,
+    cas: `Sol nu (limon sableux 0,8 % → 20,2 %)`,
+    bande: `Visible–PIR–IRM (et bandes eau 1,45 / 1,95 µm)`,
+    bandRange: [0.45, 2.40],
+    comportement: `Lorsque l’humidité augmente (0,8 % à 20,2 %), la réflectance diminue ; structure et texture modulent le niveau global.`,
+    piege: `Ne pas confondre un sol sombre (argileux ou rugueux) avec un sol plus humide sans analyser la forme spectrale.`
+  }
+];
+
+const EXERCISES_DATA = [
+  {
+    title: `Exercice 1 — Diagnostic eau claire, phytoplancton et turbidité`,
+    prompt: `Trois pixels d’un plan d’eau présentent les comportements suivants : Pixel A réfléchit faiblement dans le bleu (0,45 µm) et devient quasi noir dès 0,70 µm ; Pixel B montre une hausse marquée dans le vert (0,55 µm) avec forte absorption dans le bleu ; Pixel C présente une forte réflectance dans tout le visible avec un pic déplacé vers 0,62 µm (orange-rouge). Identifiez chaque classe et justifiez avec les repères du cours.`,
+    steps: [
+      `Étape 1 (Pixel A) : L’eau claire réfléchit davantage les courtes longueurs d’onde (diffusion de Rayleigh, aspect bleu/bleu-vert) et absorbe fortement le rouge et le PIR. C’est donc de l’eau claire.`,
+      `Étape 2 (Pixel B) : La hausse de réflectance dans le vert accompagnée d’une absorption accrue du bleu caractérise la présence de phytoplancton (chlorophylle en mg·m⁻³, repères du cours à 0,4 / 3,1 / 15,3 mg·m⁻³).`,
+      `Étape 3 (Pixel C) : Une hausse globale de la réflexion dans toutes les longueurs d’onde et un décalage vers l’orange-rouge traduisent des sédiments en suspension (eau turbide).`
+    ]
+  },
+  {
+    title: `Exercice 2 — Pièges d’interprétation : eau peu profonde vs eau turbide & eau vs végétation`,
+    prompt: `Un étudiant confond d’une part un couvert végétal avec un plan d’eau sur une bande verte, et d’autre part un panache sédimentaire côtier avec un haut-fond d’eau claire peu profonde. Expliquez les raisons physiques de ces deux confusions et la méthode de levée de doute.`,
+    steps: [
+      `Étape 1 (Eau vs Végétation) : Dans le visible (vert et jaune), l’eau et la végétation peuvent avoir des réflectances similaires. Dans le PIR (infrarouge), la végétation réfléchit fortement alors que l’eau absorbe presque tout le rayonnement : la séparation est nette dans l’IR.`,
+      `Étape 2 (Eau turbide vs Eau peu profonde et claire) : Les sédiments en suspension augmentent la rétrodiffusion dans tout le visible et décalent le signal vers l’orange-rouge, produisant un profil proche d’une eau claire peu profonde où le fond marin/lacustre réfléchit la lumière.`,
+      `Étape 3 (Complément IRT) : Pour caractériser la température de surface de l’eau sans dépendre de la turbidité optique, on exploite l’infrarouge thermique (forte émissivité de l’eau).`
+    ]
+  },
+  {
+    title: `Exercice 3 — Altération des roches, patine, lichens et émission siliceuse`,
+    prompt: `Lors d’une campagne sur des affleurements de basalte sombre et de roche claire, les spectres mesurés par avion s’écartent des spectres de roches saines mesurés en laboratoire. Expliquez l’effet inverse de la patine, la signature des lichens et l’apport des fenêtres thermiques.`,
+    steps: [
+      `Étape 1 (Patine) : La patine est une pellicule de surface issue de la décomposition des minéraux et d’impuretés. Elle augmente la réflectance des roches sombres (basalte) et diminue celle des roches claires, rapprochant parfois leurs courbes.`,
+      `Étape 2 (Lichens & eau d’altération) : La présence d’eau dans les lichens ou la couche d’altération crée des bandes d’absorption marquées à 1,4 µm et 1,9 µm.`,
+      `Étape 3 (Végétation & IRT) : Si de la végétation recouvre la roche, on ne l’observe plus directement mais on peut parfois la différencier par la végétation associée. Enfin, dans les fenêtres 3–5 µm et 8–14 µm, l’émission thermique liée à la silice permet de discriminer les roches siliceuses (ex. capteur hyperspectral AVIRIS sur la mine de Cuprite, bibliothèques USGS, RELAB, Purdue/LARS, ASTER).`
+    ]
+  },
+  {
+    title: `Exercice 4 — Effet de la teneur en eau sur un sol (limon sableux)`,
+    prompt: `On suit une parcelle de limon sableux nu dont l’humidité passe de 0,8 % à 20,2 % après une pluie. Décrivez l’évolution de sa courbe spectrale et citez les deux autres facteurs majeurs du sol qui influencent cette réponse.`,
+    steps: [
+      `Étape 1 (Effet de l’humidité) : Sur le limon sableux (0,8 % à 20,2 %), l’augmentation de la teneur en eau provoque une baisse générale de la réflectance dans le visible et le proche/moyen infrarouge.`,
+      `Étape 2 (Bandes d’absorption) : Les bandes d’absorption de l’eau s’intensifient, rendant le sol nettement plus sombre pour le capteur.`,
+      `Étape 3 (Structure et texture) : Outre l’humidité, la signature spectrale d’un sol dépend de sa texture (granulométrie) et de sa structure (rugosité et agencement des agrégats).`
+    ]
+  }
+];
+
+const QCM_DATA = [
+  { q: `Quelle partie du spectre est fortement absorbée par l’eau claire ?`, opts: [`L’ultraviolet uniquement`, `Le rouge et le proche infrarouge (PIR)`, `Le bleu profond (0,45 µm)`, `Le vert (0,55 µm)`], ans: 1, exp: `L’eau absorbe les plus grandes longueurs d’onde du visible (rouge) et du PIR, paraissant plus foncée dans ces bandes.` },
+  { q: `Pourquoi l’eau claire paraît-elle généralement bleue ou bleu-vert ?`, opts: [`Forte émissivité thermique`, `Présence de silice dissoute`, `Diffusion de Rayleigh des courtes longueurs d’onde`, `Absorption totale du bleu`], ans: 2, exp: `L’eau claire réfléchit davantage les petites longueurs d’onde par diffusion de Rayleigh.` },
+  { q: `Dans quel domaine spectral l’eau et la végétation peuvent-elles être confondues ?`, opts: [`Dans le visible (vert et jaune)`, `Dans le proche infrarouge (PIR)`, `Dans les hyperfréquences`, `Dans l’infrarouge thermique uniquement`], ans: 0, exp: `Eau et végétation peuvent avoir des signatures similaires dans le vert et le jaune, mais se séparent nettement dans l’infrarouge.` },
+  { q: `Où la séparation entre eau et végétation est-elle presque toujours nette ?`, opts: [`Dans le bleu`, `Dans le jaune`, `Dans l’UV`, `Dans l’infrarouge (PIR)`], ans: 3, exp: `L’eau absorbe fortement dans le PIR alors que la végétation y réfléchit intensément.` },
+  { q: `Que provoque une forte concentration en phytoplancton sur la signature de l’eau ?`, opts: [`Une disparition de la réflectance dans le vert`, `Une hausse de la réflectance dans le vert`, `Une baisse dans tout l’IRT`, `Une absorption à 1,4 µm uniquement`], ans: 1, exp: `La chlorophylle absorbe plus de bleu et réfléchit plus de vert, rendant l’eau plus verte.` },
+  { q: `Quelles sont les trois concentrations repères en chlorophylle (en mg·m⁻³) figurant sur le graphe du cours ?`, opts: [`0,8 / 6,4 / 20,2 mg·m⁻³`, `1,4 / 1,9 / 3,5 mg·m⁻³`, `0,4 / 3,1 / 15,3 mg·m⁻³`, `0,55 / 0,65 / 0,90 mg·m⁻³`], ans: 2, exp: `Le graphique « Réflectance de l’eau de mer en fonction de sa teneur en chlorophylle » porte les repères 0,4 ; 3,1 et 15,3 mg·m⁻³.` },
+  { q: `Comment évolue la réflectance lorsque l’eau contient des sédiments en suspension (eau turbide) ?`, opts: [`Elle diminue dans le rouge et augmente dans l’UV`, `Elle devient identique à celle du basalte`, `Elle s’annule dans le visible`, `Elle augmente dans toutes les longueurs d’onde et se décale vers l’orange-rouge`], ans: 3, exp: `L’eau turbide voit sa réflexion augmenter globalement et sa couleur se déplacer vers les plus grandes longueurs d’onde (orange-rouge).` },
+  { q: `Avec quel type d’eau confond-on parfois l’eau contenant des sédiments en suspension ?`, opts: [`L’eau peu profonde et claire`, `L’eau océanique profonde et pure`, `La glace de mer épaisse`, `L’eau chargée uniquement de substances jaunes en profondeur`], ans: 0, exp: `Le cours précise qu’on confond parfois l’eau turbide (sédiments en suspension) avec l’eau peu profonde et claire.` },
+  { q: `Quels éléments dans la colonne d’eau influencent la signature spectrale de l’eau ?`, opts: [`Silice, calcite et feldspath`, `Phytoplancton, sédiments et substances jaunes`, `Lichens et patine`, `Quartz et biotite`], ans: 1, exp: `La signature dépend des molécules d’eau ainsi que des organismes phytoplanctoniques, sédiments et substances jaunes.` },
+  { q: `Quel domaine spectral est particulièrement adapté à la mesure de la température des surfaces d’eau ?`, opts: [`Le bleu-vert (0,45–0,55 µm)`, `Le proche infrarouge (0,8 µm)`, `L’infrarouge thermique (IRT)`, `L’ultraviolet`], ans: 2, exp: `Dans l’IRT, l’émissivité de l’eau est très élevée, ce qui permet de mesurer avec précision sa température de surface.` },
+  { q: `Pourquoi l’IRT est-il efficace sur les surfaces d’eau ?`, opts: [`Parce que l’eau y réfléchit 90 % du flux solaire`, `Parce que la diffusion de Rayleigh y domine`, `Parce que la chlorophylle y émet un pic à 1,9 µm`, `Parce que l’émissivité de l’eau y est très élevée`], ans: 3, exp: `Dans l’infrarouge thermique, l’émissivité de l’eau est très élevée.` },
+  { q: `Entre quelles longueurs d’onde observe-t-on un maximum de différenciation pratique pour les minéraux et roches riches en minéraux de base ?`, opts: [`0,55–0,65 µm (orangé-rouge) et 0,9–1 µm (IR)`, `0,30–0,40 µm et 2,5–3 µm`, `1,4 µm et 1,9 µm uniquement`, `22 µm et 1 m`], ans: 0, exp: `Dans la pratique, les courbes présentent un maximum de différenciation entre 0,55 et 0,65 µm et autour de 0,9–1 µm.` },
+  { q: `Quel facteur peut entraîner des variations considérables pour un même minéral et compliquer sa reconnaissance ?`, opts: [`La diffusion de Rayleigh`, `Le mode de cristallisation`, `La teneur en chlorophylle`, `L’heure solaire locale uniquement`], ans: 1, exp: `Des paramètres comme le mode de cristallisation entraînent des variations considérables de la signature spectrale.` },
+  { q: `Parmi ces minéraux cités dans le cours, lesquels appartiennent aux carbonates ?`, opts: [`Diopside, chlorite, hornblende`, `Quartz, feldspath, biotite`, `Calcite, dolomite, sidérite`, `Chlorite, biotite, quartz`], ans: 2, exp: `Les carbonates étudiés dans les courbes du cours sont la calcite, la dolomite et la sidérite.` },
+  { q: `Parmi ces minéraux cités dans le cours, lesquels sont des minéraux sombres ?`, opts: [`Calcite, dolomite, quartz`, `Quartz et feldspath`, `Calcite et sidérite uniquement`, `Diopside, chlorite, hornblende, biotite`], ans: 3, exp: `Le cours regroupe diopside, chlorite, hornblende et biotite dans les minéraux sombres.` },
+  { q: `Quelle proposition décrit le mieux la réflectance des roches sombres par rapport aux roches claires ?`, opts: [`Les roches sombres ont une réflectance plus faible que les roches claires`, `Les roches sombres ont toujours une réflectance supérieure dans le visible`, `Elles ont exactement la même réflectance dans le visible`, `Les roches claires absorbent totalement le PIR`], ans: 0, exp: `La réflectance varie selon les minéraux de base : les roches sombres ont une réflectance plus faible que les roches claires.` },
+  { q: `Où se situe la dominante spectrale des roches colorées ?`, opts: [`Exclusivement dans l’UV`, `Dans leur couleur propre et surtout dans le PIR`, `Exclusivement à 1,9 µm`, `Dans les micro-ondes`], ans: 1, exp: `Les roches colorées possèdent une dominante spectrale dans leur couleur propre mais surtout dans le PIR.` },
+  { q: `La signature spectrale d’une roche est-elle uniquement la combinaison des signatures des minéraux qui la composent ?`, opts: [`Oui, toujours de manière linéaire exacte`, `Oui, sauf pour le quartz`, `Non, le degré d’altération et l’état de surface interviennent`, `Non, uniquement à cause de la température de l’air`], ans: 2, exp: `La signature d’une roche n’est pas uniquement une combinaison des signatures de ses minéraux en raison du degré d’altération, de la patine, etc.` },
+  { q: `Qu’est-ce que la patine d’une roche ?`, opts: [`Une couche de phytoplancton fossile`, `Un capteur hyperspectral embarqué`, `Un type de sol sableux humide`, `Une pellicule de surface constituée de produits de décomposition des minéraux et d’impuretés`], ans: 3, exp: `L’altération crée une pellicule de surface appelée patine, faite de produits de décomposition des minéraux et d’impuretés.` },
+  { q: `Quel est l’effet de la patine sur la réflectance d’une roche sombre (basalte) ?`, opts: [`Elle augmente la réflectance`, `Elle diminue la réflectance`, `Elle n’a aucun effet`, `Elle crée un pic d’émissivité à 0,45 µm`], ans: 0, exp: `Pour les roches sombres (basalte), la patine augmente la réflectance.` },
+  { q: `Quel est l’effet de la patine sur la réflectance d’une roche claire ?`, opts: [`Elle augmente la réflectance`, `Elle diminue la réflectance`, `Elle la rend nulle dans le PIR`, `Elle la décale vers le bleu`], ans: 1, exp: `Pour les roches claires, la patine diminue la réflectance.` },
+  { q: `À quelles longueurs d’onde la présence d’eau dans les lichens ou la couche d’altération crée-t-elle des bandes d’absorption ?`, opts: [`0,45 µm et 0,55 µm`, `3–5 µm et 8–14 µm`, `1,4 µm et 1,9 µm`, `0,60 µm et 0,65 µm`], ans: 2, exp: `La présence d’eau dans les lichens ou la couche d’altération se traduit par des bandes d’absorption à 1,4 µm et 1,9 µm.` },
+  { q: `Comment peut-on parfois différencier des roches recouvertes de végétation (autre que les lichens) ?`, opts: [`Par diffusion de Rayleigh`, `En mesurant la teneur en chlorophylle de l’eau`, `En ignorant totalement le couvert végétal dans le visible`, `Par l’étude de la végétation qui leur est associée`], ans: 3, exp: `Quand la végétation masque l’observation directe de la roche, on parvient parfois à la différencier par la végétation associée.` },
+  { q: `Comment se comparent les courbes de réflectance d’un même objet mesurées en laboratoire et par avion ?`, opts: [`Elles sont très voisines (avec légère atténuation/effets de mesure)`, `Elles sont totalement inversées`, `Les courbes avion sont plates à 0 %`, `Les courbes laboratoire n’existent que dans l’IRT`], ans: 0, exp: `La comparaison entre laboratoire et avion montre des courbes très voisines.` },
+  { q: `À quel constituant minéral est principalement liée l’émission thermique des roches dans les bandes 3–5 µm et 8–14 µm ?`, opts: [`La chlorophylle`, `La silice`, `Les substances jaunes`, `Les carbonates uniquement`], ans: 1, exp: `Dans les fenêtres 3–5 µm et 8–14 µm, l’émission thermique des roches est liée à leur teneur en silice.` },
+  { q: `Quel site minier et quel capteur hyperspectral sont illustrés dans les slides sur l’identification des minéraux ?`, opts: [`La mine de Khouribga et SPOT-1`, `Le lac Titicaca et Landsat MSS`, `La mine de Cuprite et le capteur AVIRIS`, `La mer Méditerranée et MODIS uniquement`], ans: 2, exp: `Le cours illustre l’identification spectrale des minéraux sur la mine de Cuprite à l’aide du capteur hyperspectral AVIRIS.` },
+  { q: `Quelles bibliothèques spectrales sont citées dans le support de cours ?`, opts: [`NASA-Ocean, NOAA-SST uniquement`, `ESA-Sentinel et IGN uniquement`, `COPERNICUS et CORINE`, `USGS, RELAB, Purdue/LARS, ASTER`], ans: 3, exp: `Les bibliothèques spectrales de référence mentionnées sont USGS, RELAB, Purdue/LARS et ASTER.` },
+  { q: `Quels sont les trois paramètres principaux qui déterminent la signature spectrale d’un sol (slide 82) ?`, opts: [`Structure, texture et humidité (teneur en eau)`, `Salinité, chlorophylle et substances jaunes`, `Patine, lichens et silice IRT`, `Rayleigh, altitude et azimut`], ans: 0, exp: `La réponse spectrale d’un sol dépend de sa structure, de sa texture et de son humidité.` },
+  { q: `Dans l’exemple du limon sableux (0,8 % à 20,2 % d’humidité), comment varie la réflectance quand la teneur en eau augmente ?`, opts: [`La réflectance augmente`, `La réflectance diminue`, `La réflectance reste constante entre 0,8 % et 20,2 %`, `La réflectance augmente uniquement à 1,9 µm`], ans: 1, exp: `Plus le sol est humide (de 0,8 % à 20,2 %), plus sa réflectance diminue.` },
+  { q: `Quelles sont les meilleures bandes de différenciation des roches citées explicitement en slide 78 ?`, opts: [`0,35 à 0,40 µm uniquement`, `1,4 et 1,9 µm uniquement`, `0,6 à 0,65 µm (orangé-rouge) et le PIR`, `10 à 12 cm`], ans: 2, exp: `Les meilleures différenciations des roches sont réalisées à la fois dans la bande 0,6 à 0,65 µm (orangé-rouge) et dans le PIR.` }
+];
+
+const EXAMS_DATA = [
+  {
+    id: `ds1`,
+    title: `Examen Blanc 1 — Devoir Surveillé (DS)`,
+    duration: `Durée indicative : 1 h · 4 sujets écrits`,
+    subjects: [
+      {
+        label: `Sujet 1 — Eau claire, végétation et infrarouge`,
+        question: `Expliquez pourquoi l’eau claire paraît bleue ou bleu-vert, pourquoi elle peut être confondue avec la végétation dans le visible, et comment lever cette ambiguïté en télédétection.`,
+        correction: `L’eau absorbe les plus grandes longueurs d’onde du visible et du PIR. Elle paraît bleue ou bleu-vert car elle réfléchit davantage les petites longueurs d’onde par diffusion de Rayleigh. Dans le visible (vert et jaune), l’eau et la végétation peuvent présenter des signatures proches. Pour les différencier nettement, on utilise le proche infrarouge (PIR) où l’eau absorbe presque totalement le rayonnement alors que la végétation présente une forte réflectance.`
+      },
+      {
+        label: `Sujet 2 — Phytoplancton vs turbidité sédimentaire`,
+        question: `Comparez l’impact spectral d’une forte concentration en phytoplancton (chlorophylle en mg·m⁻³) et celui de sédiments en suspension dans la colonne d’eau, en précisant le risque de confusion avec un autre milieu aquatique.`,
+        correction: `1) Phytoplancton : la chlorophylle absorbe plus de bleu et réfléchit plus de vert, augmentant la réflectance dans le vert (repères du cours : 0,4 ; 3,1 et 15,3 mg·m⁻³). 2) Sédiments en suspension (eau turbide) : la réflexion augmente dans toutes les longueurs d’onde et notamment les plus longues, décalant la couleur vers l’orange-rouge. 3) Confusion : on confond parfois l’eau chargée en sédiments en suspension avec une eau peu profonde et claire.`
+      },
+      {
+        label: `Sujet 3 — Différenciation des minéraux et limites`,
+        question: `Quelles bandes spectrales privilégie-t-on en pratique pour différencier les roches riches en minéraux de base ? Citez les grandes familles minérales du cours et une limite physique majeure à l’identification.`,
+        correction: `En pratique, les courbes présentent un maximum de différenciation entre 0,55 et 0,65 µm (orangé-rouge) et autour de 0,9–1 µm (IR). Les familles vues sont les silicates clairs (feldspaths, quartz), les minéraux sombres (diopside, chlorite, hornblende, biotite) et les carbonates (calcite, dolomite, sidérite). Limite : des paramètres comme le mode de cristallisation entraînent des variations considérables, rendant difficile la reconnaissance d’un minéral ou d’une roche par sa seule signature.`
+      },
+      {
+        label: `Sujet 4 — Sols : effet de l’humidité`,
+        question: `À partir de l’exemple du limon sableux (teneur en eau de 0,8 % à 20,2 %), décrivez l’influence de l’humidité, de la texture et de la structure sur la réflectance d’un sol.`,
+        correction: `La signature spectrale d’un sol dépend de sa structure, de sa texture et de son humidité. Sur un limon sableux passant de 0,8 % à 20,2 % d’eau, l’augmentation de l’humidité entraîne une baisse nette de la réflectance sur l’ensemble du spectre optique (et un creusement des bandes d’absorption de l’eau). La texture (granulométrie) et la structure (rugosité) modulent également le niveau global de réflexion.`
+      }
+    ]
+  },
+  {
+    id: `final2`,
+    title: `Examen Blanc 2 — Épreuve Finale de Synthèse`,
+    duration: `Durée indicative : 1 h 30 · 4 sujets écrits`,
+    subjects: [
+      {
+        label: `Sujet 1 — Température des surfaces d’eau et qualité optique`,
+        question: `Pourquoi l’infrarouge thermique (IRT) est-il particulièrement adapté à la mesure de la température des surfaces d’eau, alors que le visible et le PIR renseignent plutôt sur la composition de la colonne d’eau ?`,
+        correction: `Dans le visible et le PIR, la signature dépend des molécules d’eau et des éléments dissous ou en suspension (phytoplancton, sédiments, substances jaunes) qui modifient la réflexion. En revanche, dans l’infrarouge thermique, l’émissivité de l’eau est très élevée : le rayonnement émis est directement représentatif de la température de surface de l’eau.`
+      },
+      {
+        label: `Sujet 2 — Altération des roches et patine`,
+        question: `Expliquez pourquoi la signature spectrale d’une roche à l’affleurement n’est pas simplement la somme des signatures de ses minéraux. Détaillez le rôle de la patine sur un basalte sombre puis sur une roche claire.`,
+        correction: `Le degré d’altération modifie la surface de la roche en créant une patine, pellicule constituée de produits de décomposition des minéraux et d’impuretés. La signature ne se résume donc pas aux seuls minéraux internes. La patine a un effet opposé selon la teinte initiale : sur les roches sombres (basalte), elle augmente la réflectance ; sur les roches claires, elle la diminue.`
+      },
+      {
+        label: `Sujet 3 — Lichens, couvert végétal et imagerie hyperspectrale`,
+        question: `Comment se manifestent les lichens (et couches d’altération) sur une courbe spectrale ? Que faire lorsque la roche est couverte de végétation, et quel rôle jouent les bibliothèques spectrales et la silice en IRT (exemple Cuprite / AVIRIS) ?`,
+        correction: `La présence d’eau dans les lichens ou la couche d’altération produit des bandes d’absorption à 1,4 µm et 1,9 µm. Si une végétation (autre que les lichens) recouvre les roches, l’observation directe est impossible mais on peut parfois différencier les roches par l’étude de la végétation associée. Dans l’IRT (3–5 µm et 8–14 µm), l’émission thermique est liée à la silice. L’identification fine s’appuie sur des données hyperspectrales (ex. AVIRIS sur la mine de Cuprite) et les bibliothèques spectrales (USGS, RELAB, Purdue/LARS, ASTER).`
+      },
+      {
+        label: `Sujet 4 — Étude de cas intégrée : confusion de signatures`,
+        question: `Un opérateur observe deux anomalies : (a) une eau côtière très réflectante dans l’orange-rouge ; (b) un affleurement dont la réflectance chute brutalement à 1,4 µm et 1,9 µm et présente une réflectance plus faible qu’en laboratoire. Analysez ces deux observations.`,
+        correction: `(a) Une forte réflectance décalée vers l’orange-rouge correspond typiquement à une eau turbide riche en sédiments en suspension, mais elle peut aussi être confondue avec une eau peu profonde et claire. (b) Les bandes d’absorption à 1,4 µm et 1,9 µm traduisent la présence d’eau dans des lichens ou une couche d’altération, et sur une roche claire la patine diminue la réflectance par rapport à une mesure de laboratoire sur échantillon sain.`
+      }
+    ]
+  }
+];
+
+// =====================================================================
+// ÉTAT DE L'APPLICATION & PERSISTANCE (notebookAppApi)
+// =====================================================================
+
+const APP_STATE = {
+  theme: `light`,
+  waterColMode: `clear`,
+  s1Lambda: 0.48,
+  s2Show: { chl: true, turbid: true, shallow: false, veg: false },
+  s2Lambda: 0.55,
+  s3Family: `all`,
+  s3Lambda: 0.60,
+  s4Flags: { patine: false, lichen: false, veg: false, irt: false },
+  s4Lambda: 1.40,
+  s5Moist: `all`,
+  s5Texture: `limon`,
+  s5Struct: `fine`,
+  s5Lambda: 1.45,
+  s6Selected: `eau-claire`,
+  s6Filter: `all`,
+  qcmAnswers: {},
+  examDrafts: {},
+  examSubmitted: { ds1: false, final2: false }
+};
+
+let svgValidCount = 0;
+
+function saveAppStateSafe() {
+  try {
+    if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+      window.notebookAppApi.setAppState(APP_STATE);
+    }
+  } catch (err) {
+    // Non bloquant
+  }
+}
+
+function updateProgressUI() {
+  const answeredCount = Object.keys(APP_STATE.qcmAnswers).length;
+  let correctCount = 0;
+  for (const [idxStr, chosen] of Object.entries(APP_STATE.qcmAnswers)) {
+    const q = QCM_DATA[Number(idxStr)];
+    if (q && chosen === q.ans) correctCount += 1;
+  }
+  const examCount = (APP_STATE.examSubmitted.ds1 ? 1 : 0) + (APP_STATE.examSubmitted.final2 ? 1 : 0);
+  const pct = Math.min(100, Math.round(((answeredCount + examCount * 5) / 40) * 100));
+
+  const fill = document.getElementById(`global-progress-fill`);
+  const lbl = document.getElementById(`global-progress-label`);
+  const scorePill = document.getElementById(`qcm-score-pill`);
+  if (fill) fill.style.width = `${pct}%`;
+  if (lbl) lbl.textContent = `Progression : ${pct} % (${answeredCount}/30 QCM · ${examCount}/2 Examens)`;
+  if (scorePill) scorePill.textContent = `Score : ${correctCount} / 30 (${answeredCount} répondues)`;
+}
+
+// =====================================================================
+// UTILITAIRES MATHÉMATIQUES & SVG ANTI-NaN
+// =====================================================================
+
+function safeNum(val, fallback) {
+  const n = Number(val);
+  return Number.isFinite(n) ? n : fallback;
+}
+
+function interpCurve(pts, x) {
+  if (!Array.isArray(pts) || pts.length === 0) return 0;
+  const cx = safeNum(x, pts[0][0]);
+  if (cx <= pts[0][0]) return safeNum(pts[0][1], 0);
+  if (cx >= pts[pts.length - 1][0]) return safeNum(pts[pts.length - 1][1], 0);
+  for (let i = 0; i < pts.length - 1; i++) {
+    const [x0, y0] = pts[i];
+    const [x1, y1] = pts[i + 1];
+    if (cx >= x0 && cx <= x1) {
+      const dx = x1 - x0;
+      if (dx === 0) return safeNum(y0, 0);
+      const t = (cx - x0) / dx;
+      return safeNum(y0 + t * (y1 - y0), 0);
+    }
+  }
+  return 0;
+}
+
+function buildPathD(pts, mapX, mapY) {
+  if (!Array.isArray(pts) || pts.length === 0) return ``;
+  let d = ``;
+  for (let i = 0; i < pts.length; i++) {
+    const px = safeNum(mapX(pts[i][0]), 0);
+    const py = safeNum(mapY(pts[i][1]), 0);
+    d += (i === 0 ? `M` : ` L`) + `${px.toFixed(1)},${py.toFixed(1)}`;
+  }
+  return d;
+}
+
+function createSvgChart({ containerId, schemaId, viewW, viewH, margin, xMin, xMax, yMin, yMax, xTicks, yTicks, xLabel, yLabel, zones, curves, cursorX, extraDraw, onHoverX }) {
+  const container = document.getElementById(containerId);
+  if (!container) return false;
+  try {
+    const plotW = viewW - margin.left - margin.right;
+    const plotH = viewH - margin.top - margin.bottom;
+    if (plotW <= 0 || plotH <= 0) throw new Error(`Invalid margins`);
+
+    const mapX = (x) => margin.left + ((safeNum(x, xMin) - xMin) / (xMax - xMin)) * plotW;
+    const mapY = (y) => margin.top + plotH - ((safeNum(y, yMin) - yMin) / (yMax - yMin)) * plotH;
+
+    const ns = `http://www.w3.org/2000/svg`;
+    const svg = document.createElementNS(ns, `svg`);
+    svg.setAttribute(`viewBox`, `0 0 ${viewW} ${viewH}`);
+    svg.setAttribute(`role`, `img`);
+    svg.setAttribute(`data-schema-id`, String(schemaId));
+
+    const defs = document.createElementNS(ns, `defs`);
+    const clipId = `clip-schema-${schemaId}`;
+    const clip = document.createElementNS(ns, `clipPath`);
+    clip.setAttribute(`id`, clipId);
+    const clipRect = document.createElementNS(ns, `rect`);
+    clipRect.setAttribute(`x`, String(margin.left));
+    clipRect.setAttribute(`y`, String(margin.top));
+    clipRect.setAttribute(`width`, String(plotW));
+    clipRect.setAttribute(`height`, String(plotH));
+    clip.appendChild(clipRect);
+    defs.appendChild(clip);
+
+    // Marker arrow
+    const marker = document.createElementNS(ns, `marker`);
+    marker.setAttribute(`id`, `arrow-${schemaId}`);
+    marker.setAttribute(`markerWidth`, `8`);
+    marker.setAttribute(`markerHeight`, `8`);
+    marker.setAttribute(`refX`, `6`);
+    marker.setAttribute(`refY`, `3`);
+    marker.setAttribute(`orient`, `auto`);
+    const mPath = document.createElementNS(ns, `path`);
+    mPath.setAttribute(`d`, `M0,0 L6,3 L0,6 Z`);
+    mPath.setAttribute(`fill`, `var(--on-surface-variant)`);
+    marker.appendChild(mPath);
+    defs.appendChild(marker);
+    svg.appendChild(defs);
+
+    const gGrid = document.createElementNS(ns, `g`);
+    gGrid.setAttribute(`class`, `layer-grid`);
+    for (const yt of yTicks) {
+      const yy = mapY(yt);
+      const line = document.createElementNS(ns, `line`);
+      line.setAttribute(`x1`, String(margin.left));
+      line.setAttribute(`x2`, String(margin.left + plotW));
+      line.setAttribute(`y1`, yy.toFixed(1));
+      line.setAttribute(`y2`, yy.toFixed(1));
+      line.setAttribute(`class`, `svg-gridline`);
+      gGrid.appendChild(line);
+
+      const txt = document.createElementNS(ns, `text`);
+      txt.setAttribute(`x`, String(margin.left - 8));
+      txt.setAttribute(`y`, (yy + 4).toFixed(1));
+      txt.setAttribute(`text-anchor`, `end`);
+      txt.setAttribute(`class`, `svg-tick`);
+      txt.textContent = String(yt);
+      gGrid.appendChild(txt);
+    }
+    for (const xt of xTicks) {
+      const xx = mapX(xt);
+      const line = document.createElementNS(ns, `line`);
+      line.setAttribute(`x1`, xx.toFixed(1));
+      line.setAttribute(`x2`, xx.toFixed(1));
+      line.setAttribute(`y1`, String(margin.top));
+      line.setAttribute(`y2`, String(margin.top + plotH));
+      line.setAttribute(`class`, `svg-gridline`);
+      gGrid.appendChild(line);
+
+      const txt = document.createElementNS(ns, `text`);
+      txt.setAttribute(`x`, xx.toFixed(1));
+      txt.setAttribute(`y`, String(margin.top + plotH + 17));
+      txt.setAttribute(`text-anchor`, `middle`);
+      txt.setAttribute(`class`, `svg-tick`);
+      txt.textContent = String(xt);
+      gGrid.appendChild(txt);
+    }
+    svg.appendChild(gGrid);
+
+    const gZones = document.createElementNS(ns, `g`);
+    gZones.setAttribute(`class`, `layer-zones`);
+    gZones.setAttribute(`clip-path`, `url(#${clipId})`);
+    if (Array.isArray(zones)) {
+      zones.forEach((z, idx) => {
+        const x1 = mapX(z.x1);
+        const x2 = mapX(z.x2);
+        const rect = document.createElementNS(ns, `rect`);
+        rect.setAttribute(`x`, Math.min(x1, x2).toFixed(1));
+        rect.setAttribute(`y`, String(margin.top));
+        rect.setAttribute(`width`, Math.abs(x2 - x1).toFixed(1));
+        rect.setAttribute(`height`, String(plotH));
+        rect.setAttribute(`fill`, `var(${z.colorVar || '--primary'})`);
+        rect.setAttribute(`fill-opacity`, String(z.opacity || 0.12));
+        gZones.appendChild(rect);
+
+        if (z.label) {
+          const lbl = document.createElementNS(ns, `text`);
+          lbl.setAttribute(`x`, ((x1 + x2) / 2).toFixed(1));
+          lbl.setAttribute(`y`, String(margin.top + 14 + (idx % 2) * 14));
+          lbl.setAttribute(`text-anchor`, `middle`);
+          lbl.setAttribute(`fill`, `var(${z.textVar || '--on-surface'})`);
+          lbl.setAttribute(`class`, `svg-zone-label`);
+          lbl.textContent = z.label;
+          gZones.appendChild(lbl);
+        }
+      });
+    }
+    svg.appendChild(gZones);
+
+    const gCurves = document.createElementNS(ns, `g`);
+    gCurves.setAttribute(`class`, `layer-curves`);
+    gCurves.setAttribute(`clip-path`, `url(#${clipId})`);
+    const gLabels = document.createElementNS(ns, `g`);
+    gLabels.setAttribute(`class`, `layer-labels`);
+
+    const placedLabelYs = [];
+    if (Array.isArray(curves)) {
+      for (const c of curves) {
+        const d = buildPathD(c.pts, mapX, mapY);
+        if (!d || d.includes(`NaN`)) throw new Error(`NaN path generated`);
+        const path = document.createElementNS(ns, `path`);
+        path.setAttribute(`d`, d);
+        path.setAttribute(`class`, `svg-curve`);
+        path.setAttribute(`stroke`, `var(${c.colorVar})`);
+        path.setAttribute(`stroke-width`, String(c.width || 2.5));
+        if (c.dash) path.setAttribute(`stroke-dasharray`, c.dash);
+        gCurves.appendChild(path);
+
+        if (c.endLabel) {
+          const last = c.pts[c.pts.length - 1];
+          const lx = mapX(last[0]) + 6;
+          let ly = mapY(last[1]) + 4;
+          for (const py of placedLabelYs) {
+            if (Math.abs(ly - py) < 13) ly = py + 13;
+          }
+          ly = Math.max(margin.top + 12, Math.min(margin.top + plotH - 4, ly));
+          placedLabelYs.push(ly);
+
+          const txt = document.createElementNS(ns, `text`);
+          txt.setAttribute(`x`, lx.toFixed(1));
+          txt.setAttribute(`y`, ly.toFixed(1));
+          txt.setAttribute(`fill`, `var(${c.colorVar})`);
+          txt.setAttribute(`class`, `svg-curve-label`);
+          txt.textContent = c.endLabel;
+          gLabels.appendChild(txt);
+        }
+      }
+    }
+    svg.appendChild(gCurves);
+
+    if (typeof extraDraw === `function`) {
+      extraDraw(svg, { ns, mapX, mapY, plotW, plotH, margin, clipId });
+    }
+
+    const gAxes = document.createElementNS(ns, `g`);
+    gAxes.setAttribute(`class`, `layer-axes`);
+    const xAxis = document.createElementNS(ns, `line`);
+    xAxis.setAttribute(`x1`, String(margin.left));
+    xAxis.setAttribute(`x2`, String(margin.left + plotW));
+    xAxis.setAttribute(`y1`, String(margin.top + plotH));
+    xAxis.setAttribute(`y2`, String(margin.top + plotH));
+    xAxis.setAttribute(`class`, `svg-axis`);
+    gAxes.appendChild(xAxis);
+
+    const yAxis = document.createElementNS(ns, `line`);
+    yAxis.setAttribute(`x1`, String(margin.left));
+    yAxis.setAttribute(`x2`, String(margin.left));
+    yAxis.setAttribute(`y1`, String(margin.top));
+    yAxis.setAttribute(`y2`, String(margin.top + plotH));
+    yAxis.setAttribute(`class`, `svg-axis`);
+    gAxes.appendChild(yAxis);
+
+    const xLblEl = document.createElementNS(ns, `text`);
+    xLblEl.setAttribute(`x`, String(margin.left + plotW / 2));
+    xLblEl.setAttribute(`y`, String(viewH - 8));
+    xLblEl.setAttribute(`text-anchor`, `middle`);
+    xLblEl.setAttribute(`class`, `svg-axis-label`);
+    xLblEl.textContent = xLabel;
+    gAxes.appendChild(xLblEl);
+
+    const yLblEl = document.createElementNS(ns, `text`);
+    yLblEl.setAttribute(`x`, `16`);
+    yLblEl.setAttribute(`y`, String(margin.top + plotH / 2));
+    yLblEl.setAttribute(`text-anchor`, `middle`);
+    yLblEl.setAttribute(`transform`, `rotate(-90 16 ${margin.top + plotH / 2})`);
+    yLblEl.setAttribute(`class`, `svg-axis-label`);
+    yLblEl.textContent = yLabel;
+    gAxes.appendChild(yLblEl);
+    svg.appendChild(gAxes);
+    svg.appendChild(gLabels);
+
+    const gCursor = document.createElementNS(ns, `g`);
+    gCursor.setAttribute(`class`, `layer-cursor`);
+    if (Number.isFinite(cursorX)) {
+      const cx = mapX(cursorX);
+      const cline = document.createElementNS(ns, `line`);
+      cline.setAttribute(`x1`, cx.toFixed(1));
+      cline.setAttribute(`x2`, cx.toFixed(1));
+      cline.setAttribute(`y1`, String(margin.top));
+      cline.setAttribute(`y2`, String(margin.top + plotH));
+      cline.setAttribute(`class`, `svg-cursor-line`);
+      gCursor.appendChild(cline);
+
+      if (Array.isArray(curves)) {
+        for (const c of curves) {
+          const val = interpCurve(c.pts, cursorX);
+          const cy = mapY(val);
+          if (Number.isFinite(cy)) {
+            const dot = document.createElementNS(ns, `circle`);
+            dot.setAttribute(`cx`, cx.toFixed(1));
+            dot.setAttribute(`cy`, cy.toFixed(1));
+            dot.setAttribute(`r`, `4.2`);
+            dot.setAttribute(`fill`, `var(${c.colorVar})`);
+            dot.setAttribute(`stroke`, `var(--surface-card)`);
+            dot.setAttribute(`stroke-width`, `1.5`);
+            gCursor.appendChild(dot);
+          }
+        }
+      }
+    }
+    svg.appendChild(gCursor);
+
+    if (typeof onHoverX === `function`) {
+      const overlay = document.createElementNS(ns, `rect`);
+      overlay.setAttribute(`x`, String(margin.left));
+      overlay.setAttribute(`y`, String(margin.top));
+      overlay.setAttribute(`width`, String(plotW));
+      overlay.setAttribute(`height`, String(plotH));
+      overlay.setAttribute(`fill`, `transparent`);
+      overlay.style.cursor = `crosshair`;
+      const handleEvt = (evt) => {
+        const rect = svg.getBoundingClientRect();
+        if (!rect || rect.width <= 0) return;
+        const svgX = ((evt.clientX - rect.left) / rect.width) * viewW;
+        const lam = xMin + ((svgX - margin.left) / plotW) * (xMax - xMin);
+        const clamped = Math.max(xMin, Math.min(xMax, lam));
+        if (Number.isFinite(clamped)) onHoverX(clamped);
+      };
+      overlay.addEventListener(`click`, handleEvt);
+      svg.appendChild(overlay);
+    }
+
+    container.innerHTML = ``;
+    container.appendChild(svg);
+    return true;
+  } catch (err) {
+    container.innerHTML = `<p style="color:var(--error);padding:1rem;">Erreur de rendu graphique : ${err.message}</p>`;
+    return false;
+  }
+}
+
+// =====================================================================
+// SCHÉMA 1 : COLONNE D'EAU & PÉNÉTRATION OPTIQUE
+// =====================================================================
+
+function renderSchema1() {
+  const container = document.getElementById(`svg-wrap-1`);
+  if (!container) return false;
+  try {
+    const mode = APP_STATE.waterColMode;
+    const lam = safeNum(APP_STATE.s1Lambda, 0.48);
+    const viewW = 680;
+    const viewH = 310;
+    const margin = { top: 44, right: 24, bottom: 38, left: 66 };
+    const plotW = viewW - margin.left - margin.right;
+    const plotH = viewH - margin.top - margin.bottom;
+
+    // Pénétration relative (courbe générée par JS selon lam et mode)
+    const penFactor = mode === `clear` ? 1.0 : mode === `phyto` ? 0.52 : mode === `yellow` ? 0.44 : 0.25;
+    const penPts = [];
+    for (let x = 0.35; x <= 1.101; x += 0.03) {
+      let baseDepth = 0;
+      if (x < 0.42) baseDepth = 55 + (x - 0.35) * 350;
+      else if (x <= 0.55) baseDepth = 88 - Math.abs(x - 0.48) * 140;
+      else if (x <= 0.72) baseDepth = Math.max(8, 72 - (x - 0.55) * 380);
+      else baseDepth = Math.max(3, 12 - (x - 0.72) * 24);
+      const depthPct = Math.max(2, Math.min(95, baseDepth * penFactor));
+      penPts.push([Number(x.toFixed(2)), Number(depthPct.toFixed(1))]);
+    }
+
+    const ns = `http://www.w3.org/2000/svg`;
+    const svg = document.createElementNS(ns, `svg`);
+    svg.setAttribute(`viewBox`, `0 0 ${viewW} ${viewH}`);
+    svg.setAttribute(`role`, `img`);
+    svg.setAttribute(`data-schema-id`, `1`);
+
+    const defs = document.createElementNS(ns, `defs`);
+    const grad = document.createElementNS(ns, `linearGradient`);
+    grad.setAttribute(`id`, `water-col-grad`);
+    grad.setAttribute(`x1`, `0%`);
+    grad.setAttribute(`y1`, `0%`);
+    grad.setAttribute(`x2`, `0%`);
+    grad.setAttribute(`y2`, `100%`);
+    const s1 = document.createElementNS(ns, `stop`);
+    s1.setAttribute(`offset`, `0%`);
+    s1.setAttribute(`stop-color`, mode === `turbid` ? `var(--data-turbid)` : mode === `phyto` ? `var(--data-chl-mid)` : mode === `yellow` ? `var(--warning)` : `var(--data-water)`);
+    s1.setAttribute(`stop-opacity`, `0.26`);
+    const s2 = document.createElementNS(ns, `stop`);
+    s2.setAttribute(`offset`, `100%`);
+    s2.setAttribute(`stop-color`, `var(--data-rock-dark)`);
+    s2.setAttribute(`stop-opacity`, `0.18`);
+    grad.appendChild(s1);
+    grad.appendChild(s2);
+
+    const clip = document.createElementNS(ns, `clipPath`);
+    clip.setAttribute(`id`, `clip-schema-1`);
+    const cr = document.createElementNS(ns, `rect`);
+    cr.setAttribute(`x`, String(margin.left));
+    cr.setAttribute(`y`, String(margin.top));
+    cr.setAttribute(`width`, String(plotW));
+    cr.setAttribute(`height`, String(plotH));
+    clip.appendChild(cr);
+
+    const marker = document.createElementNS(ns, `marker`);
+    marker.setAttribute(`id`, `arrow-1`);
+    marker.setAttribute(`markerWidth`, `8`);
+    marker.setAttribute(`markerHeight`, `8`);
+    marker.setAttribute(`refX`, `6`);
+    marker.setAttribute(`refY`, `3`);
+    marker.setAttribute(`orient`, `auto`);
+    const mp = document.createElementNS(ns, `path`);
+    mp.setAttribute(`d`, `M0,0 L6,3 L0,6 Z`);
+    mp.setAttribute(`fill`, `var(--primary)`);
+    marker.appendChild(mp);
+
+    defs.appendChild(grad);
+    defs.appendChild(clip);
+    defs.appendChild(marker);
+    svg.appendChild(defs);
+
+    const mapX = (x) => margin.left + ((x - 0.35) / (1.10 - 0.35)) * plotW;
+    const mapDepthY = (pct) => margin.top + (pct / 100) * plotH;
+
+    // Water column background
+    const bgRect = document.createElementNS(ns, `rect`);
+    bgRect.setAttribute(`x`, String(margin.left));
+    bgRect.setAttribute(`y`, String(margin.top));
+    bgRect.setAttribute(`width`, String(plotW));
+    bgRect.setAttribute(`height`, String(plotH));
+    bgRect.setAttribute(`fill`, `url(#water-col-grad)`);
+    svg.appendChild(bgRect);
+
+    // Spectral bands header
+    const bands = [
+      { x1: 0.35, x2: 0.40, lbl: `UV` },
+      { x1: 0.40, x2: 0.50, lbl: `Bleu` },
+      { x1: 0.50, x2: 0.60, lbl: `Vert` },
+      { x1: 0.60, x2: 0.70, lbl: `Rouge` },
+      { x1: 0.70, x2: 1.10, lbl: `PIR (absorption quasi totale)` }
+    ];
+    for (const b of bands) {
+      const bx1 = mapX(b.x1);
+      const bx2 = mapX(b.x2);
+      const bLine = document.createElementNS(ns, `line`);
+      bLine.setAttribute(`x1`, bx2.toFixed(1));
+      bLine.setAttribute(`x2`, bx2.toFixed(1));
+      bLine.setAttribute(`y1`, String(margin.top));
+      bLine.setAttribute(`y2`, String(margin.top + plotH));
+      bLine.setAttribute(`class`, `svg-gridline`);
+      svg.appendChild(bLine);
+
+      const bTxt = document.createElementNS(ns, `text`);
+      bTxt.setAttribute(`x`, ((bx1 + bx2) / 2).toFixed(1));
+      bTxt.setAttribute(`y`, String(margin.top - 10));
+      bTxt.setAttribute(`text-anchor`, `middle`);
+      bTxt.setAttribute(`class`, `svg-zone-label`);
+      bTxt.setAttribute(`fill`, `var(--on-surface)`);
+      bTxt.textContent = b.lbl;
+      svg.appendChild(bTxt);
+    }
+
+    // Penetration front path
+    const dPen = buildPathD(penPts, mapX, mapDepthY);
+    const pPath = document.createElementNS(ns, `path`);
+    pPath.setAttribute(`d`, dPen);
+    pPath.setAttribute(`class`, `svg-curve`);
+    pPath.setAttribute(`stroke`, `var(--primary)`);
+    pPath.setAttribute(`stroke-width`, `3`);
+    pPath.setAttribute(`clip-path`, `url(#clip-schema-1)`);
+    svg.appendChild(pPath);
+
+    // Particles according to mode
+    if (mode !== `clear`) {
+      const gPart = document.createElementNS(ns, `g`);
+      gPart.setAttribute(`clip-path`, `url(#clip-schema-1)`);
+      const pColor = mode === `turbid` ? `var(--data-turbid)` : mode === `phyto` ? `var(--data-chl-high)` : `var(--warning)`;
+      for (let i = 0; i < 18; i++) {
+        const px = margin.left + ((i * 37 + 19) % Math.floor(plotW - 20)) + 10;
+        const py = margin.top + 18 + ((i * 53 + 11) % Math.floor(plotH * 0.65));
+        const c = document.createElementNS(ns, `circle`);
+        c.setAttribute(`cx`, String(px));
+        c.setAttribute(`cy`, String(py));
+        c.setAttribute(`r`, mode === `turbid` ? `4` : `3`);
+        c.setAttribute(`fill`, pColor);
+        c.setAttribute(`fill-opacity`, `0.75`);
+        gPart.appendChild(c);
+      }
+      svg.appendChild(gPart);
+    }
+
+    // Ray arrow at current lambda
+    const curPen = interpCurve(penPts, lam);
+    const rx = mapX(lam);
+    const ryEnd = mapDepthY(curPen);
+    const ray = document.createElementNS(ns, `line`);
+    ray.setAttribute(`x1`, rx.toFixed(1));
+    ray.setAttribute(`x2`, rx.toFixed(1));
+    ray.setAttribute(`y1`, String(margin.top + 2));
+    ray.setAttribute(`y2`, Math.max(margin.top + 12, ryEnd).toFixed(1));
+    ray.setAttribute(`stroke`, `var(--primary)`);
+    ray.setAttribute(`stroke-width`, `2.5`);
+    ray.setAttribute(`marker-end`, `url(#arrow-1)`);
+    svg.appendChild(ray);
+
+    // IRT surface badge inside diagram
+    const irtTxt = document.createElementNS(ns, `text`);
+    irtTxt.setAttribute(`x`, String(margin.left + plotW - 10));
+    irtTxt.setAttribute(`y`, String(margin.top + 20));
+    irtTxt.setAttribute(`text-anchor`, `end`);
+    irtTxt.setAttribute(`fill`, `var(--data-irt)`);
+    irtTxt.setAttribute(`class`, `svg-curve-label`);
+    irtTxt.textContent = `Surface : émissivité IRT très élevée (T° surface)`;
+    svg.appendChild(irtTxt);
+
+    // Axes labels
+    const yTicks = [0, 50, 100];
+    for (const yt of yTicks) {
+      const yy = mapDepthY(yt);
+      const t = document.createElementNS(ns, `text`);
+      t.setAttribute(`x`, String(margin.left - 8));
+      t.setAttribute(`y`, (yy + 4).toFixed(1));
+      t.setAttribute(`text-anchor`, `end`);
+      t.setAttribute(`class`, `svg-tick`);
+      t.textContent = yt === 0 ? `Surface` : yt === 50 ? `Moyenne` : `Profond`;
+      svg.appendChild(t);
+    }
+    for (const xt of [0.35, 0.45, 0.55, 0.65, 0.80, 0.95, 1.10]) {
+      const xx = mapX(xt);
+      const t = document.createElementNS(ns, `text`);
+      t.setAttribute(`x`, xx.toFixed(1));
+      t.setAttribute(`y`, String(margin.top + plotH + 17));
+      t.setAttribute(`text-anchor`, `middle`);
+      t.setAttribute(`class`, `svg-tick`);
+      t.textContent = xt.toFixed(2);
+      svg.appendChild(t);
+    }
+    const xl = document.createElementNS(ns, `text`);
+    xl.setAttribute(`x`, String(margin.left + plotW / 2));
+    xl.setAttribute(`y`, String(viewH - 6));
+    xl.setAttribute(`text-anchor`, `middle`);
+    xl.setAttribute(`class`, `svg-axis-label`);
+    xl.textContent = `Longueur d’onde λ (µm)`;
+    svg.appendChild(xl);
+
+    container.innerHTML = ``;
+    container.appendChild(svg);
+
+    // Inspector update
+    const domLbl = lam < 0.40 ? `UV` : lam < 0.50 ? `Bleu` : lam < 0.60 ? `Vert` : lam < 0.70 ? `Rouge` : `PIR`;
+    const readout = document.getElementById(`s1-readout`);
+    const note = document.getElementById(`s1-note`);
+    const valEl = document.getElementById(`s1-lambda-val`);
+    if (valEl) valEl.textContent = `${lam.toFixed(2)} µm (${domLbl})`;
+    if (readout) {
+      readout.innerHTML = `
+        <div class="readout-row"><span>λ inspectée</span><strong>${lam.toFixed(2)} µm (${domLbl})</strong></div>
+        <div class="readout-row"><span>Pénétration relative</span><strong>${curPen.toFixed(0)} %</strong></div>
+        <div class="readout-row"><span>Milieu</span><strong>${mode === `clear` ? `Eau claire` : mode === `phyto` ? `Phytoplancton` : mode === `turbid` ? `Eau turbide` : `Substances jaunes`}</strong></div>
+      `;
+    }
+    if (note) {
+      note.textContent = lam >= 0.70
+        ? `Dans le rouge et le PIR, l’eau absorbe très fortement le rayonnement : la pénétration est quasi nulle et l’eau paraît très sombre.`
+        : mode === `clear`
+          ? `En eau claire, les petites longueurs d’onde (bleu/bleu-vert) pénètrent le mieux et sont rétrodiffusées (diffusion de Rayleigh).`
+          : mode === `turbid`
+            ? `Les sédiments en suspension réduisent la pénétration et augmentent la réflexion vers l’orange-rouge.`
+            : mode === `phyto`
+              ? `Le phytoplancton absorbe le bleu et réfléchit davantage le vert via la chlorophylle.`
+              : `Les substances jaunes dissoutes absorbent fortement le bleu et modifient la réponse spectrale de la colonne d’eau.`;
+    }
+    return true;
+  } catch (err) {
+    container.innerHTML = `<p style="color:var(--error);">Erreur Schéma 1 : ${err.message}</p>`;
+    return false;
+  }
+}
+
+// =====================================================================
+// SCHÉMA 2 : COURBES SPECTRALES DE L'EAU
+// =====================================================================
+
+function renderSchema2() {
+  const lam = safeNum(APP_STATE.s2Lambda, 0.55);
+  const curves = [
+    { pts: WATER_CURVES.clear, colorVar: `--data-water`, width: 3, endLabel: `Eau claire` }
+  ];
+  if (APP_STATE.s2Show.chl) {
+    curves.push({ pts: WATER_CURVES.chl04, colorVar: `--data-chl-low`, width: 1.8, dash: `4 2`, endLabel: `Chl 0,4` });
+    curves.push({ pts: WATER_CURVES.chl31, colorVar: `--data-chl-mid`, width: 2.2, endLabel: `Chl 3,1` });
+    curves.push({ pts: WATER_CURVES.chl153, colorVar: `--data-chl-high`, width: 2.6, endLabel: `Chl 15,3` });
+  }
+  if (APP_STATE.s2Show.turbid) {
+    curves.push({ pts: WATER_CURVES.turbid, colorVar: `--data-turbid`, width: 2.8, endLabel: `Eau turbide` });
+  }
+  if (APP_STATE.s2Show.shallow) {
+    curves.push({ pts: WATER_CURVES.shallow, colorVar: `--error`, width: 2.2, dash: `6 3`, endLabel: `Peu profonde claire` });
+  }
+  if (APP_STATE.s2Show.veg) {
+    curves.push({ pts: WATER_CURVES.veg, colorVar: `--data-veg`, width: 2.5, endLabel: `Végétation` });
+  }
+
+  const maxY = APP_STATE.s2Show.veg ? 55 : 22;
+  const yTicks = APP_STATE.s2Show.veg ? [0, 10, 20, 30, 40, 50] : [0, 5, 10, 15, 20];
+
+  const ok = createSvgChart({
+    containerId: `svg-wrap-2`,
+    schemaId: 2,
+    viewW: 680,
+    viewH: 330,
+    margin: { top: 28, right: 120, bottom: 44, left: 54 },
+    xMin: 0.40,
+    xMax: 1.10,
+    yMin: 0,
+    yMax: maxY,
+    xTicks: [0.40, 0.50, 0.60, 0.70, 0.80, 0.95, 1.10],
+    yTicks,
+    xLabel: `Longueur d’onde λ (µm)`,
+    yLabel: `Réflectance (%)`,
+    zones: [
+      { x1: 0.50, x2: 0.60, label: `Vert (Chl)`, colorVar: `--data-chl-high`, opacity: 0.1 },
+      { x1: 0.60, x2: 0.70, label: `Orange-Rouge`, colorVar: `--data-turbid`, opacity: 0.1 },
+      { x1: 0.75, x2: 1.10, label: `PIR (séparation eau/végétation)`, colorVar: `--data-water`, opacity: 0.08 }
+    ],
+    curves,
+    cursorX: lam,
+    onHoverX: (newX) => {
+      APP_STATE.s2Lambda = Number(newX.toFixed(2));
+      const sl = document.getElementById(`s2-lambda`);
+      if (sl) sl.value = String(APP_STATE.s2Lambda);
+      renderSchema2();
+    }
+  });
+
+  const valEl = document.getElementById(`s2-lambda-val`);
+  if (valEl) valEl.textContent = `${lam.toFixed(2)} µm`;
+
+  const readout = document.getElementById(`s2-readout`);
+  const note = document.getElementById(`s2-note`);
+  if (readout) {
+    let rows = `<div class="readout-row"><span>λ active</span><strong>${lam.toFixed(2)} µm</strong></div>`;
+    for (const c of curves) {
+      const v = interpCurve(c.pts, lam);
+      rows += `<div class="readout-row"><span>${c.endLabel}</span><strong>${v.toFixed(1)} %</strong></div>`;
+    }
+    readout.innerHTML = rows;
+  }
+  if (note) {
+    if (APP_STATE.s2Show.shallow && APP_STATE.s2Show.turbid) {
+      note.textContent = `Piège d’examen : l’eau turbide (sédiments) et l’eau peu profonde et claire présentent toutes deux une forte réflectance dans le visible.`;
+    } else if (APP_STATE.s2Show.veg) {
+      note.textContent = `Dans le vert/jaune, eau et végétation sont proches ; dans le PIR (>0,75 µm), l’eau s’effondre vers 0 % tandis que la végétation bondit.`;
+    } else {
+      note.textContent = `Avec la chlorophylle (0,4 → 15,3 mg·m⁻³), la réflectance croît dans le vert (~0,55 µm) et décroît dans le bleu (~0,45 µm).`;
+    }
+  }
+  return ok;
+}
+
+// =====================================================================
+// SCHÉMA 3 : MINÉRAUX & FAMILLES SPECTRALES
+// =====================================================================
+
+function renderSchema3() {
+  const fam = APP_STATE.s3Family;
+  const lam = safeNum(APP_STATE.s3Lambda, 0.60);
+  const curves = [];
+  for (const m of Object.values(MINERAL_CURVES)) {
+    if (fam === `all` || m.fam === fam) {
+      curves.push({ pts: m.pts, colorVar: m.colorVar, width: 2.2, endLabel: m.name.split(` (`)[0] });
+    }
+  }
+
+  const ok = createSvgChart({
+    containerId: `svg-wrap-3`,
+    schemaId: 3,
+    viewW: 680,
+    viewH: 340,
+    margin: { top: 30, right: 115, bottom: 44, left: 54 },
+    xMin: 0.40,
+    xMax: 2.40,
+    yMin: 0,
+    yMax: 90,
+    xTicks: [0.4, 0.6, 0.9, 1.0, 1.4, 1.9, 2.4],
+    yTicks: [0, 20, 40, 60, 80],
+    xLabel: `Longueur d’onde λ (µm)`,
+    yLabel: `Réflectance (%)`,
+    zones: [
+      { x1: 0.55, x2: 0.65, label: `0,55–0,65 µm`, colorVar: `--data-mineral`, opacity: 0.16, textVar: `--tertiary` },
+      { x1: 0.90, x2: 1.00, label: `0,9–1 µm`, colorVar: `--data-irt`, opacity: 0.16, textVar: `--secondary` }
+    ],
+    curves,
+    cursorX: lam,
+    onHoverX: (newX) => {
+      APP_STATE.s3Lambda = Number(newX.toFixed(2));
+      const sl = document.getElementById(`s3-lambda`);
+      if (sl) sl.value = String(APP_STATE.s3Lambda);
+      renderSchema3();
+    }
+  });
+
+  const valEl = document.getElementById(`s3-lambda-val`);
+  if (valEl) valEl.textContent = `${lam.toFixed(2)} µm`;
+
+  const readout = document.getElementById(`s3-readout`);
+  const note = document.getElementById(`s3-note`);
+  if (readout) {
+    let rows = `<div class="readout-row"><span>λ active</span><strong>${lam.toFixed(2)} µm</strong></div>`;
+    for (const c of curves.slice(0, 6)) {
+      rows += `<div class="readout-row"><span>${c.endLabel}</span><strong>${interpCurve(c.pts, lam).toFixed(1)} %</strong></div>`;
+    }
+    readout.innerHTML = rows;
+  }
+  if (note) {
+    note.textContent = `Bandes pratiques de différenciation : 0,55–0,65 µm (orangé-rouge) et 0,9–1 µm (IR). Attention : le mode de cristallisation modifie fortement les courbes.`;
+  }
+  return ok;
+}
+
+// =====================================================================
+// SCHÉMA 4 : ROCHES & BIAIS DE SURFACE
+// =====================================================================
+
+function renderSchema4() {
+  const f = APP_STATE.s4Flags;
+  const lam = safeNum(APP_STATE.s4Lambda, 1.40);
+
+  if (f.irt) {
+    // Vue IRT Silice (3-5 µm et 8-14 µm)
+    const irtCurves = [
+      { pts: [[3.0, 82], [4.0, 86], [5.0, 89], [8.0, 91], [9.2, 68], [10.5, 84], [12.0, 92], [14.0, 94]], colorVar: `--data-irt`, width: 3, endLabel: `Roche riche en silice` },
+      { pts: [[3.0, 92], [4.0, 93], [5.0, 94], [8.0, 93], [9.2, 91], [10.5, 85], [12.0, 93], [14.0, 94]], colorVar: `--data-rock-dark`, width: 2.5, endLabel: `Roche pauvre en silice` }
+    ];
+    const ok = createSvgChart({
+      containerId: `svg-wrap-4`,
+      schemaId: 4,
+      viewW: 680,
+      viewH: 330,
+      margin: { top: 30, right: 135, bottom: 44, left: 54 },
+      xMin: 3.0,
+      xMax: 14.0,
+      yMin: 50,
+      yMax: 100,
+      xTicks: [3, 5, 8, 10, 12, 14],
+      yTicks: [50, 60, 70, 80, 90, 100],
+      xLabel: `Longueur d’onde IRT λ (µm)`,
+      yLabel: `Émissivité (%)`,
+      zones: [
+        { x1: 3.0, x2: 5.0, label: `Fenêtre 3–5 µm`, colorVar: `--data-irt`, opacity: 0.14, textVar: `--secondary` },
+        { x1: 8.0, x2: 14.0, label: `Fenêtre 8–14 µm (silice)`, colorVar: `--data-irt`, opacity: 0.14, textVar: `--secondary` }
+      ],
+      curves: irtCurves,
+      cursorX: Math.max(3, Math.min(14, lam))
+    });
+    const readout = document.getElementById(`s4-readout`);
+    const note = document.getElementById(`s4-note`);
+    if (readout) {
+      readout.innerHTML = `
+        <div class="readout-row"><span>Mode actif</span><strong>Émission thermique IRT</strong></div>
+        <div class="readout-row"><span>Fenêtres</span><strong>3–5 µm et 8–14 µm</strong></div>
+        <div class="readout-row"><span>Capteur / Site</span><strong>AVIRIS · Mine de Cuprite</strong></div>
+      `;
+    }
+    if (note) {
+      note.textContent = `L’émission thermique dans 3–5 µm et 8–14 µm est liée à la teneur en silice. Références spectrales : USGS, RELAB, Purdue/LARS, ASTER.`;
+    }
+    return ok;
+  }
+
+  let darkPts = ROCK_BASE.dark.map(([x, y]) => [x, y]);
+  let lightPts = ROCK_BASE.light.map(([x, y]) => [x, y]);
+
+  if (f.patine) {
+    darkPts = darkPts.map(([x, y]) => [x, y + 11]); // patine augmente basalte sombre
+    lightPts = lightPts.map(([x, y]) => [x, Math.max(12, y - 14)]); // patine diminue roche claire
+  }
+  if (f.lichen) {
+    const dip = (x, y) => {
+      let d = 0;
+      if (Math.abs(x - 1.40) < 0.08) d += 12;
+      if (Math.abs(x - 1.90) < 0.08) d += 14;
+      return [x, Math.max(3, y - d)];
+    };
+    darkPts = darkPts.map(([x, y]) => dip(x, y));
+    lightPts = lightPts.map(([x, y]) => dip(x, y));
+  }
+
+  const curves = [
+    { pts: ROCK_BASE.dark, colorVar: `--data-context`, width: 1.5, dash: `3 3`, endLabel: `Basalte sain` },
+    { pts: ROCK_BASE.light, colorVar: `--data-context`, width: 1.5, dash: `3 3`, endLabel: `Roche claire saine` },
+    { pts: darkPts, colorVar: `--data-rock-dark`, width: 2.8, endLabel: f.patine ? `Basalte + patine (+)` : `Basalte` },
+    { pts: lightPts, colorVar: `--data-mineral`, width: 2.8, endLabel: f.patine ? `Roche claire + patine (-)` : `Roche claire` }
+  ];
+  if (f.veg) {
+    curves.push({
+      pts: [[0.40, 4], [0.55, 13], [0.65, 5], [0.85, 45], [1.00, 47], [1.40, 22], [1.65, 32], [1.90, 12], [2.20, 24], [2.40, 18]],
+      colorVar: `--data-veg`,
+      width: 2.6,
+      endLabel: `Couvert végétal associé`
+    });
+  }
+
+  const ok = createSvgChart({
+    containerId: `svg-wrap-4`,
+    schemaId: 4,
+    viewW: 680,
+    viewH: 330,
+    margin: { top: 30, right: 145, bottom: 44, left: 54 },
+    xMin: 0.40,
+    xMax: 2.40,
+    yMin: 0,
+    yMax: 70,
+    xTicks: [0.4, 0.6, 0.65, 1.0, 1.4, 1.9, 2.4],
+    yTicks: [0, 15, 30, 45, 60],
+    xLabel: `Longueur d’onde λ (µm)`,
+    yLabel: `Réflectance (%)`,
+    zones: [
+      { x1: 0.60, x2: 0.65, label: `0,6–0,65`, colorVar: `--data-mineral`, opacity: 0.16, textVar: `--tertiary` },
+      { x1: 1.36, x2: 1.44, label: `1,4 µm`, colorVar: `--data-water`, opacity: 0.18, textVar: `--primary` },
+      { x1: 1.86, x2: 1.94, label: `1,9 µm`, colorVar: `--data-water`, opacity: 0.18, textVar: `--primary` }
+    ],
+    curves,
+    cursorX: lam,
+    onHoverX: (newX) => {
+      APP_STATE.s4Lambda = Number(newX.toFixed(2));
+      const sl = document.getElementById(`s4-lambda`);
+      if (sl) sl.value = String(APP_STATE.s4Lambda);
+      renderSchema4();
+    }
+  });
+
+  const valEl = document.getElementById(`s4-lambda-val`);
+  if (valEl) valEl.textContent = `${lam.toFixed(2)} µm`;
+
+  const readout = document.getElementById(`s4-readout`);
+  const note = document.getElementById(`s4-note`);
+  if (readout) {
+    readout.innerHTML = `
+      <div class="readout-row"><span>λ active</span><strong>${lam.toFixed(2)} µm</strong></div>
+      <div class="readout-row"><span>Basalte (observé)</span><strong>${interpCurve(darkPts, lam).toFixed(1)} %</strong></div>
+      <div class="readout-row"><span>Roche claire (observée)</span><strong>${interpCurve(lightPts, lam).toFixed(1)} %</strong></div>
+      <div class="readout-row"><span>Effet patine</span><strong>${f.patine ? `Activé (+ basalte / - claire)` : `Désactivé`}</strong></div>
+    `;
+  }
+  if (note) {
+    note.textContent = f.veg
+      ? `La végétation masque la roche nue, mais la végétation associée aide parfois à différencier le substrat.`
+      : f.lichen
+        ? `L’eau des lichens ou de la couche d’altération creuse deux bandes d’absorption nettes à 1,4 µm et 1,9 µm.`
+        : `Meilleures bandes roches : 0,6–0,65 µm (orangé-rouge) et PIR. Cas du cours : Cuprite (AVIRIS) & bases USGS, RELAB, Purdue/LARS, ASTER.`;
+  }
+  return ok;
+}
+
+// =====================================================================
+// SCHÉMA 5 : SOLS & TENEUR EN EAU
+// =====================================================================
+
+function renderSchema5() {
+  const moistSel = APP_STATE.s5Moist;
+  const tex = APP_STATE.s5Texture;
+  const struct = APP_STATE.s5Struct;
+  const lam = safeNum(APP_STATE.s5Lambda, 1.45);
+
+  const texFactor = tex === `sable` ? 1.15 : tex === `argile` ? 0.80 : 1.0;
+  const structFactor = struct === `rugueuse` ? 0.82 : 1.0;
+  const factor = texFactor * structFactor;
+
+  const keys = moistSel === `all` ? [`0.8`, `6.4`, `12.5`, `20.2`] : [moistSel];
+  const colorMap = {
+    '0.8': `--data-turbid`,
+    '6.4': `--data-mineral`,
+    '12.5': `--data-irt`,
+    '20.2': `--data-water`
+  };
+  const curves = keys.map((k) => ({
+    pts: SOIL_MOIST_BASE[k].map(([x, y]) => [x, Number((y * factor).toFixed(1))]),
+    colorVar: colorMap[k],
+    width: 2.5,
+    endLabel: `${k.replace(`.`, `,`)} % eau`
+  }));
+
+  const ok = createSvgChart({
+    containerId: `svg-wrap-5`,
+    schemaId: 5,
+    viewW: 680,
+    viewH: 330,
+    margin: { top: 28, right: 110, bottom: 44, left: 54 },
+    xMin: 0.45,
+    xMax: 2.40,
+    yMin: 0,
+    yMax: 65,
+    xTicks: [0.45, 0.70, 1.10, 1.45, 1.95, 2.40],
+    yTicks: [0, 15, 30, 45, 60],
+    xLabel: `Longueur d’onde λ (µm)`,
+    yLabel: `Réflectance (%)`,
+    zones: [
+      { x1: 1.41, x2: 1.49, label: `1,45 µm`, colorVar: `--data-water`, opacity: 0.14, textVar: `--primary` },
+      { x1: 1.91, x2: 1.99, label: `1,95 µm`, colorVar: `--data-water`, opacity: 0.14, textVar: `--primary` }
+    ],
+    curves,
+    cursorX: lam,
+    onHoverX: (newX) => {
+      APP_STATE.s5Lambda = Number(newX.toFixed(2));
+      const sl = document.getElementById(`s5-lambda`);
+      if (sl) sl.value = String(APP_STATE.s5Lambda);
+      renderSchema5();
+    }
+  });
+
+  const valEl = document.getElementById(`s5-lambda-val`);
+  if (valEl) valEl.textContent = `${lam.toFixed(2)} µm`;
+
+  const readout = document.getElementById(`s5-readout`);
+  const note = document.getElementById(`s5-note`);
+  if (readout) {
+    let rows = `<div class="readout-row"><span>λ active</span><strong>${lam.toFixed(2)} µm</strong></div>`;
+    for (const c of curves) {
+      rows += `<div class="readout-row"><span>${c.endLabel}</span><strong>${interpCurve(c.pts, lam).toFixed(1)} %</strong></div>`;
+    }
+    readout.innerHTML = rows;
+  }
+  if (note) {
+    note.textContent = `Sur le limon sableux (0,8 % à 20,2 %), la réflectance diminue quand l’humidité augmente. Texture (${tex}) et structure (${struct}) modulent le niveau global.`;
+  }
+  return ok;
+}
+
+// =====================================================================
+// SCHÉMA 6 : MATRICE DE DÉCISION THÉMATIQUE
+// =====================================================================
+
+function renderSchema6() {
+  const container = document.getElementById(`svg-wrap-6`);
+  if (!container) return false;
+  try {
+    const viewW = 680;
+    const viewH = 260;
+    const margin = { top: 34, right: 20, bottom: 38, left: 175 };
+    const plotW = viewW - margin.left - margin.right;
+    const plotH = viewH - margin.top - margin.bottom;
+
+    const list = MATRIX_CASES.filter((c) => APP_STATE.s6Filter === `all` || c.cat === APP_STATE.s6Filter);
+    const rowH = plotH / Math.max(1, list.length);
+
+    // Log-like position mapping across 0.40 -> 14.0 µm
+    const mapSpecX = (lam) => {
+      const t = (Math.log10(Math.max(0.4, lam)) - Math.log10(0.4)) / (Math.log10(14) - Math.log10(0.4));
+      return margin.left + Math.max(0, Math.min(1, t)) * plotW;
+    };
+
+    const ns = `http://www.w3.org/2000/svg`;
+    const svg = document.createElementNS(ns, `svg`);
+    svg.setAttribute(`viewBox`, `0 0 ${viewW} ${viewH}`);
+    svg.setAttribute(`role`, `img`);
+    svg.setAttribute(`data-schema-id`, `6`);
+
+    // Spectral ticks
+    for (const xt of [0.4, 0.55, 0.65, 1.0, 1.4, 1.9, 3.0, 5.0, 8.0, 14.0]) {
+      const xx = mapSpecX(xt);
+      const gl = document.createElementNS(ns, `line`);
+      gl.setAttribute(`x1`, xx.toFixed(1));
+      gl.setAttribute(`x2`, xx.toFixed(1));
+      gl.setAttribute(`y1`, String(margin.top));
+      gl.setAttribute(`y2`, String(margin.top + plotH));
+      gl.setAttribute(`class`, `svg-gridline`);
+      svg.appendChild(gl);
+
+      const tk = document.createElementNS(ns, `text`);
+      tk.setAttribute(`x`, xx.toFixed(1));
+      tk.setAttribute(`y`, String(margin.top + plotH + 15));
+      tk.setAttribute(`text-anchor`, `middle`);
+      tk.setAttribute(`class`, `svg-tick`);
+      tk.textContent = String(xt);
+      svg.appendChild(tk);
+    }
+
+    list.forEach((item, idx) => {
+      const ry = margin.top + idx * rowH;
+      const isSel = item.id === APP_STATE.s6Selected;
+
+      const rowBg = document.createElementNS(ns, `rect`);
+      rowBg.setAttribute(`x`, `4`);
+      rowBg.setAttribute(`y`, (ry + 2).toFixed(1));
+      rowBg.setAttribute(`width`, String(viewW - 8));
+      rowBg.setAttribute(`height`, Math.max(12, rowH - 4).toFixed(1));
+      rowBg.setAttribute(`rx`, `4`);
+      rowBg.setAttribute(`fill`, isSel ? `var(--primary-soft)` : `transparent`);
+      rowBg.style.cursor = `pointer`;
+      rowBg.addEventListener(`click`, () => selectMatrixCase(item.id));
+      svg.appendChild(rowBg);
+
+      const lbl = document.createElementNS(ns, `text`);
+      lbl.setAttribute(`x`, `10`);
+      lbl.setAttribute(`y`, (ry + rowH / 2 + 4).toFixed(1));
+      lbl.setAttribute(`class`, `svg-tick`);
+      lbl.setAttribute(`fill`, isSel ? `var(--primary)` : `var(--on-surface)`);
+      lbl.style.fontWeight = isSel ? `700` : `500`;
+      lbl.style.cursor = `pointer`;
+      lbl.textContent = item.cas.length > 25 ? item.cas.slice(0, 24) + `…` : item.cas;
+      lbl.addEventListener(`click`, () => selectMatrixCase(item.id));
+      svg.appendChild(lbl);
+
+      const bx1 = mapSpecX(item.bandRange[0]);
+      const bx2 = mapSpecX(item.bandRange[1]);
+      const bar = document.createElementNS(ns, `rect`);
+      bar.setAttribute(`x`, bx1.toFixed(1));
+      bar.setAttribute(`y`, (ry + rowH * 0.25).toFixed(1));
+      bar.setAttribute(`width`, Math.max(10, bx2 - bx1).toFixed(1));
+      bar.setAttribute(`height`, Math.max(8, rowH * 0.5).toFixed(1));
+      bar.setAttribute(`rx`, `3`);
+      bar.setAttribute(`fill`, item.cat === `eau` ? `var(--data-water)` : `var(--data-mineral)`);
+      bar.setAttribute(`fill-opacity`, isSel ? `0.95` : `0.65`);
+      bar.style.cursor = `pointer`;
+      bar.addEventListener(`click`, () => selectMatrixCase(item.id));
+      svg.appendChild(bar);
+    });
+
+    const xl = document.createElementNS(ns, `text`);
+    xl.setAttribute(`x`, String(margin.left + plotW / 2));
+    xl.setAttribute(`y`, String(viewH - 6));
+    xl.setAttribute(`text-anchor`, `middle`);
+    xl.setAttribute(`class`, `svg-axis-label`);
+    xl.textContent = `Bandes spectrales clés (échelle logarithmique λ en µm : 0,4 → 14 µm)`;
+    svg.appendChild(xl);
+
+    container.innerHTML = ``;
+    container.appendChild(svg);
+
+    renderMatrixTableAndInspector(list);
+    return true;
+  } catch (err) {
+    container.innerHTML = `<p style="color:var(--error);">Erreur Schéma 6 : ${err.message}</p>`;
+    return false;
+  }
+}
+
+function renderMatrixTableAndInspector(list) {
+  const tbody = document.getElementById(`matrix-tbody`);
+  if (tbody) {
+    tbody.innerHTML = list.map((item) => `
+      <tr class="matrix-row ${item.id === APP_STATE.s6Selected ? `selected` : ``}" onclick="selectMatrixCase('${item.id}')">
+        <td><strong>${item.cas}</strong></td>
+        <td><code>${item.bande}</code></td>
+        <td>${item.comportement}</td>
+        <td>${item.piege}</td>
+      </tr>
+    `).join(``);
+  }
+  const active = MATRIX_CASES.find((c) => c.id === APP_STATE.s6Selected) || list[0];
+  const readout = document.getElementById(`s6-readout`);
+  const note = document.getElementById(`s6-note`);
+  if (active && readout && note) {
+    readout.innerHTML = `
+      <div class="readout-row"><span>Cible</span><strong>${active.cas}</strong></div>
+      <div class="readout-row"><span>Bande clé</span><strong>${active.bande}</strong></div>
+    `;
+    note.innerHTML = `<strong>Comportement :</strong> ${active.comportement}<br><strong>Piège :</strong> ${active.piege}`;
+  }
+}
+
+// =====================================================================
+// CONTRÔLES INTERACTIFS DES SCHÉMAS (FONCTIONS HOISTED)
+// =====================================================================
+
+function setWaterColMode(mode, btn) {
+  APP_STATE.waterColMode = mode;
+  document.querySelectorAll(`[data-wmode]`).forEach((b) => b.classList.remove(`active`));
+  if (btn) btn.classList.add(`active`);
+  renderSchema1();
+  saveAppStateSafe();
+}
+
+function updateSchema1Lambda(val) {
+  APP_STATE.s1Lambda = safeNum(val, 0.48);
+  renderSchema1();
+}
+
+function toggleS2Layer(key, btn) {
+  APP_STATE.s2Show[key] = !APP_STATE.s2Show[key];
+  if (btn) btn.classList.toggle(`active`, APP_STATE.s2Show[key]);
+  renderSchema2();
+  saveAppStateSafe();
+}
+
+function updateSchema2Lambda(val) {
+  APP_STATE.s2Lambda = safeNum(val, 0.55);
+  renderSchema2();
+}
+
+function setMineralFamily(fam, btn) {
+  APP_STATE.s3Family = fam;
+  document.querySelectorAll(`[data-minfam]`).forEach((b) => b.classList.remove(`active`));
+  if (btn) btn.classList.add(`active`);
+  renderSchema3();
+  saveAppStateSafe();
+}
+
+function updateSchema3Lambda(val) {
+  APP_STATE.s3Lambda = safeNum(val, 0.60);
+  renderSchema3();
+}
+
+function toggleS4Flag(key, btn) {
+  APP_STATE.s4Flags[key] = !APP_STATE.s4Flags[key];
+  if (btn) btn.classList.toggle(`active`, APP_STATE.s4Flags[key]);
+  renderSchema4();
+  saveAppStateSafe();
+}
+
+function updateSchema4Lambda(val) {
+  APP_STATE.s4Lambda = safeNum(val, 1.40);
+  renderSchema4();
+}
+
+function updateSchema5() {
+  const m = document.getElementById(`s5-moist`);
+  const t = document.getElementById(`s5-texture`);
+  const s = document.getElementById(`s5-struct`);
+  if (m) APP_STATE.s5Moist = m.value;
+  if (t) APP_STATE.s5Texture = t.value;
+  if (s) APP_STATE.s5Struct = s.value;
+  renderSchema5();
+  saveAppStateSafe();
+}
+
+function updateSchema5Lambda(val) {
+  APP_STATE.s5Lambda = safeNum(val, 1.45);
+  renderSchema5();
+}
+
+function selectMatrixCase(id) {
+  APP_STATE.s6Selected = id;
+  renderSchema6();
+  saveAppStateSafe();
+}
+
+function filterMatrix(cat, btn) {
+  APP_STATE.s6Filter = cat;
+  const parent = btn ? btn.parentElement : null;
+  if (parent) parent.querySelectorAll(`.ctrl-btn`).forEach((b) => b.classList.remove(`active`));
+  if (btn) btn.classList.add(`active`);
+  renderSchema6();
+}
+
+// =====================================================================
+// EXERCICES, QCM (30) & EXAMENS ÉCRITS (2)
+// =====================================================================
+
+function renderExercises() {
+  const el = document.getElementById(`exercises-container`);
+  if (!el) return;
+  el.innerHTML = EXERCISES_DATA.map((ex, i) => `
+    <article class="exercise-card">
+      <h3 style="margin:0;font-size:1.05rem;">${ex.title}</h3>
+      <p style="margin:0;">${ex.prompt}</p>
+      <details class="course-details">
+        <summary>Afficher la correction pas à pas (Exercice ${i + 1})</summary>
+        <div class="details-body">
+          ${ex.steps.map((st) => `<p style="margin:0;">${st}</p>`).join(``)}
+        </div>
+      </details>
+    </article>
+  `).join(``);
+}
+
+function renderQcm() {
+  const el = document.getElementById(`qcm-container`);
+  if (!el) return;
+  el.innerHTML = QCM_DATA.map((item, idx) => {
+    const chosen = APP_STATE.qcmAnswers[idx];
+    const hasAns = Number.isInteger(chosen);
+    return `
+      <article class="qcm-card" id="qcm-card-${idx}">
+        <p style="margin:0;font-weight:600;">Q${idx + 1}. ${item.q}</p>
+        <div class="qcm-opts">
+          ${item.opts.map((opt, oIdx) => {
+            let cls = `qcm-opt-btn`;
+            if (hasAns) {
+              if (oIdx === item.ans) cls += ` correct`;
+              else if (oIdx === chosen) cls += ` wrong`;
+            }
+            return `<button type="button" class="${cls}" ${hasAns ? `disabled` : ``} onclick="answerQcm(${idx}, ${oIdx})">${String.fromCharCode(65 + oIdx)}. ${opt}</button>`;
+          }).join(``)}
+        </div>
+        ${hasAns ? `<div class="qcm-feedback"><strong>${chosen === item.ans ? `Exact !` : `Incorrect.`}</strong> ${item.exp}</div>` : ``}
+      </article>
+    `;
+  }).join(``);
+  updateProgressUI();
+}
+
+function answerQcm(qIdx, optIdx) {
+  APP_STATE.qcmAnswers[qIdx] = optIdx;
+  renderQcm();
+  saveAppStateSafe();
+}
+
+function resetQcmInline(btn) {
+  if (!btn) return;
+  if (btn.dataset.armed !== `true`) {
+    btn.dataset.armed = `true`;
+    btn.textContent = `Confirmer la réinitialisation`;
+    return;
+  }
+  btn.dataset.armed = `false`;
+  btn.textContent = `Réinitialiser le QCM`;
+  APP_STATE.qcmAnswers = {};
+  renderQcm();
+  saveAppStateSafe();
+}
+
+function renderExams() {
+  const el = document.getElementById(`exams-container`);
+  if (!el) return;
+  el.innerHTML = EXAMS_DATA.map((exam) => {
+    const submitted = Boolean(APP_STATE.examSubmitted[exam.id]);
+    return `
+      <article class="exam-card">
+        <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:0.5rem;align-items:center;">
+          <h3 style="margin:0;">${exam.title}</h3>
+          <span class="slide-tag">${exam.duration}</span>
+        </div>
+        ${!submitted ? `<div class="exam-locked-note">Corrigés strictement masqués jusqu’à la soumission de votre copie.</div>` : ``}
+        ${exam.subjects.map((sub, sIdx) => {
+          const draftKey = `${exam.id}_${sIdx}`;
+          const draftVal = APP_STATE.examDrafts[draftKey] || ``;
+          return `
+            <div style="display:flex;flex-direction:column;gap:0.35rem;padding-top:0.5rem;border-top:1px solid var(--border);">
+              <label for="txt-${draftKey}"><strong>${sub.label}</strong></label>
+              <p style="margin:0;font-size:0.92rem;">${sub.question}</p>
+              <textarea id="txt-${draftKey}" class="exam-textarea" ${submitted ? `readonly` : ``} oninput="updateExamDraft('${draftKey}', this.value)" placeholder="Rédigez votre réponse ici...">${draftVal}</textarea>
+              ${submitted ? `<div class="exam-correction"><strong>Corrigé type :</strong> ${sub.correction}</div>` : ``}
+            </div>
+          `;
+        }).join(``)}
+        <div class="btn-row">
+          ${!submitted
+            ? `<button type="button" class="ctrl-btn active" onclick="submitExam('${exam.id}', this)">Soumettre ma copie et débloquer les corrigés</button>`
+            : `<button type="button" class="ctrl-btn" onclick="resetExam('${exam.id}', this)">Recommencer cette épreuve</button>`
+          }
+        </div>
+      </article>
+    `;
+  }).join(``);
+}
+
+function updateExamDraft(key, val) {
+  APP_STATE.examDrafts[key] = val;
+  saveAppStateSafe();
+}
+
+function submitExam(examId, btn) {
+  let hasContent = false;
+  for (let i = 0; i < 4; i++) {
+    const val = (APP_STATE.examDrafts[`${examId}_${i}`] || ``).trim();
+    if (val.length > 0) { hasContent = true; break; }
+  }
+  if (!hasContent && btn && btn.dataset.armed !== `true`) {
+    btn.dataset.armed = `true`;
+    btn.textContent = `Copie vide — cliquer à nouveau pour soumettre et voir les corrigés`;
+    return;
+  }
+  APP_STATE.examSubmitted[examId] = true;
+  renderExams();
+  updateProgressUI();
+  saveAppStateSafe();
+}
+
+function resetExam(examId, btn) {
+  if (btn && btn.dataset.armed !== `true`) {
+    btn.dataset.armed = `true`;
+    btn.textContent = `Cliquer à nouveau pour effacer la copie`;
+    return;
+  }
+  APP_STATE.examSubmitted[examId] = false;
+  for (let i = 0; i < 4; i++) delete APP_STATE.examDrafts[`${examId}_${i}`];
+  renderExams();
+  updateProgressUI();
+  saveAppStateSafe();
+}
+
+// =====================================================================
+// THÈME JOUR/NUIT, NAVIGATION & INITIALISATION GLOBALE
+// =====================================================================
+
+function toggleTheme() {
+  APP_STATE.theme = APP_STATE.theme === `light` ? `dark` : `light`;
+  applyTheme();
+  saveAppStateSafe();
+}
+
+function applyTheme() {
+  document.documentElement.setAttribute(`data-theme`, APP_STATE.theme);
+  const btn = document.getElementById(`theme-toggle`);
+  if (btn) btn.textContent = APP_STATE.theme === `light` ? `Mode Nuit` : `Mode Jour`;
+}
+
+function selectNavTab(el) {
+  document.querySelectorAll(`.nav-tab`).forEach((t) => t.classList.remove(`active`));
+  if (el) el.classList.add(`active`);
+}
+
+function renderAllSchemas() {
+  const results = [
+    renderSchema1(),
+    renderSchema2(),
+    renderSchema3(),
+    renderSchema4(),
+    renderSchema5(),
+    renderSchema6()
+  ];
+  svgValidCount = results.filter(Boolean).length;
+  const badge = document.getElementById(`svg-health-badge`);
+  if (badge) {
+    badge.textContent = `${svgValidCount}/6 SVG OK`;
+    badge.classList.toggle(`warn`, svgValidCount < 6);
+  }
+}
+
+function syncControlsFromState() {
+  document.querySelectorAll(`[data-wmode]`).forEach((b) => b.classList.toggle(`active`, b.dataset.wmode === APP_STATE.waterColMode));
+  const s1 = document.getElementById(`s1-lambda`);
+  if (s1) s1.value = String(APP_STATE.s1Lambda);
+
+  const bChl = document.getElementById(`btn-s2-chl`);
+  const bTur = document.getElementById(`btn-s2-turbid`);
+  const bSha = document.getElementById(`btn-s2-shallow`);
+  const bVeg = document.getElementById(`btn-s2-veg`);
+  if (bChl) bChl.classList.toggle(`active`, Boolean(APP_STATE.s2Show.chl));
+  if (bTur) bTur.classList.toggle(`active`, Boolean(APP_STATE.s2Show.turbid));
+  if (bSha) bSha.classList.toggle(`active`, Boolean(APP_STATE.s2Show.shallow));
+  if (bVeg) bVeg.classList.toggle(`active`, Boolean(APP_STATE.s2Show.veg));
+  const s2 = document.getElementById(`s2-lambda`);
+  if (s2) s2.value = String(APP_STATE.s2Lambda);
+
+  document.querySelectorAll(`[data-minfam]`).forEach((b) => b.classList.toggle(`active`, b.dataset.minfam === APP_STATE.s3Family));
+  const s3 = document.getElementById(`s3-lambda`);
+  if (s3) s3.value = String(APP_STATE.s3Lambda);
+
+  const bPat = document.getElementById(`btn-s4-patine`);
+  const bLic = document.getElementById(`btn-s4-lichen`);
+  const bVeg4 = document.getElementById(`btn-s4-veg`);
+  const bIrt = document.getElementById(`btn-s4-irt`);
+  if (bPat) bPat.classList.toggle(`active`, Boolean(APP_STATE.s4Flags.patine));
+  if (bLic) bLic.classList.toggle(`active`, Boolean(APP_STATE.s4Flags.lichen));
+  if (bVeg4) bVeg4.classList.toggle(`active`, Boolean(APP_STATE.s4Flags.veg));
+  if (bIrt) bIrt.classList.toggle(`active`, Boolean(APP_STATE.s4Flags.irt));
+  const s4 = document.getElementById(`s4-lambda`);
+  if (s4) s4.value = String(APP_STATE.s4Lambda);
+
+  const m5 = document.getElementById(`s5-moist`);
+  const t5 = document.getElementById(`s5-texture`);
+  const st5 = document.getElementById(`s5-struct`);
+  const s5 = document.getElementById(`s5-lambda`);
+  if (m5) m5.value = APP_STATE.s5Moist;
+  if (t5) t5.value = APP_STATE.s5Texture;
+  if (st5) st5.value = APP_STATE.s5Struct;
+  if (s5) s5.value = String(APP_STATE.s5Lambda);
+}
+
+function runKatexSafe() {
+  try {
+    if (typeof window.renderMathInElement === `function`) {
+      window.renderMathInElement(document.body, {
+        delimiters: [
+          { left: `$$`, right: `$$`, display: true },
+          { left: `$`, right: `$`, display: false }
+        ],
+        throwOnError: false
+      });
+    }
+  } catch (err) {
+    // Non bloquant
+  }
+}
+
+document.addEventListener(`DOMContentLoaded`, async () => {
+  try {
+    if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+      const saved = await window.notebookAppApi.getAppState();
+      if (saved && typeof saved === `object`) {
+        Object.assign(APP_STATE, saved);
+      }
+    }
+  } catch (err) {
+    // Fallback transparent sur l'état initial
+  }
+
+  applyTheme();
+  syncControlsFromState();
+  renderAllSchemas();
+  renderExercises();
+  renderQcm();
+  renderExams();
+  updateProgressUI();
+  runKatexSafe();
+
+  try {
+    if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+      window.notebookAppApi.notifyAppReady();
+    }
+  } catch (err) {
+    // Non bloquant
+  }
+});
+
+window.addEventListener(`load`, runKatexSafe);
+</script>
+</body>
+</html>
