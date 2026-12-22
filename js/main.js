@@ -1,48 +1,48 @@
 const CHAPTERS = [
   {
-    "file": "chapitres/Chapitre_I___Introduction_Ã _la_tÃ©lÃ©dÃ©tection_spatiale_â___Co.html",
+    "file": "chapitres/Introduction à la télédétection.html",
     "title": "Introduction à la télédétection",
     "desc": "Définitions, histoire et principe de la télédétection.",
     "color": "#5b4bb7",
     "short": "Introduction"
   },
   {
-    "file": "chapitres/Chapitre_II_â___Principes_physiques,_REM_et_radiomÃ©trie___SI.html",
+    "file": "chapitres/Rayonnement et radiométrie.html",
     "title": "Rayonnement et radiométrie",
     "desc": "Rayonnement électromagnétique et radiométrie.",
     "color": "#2f67b1",
     "short": "Rayonnement"
   },
   {
-    "file": "chapitres/Atmosphere_Studio_â___Chapitre_III___Interaction_du_rayonnem.html",
+    "file": "chapitres/Interaction avec l'atmosphère.html",
     "title": "Interaction avec l’atmosphère",
     "desc": "Effets de l’atmosphère sur le rayonnement.",
     "color": "#1c8c9c",
     "short": "Atmosphère"
   },
   {
-    "file": "chapitres/Interaction_du_rayonnement_avec_la_cible_â___Target_Physics_.html",
+    "file": "chapitres/Interaction avec la cible.html",
     "title": "Interaction avec la cible",
     "desc": "Comportement du rayonnement sur la cible (slides 43–57).",
     "color": "#2e8b62",
     "short": "Cible"
   },
   {
-    "file": "chapitres/Chlorophyll_Lab_â___Signature_spectrale_(Slides_58â__67).html",
+    "file": "chapitres/Signature spectrale de la végétation.html",
     "title": "Signature spectrale de la végétation",
     "desc": "Signature spectrale de la végétation (slides 58–67).",
     "color": "#7f9a2e",
     "short": "Végétation"
   },
   {
-    "file": "chapitres/Signature_spectrale_â___Eau,_MinÃ©raux,_Roches_et_Sols_(Slide.html",
+    "file": "chapitres/Signatures spectrales eau, minéraux, roches et sols..html",
     "title": "Signatures spectrales : eau, minéraux, roches et sols",
     "desc": "Eau, minéraux, roches et sols (slides 68–82).",
     "color": "#c4821f",
     "short": "Eau et sols"
   },
   {
-    "file": "chapitres/Capteurs_de_tÃ©lÃ©dÃ©tection_â___Passifs,_Actifs,_Photographiqu.html",
+    "file": "chapitres/Capteurs de télédétection.html",
     "title": "Capteurs de télédétection",
     "desc": "Capteurs passifs, actifs, radiomètres et radar.",
     "color": "#b4473c",
