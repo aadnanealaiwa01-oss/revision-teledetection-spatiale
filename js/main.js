@@ -47,6 +47,13 @@ const CHAPTERS = [
     "desc": "Capteurs passifs, actifs, radiomètres et radar.",
     "color": "#b4473c",
     "short": "Capteurs"
+  },
+  {
+    "file": "chapitres/image numerique et resolutions.html",
+    "title": "Image numérique et résolutions",
+    "desc": "Image numérique et résolutions spatiale, spectrale, radiométrique et temporelle (pages 100–116).",
+    "color": "#0f4c81",
+    "short": "img num et résolutions"
   }
 ];
 

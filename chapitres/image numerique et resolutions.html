@@ -1,0 +1,3361 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="carbon">
+  <title>Télédétection Spatiale — Image Numérique &amp; 4 Résolutions</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,100..700;1,100..700&family=IBM+Plex+Mono:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/contrib/auto-render.min.js"></script>
+
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Palette Mode Jour (Orbital & Resolution Studio) */
+      --background: #F3F6FA;
+      --surface-container-low: #FFFFFF;
+      --surface-container: #FFFFFF;
+      --surface-container-high: #EBF0F7;
+      --surface-recessed: #F8FAFC;
+
+      /* Texte */
+      --on-surface: #0F172A;
+      --on-surface-variant: #475569;
+
+      /* Bordures */
+      --outline: #94A3B8;
+      --outline-variant: #D8E1EC;
+
+      /* Accents */
+      --primary: #0F4C81;
+      --on-primary: #FFFFFF;
+      --primary-container: #DBEAFE;
+      --on-primary-container: #0F172A;
+      --secondary: #6D28D9;
+      --secondary-container: #EDE9FE;
+      --amber: #B45309;
+      --amber-container: #FEF3C7;
+      --tertiary: #15803D;
+      --tertiary-container: #DCFCE7;
+      --error: #B91C1C;
+      --error-container: #FEE2E2;
+      --on-error: #FFFFFF;
+
+      /* Séries SVG & Graphiques */
+      --data-1: #0F4C81;
+      --data-2: #6D28D9;
+      --data-3: #B45309;
+      --data-4: #15803D;
+      --data-context: #94A3B8;
+      --svg-bg: #F8FAFC;
+      --svg-grid: #E2E8F0;
+      --svg-ink: #0F172A;
+      --svg-muted: #64748B;
+
+      /* Polices */
+      --font-headline: 'IBM Plex Sans', sans-serif;
+      --font-body: 'IBM Plex Sans', sans-serif;
+      --font-label: 'IBM Plex Mono', monospace;
+
+      /* Rayons & Effets */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.5rem;
+      --rounded-full: 9999px;
+      --rule: 1px solid var(--outline-variant);
+      --indicator: 2px solid var(--primary);
+      --shadow-1: 0 2px 8px color-mix(in srgb, var(--on-surface) 8%, transparent);
+
+      /* Sémantiques */
+      --positive: var(--tertiary);
+      --warning: var(--amber);
+      --focus: var(--primary);
+
+      /* Échelle typographique */
+      --display-size: clamp(1.5rem, 1.25rem + 1vw, 2rem);
+      --headline-size: clamp(1.1875rem, 1.05rem + 0.45vw, 1.4375rem);
+      --subhead-size: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Espacement */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.25rem;
+      --space-2xl: 3.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    [data-theme="dark"] {
+      color-scheme: dark;
+
+      --background: #090E16;
+      --surface-container-low: #101723;
+      --surface-container: #131C2B;
+      --surface-container-high: #1B273A;
+      --surface-recessed: #0C131E;
+
+      --on-surface: #F1F5F9;
+      --on-surface-variant: #CBD5E1;
+
+      --outline: #475569;
+      --outline-variant: #233146;
+
+      --primary: #60A5FA;
+      --on-primary: #090E16;
+      --primary-container: #1E3A5F;
+      --on-primary-container: #E0F2FE;
+      --secondary: #A78BFA;
+      --secondary-container: #2E1F5E;
+      --amber: #F59E0B;
+      --amber-container: #452707;
+      --tertiary: #4ADE80;
+      --tertiary-container: #113823;
+      --error: #F87171;
+      --error-container: #451216;
+      --on-error: #090E16;
+
+      --data-1: #60A5FA;
+      --data-2: #A78BFA;
+      --data-3: #F59E0B;
+      --data-4: #4ADE80;
+      --data-context: #64748B;
+      --svg-bg: #0C131E;
+      --svg-grid: #1E293B;
+      --svg-ink: #F1F5F9;
+      --svg-muted: #94A3B8;
+
+      --positive: var(--tertiary);
+      --warning: var(--amber);
+      --focus: var(--primary);
+      --shadow-1: 0 2px 10px color-mix(in srgb, var(--background) 60%, transparent);
+    }
+
+    /* Reset de base */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* En-tête compact + onglets + barre de progression fine */
+    .studio-header {
+      background-color: var(--surface-container);
+      border-bottom: var(--rule);
+    }
+
+    .header-inner {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: var(--space-md) var(--space-lg) 0;
+    }
+
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+    }
+
+    .brand-block {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .kicker-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .mono-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--on-surface-variant);
+    }
+
+    .app-title {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 300;
+      line-height: 1.15;
+      letter-spacing: -0.015em;
+      color: var(--on-surface);
+    }
+
+    .app-title strong {
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    .header-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .svg-health-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-sm);
+      border: 1px solid color-mix(in srgb, var(--tertiary) 45%, transparent);
+      background-color: var(--tertiary-container);
+      color: var(--tertiary);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      letter-spacing: 0.04em;
+    }
+
+    .svg-health-badge.is-warn {
+      border-color: color-mix(in srgb, var(--error) 45%, transparent);
+      background-color: var(--error-container);
+      color: var(--error);
+    }
+
+    .theme-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      background-color: var(--surface-recessed);
+      border: var(--rule);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .theme-btn:hover {
+      background-color: var(--surface-container-high);
+    }
+
+    /* Onglets de navigation */
+    .nav-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      border-top: var(--rule);
+      padding-top: var(--space-xs);
+    }
+
+    .nav-tab {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: transparent;
+      border: none;
+      border-bottom: 2px solid transparent;
+      cursor: pointer;
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      font-weight: 500;
+      color: var(--on-surface-variant);
+      transition: color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .nav-tab:hover {
+      color: var(--on-surface);
+      background-color: var(--surface-container-high);
+    }
+
+    .nav-tab.is-active {
+      color: var(--primary);
+      font-weight: 600;
+      border-bottom: var(--indicator);
+    }
+
+    .tab-count {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      padding: 1px var(--space-xs);
+      border-radius: var(--rounded);
+      background-color: var(--surface-container-high);
+      color: var(--on-surface-variant);
+    }
+
+    .nav-tab.is-active .tab-count {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    /* Barre de progression fine */
+    .progress-strip {
+      width: 100%;
+      background-color: var(--surface-container-high);
+      height: 4px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background-color: var(--primary);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    .progress-meta-bar {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: var(--space-xs) var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      background-color: var(--background);
+      border-bottom: var(--rule);
+    }
+
+    /* Conteneur principal (aucune barre latérale droite) */
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1220px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+
+    .page-grid * { min-width: 0; }
+
+    .tab-panel {
+      display: none;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    .tab-panel.is-active {
+      display: flex;
+    }
+
+    /* Barre d'accès rapide des 6 notions dans l'onglet Cours */
+    .jump-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--surface-container);
+      border: var(--rule);
+      border-radius: var(--rounded);
+    }
+
+    .jump-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    .jump-btn {
+      min-height: 36px;
+      padding: var(--space-xs) var(--space-sm);
+      background-color: var(--surface-recessed);
+      border: var(--rule);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .jump-btn:hover {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .global-anim-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    /* Blocs de cours */
+    .concept-block {
+      background-color: var(--surface-container);
+      border: var(--rule);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      container-type: inline-size;
+    }
+
+    .block-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--rule);
+    }
+
+    .block-title-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+
+    .block-num {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      padding: 2px var(--space-sm);
+      border-radius: var(--rounded);
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .block-num.is-violet {
+      background-color: var(--secondary-container);
+      color: var(--secondary);
+    }
+
+    .block-num.is-amber {
+      background-color: var(--amber-container);
+      color: var(--amber);
+    }
+
+    .block-title {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 600;
+      line-height: 1.25;
+      color: var(--on-surface);
+    }
+
+    .mastery-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 40px;
+      padding: 0 var(--space-md);
+      border: var(--rule);
+      border-radius: var(--rounded);
+      background-color: var(--surface-recessed);
+      cursor: pointer;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .mastery-toggle.is-done {
+      background-color: var(--tertiary-container);
+      color: var(--tertiary);
+      border-color: color-mix(in srgb, var(--tertiary) 45%, transparent);
+      font-weight: 600;
+    }
+
+    /* Grille de contenu du bloc (Définition / Repère / Explication) */
+    .info-trio {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    @container (max-width: 780px) {
+      .info-trio {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .info-cell {
+      padding: var(--space-md);
+      background-color: var(--surface-recessed);
+      border: var(--rule);
+      border-left: 3px solid var(--primary);
+      border-radius: var(--rounded);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .info-cell.is-exam {
+      border-left-color: var(--amber);
+    }
+
+    .info-cell.is-simple {
+      border-left-color: var(--secondary);
+    }
+
+    .cell-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--on-surface-variant);
+    }
+
+    .info-cell p {
+      margin: 0;
+      font-size: var(--body-size);
+      color: var(--on-surface);
+      max-width: 65ch;
+    }
+
+    /* Formules & étapes dépliables */
+    details.formula-drawer {
+      background-color: var(--surface-recessed);
+      border: var(--rule);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+    }
+
+    details.formula-drawer summary {
+      cursor: pointer;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--primary);
+      min-height: 36px;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .formula-body {
+      padding-top: var(--space-sm);
+      border-top: var(--rule);
+      margin-top: var(--space-sm);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .formula-step {
+      font-size: var(--body-size);
+      color: var(--on-surface);
+    }
+
+    /* Studio SVG + Panneau d'inspection */
+    .studio-workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: stretch;
+    }
+
+    @container (max-width: 820px) {
+      .studio-workspace {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .svg-stage {
+      background-color: var(--svg-bg);
+      border: var(--rule);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .svg-stage-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-xs);
+      padding-bottom: var(--space-xs);
+      border-bottom: var(--rule);
+    }
+
+    .svg-caption {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .anim-btns {
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .mini-btn {
+      min-height: 34px;
+      padding: 2px var(--space-sm);
+      background-color: var(--surface-container);
+      border: var(--rule);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface);
+    }
+
+    .mini-btn:hover {
+      background-color: var(--surface-container-high);
+    }
+
+    .mini-btn.is-active {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .studio-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      min-height: 240px;
+      border-radius: var(--rounded);
+      background-color: var(--svg-bg);
+    }
+
+    .inspect-panel {
+      background-color: var(--surface-recessed);
+      border: var(--rule);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .inspect-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: var(--rule);
+      padding-bottom: var(--space-xs);
+    }
+
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .control-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .control-label strong {
+      color: var(--primary);
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+      cursor: pointer;
+      min-height: 36px;
+    }
+
+    .seg-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    .seg-btn {
+      flex: 1 1 auto;
+      min-height: 40px;
+      padding: var(--space-xs) var(--space-sm);
+      background-color: var(--surface-container);
+      border: var(--rule);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface);
+      text-align: center;
+    }
+
+    .seg-btn:hover {
+      background-color: var(--surface-container-high);
+    }
+
+    .seg-btn.is-active {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+      font-weight: 600;
+    }
+
+    .readout-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+
+    .readout-tile {
+      background-color: var(--surface-container);
+      border: var(--rule);
+      border-bottom: 2px solid var(--primary);
+      padding: var(--space-sm);
+      border-radius: var(--rounded);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .readout-tile.is-violet { border-bottom-color: var(--secondary); }
+    .readout-tile.is-amber { border-bottom-color: var(--amber); }
+    .readout-tile.is-green { border-bottom-color: var(--tertiary); }
+
+    .readout-k {
+      font-family: var(--font-label);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+    }
+
+    .readout-v {
+      font-family: var(--font-label);
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .inspect-note {
+      margin: 0;
+      padding: var(--space-sm);
+      background-color: var(--surface-container);
+      border: var(--rule);
+      border-left: 3px solid var(--amber);
+      border-radius: var(--rounded);
+      font-size: 0.875rem;
+      color: var(--on-surface);
+    }
+
+    /* Onglet Exercices */
+    .section-banner {
+      background-color: var(--surface-container);
+      border: var(--rule);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .section-banner h2 {
+      margin: 0 0 var(--space-xs);
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 600;
+    }
+
+    .section-banner p {
+      margin: 0;
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+    }
+
+    .exercise-card {
+      background-color: var(--surface-container);
+      border: var(--rule);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .exercise-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--rule);
+      padding-bottom: var(--space-sm);
+    }
+
+    .exercise-prompt {
+      margin: 0;
+      padding: var(--space-md);
+      background-color: var(--surface-recessed);
+      border: var(--rule);
+      border-left: 3px solid var(--primary);
+      border-radius: var(--rounded);
+    }
+
+    .steps-stack {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    details.step-drawer {
+      background-color: var(--surface-recessed);
+      border: var(--rule);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+    }
+
+    details.step-drawer summary {
+      cursor: pointer;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface);
+      min-height: 36px;
+      display: flex;
+      align-items: center;
+    }
+
+    details.step-drawer[open] summary {
+      color: var(--primary);
+      border-bottom: var(--rule);
+      margin-bottom: var(--space-sm);
+      padding-bottom: var(--space-xs);
+    }
+
+    /* Onglet QCM (30 questions) */
+    .qcm-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      background-color: var(--surface-container);
+      border: var(--rule);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+
+    .score-pill {
+      font-family: var(--font-label);
+      font-size: 1.125rem;
+      font-weight: 600;
+      padding: var(--space-xs) var(--space-md);
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      border-radius: var(--rounded);
+    }
+
+    .btn-primary {
+      min-height: 44px;
+      padding: 0 var(--space-lg);
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border: 1px solid var(--primary);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .btn-primary:hover {
+      opacity: 0.92;
+    }
+
+    .btn-secondary {
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      background-color: var(--surface-recessed);
+      color: var(--on-surface);
+      border: var(--rule);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      font-weight: 500;
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--surface-container-high);
+    }
+
+    .qcm-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(440px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .qcm-card {
+      background-color: var(--surface-container);
+      border: var(--rule);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .qcm-card.is-correct {
+      border-color: color-mix(in srgb, var(--tertiary) 55%, transparent);
+    }
+
+    .qcm-card.is-wrong {
+      border-color: color-mix(in srgb, var(--error) 55%, transparent);
+    }
+
+    .qcm-q-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .qcm-tag {
+      font-family: var(--font-label);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      padding: 2px var(--space-xs);
+      border-radius: var(--rounded);
+      background-color: var(--surface-container-high);
+      color: var(--on-surface-variant);
+    }
+
+    .qcm-stem {
+      margin: 0;
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+
+    .qcm-options {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .qcm-opt {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      text-align: left;
+      background-color: var(--surface-recessed);
+      border: var(--rule);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .qcm-opt:hover:not(:disabled) {
+      background-color: var(--surface-container-high);
+    }
+
+    .qcm-opt:disabled {
+      cursor: default;
+    }
+
+    .qcm-opt.opt-right {
+      background-color: var(--tertiary-container);
+      border-color: var(--tertiary);
+      color: var(--on-surface);
+      font-weight: 600;
+    }
+
+    .qcm-opt.opt-wrong {
+      background-color: var(--error-container);
+      border-color: var(--error);
+      color: var(--on-surface);
+    }
+
+    .qcm-feedback {
+      padding: var(--space-sm);
+      border-radius: var(--rounded);
+      font-size: 0.875rem;
+      background-color: var(--surface-recessed);
+      border-left: 3px solid var(--primary);
+    }
+
+    .qcm-feedback.is-ok { border-left-color: var(--tertiary); }
+    .qcm-feedback.is-ko { border-left-color: var(--error); }
+
+    /* Onglet Examens Blancs (DS & Final écrits) */
+    .exam-switcher {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .exam-notice {
+      padding: var(--space-md);
+      background-color: var(--amber-container);
+      color: var(--on-surface);
+      border: 1px solid color-mix(in srgb, var(--amber) 45%, transparent);
+      border-left: 4px solid var(--amber);
+      border-radius: var(--rounded);
+      font-size: 0.9375rem;
+    }
+
+    .exam-subject {
+      background-color: var(--surface-container);
+      border: var(--rule);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .exam-subject-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .exam-textarea {
+      width: 100%;
+      min-height: 120px;
+      padding: var(--space-md);
+      background-color: var(--surface-recessed);
+      border: var(--rule);
+      border-bottom: 2px solid var(--outline);
+      border-radius: var(--rounded);
+      resize: vertical;
+      line-height: 1.5;
+    }
+
+    .exam-textarea:focus {
+      border-bottom-color: var(--primary);
+    }
+
+    .exam-textarea:disabled {
+      opacity: 0.85;
+    }
+
+    .exam-wordcount {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .exam-solution-box {
+      margin-top: var(--space-sm);
+      padding: var(--space-md);
+      background-color: var(--tertiary-container);
+      border: 1px solid color-mix(in srgb, var(--tertiary) 45%, transparent);
+      border-left: 4px solid var(--tertiary);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+    }
+
+    .exam-solution-box[hidden] {
+      display: none !important;
+    }
+
+    .exam-submit-bar {
+      background-color: var(--surface-container);
+      border: var(--rule);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .inline-status {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--amber);
+    }
+
+    .inline-status.is-ok {
+      color: var(--tertiary);
+    }
+
+    /* Pied de page sobre */
+    .studio-footer {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: var(--space-md) var(--space-lg) var(--space-xl);
+      border-top: var(--rule);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    @media (max-width: 640px) {
+      .header-inner { padding: var(--space-sm) var(--space-md) 0; }
+      .page-grid { padding: var(--space-md); }
+      .concept-block, .exercise-card, .exam-subject { padding: var(--space-md); }
+      .readout-grid { grid-template-columns: minmax(0, 1fr); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="studio-header">
+    <div class="header-inner">
+      <div class="header-top">
+        <div class="brand-block">
+          <div class="kicker-row">
+            <span class="mono-kicker">SIE / EEIA · FSA Taroudant · Support Pages 100–116</span>
+          </div>
+          <h1 class="app-title">Télédétection Spatiale — <strong>Image Numérique &amp; 4 Résolutions</strong></h1>
+        </div>
+        <div class="header-controls">
+          <span id="svg-health-badge" class="svg-health-badge" aria-live="polite">0/6 SVG OK</span>
+          <button type="button" id="theme-toggle" class="theme-btn" onclick="toggleTheme()">Mode Nuit</button>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" aria-label="Sections de révision">
+        <button type="button" class="nav-tab is-active" data-tab="cours" onclick="switchTab('cours')">
+          <span>Cours &amp; Schémas</span>
+          <span class="tab-count" id="tab-badge-cours">0/6</span>
+        </button>
+        <button type="button" class="nav-tab" data-tab="exercices" onclick="switchTab('exercices')">
+          <span>Exercices Corrigés</span>
+          <span class="tab-count">4</span>
+        </button>
+        <button type="button" class="nav-tab" data-tab="qcm" onclick="switchTab('qcm')">
+          <span>QCM Entraînement</span>
+          <span class="tab-count" id="tab-badge-qcm">0/30</span>
+        </button>
+        <button type="button" class="nav-tab" data-tab="examens" onclick="switchTab('examens')">
+          <span>Examens Blancs (DS &amp; Final)</span>
+          <span class="tab-count" id="tab-badge-exam">Écrits</span>
+        </button>
+      </nav>
+    </div>
+    <div class="progress-strip" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="global-progressbar">
+      <div class="progress-fill" id="global-progress-fill"></div>
+    </div>
+    <div class="progress-meta-bar">
+      <span id="progress-summary-text">Progression globale : 0 % (0/6 notions maîtrisées · QCM 0/30)</span>
+      <span id="anim-fps-status">Moteur SVG unifié actif</span>
+    </div>
+  </header>
+
+  <main class="page-grid">
+    <!-- ==================== ONGLET 1 : COURS & SCHÉMAS ==================== -->
+    <section id="panel-cours" class="tab-panel is-active" aria-label="Cours et schémas animés">
+      <div class="jump-strip">
+        <div class="jump-links" aria-label="Accès rapide aux 6 blocs">
+          <button type="button" class="jump-btn" onclick="scrollToBlock('bloc-1')">1. Image numérique</button>
+          <button type="button" class="jump-btn" onclick="scrollToBlock('bloc-2')">2. Spatiale</button>
+          <button type="button" class="jump-btn" onclick="scrollToBlock('bloc-3')">3. Spectrale</button>
+          <button type="button" class="jump-btn" onclick="scrollToBlock('bloc-4')">4. Radiométrique</button>
+          <button type="button" class="jump-btn" onclick="scrollToBlock('bloc-5')">5. Temporelle</button>
+          <button type="button" class="jump-btn" onclick="scrollToBlock('bloc-6')">6. Synthèse</button>
+        </div>
+        <div class="global-anim-controls">
+          <span class="mono-kicker">Vitesse :</span>
+          <button type="button" class="mini-btn" data-speed="0.5" onclick="setGlobalSpeed(0.5)">0.5×</button>
+          <button type="button" class="mini-btn is-active" data-speed="1" onclick="setGlobalSpeed(1)">1×</button>
+          <button type="button" class="mini-btn" data-speed="2" onclick="setGlobalSpeed(2)">2×</button>
+          <button type="button" class="mini-btn" id="global-play-btn" onclick="toggleGlobalPlay()">Pause</button>
+        </div>
+      </div>
+
+      <!-- BLOC 1 : IMAGE NUMÉRIQUE -->
+      <article id="bloc-1" class="concept-block">
+        <div class="block-header">
+          <div class="block-title-wrap">
+            <span class="block-num">BLOC 01 · PAGES 100–102</span>
+            <h2 class="block-title">Image numérique : matrice, pixel et compte numérique (CN)</h2>
+          </div>
+          <button type="button" class="mastery-toggle" id="mastery-btn-1" onclick="toggleMastery(1)">Marquer maîtrisé</button>
+        </div>
+
+        <div class="info-trio">
+          <div class="info-cell">
+            <span class="cell-label">Définition courte</span>
+            <p>Une image numérique est une grille (tableau à deux dimensions) composée d'éléments de taille et de forme égales appelés <strong>pixels</strong> (<em>Picture Element</em>). Chaque pixel possède des coordonnées (ligne, colonne) et une valeur appelée <strong>Compte Numérique (CN)</strong>.</p>
+          </div>
+          <div class="info-cell is-exam">
+            <span class="cell-label">Repère examen</span>
+            <p>Exemple du cours : image SPOT de $60\text{ km} \times 60\text{ km}$ avec un pixel de $20\text{ m} \times 20\text{ m}$ $\rightarrow$ tableau de <strong>$3\,000\text{ lignes} \times 3\,000\text{ colonnes}$</strong>. Codage usuel sur $8\text{ bits}$ : $2^8 = 256$ entiers de $0$ à $255$.</p>
+          </div>
+          <div class="info-cell is-simple">
+            <span class="cell-label">Explication simple</span>
+            <p>Le capteur effectue deux opérations : un découpage <strong>spatial</strong> (la scène est découpée en carrés élémentaires) et un codage <strong>numérique</strong> (le signal analogique continu est converti en entier de $0$ à $255$ selon l'intensité mesurée).</p>
+          </div>
+        </div>
+
+        <details class="formula-drawer">
+          <summary>Formule &amp; étapes dépliables : dimensions de la matrice SPOT</summary>
+          <div class="formula-body">
+            <div class="formula-step">1. Convertir l'étendue au sol en mètres : $L = 60\text{ km} = 60\,000\text{ m}$.</div>
+            <div class="formula-step">2. Diviser par la taille du pixel ($p = 20\text{ m}$) : $N_{\text{lignes}} = \dfrac{60\,000}{20} = 3\,000$ lignes (et $3\,000$ colonnes).</div>
+            <div class="formula-step">3. Nombre total de pixels : $3\,000 \times 3\,000 = 9\,000\,000\text{ pixels}$, chacun codé par un entier CN $\in [0,\,255]$ sur $8\text{ bits}$ ($2^8 = 256$ valeurs).</div>
+          </div>
+        </details>
+
+        <div class="studio-workspace">
+          <div class="svg-stage">
+            <div class="svg-stage-bar">
+              <span class="svg-caption">Schéma 1 · Passage analogique &rarr; matrice de pixels</span>
+              <div class="anim-btns">
+                <button type="button" class="mini-btn" id="play-btn-1" onclick="toggleBlockPlay(1)">Pause</button>
+              </div>
+            </div>
+            <svg id="svg-1" class="studio-svg" viewBox="0 0 720 340" role="img" aria-label="Animation de formation d'une image numérique par matrice de pixels et comptes numériques"></svg>
+          </div>
+
+          <aside class="inspect-panel" aria-label="Panneau d'inspection Bloc 1">
+            <div class="inspect-head">
+              <span class="cell-label">Panneau d'inspection</span>
+              <span class="mono-kicker">8 bits (0–255)</span>
+            </div>
+            <div class="control-group">
+              <span class="control-label">Affichage de la matrice</span>
+              <div class="seg-row">
+                <button type="button" class="seg-btn is-active" id="b1-mode-both" onclick="setB1Mode('both')">Gris + CN</button>
+                <button type="button" class="seg-btn" id="b1-mode-gray" onclick="setB1Mode('gray')">Niveaux de gris</button>
+                <button type="button" class="seg-btn" id="b1-mode-cn" onclick="setB1Mode('cn')">Valeurs CN</button>
+              </div>
+            </div>
+            <div class="readout-grid">
+              <div class="readout-tile">
+                <span class="readout-k">Pixel inspecté</span>
+                <span class="readout-v" id="b1-coord">L1 · C1</span>
+              </div>
+              <div class="readout-tile is-violet">
+                <span class="readout-k">Compte Numérique</span>
+                <span class="readout-v" id="b1-dn">CN = 32</span>
+              </div>
+              <div class="readout-tile is-amber">
+                <span class="readout-k">Signal analogique</span>
+                <span class="readout-v" id="b1-analog">12.5 %</span>
+              </div>
+              <div class="readout-tile is-green">
+                <span class="readout-k">Codage 8 bits</span>
+                <span class="readout-v" id="b1-bin">00100000</span>
+              </div>
+            </div>
+            <p class="inspect-note">Cliquez sur n'importe quel pixel de la matrice à droite pour inspecter ses coordonnées et son Compte Numérique.</p>
+          </aside>
+        </div>
+      </article>
+
+      <!-- BLOC 2 : RÉSOLUTION SPATIALE -->
+      <article id="bloc-2" class="concept-block">
+        <div class="block-header">
+          <div class="block-title-wrap">
+            <span class="block-num">BLOC 02 · PAGES 103–105</span>
+            <h2 class="block-title">Résolution spatiale : taille du pixel, CVI et pixel mixte</h2>
+          </div>
+          <button type="button" class="mastery-toggle" id="mastery-btn-2" onclick="toggleMastery(2)">Marquer maîtrisé</button>
+        </div>
+
+        <div class="info-trio">
+          <div class="info-cell">
+            <span class="cell-label">Définition courte</span>
+            <p>La résolution spatiale est la plus petite distance permettant de discriminer deux objets voisins. Elle correspond à l'aire de la surface visible au sol (le <strong>pixel</strong>), déterminée par le Champ de Vision Instantané (CVI) et la distance au capteur.</p>
+          </div>
+          <div class="info-cell is-exam">
+            <span class="cell-label">Repère examen</span>
+            <p>Valeurs du cours : <strong>SPOT = $20\text{ m} \times 20\text{ m}$</strong> ; <strong>Landsat = $30\text{ m} \times 30\text{ m}$</strong>. Règle clé : plus la résolution augmente (pixel plus petit), plus la superficie visible par le capteur diminue.</p>
+          </div>
+          <div class="info-cell is-simple">
+            <span class="cell-label">Explication simple</span>
+            <p>Un objet est différencié seulement si sa dimension est $\ge$ à la taille du pixel. S'il est plus petit, le capteur ne le sépare pas : il enregistre l'<strong>énergie moyenne</strong> de toute la cellule (<strong>pixel mixte</strong>).</p>
+          </div>
+        </div>
+
+        <details class="formula-drawer">
+          <summary>Formule &amp; étapes dépliables : aire du pixel et condition de discrimination</summary>
+          <div class="formula-body">
+            <div class="formula-step">1. Aire de surface visible (pixel) = $\text{CVI} \times \text{distance du capteur à la surface}$.</div>
+            <div class="formula-step">2. Condition de séparation : $\text{dimension de l'objet} \ge \text{cellule de résolution}$.</div>
+            <div class="formula-step">3. Si $\text{objet} &lt; \text{pixel}$ : valeur mesurée = moyenne pondérée des éléments contenus dans le pixel (ex. route + végétation).</div>
+          </div>
+        </details>
+
+        <div class="studio-workspace">
+          <div class="svg-stage">
+            <div class="svg-stage-bar">
+              <span class="svg-caption">Schéma 2 · CVI, zoom spatial &amp; pixel mixte</span>
+              <div class="anim-btns">
+                <button type="button" class="mini-btn" id="play-btn-2" onclick="toggleBlockPlay(2)">Pause</button>
+              </div>
+            </div>
+            <svg id="svg-2" class="studio-svg" viewBox="0 0 720 340" role="img" aria-label="Simulation interactive de la résolution spatiale et du pixel mixte"></svg>
+          </div>
+
+          <aside class="inspect-panel" aria-label="Panneau d'inspection Bloc 2">
+            <div class="inspect-head">
+              <span class="cell-label">Panneau d'inspection</span>
+              <span class="mono-kicker">CVI &amp; Détail</span>
+            </div>
+            <div class="control-group">
+              <label class="control-label" for="b2-pixel-slider">
+                <span>Taille du pixel au sol</span>
+                <strong id="b2-pixel-val">20 m × 20 m</strong>
+              </label>
+              <input type="range" id="b2-pixel-slider" min="5" max="60" step="5" value="20" oninput="setB2PixelSize(this.value)">
+              <div class="seg-row">
+                <button type="button" class="seg-btn" onclick="setB2Preset(5)">5 m (Fine)</button>
+                <button type="button" class="seg-btn is-active" onclick="setB2Preset(20)">SPOT 20 m</button>
+                <button type="button" class="seg-btn" onclick="setB2Preset(30)">Landsat 30 m</button>
+                <button type="button" class="seg-btn" onclick="setB2Preset(60)">60 m (Basse)</button>
+              </div>
+            </div>
+            <div class="readout-grid">
+              <div class="readout-tile">
+                <span class="readout-k">Type de résolution</span>
+                <span class="readout-v" id="b2-regime">Haute / moyenne</span>
+              </div>
+              <div class="readout-tile is-amber">
+                <span class="readout-k">Bâtiment (12 m)</span>
+                <span class="readout-v" id="b2-obj-status">Pixel mixte</span>
+              </div>
+              <div class="readout-tile is-violet">
+                <span class="readout-k">Grille sur 120 m</span>
+                <span class="readout-v" id="b2-grid-dim">6 × 6 px</span>
+              </div>
+              <div class="readout-tile is-green">
+                <span class="readout-k">Fauchée relative</span>
+                <span class="readout-v" id="b2-swath">Moyenne</span>
+              </div>
+            </div>
+            <p class="inspect-note" id="b2-note">À 20 m (SPOT), un bâtiment de 12 m est inférieur au pixel : son énergie est moyennée avec le sol voisin.</p>
+          </aside>
+        </div>
+      </article>
+
+      <!-- BLOC 3 : RÉSOLUTION SPECTRALE -->
+      <article id="bloc-3" class="concept-block">
+        <div class="block-header">
+          <div class="block-title-wrap">
+            <span class="block-num is-violet">BLOC 03 · PAGES 106–108</span>
+            <h2 class="block-title">Résolution spectrale : panchromatique, multispectral et hyperspectral</h2>
+          </div>
+          <button type="button" class="mastery-toggle" id="mastery-btn-3" onclick="toggleMastery(3)">Marquer maîtrisé</button>
+        </div>
+
+        <div class="info-trio">
+          <div class="info-cell">
+            <span class="cell-label">Définition courte</span>
+            <p>La résolution spectrale décrit la finesse et le nombre des intervalles de longueurs d'onde utilisés par un capteur pour enregistrer l'énergie réfléchie ou émise par la surface.</p>
+          </div>
+          <div class="info-cell is-exam">
+            <span class="cell-label">Repère examen</span>
+            <p>Pellicule N&amp;B (<strong>panchromatique</strong>) = 1 bande large dans le visible (résolution spectrale grossière). Couleur = B, V, R. <strong>Multispectral</strong> = plusieurs bandes. <strong>Hyperspectral</strong> = des centaines de bandes très fines (Visible + PIR + IRM).</p>
+          </div>
+          <div class="info-cell is-simple">
+            <span class="cell-label">Explication simple</span>
+            <p>Séparer eau et végétation demande de grandes bandes (visible + IR). Mais différencier <strong>différents types de roches</strong> exige des bandes très étroites : il faut une résolution spectrale élevée (hyperspectrale).</p>
+          </div>
+        </div>
+
+        <details class="formula-drawer">
+          <summary>Repère comparatif dépliable : capacité de discrimination selon la largeur de bande</summary>
+          <div class="formula-body">
+            <div class="formula-step">• <strong>Panchromatique</strong> ($\Delta\lambda$ très large, $\sim 0{,}4\text{–}0{,}7\,\mu\text{m}$) : intègre tout le visible en un seul canal $\rightarrow$ détails fins perdus.</div>
+            <div class="formula-step">• <strong>Multispectral</strong> (quelques bandes $\Delta\lambda$ moyennes : B, V, R, PIR) : distingue les grandes classes (eau, végétation, sol nu).</div>
+            <div class="formula-step">• <strong>Hyperspectral</strong> (centaines de bandes très fines $\Delta\lambda$) : résout les pics d'absorption étroits (types de roches).</div>
+          </div>
+        </details>
+
+        <div class="studio-workspace">
+          <div class="svg-stage">
+            <div class="svg-stage-bar">
+              <span class="svg-caption">Schéma 3 · Découpage spectral sur signatures (Roches A vs B)</span>
+              <div class="anim-btns">
+                <button type="button" class="mini-btn" id="play-btn-3" onclick="toggleBlockPlay(3)">Pause</button>
+              </div>
+            </div>
+            <svg id="svg-3" class="studio-svg" viewBox="0 0 720 340" role="img" aria-label="Découpage spectral panchromatique, multispectral et hyperspectral sur courbes de réflectance"></svg>
+          </div>
+
+          <aside class="inspect-panel" aria-label="Panneau d'inspection Bloc 3">
+            <div class="inspect-head">
+              <span class="cell-label">Panneau d'inspection</span>
+              <span class="mono-kicker">Spectre λ (µm)</span>
+            </div>
+            <div class="control-group">
+              <span class="control-label">Mode du capteur</span>
+              <div class="seg-row">
+                <button type="button" class="seg-btn" id="b3-pan" onclick="setB3Mode('pan')">Panchromatique</button>
+                <button type="button" class="seg-btn is-active" id="b3-multi" onclick="setB3Mode('multi')">Multispectral</button>
+                <button type="button" class="seg-btn" id="b3-hyper" onclick="setB3Mode('hyper')">Hyperspectral</button>
+              </div>
+            </div>
+            <div class="readout-grid">
+              <div class="readout-tile is-violet">
+                <span class="readout-k">Nombre de bandes</span>
+                <span class="readout-v" id="b3-bands">4 bandes</span>
+              </div>
+              <div class="readout-tile">
+                <span class="readout-k">Largeur Δλ</span>
+                <span class="readout-v" id="b3-width">Moyenne</span>
+              </div>
+              <div class="readout-tile is-green">
+                <span class="readout-k">Eau / Végétation</span>
+                <span class="readout-v" id="b3-broad">Séparées</span>
+              </div>
+              <div class="readout-tile is-amber">
+                <span class="readout-k">Types de roches</span>
+                <span class="readout-v" id="b3-rocks">Partiel</span>
+              </div>
+            </div>
+            <p class="inspect-note" id="b3-note">En multispectral, les grandes classes (eau, végétation) sont bien séparées, mais deux roches très proches peuvent nécessiter l'hyperspectral.</p>
+          </aside>
+        </div>
+      </article>
+
+      <!-- BLOC 4 : RÉSOLUTION RADIOMÉTRIQUE -->
+      <article id="bloc-4" class="concept-block">
+        <div class="block-header">
+          <div class="block-title-wrap">
+            <span class="block-num is-amber">BLOC 04 · PAGES 109–112</span>
+            <h2 class="block-title">Résolution radiométrique : codage en bits et finesse de contraste</h2>
+          </div>
+          <button type="button" class="mastery-toggle" id="mastery-btn-4" onclick="toggleMastery(4)">Marquer maîtrisé</button>
+        </div>
+
+        <div class="info-trio">
+          <div class="info-cell">
+            <span class="cell-label">Définition courte</span>
+            <p>La résolution radiométrique correspond à la capacité d'un système d'acquisition à distinguer entre <strong>deux niveaux d'énergie voisins</strong>. Elle est exprimée par le nombre de bits utilisés pour coder l'intensité enregistrée.</p>
+          </div>
+          <div class="info-cell is-exam">
+            <span class="cell-label">Repère examen</span>
+            <p><strong>1 bit</strong> = $2^1 = 2$ niveaux ; <strong>2 bits</strong> = $4$ ; <strong>4 bits</strong> = $16$ ($0\text{–}15$) ; <strong>8 bits</strong> = $256$ ($0\text{–}255$, noir = $0$, blanc = $255$) ; <strong>16 bits</strong> = $65\,536$ ($0\text{–}65\,535$). Deux niveaux confondus en 8 bits sont distingués en 16 bits.</p>
+          </div>
+          <div class="info-cell is-simple">
+            <span class="cell-label">Explication simple</span>
+            <p>Plus il y a de bits, plus l'échelle de gris comporte de marches fines. Le capteur devient sensible à de très petites variations d'énergie réfléchie, révélant beaucoup plus de détails subtils.</p>
+          </div>
+        </div>
+
+        <details class="formula-drawer">
+          <summary>Formule &amp; étapes dépliables : nombre de niveaux d'intensité $N = 2^b$</summary>
+          <div class="formula-body">
+            <div class="formula-step">1. Soit $b$ le nombre de bits de codage binaire : $N = 2^b$ niveaux de gris possibles.</div>
+            <div class="formula-step">2. Les comptes numériques entiers s'étendent de $0$ (intensité nulle, noir) à $2^b - 1$ (intensité maximale, blanc).</div>
+            <div class="formula-step">3. Comparaison : $b=4 \Rightarrow [0,\,15]$ (faible) ; $b=8 \Rightarrow [0,\,255]$ ; $b=16 \Rightarrow [0,\,65\,535]$ (très fine).</div>
+          </div>
+        </details>
+
+        <div class="studio-workspace">
+          <div class="svg-stage">
+            <div class="svg-stage-bar">
+              <span class="svg-caption">Schéma 4 · Quantification binaire &amp; niveaux de gris</span>
+              <div class="anim-btns">
+                <button type="button" class="mini-btn" id="play-btn-4" onclick="toggleBlockPlay(4)">Pause</button>
+              </div>
+            </div>
+            <svg id="svg-4" class="studio-svg" viewBox="0 0 720 340" role="img" aria-label="Quantification radiométrique de 1 à 16 bits et séparation de deux niveaux d'énergie voisins"></svg>
+          </div>
+
+          <aside class="inspect-panel" aria-label="Panneau d'inspection Bloc 4">
+            <div class="inspect-head">
+              <span class="cell-label">Panneau d'inspection</span>
+              <span class="mono-kicker">N = 2^b niveaux</span>
+            </div>
+            <div class="control-group">
+              <span class="control-label">Profondeur de codage (bits)</span>
+              <div class="seg-row">
+                <button type="button" class="seg-btn" id="b4-bit-1" onclick="setB4Bits(1)">1 bit</button>
+                <button type="button" class="seg-btn" id="b4-bit-2" onclick="setB4Bits(2)">2 bits</button>
+                <button type="button" class="seg-btn" id="b4-bit-4" onclick="setB4Bits(4)">4 bits</button>
+                <button type="button" class="seg-btn is-active" id="b4-bit-8" onclick="setB4Bits(8)">8 bits</button>
+                <button type="button" class="seg-btn" id="b4-bit-16" onclick="setB4Bits(16)">16 bits</button>
+              </div>
+            </div>
+            <div class="readout-grid">
+              <div class="readout-tile is-amber">
+                <span class="readout-k">Niveaux N = 2^b</span>
+                <span class="readout-v" id="b4-levels">256</span>
+              </div>
+              <div class="readout-tile">
+                <span class="readout-k">Plage de valeurs</span>
+                <span class="readout-v" id="b4-range">0 à 255</span>
+              </div>
+              <div class="readout-tile is-violet">
+                <span class="readout-k">Pas relatif</span>
+                <span class="readout-v" id="b4-step">0.391 %</span>
+              </div>
+              <div class="readout-tile is-green">
+                <span class="readout-k">Écart 0.2 % (voisin)</span>
+                <span class="readout-v" id="b4-sep">Confondus</span>
+              </div>
+            </div>
+            <p class="inspect-note" id="b4-note">En 8 bits (pas de ~0.39 %), deux signaux séparés de 0.2 % tombent dans le même entier CN ; en 16 bits, ils sont nettement séparés.</p>
+          </aside>
+        </div>
+      </article>
+
+      <!-- BLOC 5 : RÉSOLUTION TEMPORELLE -->
+      <article id="bloc-5" class="concept-block">
+        <div class="block-header">
+          <div class="block-title-wrap">
+            <span class="block-num">BLOC 05 · PAGES 113–114</span>
+            <h2 class="block-title">Résolution temporelle (répétitivité) : cycle orbital et suivi dynamique</h2>
+          </div>
+          <button type="button" class="mastery-toggle" id="mastery-btn-5" onclick="toggleMastery(5)">Marquer maîtrisé</button>
+        </div>
+
+        <div class="info-trio">
+          <div class="info-cell">
+            <span class="cell-label">Définition courte</span>
+            <p>La résolution temporelle (ou répétitivité) correspond à la période que prend un satellite pour effectuer un cycle orbital complet et acquérir une nouvelle image d'une même région.</p>
+          </div>
+          <div class="info-cell is-exam">
+            <span class="cell-label">Repère examen</span>
+            <p><strong>Piège classique</strong> : elle <strong>ne dépend pas du capteur</strong>, mais de l'<strong>orbite</strong> et du <strong>mode de manœuvre</strong>. Cours : SPOT = <strong>26 jours</strong> sans manœuvre (modifiable sur commande) ; LANDSAT TM = <strong>16 jours</strong> ; NOAA-AVHRR = <strong>14,5 jours</strong>.</p>
+          </div>
+          <div class="info-cell is-simple">
+            <span class="cell-label">Explication simple</span>
+            <p>Comparer des images multitemporelles permet de détecter les changements dans le temps (ex. croissance de la végétation). Plus la revisite est fréquente, plus le suivi d'un phénomène rapide est fidèle.</p>
+          </div>
+        </div>
+
+        <details class="formula-drawer">
+          <summary>Repère examen dépliable : facteurs de la répétitivité et manœuvre SPOT</summary>
+          <div class="formula-body">
+            <div class="formula-step">• Facteurs déterminants : uniquement l'<strong>orbite</strong> et la <strong>manœuvre du satellite</strong> (jamais les détecteurs du capteur).</div>
+            <div class="formula-step">• Cas SPOT : $26\text{ jours}$ en visée verticale standard, mais le satellite peut viser un site sur commande (oblique) pour obtenir une excellente résolution temporelle.</div>
+          </div>
+        </details>
+
+        <div class="studio-workspace">
+          <div class="svg-stage">
+            <div class="svg-stage-bar">
+              <span class="svg-caption">Schéma 5 · Cycle orbital &amp; suivi d'évolution végétale</span>
+              <div class="anim-btns">
+                <button type="button" class="mini-btn" id="play-btn-5" onclick="toggleBlockPlay(5)">Pause</button>
+              </div>
+            </div>
+            <svg id="svg-5" class="studio-svg" viewBox="0 0 720 340" role="img" aria-label="Animation de la revisite temporelle et suivi multitemporel d'une parcelle"></svg>
+          </div>
+
+          <aside class="inspect-panel" aria-label="Panneau d'inspection Bloc 5">
+            <div class="inspect-head">
+              <span class="cell-label">Panneau d'inspection</span>
+              <span class="mono-kicker">Cycle en jours</span>
+            </div>
+            <div class="control-group">
+              <span class="control-label">Satellite / Mode de visée</span>
+              <div class="seg-row">
+                <button type="button" class="seg-btn" id="b5-noaa" onclick="setB5Sat('noaa')">NOAA-AVHRR (14,5 j)</button>
+                <button type="button" class="seg-btn is-active" id="b5-landsat" onclick="setB5Sat('landsat')">Landsat TM (16 j)</button>
+                <button type="button" class="seg-btn" id="b5-spot" onclick="setB5Sat('spot')">SPOT standard (26 j)</button>
+                <button type="button" class="seg-btn" id="b5-spotcmd" onclick="setB5Sat('spotcmd')">SPOT manœuvre (~4 j)</button>
+              </div>
+            </div>
+            <div class="readout-grid">
+              <div class="readout-tile">
+                <span class="readout-k">Répétitivité</span>
+                <span class="readout-v" id="b5-period">16 jours</span>
+              </div>
+              <div class="readout-tile is-violet">
+                <span class="readout-k">Images sur 60 j</span>
+                <span class="readout-v" id="b5-count">4 acquisitions</span>
+              </div>
+              <div class="readout-tile is-amber">
+                <span class="readout-k">Dépend de</span>
+                <span class="readout-v" id="b5-dep">Orbite / manœuvre</span>
+              </div>
+              <div class="readout-tile is-green">
+                <span class="readout-k">Suivi végétation</span>
+                <span class="readout-v" id="b5-fit">Bon</span>
+              </div>
+            </div>
+            <p class="inspect-note" id="b5-note">Landsat TM repasse tous les 16 jours : sur 60 jours, il capture les grandes étapes de croissance, alors que SPOT sans manœuvre (26 j) peut manquer le pic.</p>
+          </aside>
+        </div>
+      </article>
+
+      <!-- BLOC 6 : SYNTHÈSE COMPARATIVE -->
+      <article id="bloc-6" class="concept-block">
+        <div class="block-header">
+          <div class="block-title-wrap">
+            <span class="block-num is-violet">BLOC 06 · PAGES 115–116</span>
+            <h2 class="block-title">Synthèse comparative : arbitrage des 4 résolutions à l'examen</h2>
+          </div>
+          <button type="button" class="mastery-toggle" id="mastery-btn-6" onclick="toggleMastery(6)">Marquer maîtrisé</button>
+        </div>
+
+        <div class="info-trio">
+          <div class="info-cell">
+            <span class="cell-label">Définition courte</span>
+            <p>Un système de télédétection réalise un compromis entre ses quatre résolutions (spatiale, spectrale, radiométrique, temporelle) et la superficie couverte au sol selon l'application visée.</p>
+          </div>
+          <div class="info-cell is-exam">
+            <span class="cell-label">Repère examen</span>
+            <p>Savoir identifier la résolution critique face à un énoncé : <strong>petit objet</strong> $\rightarrow$ spatiale ; <strong>roches proches</strong> $\rightarrow$ spectrale (hyperspectral) ; <strong>faible écart d'énergie</strong> $\rightarrow$ radiométrique (16 bits) ; <strong>évolution rapide</strong> $\rightarrow$ temporelle.</p>
+          </div>
+          <div class="info-cell is-simple">
+            <span class="cell-label">Explication simple</span>
+            <p>On ne peut pas tout maximiser sans contrepartie : affiner la résolution spatiale réduit la surface visible par le capteur. On choisit donc la priorité dictée par la cible et sa dynamique.</p>
+          </div>
+        </div>
+
+        <div class="studio-workspace">
+          <div class="svg-stage">
+            <div class="svg-stage-bar">
+              <span class="svg-caption">Schéma 6 · Matrice cliquable d'arbitrage des 4 résolutions</span>
+              <div class="anim-btns">
+                <button type="button" class="mini-btn" id="play-btn-6" onclick="toggleBlockPlay(6)">Pause</button>
+              </div>
+            </div>
+            <svg id="svg-6" class="studio-svg" viewBox="0 0 720 340" role="img" aria-label="Matrice interactive d'arbitrage entre résolution spatiale, spectrale, radiométrique et temporelle"></svg>
+          </div>
+
+          <aside class="inspect-panel" aria-label="Panneau d'inspection Bloc 6">
+            <div class="inspect-head">
+              <span class="cell-label">Cas d'examen cliquables</span>
+              <span class="mono-kicker">Arbitrage</span>
+            </div>
+            <div class="control-group">
+              <span class="control-label">Choisir un objectif d'observation</span>
+              <div class="seg-row">
+                <button type="button" class="seg-btn is-active" id="b6-case-urb" onclick="setB6Case('urb')">Petits objets</button>
+                <button type="button" class="seg-btn" id="b6-case-rock" onclick="setB6Case('rock')">Types de roches</button>
+                <button type="button" class="seg-btn" id="b6-case-veg" onclick="setB6Case('veg')">Croissance végétale</button>
+                <button type="button" class="seg-btn" id="b6-case-rad" onclick="setB6Case('rad')">Nuances d'énergie</button>
+              </div>
+            </div>
+            <div class="readout-grid">
+              <div class="readout-tile">
+                <span class="readout-k">Priorité n° 1</span>
+                <span class="readout-v" id="b6-prio">Spatiale</span>
+              </div>
+              <div class="readout-tile is-amber">
+                <span class="readout-k">Compromis / Coût</span>
+                <span class="readout-v" id="b6-trade">Fauchée réduite</span>
+              </div>
+              <div class="readout-tile is-violet">
+                <span class="readout-k">Référence cours</span>
+                <span class="readout-v" id="b6-ref">Pixel &le; objet</span>
+              </div>
+              <div class="readout-tile is-green">
+                <span class="readout-k">Risque si négligée</span>
+                <span class="readout-v" id="b6-risk">Pixel mixte</span>
+              </div>
+            </div>
+            <p class="inspect-note" id="b6-note">Pour identifier de petits objets, il faut un pixel plus petit que l'objet (haute résolution spatiale), au prix d'une surface couverte plus étroite.</p>
+          </aside>
+        </div>
+      </article>
+    </section>
+
+    <!-- ==================== ONGLET 2 : 4 EXERCICES CORRIGÉS ==================== -->
+    <section id="panel-exercices" class="tab-panel" aria-label="Exercices corrigés pas à pas">
+      <div class="section-banner">
+        <div>
+          <h2>4 exercices corrigés pas à pas</h2>
+          <p>Entraînez-vous sur les 4 situations classiques des pages 100–116 avant de passer au QCM ou aux examens écrits. Dépliez les étapes une par une.</p>
+        </div>
+        <div class="anim-btns">
+          <button type="button" class="btn-secondary" onclick="toggleAllExerciseSteps(true)">Tout déplier</button>
+          <button type="button" class="btn-secondary" onclick="toggleAllExerciseSteps(false)">Tout replier</button>
+        </div>
+      </div>
+
+      <article class="exercise-card">
+        <div class="exercise-head">
+          <h3 class="block-title">Exercice 1 · Image numérique (matrice, pixels et codage 8 bits)</h3>
+          <span class="qcm-tag">Pages 100–102</span>
+        </div>
+        <p class="exercise-prompt">Une scène SPOT couvre $60\text{ km} \times 60\text{ km}$ avec une résolution spatiale de $20\text{ m} \times 20\text{ m}$ et un codage sur $8\text{ bits}$. Calculez les dimensions de la matrice, le nombre total de pixels et l'intervalle des Comptes Numériques (CN). Comparez avec une scène de même dimension ($60\text{ km} \times 60\text{ km}$) observée à $30\text{ m} \times 30\text{ m}$ (Landsat).</p>
+        <div class="steps-stack">
+          <details class="step-drawer">
+            <summary>Étape 1 · Conversion de la scène et calcul des lignes/colonnes (SPOT 20 m)</summary>
+            <p>$60\text{ km} = 60\,000\text{ m}$. En divisant par la taille du pixel ($20\text{ m}$) : $N_{\text{lignes}} = N_{\text{colonnes}} = \dfrac{60\,000}{20} = 3\,000$. L'image SPOT est donc un tableau de $3\,000 \times 3\,000$.</p>
+          </details>
+          <details class="step-drawer">
+            <summary>Étape 2 · Nombre total de pixels et valeurs CN sur 8 bits</summary>
+            <p>Nombre de pixels SPOT : $3\,000 \times 3\,000 = 9\,000\,000\text{ pixels}$. En $8\text{ bits}$, chaque pixel prend un entier parmi $2^8 = 256$ valeurs possibles, comprises entre $0$ et $255$.</p>
+          </details>
+          <details class="step-drawer">
+            <summary>Étape 3 · Comparaison à 30 m (Landsat)</summary>
+            <p>À $30\text{ m}$ : $\dfrac{60\,000}{30} = 2\,000\text{ lignes} \times 2\,000\text{ colonnes} = 4\,000\,000\text{ pixels}$. En réduisant la taille du pixel (de $30\text{ m}$ à $20\text{ m}$), on augmente le nombre de pixels pour une même scène.</p>
+          </details>
+        </div>
+      </article>
+
+      <article class="exercise-card">
+        <div class="exercise-head">
+          <h3 class="block-title">Exercice 2 · Résolution spatiale et pixel mixte</h3>
+          <span class="qcm-tag">Pages 103–105</span>
+        </div>
+        <p class="exercise-prompt">On observe un bâtiment carré de $12\text{ m} \times 12\text{ m}$ entouré de sol nu avec deux capteurs : SPOT ($20\text{ m} \times 20\text{ m}$) et Landsat ($30\text{ m} \times 30\text{ m}$). Ce bâtiment est-il différencié ? Que mesure le pixel dans ce cas ? Quel capteur faudrait-il pour le discriminer ?</p>
+        <div class="steps-stack">
+          <details class="step-drawer">
+            <summary>Étape 1 · Test de la condition de discrimination</summary>
+            <p>Pour différencier un élément au sol, sa dimension doit être $\ge$ à la cellule de résolution. Ici, $12\text{ m} &lt; 20\text{ m}$ (SPOT) et $12\text{ m} &lt; 30\text{ m}$ (Landsat) : le bâtiment n'est différencié par aucun des deux.</p>
+          </details>
+          <details class="step-drawer">
+            <summary>Étape 2 · Comportement du pixel mixte</summary>
+            <p>Comme l'élément est plus petit que la cellule de résolution, c'est l'<strong>énergie moyenne</strong> des éléments présents dans la cellule (bâtiment + sol nu voisin) qui est captée.</p>
+          </details>
+          <details class="step-drawer">
+            <summary>Étape 3 · Condition pour le distinguer et effet sur la fauchée</summary>
+            <p>Il faut un capteur de résolution spatiale plus fine ($\le 12\text{ m}$). Rappel du cours : plus la résolution spatiale augmente, plus la superficie de la surface visible par le capteur diminue.</p>
+          </details>
+        </div>
+      </article>
+
+      <article class="exercise-card">
+        <div class="exercise-head">
+          <h3 class="block-title">Exercice 3 · Résolution radiométrique (4 bits, 8 bits, 16 bits)</h3>
+          <span class="qcm-tag">Pages 109–112</span>
+        </div>
+        <p class="exercise-prompt">Calculez le nombre de niveaux d'intensité disponibles et l'intervalle des valeurs pour des capteurs codant sur $4\text{ bits}$, $8\text{ bits}$ et $16\text{ bits}$. Expliquez pourquoi deux niveaux de rayonnement voisins peuvent être confondus en $8\text{ bits}$ mais séparés en $16\text{ bits}$.</p>
+        <div class="steps-stack">
+          <details class="step-drawer">
+            <summary>Étape 1 · Calcul pour 4 bits</summary>
+            <p>$N = 2^4 = 16$ valeurs possibles, allant de $0$ à $15$. La résolution radiométrique est faible.</p>
+          </details>
+          <details class="step-drawer">
+            <summary>Étape 2 · Calcul pour 8 bits et 16 bits</summary>
+            <p>En $8\text{ bits}$ : $N = 2^8 = 256$ niveaux, de $0$ (noir, intensité nulle) à $255$ (blanc). En $16\text{ bits}$ : $N = 2^{16} = 65\,536$ niveaux, de $0$ à $65\,535$.</p>
+          </details>
+          <details class="step-drawer">
+            <summary>Étape 3 · Interprétation physique</summary>
+            <p>Plus la résolution radiométrique est fine, plus le capteur est sensible à de petites différences dans l'intensité de l'énergie reçue. Un intervalle qui tient sur 1 seul entier parmi $256$ (8 bits) est subdivisé en $256$ sous-niveaux en $16\text{ bits}$.</p>
+          </details>
+        </div>
+      </article>
+
+      <article class="exercise-card">
+        <div class="exercise-head">
+          <h3 class="block-title">Exercice 4 · Choix de la résolution déterminante</h3>
+          <span class="qcm-tag">Pages 103–116</span>
+        </div>
+        <p class="exercise-prompt">Indiquez, pour chacun des 3 cas suivants, la résolution prioritaire à exiger et justifiez brièvement à partir du cours : (a) distinguer différents types de roches ; (b) détecter les stades continus de croissance de la végétation ; (c) identifier des objets de petite taille en milieu hétérogène.</p>
+        <div class="steps-stack">
+          <details class="step-drawer">
+            <summary>Étape 1 · Cas (a) : différents types de roches</summary>
+            <p><strong>Résolution spectrale</strong> (capteur <strong>hyperspectral</strong>). Contrairement à des classes larges (eau, végétation), différents types de roches exigent des intervalles de longueurs d'onde très fins (centaines de bandes dans le visible, PIR et IRM).</p>
+          </details>
+          <details class="step-drawer">
+            <summary>Étape 2 · Cas (b) : croissance continue de la végétation</summary>
+            <p><strong>Résolution temporelle (répétitivité)</strong>. Durant la croissance, les caractéristiques spectrales évoluent continuellement ; la détection des changements dépend de la fréquence d'acquisition d'images multitemporelles (ex. NOAA-AVHRR $14{,}5\text{ j}$, Landsat TM $16\text{ j}$, ou SPOT avec visée sur commande).</p>
+          </details>
+          <details class="step-drawer">
+            <summary>Étape 3 · Cas (c) : objets de petite taille</summary>
+            <p><strong>Résolution spatiale</strong> (haute/fine). Il faut une cellule de résolution inférieure ou égale à la taille de l'objet pour éviter l'effet de moyenne du pixel mixte.</p>
+          </details>
+        </div>
+      </article>
+    </section>
+
+    <!-- ==================== ONGLET 3 : QCM (30 QUESTIONS) ==================== -->
+    <section id="panel-qcm" class="tab-panel" aria-label="QCM de 30 questions">
+      <div class="qcm-toolbar">
+        <div>
+          <h2 style="margin:0 0 var(--space-xs); font-size: var(--headline-size);">QCM Entraînement · 30 questions (Pages 100–116)</h2>
+          <span class="mono-kicker">Correction immédiate · Pièges d'examen inclus</span>
+        </div>
+        <div class="header-controls">
+          <span class="score-pill" id="qcm-score-pill">Score : 0 / 30</span>
+          <select id="qcm-filter" class="mini-btn" style="min-height:44px; padding:0 var(--space-md);" onchange="renderQcmList()" aria-label="Filtrer les questions du QCM">
+            <option value="all">Toutes (30)</option>
+            <option value="unanswered">Non répondues</option>
+            <option value="wrong">Erreurs à revoir</option>
+          </select>
+          <button type="button" class="btn-secondary" id="qcm-reset-btn" onclick="resetQcm(this)">Réinitialiser</button>
+        </div>
+      </div>
+
+      <div id="qcm-list" class="qcm-list"></div>
+    </section>
+
+    <!-- ==================== ONGLET 4 : EXAMENS BLANCS (DS & FINAL ÉCRITS) ==================== -->
+    <section id="panel-examens" class="tab-panel" aria-label="Examens blancs écrits DS et Final">
+      <div class="section-banner">
+        <div>
+          <h2>Examens Blancs Écrits — DS &amp; Final (4 sujets chacun)</h2>
+          <p>Épreuves exclusivement <strong>rédactionnelles</strong> (sans QCM). Rédigez vos 4 réponses puis soumettez votre copie pour débloquer le corrigé détaillé.</p>
+        </div>
+        <div class="exam-switcher">
+          <button type="button" class="seg-btn is-active" id="exam-tab-ds" onclick="switchExamMode('ds')">Examen Blanc 1 · DS</button>
+          <button type="button" class="seg-btn" id="exam-tab-final" onclick="switchExamMode('final')">Examen Blanc 2 · Final</button>
+        </div>
+      </div>
+
+      <div class="exam-notice" id="exam-lock-notice">
+        <strong>Corrigé strictement masqué :</strong> les corrigés des 4 sujets restent verrouillés jusqu'à la soumission de votre copie écrite.
+      </div>
+
+      <div id="exam-subjects-container" style="display:flex; flex-direction:column; gap:var(--space-md);"></div>
+
+      <div class="exam-submit-bar">
+        <div>
+          <span class="inline-status" id="exam-status-msg">Rédigez vos 4 réponses puis cliquez sur « Soumettre ma copie ».</span>
+        </div>
+        <div class="header-controls">
+          <button type="button" class="btn-secondary" id="exam-reset-btn" onclick="resetCurrentExam(this)">Nouvel essai (re-verrouiller)</button>
+          <button type="button" class="btn-primary" id="exam-submit-btn" onclick="submitCurrentExam()">Soumettre ma copie</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="studio-footer">
+    <span>Support exclusif : Pages 100–116 (Image numérique &amp; 4 résolutions) · SIE / EEIA · FSA Taroudant</span>
+    <span id="footer-storage-status">Sauvegarde automatique active</span>
+  </footer>
+
+  <api-shim></api-shim>
+  <script>
+    (function () {
+      'use strict';
+
+      /* ================= UTILITAIRES SÛRS & ANTI-NaN ================= */
+      function safeNum(val, fallback) {
+        var n = Number(val);
+        return Number.isFinite(n) ? n : (fallback || 0);
+      }
+
+      function clamp(val, min, max) {
+        var n = safeNum(val, min);
+        if (n < min) return min;
+        if (n > max) return max;
+        return n;
+      }
+
+      function renderMathSafe(rootEl) {
+        try {
+          if (typeof window.renderMathInElement === 'function' && rootEl) {
+            window.renderMathInElement(rootEl, {
+              delimiters: [
+                { left: '$$', right: '$$', display: true },
+                { left: '$', right: '$', display: false }
+              ],
+              throwOnError: false
+            });
+          }
+        } catch (err) {
+          /* Ignorer silencieusement si KaTeX n'est pas encore prêt */
+        }
+      }
+
+      /* ================= ÉTAT GLOBAL PERSISTANT ================= */
+      var appState = {
+        theme: 'light',
+        activeTab: 'cours',
+        mastery: { 1: false, 2: false, 3: false, 4: false, 5: false, 6: false },
+        globalSpeed: 1,
+        globalPlaying: true,
+        blockPlaying: { 1: true, 2: true, 3: true, 4: true, 5: true, 6: true },
+        b1Mode: 'both',
+        b1SelectedCell: 0,
+        b2PixelSize: 20,
+        b3Mode: 'multi',
+        b4Bits: 8,
+        b5Sat: 'landsat',
+        b6Case: 'urb',
+        qcmAnswers: {},
+        activeExam: 'ds',
+        exams: {
+          ds: { answers: ['', '', '', ''], submitted: false },
+          final: { answers: ['', '', '', ''], submitted: false }
+        }
+      };
+
+      var saveTimeout = null;
+      function scheduleSave() {
+        if (saveTimeout) clearTimeout(saveTimeout);
+        saveTimeout = setTimeout(function () {
+          try {
+            if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+              window.notebookAppApi.setAppState(appState);
+            }
+          } catch (e) {
+            /* Hors conteneur hôte */
+          }
+        }, 120);
+      }
+
+      /* ================= DONNÉES PÉDAGOGIQUES (QCM & EXAMENS) ================= */
+      var QCM_DATA = [
+        { id: 1, tag: `Image numérique`, stem: `Comment sont stockées les mesures des capteurs de télédétection ?`, opts: [`Sous forme de fichiers vectoriels uniquement`, `Sous forme de grilles appelées images numériques`, `Uniquement sur pellicule argentique`, `Sous forme d'ondes analogiques non codées`], ans: 1, exp: `Les mesures des capteurs sont stockées sous forme de grilles : des images numériques constituées d'une matrice de pixels.` },
+        { id: 2, tag: `Image numérique`, stem: `Que signifie le terme « pixel » ?`, opts: [`Picture Element`, `Pixel Index Level`, `Photo Integrated Line`, `Primary Sensor Cell`], ans: 0, exp: `Pixel est l'abréviation de Picture Element, l'élément élémentaire d'une image numérique.` },
+        { id: 3, tag: `Image numérique`, stem: `De quoi dépend la valeur (Compte Numérique) attribuée à un pixel ?`, opts: [`Uniquement du numéro de ligne`, `De la date d'archivage`, `De l'intensité du signal (réflexion, émission ou rétro-diffusion)`, `Du nombre de satellites en orbite`], ans: 2, exp: `La valeur du pixel (Compte Numérique) dépend directement de l'intensité du signal mesuré par le capteur.` },
+        { id: 4, tag: `Image numérique`, stem: `Une image SPOT de 60 km × 60 km avec des pixels de 20 m × 20 m correspond à un tableau de :`, opts: [`300 lignes × 300 colonnes`, `600 lignes × 600 colonnes`, `3 000 lignes × 3 000 colonnes`, `1 200 lignes × 1 200 colonnes`], ans: 2, exp: `60 000 m / 20 m = 3 000 lignes et 3 000 colonnes (soit 9 000 000 pixels).` },
+        { id: 5, tag: `Image numérique`, stem: `Lors du passage du signal analogique à l'image numérique sur 8 bits, les entiers sont compris entre :`, opts: [`1 et 256`, `0 et 255`, `0 et 128`, `0 et 65 535`], ans: 1, exp: `Sur 8 bits, il y a 2^8 = 256 valeurs entières possibles, codées de 0 à 255.` },
+        { id: 6, tag: `Image numérique`, stem: `Dans le concept d'image numérique, que désigne le découpage « spatial » ?`, opts: [`Le découpage de la zone observée en pixels caractéristiques de la résolution spatiale`, `Le découpage des longueurs d'onde en bandes`, `La conversion du signal en entiers binaires`, `Le calcul de la période orbitale`], ans: 0, exp: `Le volet spatial découpe la scène en surfaces élémentaires (pixels) ; le volet numérique code le signal en entiers.` },
+        { id: 7, tag: `Résolutions`, stem: `Combien de types de résolution caractérisent un capteur de télédétection dans le cours ?`, opts: [`2 types`, `3 types`, `4 types`, `5 types`], ans: 2, exp: `Les 4 résolutions sont : spatiale, spectrale, radiométrique et temporelle.` },
+        { id: 8, tag: `Spatiale`, stem: `Quelle est la définition de la résolution spatiale ?`, opts: [`La durée d'un cycle orbital complet`, `La plus petite distance permettant de discriminer deux objets voisins`, `Le nombre de bits utilisés pour coder le gris`, `La largeur d'une bande spectrale`], ans: 1, exp: `La résolution spatiale est la plus petite distance permettant de discriminer deux objets voisins.` },
+        { id: 9, tag: `Spatiale`, stem: `De quoi dépend directement l'aire de la surface visible correspondant au pixel ?`, opts: [`Du Champ de Vision Instantané (CVI) multiplié par la distance de la surface au capteur`, `Du nombre de bandes spectrales`, `De la durée du cycle orbital`, `Uniquement du codage en 8 ou 16 bits`], ans: 0, exp: `Le CVI (cône visible du capteur) multiplié par la distance surface-capteur détermine l'aire du pixel.` },
+        { id: 10, tag: `Spatiale`, stem: `Quelles sont les résolutions spatiales citées dans le cours pour SPOT et Landsat ?`, opts: [`SPOT : 10 m × 10 m ; Landsat : 20 m × 20 m`, `SPOT : 20 m × 20 m ; Landsat : 30 m × 30 m`, `SPOT : 30 m × 30 m ; Landsat : 60 m × 60 m`, `SPOT : 5 m × 5 m ; Landsat : 15 m × 15 m`], ans: 1, exp: `Le cours donne explicitement 20 m × 20 m pour SPOT et 30 m × 30 m pour Landsat.` },
+        { id: 11, tag: `Spatiale (Piège)`, stem: `Que se passe-t-il si un élément au sol est plus petit que la cellule de résolution ?`, opts: [`Il est détecté avec une meilleure netteté`, `Il est ignoré et son compte numérique vaut 0`, `Il n'est pas différencié : c'est l'énergie moyenne des éléments de la cellule qui est captée`, `Il double la taille du pixel voisin`], ans: 2, exp: `Pour être différencié, un objet doit être >= à la cellule. Sinon, on obtient un pixel mixte (énergie moyenne).` },
+        { id: 12, tag: `Spatiale (Piège)`, stem: `Que devient la superficie de la surface visible par le capteur lorsque la résolution spatiale augmente ?`, opts: [`Elle augmente proportionnellement`, `Elle reste constante`, `Elle diminue`, `Elle devient infinie`], ans: 2, exp: `Remarque clé du cours : plus la résolution augmente (pixel plus petit), plus la superficie de la surface visible diminue.` },
+        { id: 13, tag: `Spatiale`, stem: `Sur une même image, si l'on augmente le nombre de pixels, comment évolue la taille de chaque pixel ?`, opts: [`Elle augmente`, `Elle diminue`, `Elle ne change pas`, `Elle passe automatiquement à 30 m`], ans: 1, exp: `En augmentant le nombre de pixels d'une même image, on réduit la taille de chaque pixel.` },
+        { id: 14, tag: `Spatiale`, stem: `Une résolution spatiale qualifiée de « basse ou grossière » permet de voir :`, opts: [`Les détails millimétriques`, `Seulement les grands ensembles`, `Uniquement les bâtiments inférieurs à 1 m`, `Les centaines de bandes spectrales`], ans: 1, exp: `En résolution basse ou grossière, seuls les grands ensembles sont visibles ; la haute résolution identifie les petits éléments.` },
+        { id: 15, tag: `Spectrale`, stem: `Pour séparer des classes très larges comme l'eau et la végétation, quel type d'intervalle spectral suffit ?`, opts: [`Un intervalle de longueurs d'onde assez grand (ex. visible et infrarouge)`, `Uniquement l'ultraviolet lointain`, `Obligatoirement 500 bandes hyperspectrales`, `Une seule bande radar`], ans: 0, exp: `Des classes très larges (eau, végétation) sont séparées avec un intervalle de longueurs d'onde assez grand.` },
+        { id: 16, tag: `Spectrale`, stem: `Pour différencier des classes spécifiques comme différents types de roches, il faut :`, opts: [`Réduire le nombre de bits à 2`, `Utiliser un intervalle de longueurs d'onde beaucoup plus fin (haute résolution spectrale)`, `Utiliser une pellicule noir et blanc`, `Augmenter la période orbitale`], ans: 1, exp: `Différents types de roches nécessitent un intervalle spectral beaucoup plus fin, donc une résolution spectrale plus grande.` },
+        { id: 17, tag: `Spectrale`, stem: `Quelle est la particularité des capteurs hyperspectraux ?`, opts: [`Ils n'enregistrent qu'une seule bande en noir et blanc`, `Ils détectent des centaines de bandes spectrales très fines dans le visible, PIR et IRM`, `Ils fonctionnent uniquement à 1 bit`, `Ils ont une résolution temporelle fixe de 26 jours`], ans: 1, exp: `Les capteurs hyperspectraux détectent des centaines de bandes spectrales très fines (visible, proche IR, IR moyen).` },
+        { id: 18, tag: `Spectrale (Piège)`, stem: `Pourquoi une pellicule couleur a-t-elle une résolution spectrale plus élevée qu'une pellicule noir et blanc ?`, opts: [`Parce qu'elle distingue le bleu, le vert et le rouge au lieu de tout mélanger en une bande`, `Parce qu'elle capte les hyperfréquences`, `Parce que ses pixels mesurent 5 m`, `Parce qu'elle utilise 16 bits`], ans: 0, exp: `La pellicule N&B intègre presque tout le visible (résolution spectrale grossière), alors que la couleur distingue B, V et R.` },
+        { id: 19, tag: `Radiométrique`, stem: `À quoi correspond la résolution radiométrique ?`, opts: [`À la capacité de distinguer deux objets proches dans l'espace`, `À la capacité d'un système d'acquisition à distinguer entre deux niveaux d'énergie voisins`, `Au temps nécessaire pour un tour de Terre`, `À la taille de la fauchée au sol`], ans: 1, exp: `La résolution radiométrique mesure la sensibilité du capteur à distinguer deux niveaux d'énergie voisins.` },
+        { id: 20, tag: `Radiométrique`, stem: `Pour un codage sur 4 bits, combien de niveaux d'intensité sont disponibles et quelles sont les valeurs ?`, opts: [`4 valeurs (0 à 3)`, `8 valeurs (0 à 7)`, `16 valeurs (0 à 15)`, `256 valeurs (0 à 255)`], ans: 2, exp: `2^4 = 16 valeurs possibles, numérotées de 0 à 15.` },
+        { id: 21, tag: `Radiométrique`, stem: `Dans l'affichage en niveaux de gris sur 8 bits, que représentent les valeurs 0 et 255 ?`, opts: [`0 = blanc et 255 = noir`, `0 = noir (intensité nulle) et 255 = blanc (intensité maximale)`, `0 = eau et 255 = végétation`, `0 = erreur et 255 = pixel mixte`], ans: 1, exp: `Le noir représente 0 (intensité lumineuse nulle) et le blanc la valeur maximale (255 en 8 bits).` },
+        { id: 22, tag: `Radiométrique`, stem: `Combien de niveaux de gris offre un capteur utilisant 16 bits ?`, opts: [`256 (0 à 255)`, `1 024 (0 à 1 023)`, `65 536 (0 à 65 535)`, `16 384 (0 à 16 383)`], ans: 2, exp: `2^{16} = 65 536 niveaux, allant de 0 à 65 535.` },
+        { id: 23, tag: `Radiométrique`, stem: `Deux niveaux de rayonnement voisins confondus sur 8 bits peuvent être distingués sur :`, opts: [`1 bit`, `2 bits`, `4 bits`, `16 bits`], ans: 3, exp: `Sur 16 bits (65 536 niveaux), le pas de quantification est bien plus fin qu'en 8 bits (256 niveaux).` },
+        { id: 24, tag: `Radiométrique`, stem: `Pour un capteur 2 bits, quelles sont les quatre combinaisons binaires citées dans le cours ?`, opts: [`00, 01, 10, 11`, `0, 1, 2, 3`, `000, 001, 010, 111`, `10, 20, 30, 40`], ans: 0, exp: `En binaire sur 2 bits : 00, 01, 10 et 11 (2^2 = 4 niveaux).` },
+        { id: 25, tag: `Temporelle`, stem: `Que représente la résolution temporelle (ou répétitivité) ?`, opts: [`La durée d'exposition d'une photographie`, `La période que prend un satellite pour effectuer un cycle orbital complet`, `Le nombre de bits transmis par seconde`, `La largeur spectrale du proche infrarouge`], ans: 1, exp: `Elle correspond à la période nécessaire pour qu'un satellite effectue un cycle orbital complet.` },
+        { id: 26, tag: `Temporelle (Piège)`, stem: `De quoi dépend la résolution temporelle d'un système satellitaire ?`, opts: [`Uniquement de la taille des détecteurs du capteur`, `De l'orbite et du mode de manœuvre du satellite (pas du capteur)`, `Du codage 8 bits ou 16 bits`, `De la signature spectrale des roches`], ans: 1, exp: `Piège classique : le cours précise que cette résolution ne dépend pas du capteur mais de l'orbite et du mode de manœuvre.` },
+        { id: 27, tag: `Temporelle`, stem: `Sans manœuvre, quelle est la résolution temporelle du satellite SPOT ?`, opts: [`14,5 jours`, `16 jours`, `26 jours`, `30 jours`], ans: 2, exp: `Sans manœuvre, la résolution temporelle de SPOT est de 26 jours.` },
+        { id: 28, tag: `Temporelle`, stem: `Quelles sont les résolutions temporelles de LANDSAT TM et NOAA-AVHRR selon le cours ?`, opts: [`LANDSAT TM : 16 jours ; NOAA-AVHRR : 14,5 jours`, `LANDSAT TM : 26 jours ; NOAA-AVHRR : 16 jours`, `LANDSAT TM : 14,5 jours ; NOAA-AVHRR : 26 jours`, `LANDSAT TM : 30 jours ; NOAA-AVHRR : 20 jours`], ans: 0, exp: `Cours : 26 jours pour SPOT (sans manœuvre), 16 jours pour LANDSAT TM et 14,5 jours pour NOAA-AVHRR.` },
+        { id: 29, tag: `Temporelle`, stem: `Comment le satellite SPOT peut-il assurer une excellente résolution temporelle malgré ses 26 jours de cycle ?`, opts: [`En passant en 16 bits`, `En offrant la possibilité de viser un site sur commande`, `En réduisant la taille de ses pixels à 1 m`, `En utilisant des bandes hyperspectrales`], ans: 1, exp: `SPOT offre la possibilité de viser un site sur commande (manœuvre oblique) pour raccourcir le délai de revisite.` },
+        { id: 30, tag: `Temporelle`, stem: `Quel est l'intérêt majeur des images multitemporelles ?`, opts: [`Éliminer le besoin de résolution spatiale`, `Détecter les changements dans le temps (ex. croissance de la végétation)`, `Transformer une image 4 bits en 16 bits`, `Augmenter la taille des pixels`], ans: 1, exp: `La comparaison d'images multitemporelles permet de détecter les changements temporels comme la croissance continue de la végétation.` }
+      ];
+
+      var EXAMS_DATA = {
+        ds: {
+          title: `Examen Blanc 1 — Devoir Surveillé (DS)`,
+          subjects: [
+            {
+              id: `ds-1`,
+              title: `Sujet 1 · Image numérique et numérisation (5 pts)`,
+              prompt: `Expliquez ce qu'est une image numérique en télédétection en précisant les rôles respectifs du découpage spatial et du codage numérique. Illustrez votre réponse par l'exemple d'une scène SPOT de 60 km × 60 km à 20 m de résolution codée sur 8 bits.`,
+              solution: `<strong>Éléments attendus (5 pts) :</strong><br>
+              1. <em>Définition :</em> Matrice à deux dimensions d'éléments égaux (pixels = Picture Element), repérés par des coordonnées (ligne, colonne) et une valeur entière appelée Compte Numérique (CN) proportionnelle à l'intensité du signal (réflexion, émission ou rétro-diffusion).<br>
+              2. <em>Volet spatial :</em> Découpage de la zone observée en pixels caractéristiques de la résolution spatiale.<br>
+              3. <em>Volet numérique :</em> Codage du signal analogique continu en entiers discrets (0 à 255 sur 8 bits, soit $2^8 = 256$ niveaux).<br>
+              4. <em>Application SPOT :</em> $60\,000 / 20 = 3\,000$ lignes $\\times$ $3\,000$ colonnes ($9\\,000\\,000$ pixels).`
+            },
+            {
+              id: `ds-2`,
+              title: `Sujet 2 · Résolution spatiale, CVI et pixel mixte (5 pts)`,
+              prompt: `Définissez la résolution spatiale et expliquez le rôle du Champ de Vision Instantané (CVI). Ensuite, expliquez ce qu'il advient lorsqu'un objet au sol est plus petit que la cellule de résolution, puis rappelez la relation entre résolution spatiale et superficie couverte.`,
+              solution: `<strong>Éléments attendus (5 pts) :</strong><br>
+              1. <em>Définition :</em> Plus petite distance permettant de discriminer deux objets voisins ; elle détermine le détail discernable.<br>
+              2. <em>Rôle du CVI :</em> Le CVI (cône visible du capteur) multiplié par la distance de la surface au capteur détermine l'aire visible au sol (correspondant au pixel). Valeurs repères : SPOT $20\\text{ m} \\times 20\\text{ m}$, Landsat $30\\text{ m} \\times 30\\text{ m}$.<br>
+              3. <em>Pixel mixte :</em> Un objet doit être $\\ge$ à la cellule de résolution pour être différencié ; s'il est plus petit, le capteur enregistre l'énergie moyenne des éléments présents dans la cellule.<br>
+              4. <em>Compromis fauchée :</em> Plus la résolution spatiale augmente, plus la superficie de la surface visible par le capteur diminue.`
+            },
+            {
+              id: `ds-3`,
+              title: `Sujet 3 · Résolution spectrale et discrimination des cibles (5 pts)`,
+              prompt: `Comparez la résolution spectrale d'une pellicule noir et blanc (panchromatique), d'une pellicule couleur, d'un capteur multispectral et d'un capteur hyperspectral. Pourquoi l'hyperspectral est-il nécessaire pour différencier certains types de roches ?`,
+              solution: `<strong>Éléments attendus (5 pts) :</strong><br>
+              1. <em>Panchromatique (N&B) :</em> Enregistre presque toutes les longueurs d'onde du visible en bloc $\\rightarrow$ résolution spectrale grossière.<br>
+              2. <em>Couleur :</em> Sensible au même domaine visible mais sépare le bleu, le vert et le rouge $\\rightarrow$ résolution spectrale plus élevée.<br>
+              3. <em>Multispectral :</em> Enregistre l'énergie sur plusieurs intervalles de longueurs d'onde distincts (sépare bien les classes larges comme eau / végétation).<br>
+              4. <em>Hyperspectral :</em> Détecte des centaines de bandes spectrales très fines (visible, PIR, IRM). Indispensable pour des classes spécifiques proches (ex. différents types de roches) exigeant des intervalles très fins.`
+            },
+            {
+              id: `ds-4`,
+              title: `Sujet 4 · Résolution radiométrique et codage binaire (5 pts)`,
+              prompt: `Définissez la résolution radiométrique. Calculez le nombre de niveaux d'intensité et la plage de valeurs pour 2 bits, 4 bits, 8 bits et 16 bits. Que signifient les valeurs extrêmes en niveaux de gris et quel est l'avantage du 16 bits par rapport au 8 bits ?`,
+              solution: `<strong>Éléments attendus (5 pts) :</strong><br>
+              1. <em>Définition :</em> Capacité d'un système d'acquisition à distinguer entre deux niveaux d'énergie voisins.<br>
+              2. <em>Calculs ($N = 2^b$, de $0$ à $2^b - 1$) :</em> 2 bits $\\rightarrow 4$ niveaux ($00, 01, 10, 11$, soit $0$ à $3$) ; 4 bits $\\rightarrow 16$ niveaux ($0$ à $15$) ; 8 bits $\\rightarrow 256$ niveaux ($0$ à $255$) ; 16 bits $\\rightarrow 65\\,536$ niveaux ($0$ à $65\\,535$).<br>
+              3. <em>Niveaux de gris :</em> 0 = noir (intensité lumineuse nulle) ; valeur max (ex. 255) = blanc.<br>
+              4. <em>Avantage 16 bits :</em> Deux niveaux de rayonnement voisins confondus en 8 bits sont séparés en 16 bits (sensibilité accrue aux faibles différences d'énergie).`
+            }
+          ]
+        },
+        final: {
+          title: `Examen Blanc 2 — Examen Final`,
+          subjects: [
+            {
+              id: `fn-1`,
+              title: `Sujet 1 · Problème complet : matrice numérique et changement de résolution (5 pts)`,
+              prompt: `Une scène de 60 km × 60 km est acquise successivement à 30 m (Landsat) puis à 20 m (SPOT). Comparez le nombre de lignes, de colonnes et le nombre total de pixels des deux matrices. Expliquez l'effet d'une réduction de la taille du pixel sur le niveau de détail et sur la surface totale observable.`,
+              solution: `<strong>Éléments attendus (5 pts) :</strong><br>
+              1. <em>Landsat (30 m) :</em> $60\\,000 / 30 = 2\\,000$ lignes $\\times 2\\,000$ colonnes $= 4\\,000\\,000$ pixels.<br>
+              2. <em>SPOT (20 m) :</em> $60\\,000 / 20 = 3\\,000$ lignes $\\times 3\\,000$ colonnes $= 9\\,000\\,000$ pixels.<br>
+              3. <em>Effet sur le détail :</em> En augmentant le nombre de pixels pour la même scène, la taille de chaque pixel diminue et les objets plus petits ($\\ge 20\\text{ m}$) deviennent identifiables.<br>
+              4. <em>Effet sur la couverture :</em> En règle générale sur un capteur, plus la résolution spatiale augmente, plus la superficie de la surface visible diminue.`
+            },
+            {
+              id: `fn-2`,
+              title: `Sujet 2 · Résolution temporelle : facteurs et comparaison satellitaire (5 pts)`,
+              prompt: `Définissez la résolution temporelle (répétitivité) et précisez de quoi elle dépend (et de quoi elle ne dépend pas). Comparez les valeurs de SPOT (avec et sans manœuvre), LANDSAT TM et NOAA-AVHRR dans le cadre du suivi de la croissance végétale.`,
+              solution: `<strong>Éléments attendus (5 pts) :</strong><br>
+              1. <em>Définition :</em> Période que prend un satellite pour effectuer un cycle orbital complet.<br>
+              2. <em>Facteurs (point clé) :</em> Elle ne dépend pas du capteur, mais uniquement de l'orbite et du mode de manœuvre du satellite.<br>
+              3. <em>Valeurs du cours :</em> SPOT = 26 jours sans manœuvre (mais visée sur commande possible $\\rightarrow$ excellente répétitivité) ; LANDSAT TM = 16 jours ; NOAA-AVHRR = 14,5 jours.<br>
+              4. <em>Suivi végétation :</em> La comparaison d'images multitemporelles détecte les changements continus (croissance), dont la précision dépend de la fréquence d'observation.`
+            },
+            {
+              id: `fn-3`,
+              title: `Sujet 3 · Quantification radiométrique et précision d'analyse (5 pts)`,
+              prompt: `Un chercheur hésite entre deux capteurs identiques en résolution spatiale et spectrale, mais l'un code sur 4 bits et l'autre sur 16 bits. Quelles différences observera-t-il sur les images en niveaux de gris et dans l'analyse de cibles aux intensités proches ?`,
+              solution: `<strong>Éléments attendus (5 pts) :</strong><br>
+              1. <em>4 bits :</em> Seulement $2^4 = 16$ valeurs (0 à 15) $\\rightarrow$ résolution radiométrique faible, transitions brutales en niveaux de gris et perte de nuances.<br>
+              2. <em>16 bits :</em> $2^{16} = 65\\,536$ niveaux (0 à 65 535) $\\rightarrow$ énorme gain dans le nombre de détails radiométriques distinguables.<br>
+              3. <em>Conclusion :</em> Le capteur 16 bits est beaucoup plus sensible aux petites différences d'intensité de l'énergie reçue et évite de confondre deux niveaux voisins.`
+            },
+            {
+              id: `fn-4`,
+              title: `Sujet 4 · Étude de cas intégrée : arbitrage des 4 résolutions (5 pts)`,
+              prompt: `Pour un projet de cartographie géologique et de suivi agricole sur la même zone, expliquez pourquoi un seul capteur simple (panchromatique, 30 m, 4 bits, 26 jours) est insuffisant. Associez à chaque besoin du projet la résolution adaptée à améliorer.`,
+              solution: `<strong>Éléments attendus (5 pts) :</strong><br>
+              1. <em>Cartographie géologique (types de roches) :</em> Le panchromatique est trop grossier ; il faut augmenter la <strong>résolution spectrale</strong> (capteur hyperspectral à centaines de bandes fines).<br>
+              2. <em>Suivi agricole dynamique :</em> 26 jours sans manœuvre est trop lent pour la croissance rapide ; il faut améliorer la <strong>résolution temporelle</strong> (ex. NOAA-AVHRR 14,5 j, Landsat 16 j, ou SPOT avec visée sur commande).<br>
+              3. <em>Petites parcelles / bordures :</em> 30 m crée des pixels mixtes sur les objets &lt; 30 m ; affiner la <strong>résolution spatiale</strong> (en acceptant une fauchée plus petite).<br>
+              4. <em>Subtiles variations de réflectance :</em> 4 bits (16 niveaux) est insuffisant ; passer à 8 ou 16 bits (<strong>résolution radiométrique</strong>).`
+            }
+          ]
+        }
+      };
+
+      /* ================= ONGLETS, THÈME ET PROGRESSION ================= */
+      function applyTheme(theme) {
+        var t = (theme === 'dark') ? 'dark' : 'light';
+        appState.theme = t;
+        document.documentElement.setAttribute('data-theme', t);
+        var btn = document.getElementById('theme-toggle');
+        if (btn) btn.textContent = (t === 'dark') ? 'Mode Jour' : 'Mode Nuit';
+      }
+
+      window.toggleTheme = function () {
+        applyTheme(appState.theme === 'dark' ? 'light' : 'dark');
+        drawAllSvgsOnce();
+        scheduleSave();
+      };
+
+      window.switchTab = function (tabId) {
+        appState.activeTab = tabId;
+        var tabs = document.querySelectorAll('.nav-tab');
+        for (var i = 0; i < tabs.length; i++) {
+          var el = tabs[i];
+          el.classList.toggle('is-active', el.getAttribute('data-tab') === tabId);
+        }
+        var panels = document.querySelectorAll('.tab-panel');
+        for (var j = 0; j < panels.length; j++) {
+          var p = panels[j];
+          p.classList.toggle('is-active', p.id === ('panel-' + tabId));
+        }
+        renderMathSafe(document.getElementById('panel-' + tabId));
+        scheduleSave();
+      };
+
+      window.scrollToBlock = function (id) {
+        var el = document.getElementById(id);
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      };
+
+      window.toggleMastery = function (idx) {
+        appState.mastery[idx] = !appState.mastery[idx];
+        updateProgressUI();
+        scheduleSave();
+      };
+
+      function updateProgressUI() {
+        var mCount = 0;
+        for (var i = 1; i <= 6; i++) {
+          var done = !!appState.mastery[i];
+          if (done) mCount++;
+          var btn = document.getElementById('mastery-btn-' + i);
+          if (btn) {
+            btn.classList.toggle('is-done', done);
+            btn.textContent = done ? 'Maîtrisé ✓' : 'Marquer maîtrisé';
+          }
+        }
+        var qCorrect = 0;
+        var qAnswered = 0;
+        for (var k = 0; k < QCM_DATA.length; k++) {
+          var q = QCM_DATA[k];
+          if (typeof appState.qcmAnswers[q.id] === 'number') {
+            qAnswered++;
+            if (appState.qcmAnswers[q.id] === q.ans) qCorrect++;
+          }
+        }
+        var pct = Math.round(((mCount / 6) * 0.5 + (qAnswered / 30) * 0.5) * 100);
+        var fill = document.getElementById('global-progress-fill');
+        var bar = document.getElementById('global-progressbar');
+        if (fill) fill.style.width = pct + '%';
+        if (bar) bar.setAttribute('aria-valuenow', String(pct));
+
+        var bCours = document.getElementById('tab-badge-cours');
+        if (bCours) bCours.textContent = mCount + '/6';
+        var bQcm = document.getElementById('tab-badge-qcm');
+        if (bQcm) bQcm.textContent = qCorrect + '/30';
+        var pill = document.getElementById('qcm-score-pill');
+        if (pill) pill.textContent = 'Score : ' + qCorrect + ' / 30 (' + qAnswered + ' rép.)';
+
+        var meta = document.getElementById('progress-summary-text');
+        if (meta) {
+          meta.textContent = 'Progression globale : ' + pct + ' % (' + mCount + '/6 notions maîtrisées · QCM ' + qCorrect + '/30)';
+        }
+      }
+
+      /* ================= CONTRÔLES DES 6 BLOCS ================= */
+      window.setGlobalSpeed = function (spd) {
+        appState.globalSpeed = safeNum(spd, 1);
+        var btns = document.querySelectorAll('[data-speed]');
+        for (var i = 0; i < btns.length; i++) {
+          btns[i].classList.toggle('is-active', safeNum(btns[i].getAttribute('data-speed'), 1) === appState.globalSpeed);
+        }
+        scheduleSave();
+      };
+
+      window.toggleGlobalPlay = function () {
+        appState.globalPlaying = !appState.globalPlaying;
+        var btn = document.getElementById('global-play-btn');
+        if (btn) btn.textContent = appState.globalPlaying ? 'Pause' : 'Lecture';
+        scheduleSave();
+      };
+
+      window.toggleBlockPlay = function (idx) {
+        appState.blockPlaying[idx] = !appState.blockPlaying[idx];
+        var btn = document.getElementById('play-btn-' + idx);
+        if (btn) btn.textContent = appState.blockPlaying[idx] ? 'Pause' : 'Lecture';
+        scheduleSave();
+      };
+
+      /* Bloc 1 */
+      var B1_MATRIX = [
+        32, 48, 86, 128, 165, 192,
+        40, 64, 118, 174, 210, 224,
+        52, 95, 148, 205, 240, 248,
+        74, 112, 168, 215, 232, 210,
+        60, 88, 134, 180, 196, 172,
+        24, 44, 78, 110, 140, 155
+      ];
+
+      window.setB1Mode = function (mode) {
+        appState.b1Mode = mode;
+        var ids = ['both', 'gray', 'cn'];
+        for (var i = 0; i < ids.length; i++) {
+          var el = document.getElementById('b1-mode-' + ids[i]);
+          if (el) el.classList.toggle('is-active', ids[i] === mode);
+        }
+        drawSvg1(animClock);
+        scheduleSave();
+      };
+
+      window.selectB1Cell = function (idx) {
+        appState.b1SelectedCell = clamp(idx, 0, 35);
+        updateB1Readouts();
+        drawSvg1(animClock);
+        scheduleSave();
+      };
+
+      function updateB1Readouts() {
+        var idx = clamp(appState.b1SelectedCell, 0, 35);
+        var r = Math.floor(idx / 6) + 1;
+        var c = (idx % 6) + 1;
+        var dn = safeNum(B1_MATRIX[idx], 0);
+        var pct = ((dn / 255) * 100).toFixed(1);
+        var bin = dn.toString(2);
+        while (bin.length < 8) bin = '0' + bin;
+
+        var eCoord = document.getElementById('b1-coord');
+        var eDn = document.getElementById('b1-dn');
+        var eAn = document.getElementById('b1-analog');
+        var eBin = document.getElementById('b1-bin');
+        if (eCoord) eCoord.textContent = 'L' + r + ' · C' + c;
+        if (eDn) eDn.textContent = 'CN = ' + dn;
+        if (eAn) eAn.textContent = pct + ' %';
+        if (eBin) eBin.textContent = bin;
+      }
+
+      /* Bloc 2 */
+      window.setB2PixelSize = function (val) {
+        appState.b2PixelSize = clamp(val, 5, 60);
+        updateB2UI();
+        drawSvg2(animClock);
+        scheduleSave();
+      };
+
+      window.setB2Preset = function (val) {
+        var sl = document.getElementById('b2-pixel-slider');
+        if (sl) sl.value = String(val);
+        window.setB2PixelSize(val);
+      };
+
+      function updateB2UI() {
+        var p = clamp(appState.b2PixelSize, 5, 60);
+        var eVal = document.getElementById('b2-pixel-val');
+        var eReg = document.getElementById('b2-regime');
+        var eObj = document.getElementById('b2-obj-status');
+        var eGrid = document.getElementById('b2-grid-dim');
+        var eSwath = document.getElementById('b2-swath');
+        var eNote = document.getElementById('b2-note');
+
+        if (eVal) eVal.textContent = p + ' m × ' + p + ' m';
+        var nCols = Math.max(1, Math.round(120 / p));
+        if (eGrid) eGrid.textContent = nCols + ' × ' + nCols + ' px';
+
+        if (eReg) eReg.textContent = (p <= 10) ? 'Haute / fine' : (p <= 25 ? 'Moyenne (SPOT)' : 'Basse / grossière');
+        var detected = (12 >= p);
+        if (eObj) eObj.textContent = detected ? 'Différencié (≥ px)' : 'Pixel mixte (< px)';
+        if (eSwath) eSwath.textContent = (p <= 10) ? 'Étroite (réduite)' : (p <= 30 ? 'Moyenne' : 'Large fauchée');
+
+        if (eNote) {
+          if (detected) {
+            eNote.textContent = 'À ' + p + ' m, le bâtiment de 12 m est >= au pixel : il est nettement différencié, mais la surface couverte est plus petite.';
+          } else {
+            eNote.textContent = 'À ' + p + ' m, le bâtiment (12 m) est plus petit que la cellule : c\'est l\'énergie moyenne (pixel mixte) qui est captée.';
+          }
+        }
+        var presets = [5, 20, 30, 60];
+        var segs = document.querySelectorAll('#bloc-2 .seg-btn');
+        for (var i = 0; i < segs.length; i++) {
+          segs[i].classList.toggle('is-active', presets[i] === p);
+        }
+      }
+
+      /* Bloc 3 */
+      window.setB3Mode = function (mode) {
+        appState.b3Mode = mode;
+        var ids = ['pan', 'multi', 'hyper'];
+        for (var i = 0; i < ids.length; i++) {
+          var el = document.getElementById('b3-' + ids[i]);
+          if (el) el.classList.toggle('is-active', ids[i] === mode);
+        }
+        var eB = document.getElementById('b3-bands');
+        var eW = document.getElementById('b3-width');
+        var eBr = document.getElementById('b3-broad');
+        var eRk = document.getElementById('b3-rocks');
+        var eNt = document.getElementById('b3-note');
+
+        if (mode === 'pan') {
+          if (eB) eB.textContent = '1 bande (N&B)';
+          if (eW) eW.textContent = 'Très large (grossière)';
+          if (eBr) eBr.textContent = 'Limitée';
+          if (eRk) eRk.textContent = 'Confondues';
+          if (eNt) eNt.textContent = 'En panchromatique (1 bande large), toute l\'énergie du visible est mélangée : les signatures des roches A et B sont confondues.';
+        } else if (mode === 'multi') {
+          if (eB) eB.textContent = '4 bandes (B,V,R,PIR)';
+          if (eW) eW.textContent = 'Moyenne';
+          if (eBr) eBr.textContent = 'Bien séparées';
+          if (eRk) eRk.textContent = 'Partielle';
+          if (eNt) eNt.textContent = 'En multispectral, les classes larges (eau, végétation) sont bien séparées, mais des roches très proches restent difficiles à distinguer.';
+        } else {
+          if (eB) eB.textContent = '100+ bandes fines';
+          if (eW) eW.textContent = 'Très fine';
+          if (eBr) eBr.textContent = 'Excellente';
+          if (eRk) eRk.textContent = 'Différenciées ✓';
+          if (eNt) eNt.textContent = 'En hyperspectral (Visible, PIR, IRM), les centaines de bandes étroites capturent les pics d\'absorption spécifiques de chaque roche.';
+        }
+        drawSvg3(animClock);
+        scheduleSave();
+      };
+
+      /* Bloc 4 */
+      window.setB4Bits = function (bits) {
+        appState.b4Bits = clamp(bits, 1, 16);
+        var list = [1, 2, 4, 8, 16];
+        for (var i = 0; i < list.length; i++) {
+          var el = document.getElementById('b4-bit-' + list[i]);
+          if (el) el.classList.toggle('is-active', list[i] === appState.b4Bits);
+        }
+        var b = appState.b4Bits;
+        var levels = Math.pow(2, b);
+        var stepPct = (100 / levels);
+        var separated = (0.2 >= stepPct);
+
+        var eL = document.getElementById('b4-levels');
+        var eR = document.getElementById('b4-range');
+        var eS = document.getElementById('b4-step');
+        var eSep = document.getElementById('b4-sep');
+        var eNt = document.getElementById('b4-note');
+
+        if (eL) eL.textContent = levels.toLocaleString('fr-FR');
+        if (eR) eR.textContent = '0 à ' + (levels - 1).toLocaleString('fr-FR');
+        if (eS) eS.textContent = (stepPct < 0.01 ? stepPct.toFixed(4) : stepPct.toFixed(2)) + ' %';
+        if (eSep) eSep.textContent = separated ? 'Séparés ✓' : 'Confondus';
+        if (eNt) {
+          if (b === 16) {
+            eNt.textContent = 'Sur 16 bits (65 536 niveaux), le pas (~0.0015 %) distingue deux niveaux d\'énergie voisins de 0.2 % confondus en 8 bits.';
+          } else if (b === 8) {
+            eNt.textContent = 'Sur 8 bits (256 niveaux), deux niveaux voisins séparés de 0.2 % tombent dans la même valeur CN ; le passage à 16 bits les sépare.';
+          } else {
+            eNt.textContent = 'Sur ' + b + ' bit(s), seuls ' + levels + ' niveaux existent : la quantification en escalier est grossière et masque les nuances fines.';
+          }
+        }
+        drawSvg4(animClock);
+        scheduleSave();
+      };
+
+      /* Bloc 5 */
+      var B5_SATS = {
+        noaa: { period: 14.5, label: '14,5 jours', dep: 'Orbite / manœuvre', fit: 'Très bon', note: 'NOAA-AVHRR repasse tous les 14,5 jours : suivi régulier des changements saisonniers.' },
+        landsat: { period: 16, label: '16 jours', dep: 'Orbite / manœuvre', fit: 'Bon', note: 'LANDSAT TM effectue un cycle complet en 16 jours : capture les principales étapes de croissance.' },
+        spot: { period: 26, label: '26 jours', dep: 'Orbite (sans manœuvre)', fit: 'Grossier', note: 'Sans manœuvre, SPOT a une répétitivité de 26 jours : un stade rapide de croissance peut passer entre deux acquisitions.' },
+        spotcmd: { period: 4, label: 'Sur commande (~4 j)', dep: 'Manœuvre oblique', fit: 'Excellent ✓', note: 'SPOT offre la possibilité de viser un site sur commande, assurant une excellente résolution temporelle.' }
+      };
+
+      window.setB5Sat = function (satId) {
+        if (!B5_SATS[satId]) satId = 'landsat';
+        appState.b5Sat = satId;
+        var ids = ['noaa', 'landsat', 'spot', 'spotcmd'];
+        for (var i = 0; i < ids.length; i++) {
+          var el = document.getElementById('b5-' + ids[i]);
+          if (el) el.classList.toggle('is-active', ids[i] === satId);
+        }
+        var cfg = B5_SATS[satId];
+        var cnt = Math.floor(60 / cfg.period) + 1;
+        var eP = document.getElementById('b5-period');
+        var eC = document.getElementById('b5-count');
+        var eD = document.getElementById('b5-dep');
+        var eF = document.getElementById('b5-fit');
+        var eN = document.getElementById('b5-note');
+
+        if (eP) eP.textContent = cfg.label;
+        if (eC) eC.textContent = cnt + ' acquisitions';
+        if (eD) eD.textContent = cfg.dep;
+        if (eF) eF.textContent = cfg.fit;
+        if (eN) eN.textContent = cfg.note;
+        drawSvg5(animClock);
+        scheduleSave();
+      };
+
+      /* Bloc 6 */
+      var B6_CASES = {
+        urb: { prio: 'Spatiale', trade: 'Fauchée réduite', ref: 'Pixel <= objet', risk: 'Pixel mixte', vec: [0.95, 0.45, 0.55, 0.40], note: 'Pour identifier de petits objets, il faut une haute résolution spatiale (pixel <= objet), ce qui réduit la surface visible.' },
+        rock: { prio: 'Spectrale', trade: 'Centaines de bandes', ref: 'Hyperspectral', risk: 'Roches confondues', vec: [0.55, 0.96, 0.70, 0.35], note: 'Différencier des types de roches proches exige des bandes très fines (Visible, PIR, IRM) via un capteur hyperspectral.' },
+        veg: { prio: 'Temporelle', trade: 'Revisite fréquente', ref: 'NOAA / SPOT cmd', risk: 'Phase manquée', vec: [0.40, 0.65, 0.50, 0.96], note: 'Durant la croissance végétale, la comparaison multitemporelle exige une répétitivité élevée (orbite ou visée sur commande).' },
+        rad: { prio: 'Radiométrique', trade: 'Codage 16 bits', ref: '65 536 niveaux', risk: 'Niveaux fusionnés', vec: [0.55, 0.65, 0.96, 0.45], note: 'Pour séparer deux niveaux d\'énergie très voisins confondus en 8 bits, il faut une résolution radiométrique fine (16 bits).' }
+      };
+
+      var b6CurrentVec = [0.95, 0.45, 0.55, 0.40];
+      window.setB6Case = function (caseId) {
+        if (!B6_CASES[caseId]) caseId = 'urb';
+        appState.b6Case = caseId;
+        var ids = ['urb', 'rock', 'veg', 'rad'];
+        for (var i = 0; i < ids.length; i++) {
+          var el = document.getElementById('b6-case-' + ids[i]);
+          if (el) el.classList.toggle('is-active', ids[i] === caseId);
+        }
+        var c = B6_CASES[caseId];
+        var eP = document.getElementById('b6-prio');
+        var eT = document.getElementById('b6-trade');
+        var eR = document.getElementById('b6-ref');
+        var eK = document.getElementById('b6-risk');
+        var eN = document.getElementById('b6-note');
+        if (eP) eP.textContent = c.prio;
+        if (eT) eT.textContent = c.trade;
+        if (eR) eR.textContent = c.ref;
+        if (eK) eK.textContent = c.risk;
+        if (eN) eN.textContent = c.note;
+        drawSvg6(animClock);
+        scheduleSave();
+      };
+
+      /* ================= MOTEUR SVG UNIFIÉ (6/6 SVG OK) ================= */
+      var SVG_NS = 'http://www.w3.org/2000/svg';
+      var svgRefs = { s1: {}, s2: {}, s3: {}, s4: {}, s5: {}, s6: {} };
+
+      function svgEl(tag, attrs, text) {
+        var el = document.createElementNS(SVG_NS, tag);
+        if (attrs) {
+          var keys = Object.keys(attrs);
+          for (var i = 0; i < keys.length; i++) {
+            var k = keys[i];
+            var v = attrs[k];
+            if (typeof v === 'number' && !Number.isFinite(v)) v = 0;
+            el.setAttribute(k, String(v));
+          }
+        }
+        if (typeof text === 'string') el.textContent = text;
+        return el;
+      }
+
+      /* SVG 1 : Formation d'une image numérique */
+      function drawSvg1(t) {
+        var svg = document.getElementById('svg-1');
+        if (!svg) return;
+        try {
+          var scanIdx = Math.floor((t * 3.5) % 36);
+          if (svg.dataset.built !== 'true') {
+            svg.innerHTML = '';
+            svgRefs.s1 = { cells: [], texts: [], scanLine: null, scanDot: null };
+            var defs = svgEl('defs');
+            var grad = svgEl('linearGradient', { id: 'g1-analog', x1: '0', y1: '0', x2: '1', y2: '1' });
+            grad.appendChild(svgEl('stop', { offset: '0%', 'stop-color': 'var(--svg-ink)', 'stop-opacity': '0.9' }));
+            grad.appendChild(svgEl('stop', { offset: '55%', 'stop-color': 'var(--primary)', 'stop-opacity': '0.45' }));
+            grad.appendChild(svgEl('stop', { offset: '100%', 'stop-color': 'var(--surface-container-low)', 'stop-opacity': '0.95' }));
+            defs.appendChild(grad);
+
+            var arrow = svgEl('marker', { id: 'arr-1', viewBox: '0 0 10 10', refX: '8', refY: '5', markerWidth: '6', markerHeight: '6', orient: 'auto' });
+            arrow.appendChild(svgEl('path', { d: 'M 0 1 L 10 5 L 0 9 z', fill: 'var(--primary)' }));
+            defs.appendChild(arrow);
+            svg.appendChild(defs);
+
+            svg.appendChild(svgEl('rect', { x: 0, y: 0, width: 720, height: 340, fill: 'var(--svg-bg)' }));
+            svg.appendChild(svgEl('text', { x: 36, y: 34, fill: 'var(--svg-ink)', 'font-family': 'var(--font-label)', 'font-size': 12, 'font-weight': 600 }, '1. SCÈNE CONTINUE (SIGNAL ANALOGIQUE)'));
+            svg.appendChild(svgEl('text', { x: 400, y: 34, fill: 'var(--svg-ink)', 'font-family': 'var(--font-label)', 'font-size': 12, 'font-weight': 600 }, '2. GRILLE MATRICIELLE (PIXELS & CN)'));
+
+            /* Zone analogique à gauche */
+            svg.appendChild(svgEl('rect', { x: 36, y: 52, width: 230, height: 230, rx: 4, fill: 'url(#g1-analog)', stroke: 'var(--outline-variant)', 'stroke-width': 1.5 }));
+            svgRefs.s1.scanLine = svgEl('line', { x1: 36, y1: 60, x2: 266, y2: 60, stroke: 'var(--amber)', 'stroke-width': 2 });
+            svgRefs.s1.scanDot = svgEl('circle', { cx: 60, cy: 60, r: 6, fill: 'var(--amber)', stroke: 'var(--surface-container)', 'stroke-width': 2 });
+            svg.appendChild(svgRefs.s1.scanLine);
+            svg.appendChild(svgRefs.s1.scanDot);
+
+            /* Flèche analogique -> numérique */
+            svg.appendChild(svgEl('line', { x1: 280, y1: 165, x2: 382, y2: 165, stroke: 'var(--primary)', 'stroke-width': 2, 'marker-end': 'url(#arr-1)' }));
+            svg.appendChild(svgEl('text', { x: 331, y: 152, 'text-anchor': 'middle', fill: 'var(--primary)', 'font-family': 'var(--font-label)', 'font-size': 11, 'font-weight': 600 }, 'CODAGE'));
+            svg.appendChild(svgEl('text', { x: 331, y: 185, 'text-anchor': 'middle', fill: 'var(--svg-muted)', 'font-family': 'var(--font-label)', 'font-size': 11 }, '8 bits (0–255)'));
+
+            /* Grille 6x6 à droite */
+            var gridG = svgEl('g');
+            var cellSize = 38;
+            var startX = 400;
+            var startY = 52;
+            for (var r = 0; r < 6; r++) {
+              svg.appendChild(svgEl('text', { x: startX - 10, y: startY + r * cellSize + 23, 'text-anchor': 'end', fill: 'var(--svg-muted)', 'font-family': 'var(--font-label)', 'font-size': 10 }, 'L' + (r + 1)));
+              for (var c = 0; c < 6; c++) {
+                if (r === 0) {
+                  svg.appendChild(svgEl('text', { x: startX + c * cellSize + 19, y: startY + 242, 'text-anchor': 'middle', fill: 'var(--svg-muted)', 'font-family': 'var(--font-label)', 'font-size': 10 }, 'C' + (c + 1)));
+                }
+                var idx = r * 6 + c;
+                var cellG = svgEl('g', { style: 'cursor:pointer', onclick: 'selectB1Cell(' + idx + ')' });
+                var cellRect = svgEl('rect', {
+                  x: startX + c * cellSize,
+                  y: startY + r * cellSize,
+                  width: cellSize - 2,
+                  height: cellSize - 2,
+                  rx: 2,
+                  stroke: 'var(--outline-variant)',
+                  'stroke-width': 1
+                });
+                var cellTxt = svgEl('text', {
+                  x: startX + c * cellSize + (cellSize - 2) / 2,
+                  y: startY + r * cellSize + 22,
+                  'text-anchor': 'middle',
+                  'font-family': 'var(--font-label)',
+                  'font-size': 10,
+                  'font-weight': 600
+                }, String(B1_MATRIX[idx]));
+                svgRefs.s1.cells[idx] = cellRect;
+                svgRefs.s1.texts[idx] = cellTxt;
+                cellG.appendChild(cellRect);
+                cellG.appendChild(cellTxt);
+                gridG.appendChild(cellG);
+              }
+            }
+            svg.appendChild(gridG);
+            svg.appendChild(svgEl('text', { x: 36, y: 318, fill: 'var(--svg-muted)', 'font-family': 'var(--font-label)', 'font-size': 11 }, 'Exemple cours SPOT : 60 km × 60 km à 20 m = 3 000 × 3 000 pixels · Noir = 0, Blanc = 255'));
+            svg.dataset.built = 'true';
+          }
+
+          var sr = Math.floor(scanIdx / 6);
+          var sc = scanIdx % 6;
+          var lineEl = svgRefs.s1.scanLine;
+          var dotEl = svgRefs.s1.scanDot;
+          if (lineEl) {
+            var sy = safeNum(52 + sr * 38 + 19, 71);
+            lineEl.setAttribute('y1', String(sy));
+            lineEl.setAttribute('y2', String(sy));
+          }
+          if (dotEl) {
+            dotEl.setAttribute('cx', String(safeNum(36 + sc * 38 + 19, 55)));
+            dotEl.setAttribute('cy', String(safeNum(52 + sr * 38 + 19, 71)));
+          }
+
+          for (var i = 0; i < 36; i++) {
+            var rect = svgRefs.s1.cells[i];
+            var txt = svgRefs.s1.texts[i];
+            if (!rect || !txt) continue;
+            var dn = B1_MATRIX[i];
+            var lum = Math.round((dn / 255) * 100);
+            var isSel = (i === appState.b1SelectedCell);
+            var isScan = (i === scanIdx);
+
+            if (appState.b1Mode === 'cn') {
+              rect.setAttribute('fill', 'var(--surface-container)');
+              txt.setAttribute('fill', 'var(--svg-ink)');
+              txt.textContent = String(dn);
+            } else {
+              rect.setAttribute('fill', 'color-mix(in srgb, var(--svg-ink) ' + (100 - lum) + '%, var(--surface-container-low))');
+              txt.setAttribute('fill', lum > 52 ? 'var(--svg-ink)' : 'var(--surface-container-low)');
+              txt.textContent = (appState.b1Mode === 'gray') ? '' : String(dn);
+            }
+
+            if (isSel) {
+              rect.setAttribute('stroke', 'var(--primary)');
+              rect.setAttribute('stroke-width', '2.5');
+            } else if (isScan) {
+              rect.setAttribute('stroke', 'var(--amber)');
+              rect.setAttribute('stroke-width', '2');
+            } else {
+              rect.setAttribute('stroke', 'var(--outline-variant)');
+              rect.setAttribute('stroke-width', '1');
+            }
+          }
+        } catch (err) { /* garde silencieuse */ }
+      }
+
+      /* SVG 2 : Résolution spatiale & pixel mixte */
+      function drawSvg2(t) {
+        var svg = document.getElementById('svg-2');
+        if (!svg) return;
+        try {
+          if (svg.dataset.built !== 'true') {
+            svg.innerHTML = '';
+            svgRefs.s2 = {};
+            var defs = svgEl('defs');
+            var coneGrad = svgEl('linearGradient', { id: 'g2-cone', x1: '0', y1: '0', x2: '0', y2: '1' });
+            coneGrad.appendChild(svgEl('stop', { offset: '0%', 'stop-color': 'var(--primary)', 'stop-opacity': '0.35' }));
+            coneGrad.appendChild(svgEl('stop', { offset: '100%', 'stop-color': 'var(--primary)', 'stop-opacity': '0.06' }));
+            defs.appendChild(coneGrad);
+            svg.appendChild(defs);
+
+            svg.appendChild(svgEl('rect', { x: 0, y: 0, width: 720, height: 340, fill: 'var(--svg-bg)' }));
+            svg.appendChild(svgEl('text', { x: 36, y: 32, fill: 'var(--svg-ink)', 'font-family': 'var(--font-label)', 'font-size': 12, 'font-weight': 600 }, '1. CVI & RÉALITÉ TERRAIN (120 m × 120 m)'));
+            svg.appendChild(svgEl('text', { x: 400, y: 32, fill: 'var(--svg-ink)', 'font-family': 'var(--font-label)', 'font-size': 12, 'font-weight': 600 }, '2. CE QUE VOIT LE CAPTEUR (GRILLE PIXELS)'));
+
+            /* Scène terrain gauche 210x210 à (50, 80) */
+            svg.appendChild(svgEl('rect', { x: 50, y: 80, width: 210, height: 210, fill: 'var(--tertiary-container)', stroke: 'var(--outline-variant)', 'stroke-width': 1.5 }));
+            svg.appendChild(svgEl('rect', { x: 50, y: 170, width: 210, height: 14, fill: 'var(--svg-muted)' }));
+            svg.appendChild(svgEl('rect', { x: 140, y: 120, width: 21, height: 21, fill: 'var(--amber)', stroke: 'var(--svg-ink)', 'stroke-width': 1 }));
+            svg.appendChild(svgEl('text', { x: 150, y: 112, 'text-anchor': 'middle', fill: 'var(--amber)', 'font-family': 'var(--font-label)', 'font-size': 10, 'font-weight': 600 }, 'Bâti 12 m'));
+            svg.appendChild(svgEl('text', { x: 155, y: 200, 'text-anchor': 'middle', fill: 'var(--svg-ink)', 'font-family': 'var(--font-label)', 'font-size': 10 }, 'Route 8 m'));
+
+            svgRefs.s2.cone = svgEl('polygon', { points: '155,44 125,80 185,80', fill: 'url(#g2-cone)', stroke: 'var(--primary)', 'stroke-width': 1, 'stroke-dasharray': '3 3' });
+            svg.appendChild(svgRefs.s2.cone);
+            svg.appendChild(svgEl('rect', { x: 139, y: 38, width: 32, height: 12, rx: 2, fill: 'var(--primary)' }));
+            svg.appendChild(svgEl('text', { x: 180, y: 48, fill: 'var(--primary)', 'font-family': 'var(--font-label)', 'font-size': 10, 'font-weight': 600 }, 'CVI'));
+
+            svgRefs.s2.overlay = svgEl('g');
+            svgRefs.s2.sensor = svgEl('g');
+            svgRefs.s2.footer = svgEl('text', { x: 36, y: 320, fill: 'var(--svg-muted)', 'font-family': 'var(--font-label)', 'font-size': 11 }, '');
+            svg.appendChild(svgRefs.s2.overlay);
+            svg.appendChild(svgRefs.s2.sensor);
+            svg.appendChild(svgRefs.s2.footer);
+            svg.dataset.built = 'true';
+          }
+
+          var pSize = clamp(appState.b2PixelSize, 5, 60);
+          var nCells = Math.max(2, Math.round(120 / pSize));
+          var cellPx = 210 / nCells;
+
+          var activeCol = Math.floor((t * 1.4) % nCells);
+          var activeRow = Math.floor(((t * 1.4) / nCells) % nCells);
+          var cxTarget = 50 + activeCol * cellPx + cellPx / 2;
+          var halfCone = Math.min(35, cellPx / 2);
+          var coneEl = svgRefs.s2.cone;
+          if (coneEl) {
+            coneEl.setAttribute('points', '155,48 ' + safeNum(cxTarget - halfCone, 120) + ',80 ' + safeNum(cxTarget + halfCone, 190) + ',80');
+          }
+
+          var overlayG = svgRefs.s2.overlay;
+          var sensorG = svgRefs.s2.sensor;
+          if (!overlayG || !sensorG) return;
+          overlayG.innerHTML = '';
+          sensorG.innerHTML = '';
+
+          for (var r = 0; r < nCells; r++) {
+            for (var c = 0; c < nCells; c++) {
+              var x0 = c * cellPx;
+              var y0 = r * cellPx;
+              var x1 = x0 + cellPx;
+              var y1 = y0 + cellPx;
+
+              var bOvX = Math.max(0, Math.min(x1, 111) - Math.max(x0, 90));
+              var bOvY = Math.max(0, Math.min(y1, 61) - Math.max(y0, 40));
+              var bFrac = (bOvX * bOvY) / (cellPx * cellPx);
+
+              var rOvY = Math.max(0, Math.min(y1, 104) - Math.max(y0, 90));
+              var rFrac = (rOvY) / cellPx;
+
+              var fillCol = 'var(--tertiary-container)';
+              if (bFrac > 0.75) {
+                fillCol = 'var(--amber)';
+              } else if (bFrac > 0.05) {
+                fillCol = 'color-mix(in srgb, var(--amber) ' + Math.round(bFrac * 100) + '%, var(--tertiary-container))';
+              } else if (rFrac > 0.75) {
+                fillCol = 'var(--svg-muted)';
+              } else if (rFrac > 0.05) {
+                fillCol = 'color-mix(in srgb, var(--svg-muted) ' + Math.round(rFrac * 100) + '%, var(--tertiary-container))';
+              }
+
+              var isActive = (r === activeRow && c === activeCol);
+              overlayG.appendChild(svgEl('rect', {
+                x: safeNum(50 + x0, 50),
+                y: safeNum(80 + y0, 80),
+                width: safeNum(cellPx, 10),
+                height: safeNum(cellPx, 10),
+                fill: 'none',
+                stroke: isActive ? 'var(--primary)' : 'var(--svg-ink)',
+                'stroke-opacity': isActive ? 1 : 0.28,
+                'stroke-width': isActive ? 2 : 0.8
+              }));
+
+              sensorG.appendChild(svgEl('rect', {
+                x: safeNum(400 + x0, 400),
+                y: safeNum(80 + y0, 80),
+                width: safeNum(cellPx - 1, 9),
+                height: safeNum(cellPx - 1, 9),
+                fill: fillCol,
+                stroke: isActive ? 'var(--primary)' : 'var(--outline-variant)',
+                'stroke-width': isActive ? 2 : 0.8
+              }));
+            }
+          }
+
+          if (svgRefs.s2.footer) {
+            svgRefs.s2.footer.textContent = 'Pixel = ' + pSize + ' m (' + nCells + '×' + nCells + ' sur 120 m) · ' + (pSize <= 12 ? 'Bâtiment 12 m pur et séparé' : 'Bâtiment 12 m fondu en pixel mixte');
+          }
+        } catch (err) { /* garde */ }
+      }
+
+      /* SVG 3 : Découpage spectral */
+      function drawSvg3(t) {
+        var svg = document.getElementById('svg-3');
+        if (!svg) return;
+        try {
+          if (svg.dataset.built !== 'true') {
+            svg.innerHTML = '';
+            svgRefs.s3 = {};
+            svg.appendChild(svgEl('rect', { x: 0, y: 0, width: 720, height: 340, fill: 'var(--svg-bg)' }));
+            svg.appendChild(svgEl('text', { x: 64, y: 32, fill: 'var(--svg-ink)', 'font-family': 'var(--font-label)', 'font-size': 12, 'font-weight': 600 }, 'SIGNATURES SPECTRALES (ROCHE A vs ROCHE B) & DÉCOUPAGE'));
+
+            svgRefs.s3.bands = svgEl('g');
+            svg.appendChild(svgRefs.s3.bands);
+            svg.appendChild(svgEl('line', { x1: 64, y1: 268, x2: 676, y2: 268, stroke: 'var(--svg-ink)', 'stroke-width': 1.5 }));
+            svg.appendChild(svgEl('line', { x1: 64, y1: 52, x2: 64, y2: 268, stroke: 'var(--svg-ink)', 'stroke-width': 1.5 }));
+
+            svg.appendChild(svgEl('text', { x: 24, y: 160, transform: 'rotate(-90 24 160)', 'text-anchor': 'middle', fill: 'var(--svg-muted)', 'font-family': 'var(--font-label)', 'font-size': 11 }, 'Réflectance (%)'));
+            var ticks = [
+              { x: 95, txt: '0.4 µm (B)' },
+              { x: 215, txt: '0.6 µm (R)' },
+              { x: 350, txt: '0.85 µm (PIR)' },
+              { x: 520, txt: '1.6 µm (IRM)' },
+              { x: 655, txt: '2.4 µm' }
+            ];
+            for (var i = 0; i < ticks.length; i++) {
+              svg.appendChild(svgEl('line', { x1: ticks[i].x, y1: 268, x2: ticks[i].x, y2: 274, stroke: 'var(--svg-ink)', 'stroke-width': 1 }));
+              svg.appendChild(svgEl('text', { x: ticks[i].x, y: 288, 'text-anchor': 'middle', fill: 'var(--svg-muted)', 'font-family': 'var(--font-label)', 'font-size': 10 }, ticks[i].txt));
+            }
+
+            var ptsA = [];
+            var ptsB = [];
+            for (var x = 64; x <= 676; x += 6) {
+              var u = (x - 64) / 612;
+              var dipA = Math.exp(-Math.pow((u - 0.56) / 0.045, 2)) * 45 + Math.exp(-Math.pow((u - 0.82) / 0.035, 2)) * 35;
+              var dipB = Math.exp(-Math.pow((u - 0.63) / 0.045, 2)) * 45 + Math.exp(-Math.pow((u - 0.75) / 0.035, 2)) * 38;
+              var rA = 28 + 38 * Math.sin(u * 2.5) - dipA * 0.55;
+              var rB = 28 + 38 * Math.sin(u * 2.5) - dipB * 0.55;
+              var yA = clamp(255 - rA * 2.7, 60, 260);
+              var yB = clamp(255 - rB * 2.7, 60, 260);
+              ptsA.push(x + ',' + yA.toFixed(1));
+              ptsB.push(x + ',' + yB.toFixed(1));
+            }
+            svg.appendChild(svgEl('polyline', { points: ptsA.join(' '), fill: 'none', stroke: 'var(--primary)', 'stroke-width': 2.5 }));
+            svg.appendChild(svgEl('polyline', { points: ptsB.join(' '), fill: 'none', stroke: 'var(--amber)', 'stroke-width': 2.5, 'stroke-dasharray': '6 3' }));
+
+            svg.appendChild(svgEl('line', { x1: 450, y1: 32, x2: 472, y2: 32, stroke: 'var(--primary)', 'stroke-width': 2.5 }));
+            svg.appendChild(svgEl('text', { x: 478, y: 36, fill: 'var(--svg-ink)', 'font-family': 'var(--font-label)', 'font-size': 11 }, 'Roche A'));
+            svg.appendChild(svgEl('line', { x1: 550, y1: 32, x2: 572, y2: 32, stroke: 'var(--amber)', 'stroke-width': 2.5, 'stroke-dasharray': '5 3' }));
+            svg.appendChild(svgEl('text', { x: 578, y: 36, fill: 'var(--svg-ink)', 'font-family': 'var(--font-label)', 'font-size': 11 }, 'Roche B'));
+
+            svgRefs.s3.cursor = svgEl('line', { x1: 120, y1: 52, x2: 120, y2: 268, stroke: 'var(--secondary)', 'stroke-width': 2 });
+            svgRefs.s3.footer = svgEl('text', { x: 64, y: 318, fill: 'var(--svg-muted)', 'font-family': 'var(--font-label)', 'font-size': 11 }, '');
+            svg.appendChild(svgRefs.s3.cursor);
+            svg.appendChild(svgRefs.s3.footer);
+            svg.dataset.built = 'true';
+          }
+
+          var bandsG = svgRefs.s3.bands;
+          var cur = svgRefs.s3.cursor;
+          if (!bandsG) return;
+          bandsG.innerHTML = '';
+
+          var mode = appState.b3Mode;
+          if (mode === 'pan') {
+            bandsG.appendChild(svgEl('rect', { x: 74, y: 56, width: 175, height: 210, fill: 'var(--secondary)', 'fill-opacity': 0.14, stroke: 'var(--secondary)', 'stroke-width': 1.5 }));
+            bandsG.appendChild(svgEl('text', { x: 161, y: 74, 'text-anchor': 'middle', fill: 'var(--secondary)', 'font-family': 'var(--font-label)', 'font-size': 11, 'font-weight': 600 }, '1 BANDE LARGE (VISIBLE)'));
+          } else if (mode === 'multi') {
+            var mBands = [
+              { x: 75, w: 45, name: 'B' },
+              { x: 130, w: 45, name: 'V' },
+              { x: 185, w: 45, name: 'R' },
+              { x: 305, w: 80, name: 'PIR' }
+            ];
+            for (var i = 0; i < mBands.length; i++) {
+              bandsG.appendChild(svgEl('rect', { x: mBands[i].x, y: 56, width: mBands[i].w, height: 210, fill: 'var(--secondary)', 'fill-opacity': 0.13, stroke: 'var(--secondary)', 'stroke-width': 1 }));
+              bandsG.appendChild(svgEl('text', { x: mBands[i].x + mBands[i].w / 2, y: 74, 'text-anchor': 'middle', fill: 'var(--secondary)', 'font-family': 'var(--font-label)', 'font-size': 11, 'font-weight': 600 }, mBands[i].name));
+            }
+          } else {
+            for (var bx = 70; bx < 668; bx += 12) {
+              var active = Math.abs(bx - (70 + ((t * 90) % 590))) < 14;
+              bandsG.appendChild(svgEl('rect', {
+                x: bx,
+                y: 56,
+                width: 9,
+                height: 210,
+                fill: 'var(--secondary)',
+                'fill-opacity': active ? 0.34 : 0.1,
+                stroke: 'var(--secondary)',
+                'stroke-opacity': active ? 0.9 : 0.35,
+                'stroke-width': 0.8
+              }));
+            }
+          }
+
+          if (cur) {
+            var cx = 74 + ((t * 90) % 590);
+            cur.setAttribute('x1', String(safeNum(cx, 120)));
+            cur.setAttribute('x2', String(safeNum(cx, 120)));
+          }
+          if (svgRefs.s3.footer) {
+            svgRefs.s3.footer.textContent = mode === 'pan' ? 'Panchromatique : bande large, pics d\'absorption non résolus' : (mode === 'multi' ? 'Multispectral : 4 bandes distinctes (sépare eau/végétation)' : 'Hyperspectral : centaines de bandes fines (distingue roche A et roche B)');
+          }
+        } catch (err) { /* garde */ }
+      }
+
+      /* SVG 4 : Quantification radiométrique */
+      function drawSvg4(t) {
+        var svg = document.getElementById('svg-4');
+        if (!svg) return;
+        try {
+          if (svg.dataset.built !== 'true') {
+            svg.innerHTML = '';
+            svgRefs.s4 = {};
+            var defs = svgEl('defs');
+            var grad = svgEl('linearGradient', { id: 'g4-cont', x1: '0', y1: '0', x2: '1', y2: '0' });
+            grad.appendChild(svgEl('stop', { offset: '0%', 'stop-color': 'var(--svg-ink)' }));
+            grad.appendChild(svgEl('stop', { offset: '100%', 'stop-color': 'var(--surface-container-low)' }));
+            defs.appendChild(grad);
+            svg.appendChild(defs);
+
+            svg.appendChild(svgEl('rect', { x: 0, y: 0, width: 720, height: 340, fill: 'var(--svg-bg)' }));
+            svg.appendChild(svgEl('text', { x: 36, y: 32, fill: 'var(--svg-ink)', 'font-family': 'var(--font-label)', 'font-size': 12, 'font-weight': 600 }, '1. QUANTIFICATION EN ESCALIER (SIGNAL → BITS)'));
+            svg.appendChild(svgEl('text', { x: 420, y: 32, fill: 'var(--svg-ink)', 'font-family': 'var(--font-label)', 'font-size': 12, 'font-weight': 600 }, '2. DÉGRADÉ & TEST VOISINS'));
+
+            svg.appendChild(svgEl('line', { x1: 50, y1: 256, x2: 360, y2: 256, stroke: 'var(--svg-ink)', 'stroke-width': 1.5 }));
+            svg.appendChild(svgEl('line', { x1: 50, y1: 56, x2: 50, y2: 256, stroke: 'var(--svg-ink)', 'stroke-width': 1.5 }));
+            svg.appendChild(svgEl('line', { x1: 50, y1: 256, x2: 360, y2: 56, stroke: 'var(--data-context)', 'stroke-width': 1.5, 'stroke-dasharray': '4 4' }));
+
+            svgRefs.s4.stairs = svgEl('polyline', { fill: 'none', stroke: 'var(--amber)', 'stroke-width': 2.5 });
+            svgRefs.s4.dot = svgEl('circle', { cx: 100, cy: 200, r: 5, fill: 'var(--primary)' });
+            svg.appendChild(svgRefs.s4.stairs);
+            svg.appendChild(svgRefs.s4.dot);
+
+            svg.appendChild(svgEl('text', { x: 420, y: 70, fill: 'var(--svg-muted)', 'font-family': 'var(--font-label)', 'font-size': 11 }, 'Signal continu :'));
+            svg.appendChild(svgEl('rect', { x: 420, y: 78, width: 256, height: 34, stroke: 'var(--outline-variant)', fill: 'url(#g4-cont)' }));
+
+            svgRefs.s4.qLabel = svgEl('text', { x: 420, y: 140, fill: 'var(--svg-ink)', 'font-family': 'var(--font-label)', 'font-size': 11, 'font-weight': 600 }, 'Quantifié :');
+            svgRefs.s4.ramp = svgEl('g');
+            svg.appendChild(svgRefs.s4.qLabel);
+            svg.appendChild(svgRefs.s4.ramp);
+
+            svg.appendChild(svgEl('text', { x: 420, y: 210, fill: 'var(--svg-muted)', 'font-family': 'var(--font-label)', 'font-size': 11 }, '2 cibles voisines (Δ = 0.2 % d\'énergie) :'));
+            svgRefs.s4.c1 = svgEl('rect', { x: 420, y: 220, width: 124, height: 48, stroke: 'var(--outline-variant)' });
+            svgRefs.s4.c2 = svgEl('rect', { x: 552, y: 220, width: 124, height: 48, stroke: 'var(--outline-variant)' });
+            svgRefs.s4.c1t = svgEl('text', { x: 482, y: 284, 'text-anchor': 'middle', fill: 'var(--svg-ink)', 'font-family': 'var(--font-label)', 'font-size': 10 }, 'CN1');
+            svgRefs.s4.c2t = svgEl('text', { x: 614, y: 284, 'text-anchor': 'middle', fill: 'var(--svg-ink)', 'font-family': 'var(--font-label)', 'font-size': 10 }, 'CN2');
+            svg.appendChild(svgRefs.s4.c1);
+            svg.appendChild(svgRefs.s4.c2);
+            svg.appendChild(svgRefs.s4.c1t);
+            svg.appendChild(svgRefs.s4.c2t);
+
+            svgRefs.s4.footer = svgEl('text', { x: 36, y: 318, fill: 'var(--svg-muted)', 'font-family': 'var(--font-label)', 'font-size': 11 }, '');
+            svg.appendChild(svgRefs.s4.footer);
+            svg.dataset.built = 'true';
+          }
+
+          var bits = clamp(appState.b4Bits, 1, 16);
+          var levels = Math.pow(2, bits);
+          var visualSteps = Math.min(levels, 32);
+
+          var pts = [];
+          for (var i = 0; i < visualSteps; i++) {
+            var xA = 50 + (i / visualSteps) * 310;
+            var xB = 50 + ((i + 1) / visualSteps) * 310;
+            var yVal = 256 - (i / Math.max(1, visualSteps - 1)) * 200;
+            pts.push(xA.toFixed(1) + ',' + yVal.toFixed(1));
+            pts.push(xB.toFixed(1) + ',' + yVal.toFixed(1));
+          }
+          if (svgRefs.s4.stairs) svgRefs.s4.stairs.setAttribute('points', pts.join(' '));
+
+          var u = (t * 0.25) % 1;
+          var qIdx = Math.min(visualSteps - 1, Math.floor(u * visualSteps));
+          if (svgRefs.s4.dot) {
+            svgRefs.s4.dot.setAttribute('cx', String(safeNum(50 + u * 310, 50)));
+            svgRefs.s4.dot.setAttribute('cy', String(safeNum(256 - (qIdx / Math.max(1, visualSteps - 1)) * 200, 256)));
+          }
+
+          var rampG = svgRefs.s4.ramp;
+          if (rampG) {
+            rampG.innerHTML = '';
+            var segW = 256 / visualSteps;
+            for (var s = 0; s < visualSteps; s++) {
+              var shade = Math.round((s / Math.max(1, visualSteps - 1)) * 100);
+              rampG.appendChild(svgEl('rect', {
+                x: safeNum(420 + s * segW, 420),
+                y: 148,
+                width: safeNum(segW + 0.5, 4),
+                height: 36,
+                fill: 'color-mix(in srgb, var(--svg-ink) ' + (100 - shade) + '%, var(--surface-container-low))',
+                stroke: 'none'
+              }));
+            }
+          }
+
+          var dn1 = Math.floor(0.452 * (levels - 1));
+          var dn2 = Math.floor(0.454 * (levels - 1));
+          var c1 = svgRefs.s4.c1;
+          var c2 = svgRefs.s4.c2;
+          var sep = (dn1 !== dn2);
+          if (c1 && c2) {
+            var p1 = Math.round((dn1 / Math.max(1, levels - 1)) * 100);
+            var p2 = Math.round((dn2 / Math.max(1, levels - 1)) * 100);
+            c1.setAttribute('fill', 'color-mix(in srgb, var(--svg-ink) ' + (100 - p1) + '%, var(--surface-container-low))');
+            c2.setAttribute('fill', sep ? 'color-mix(in srgb, var(--svg-ink) ' + (100 - p2 - 12) + '%, var(--surface-container-low))' : c1.getAttribute('fill'));
+          }
+          if (svgRefs.s4.c1t) svgRefs.s4.c1t.textContent = 'CN = ' + dn1;
+          if (svgRefs.s4.c2t) svgRefs.s4.c2t.textContent = 'CN = ' + dn2 + (sep ? ' (≠)' : ' (=)');
+          if (svgRefs.s4.qLabel) svgRefs.s4.qLabel.textContent = 'Quantifié sur ' + bits + ' bit(s) (' + levels.toLocaleString('fr-FR') + ' niveaux) :';
+          if (svgRefs.s4.footer) svgRefs.s4.footer.textContent = 'Noir = 0 · Blanc = ' + (levels - 1).toLocaleString('fr-FR') + ' · Écart 0.2 % : ' + (sep ? 'distingué' : 'confondu dans le même CN');
+        } catch (err) { /* garde */ }
+      }
+
+      /* SVG 5 : Revisite temporelle */
+      function drawSvg5(t) {
+        var svg = document.getElementById('svg-5');
+        if (!svg) return;
+        try {
+          if (svg.dataset.built !== 'true') {
+            svg.innerHTML = '';
+            svgRefs.s5 = {};
+            svg.appendChild(svgEl('rect', { x: 0, y: 0, width: 720, height: 340, fill: 'var(--svg-bg)' }));
+            svg.appendChild(svgEl('text', { x: 40, y: 30, fill: 'var(--svg-ink)', 'font-family': 'var(--font-label)', 'font-size': 12, 'font-weight': 600 }, 'CYCLE ORBITAL & SUIVI MULTITEMPOREL DE LA VÉGÉTATION (0 À 60 JOURS)'));
+
+            svg.appendChild(svgEl('line', { x1: 60, y1: 64, x2: 660, y2: 64, stroke: 'var(--data-context)', 'stroke-width': 1.5, 'stroke-dasharray': '5 4' }));
+            svgRefs.s5.beam = svgEl('polygon', { points: '100,72 80,104 120,104', fill: 'var(--primary)', 'fill-opacity': 0.22 });
+            svgRefs.s5.sat = svgEl('rect', { x: 84, y: 54, width: 32, height: 14, rx: 3, fill: 'var(--primary)' });
+            svg.appendChild(svgRefs.s5.beam);
+            svg.appendChild(svgRefs.s5.sat);
+
+            svg.appendChild(svgEl('line', { x1: 60, y1: 270, x2: 660, y2: 270, stroke: 'var(--svg-ink)', 'stroke-width': 1.5 }));
+            svg.appendChild(svgEl('line', { x1: 60, y1: 120, x2: 60, y2: 270, stroke: 'var(--svg-ink)', 'stroke-width': 1.5 }));
+            for (var d = 0; d <= 60; d += 10) {
+              var tx = 60 + d * 10;
+              svg.appendChild(svgEl('line', { x1: tx, y1: 270, x2: tx, y2: 276, stroke: 'var(--svg-ink)', 'stroke-width': 1 }));
+              svg.appendChild(svgEl('text', { x: tx, y: 290, 'text-anchor': 'middle', fill: 'var(--svg-muted)', 'font-family': 'var(--font-label)', 'font-size': 10 }, 'J' + d));
+            }
+            svg.appendChild(svgEl('text', { x: 24, y: 195, transform: 'rotate(-90 24 195)', 'text-anchor': 'middle', fill: 'var(--svg-muted)', 'font-family': 'var(--font-label)', 'font-size': 10 }, 'Activité végétale'));
+
+            var pts = [];
+            for (var j = 0; j <= 60; j += 1) {
+              var val = Math.exp(-Math.pow((j - 30) / 14, 2));
+              var px = 60 + j * 10;
+              var py = 260 - val * 125;
+              pts.push(px + ',' + py.toFixed(1));
+            }
+            svg.appendChild(svgEl('polyline', { points: pts.join(' '), fill: 'none', stroke: 'var(--tertiary)', 'stroke-width': 2.5 }));
+            svgRefs.s5.samples = svgEl('g');
+            svgRefs.s5.footer = svgEl('text', { x: 40, y: 318, fill: 'var(--svg-muted)', 'font-family': 'var(--font-label)', 'font-size': 11 }, '');
+            svg.appendChild(svgRefs.s5.samples);
+            svg.appendChild(svgRefs.s5.footer);
+            svg.dataset.built = 'true';
+          }
+
+          var cfg = B5_SATS[appState.b5Sat] || B5_SATS.landsat;
+          var curDay = (t * 8) % 60;
+          var satX = 60 + curDay * 10;
+          if (svgRefs.s5.sat) svgRefs.s5.sat.setAttribute('x', String(safeNum(satX - 16, 60)));
+          if (svgRefs.s5.beam) svgRefs.s5.beam.setAttribute('points', safeNum(satX, 60) + ',68 ' + safeNum(satX - 18, 42) + ',116 ' + safeNum(satX + 18, 78) + ',116');
+
+          var sampG = svgRefs.s5.samples;
+          if (sampG) {
+            sampG.innerHTML = '';
+            var obsPts = [];
+            for (var jd = 0; jd <= 60; jd += cfg.period) {
+              var v = Math.exp(-Math.pow((jd - 30) / 14, 2));
+              var sx = 60 + jd * 10;
+              var sy = 260 - v * 125;
+              obsPts.push(sx.toFixed(1) + ',' + sy.toFixed(1));
+            }
+            if (obsPts.length > 1) {
+              sampG.appendChild(svgEl('polyline', { points: obsPts.join(' '), fill: 'none', stroke: 'var(--primary)', 'stroke-width': 1.8, 'stroke-dasharray': '4 3' }));
+            }
+            for (var jd2 = 0; jd2 <= 60; jd2 += cfg.period) {
+              var v2 = Math.exp(-Math.pow((jd2 - 30) / 14, 2));
+              var sx2 = 60 + jd2 * 10;
+              var sy2 = 260 - v2 * 125;
+              var passed = (curDay >= jd2);
+              sampG.appendChild(svgEl('line', { x1: sx2, y1: 120, x2: sx2, y2: 270, stroke: 'var(--primary)', 'stroke-opacity': passed ? 0.35 : 0.12, 'stroke-width': 1 }));
+              sampG.appendChild(svgEl('circle', { cx: sx2, cy: sy2, r: passed ? 5.5 : 4, fill: passed ? 'var(--amber)' : 'var(--primary)', stroke: 'var(--surface-container)', 'stroke-width': 1.5 }));
+            }
+          }
+
+          if (svgRefs.s5.footer) {
+            svgRefs.s5.footer.textContent = 'Vert = croissance continue réelle · Points = passages satellite (' + cfg.label + ') · Dépend de l\'orbite & manœuvre';
+          }
+        } catch (err) { /* garde */ }
+      }
+
+      /* SVG 6 : Arbitrage des 4 résolutions (matrice cliquable) */
+      function drawSvg6(t) {
+        var svg = document.getElementById('svg-6');
+        if (!svg) return;
+        try {
+          if (svg.dataset.built !== 'true') {
+            svg.innerHTML = '';
+            svgRefs.s6 = {};
+            svg.appendChild(svgEl('rect', { x: 0, y: 0, width: 720, height: 340, fill: 'var(--svg-bg)' }));
+            svg.appendChild(svgEl('text', { x: 36, y: 32, fill: 'var(--svg-ink)', 'font-family': 'var(--font-label)', 'font-size': 12, 'font-weight': 600 }, 'MATRICE CLIQUABLE D\'ARBITRAGE DES 4 RÉSOLUTIONS & COMPROMIS FAUCHÉE'));
+
+            var cx = 220;
+            var cy = 178;
+            var rMax = 104;
+            var rings = [0.33, 0.66, 1];
+            for (var i = 0; i < rings.length; i++) {
+              var rr = rMax * rings[i];
+              var pts = cx + ',' + (cy - rr) + ' ' + (cx + rr) + ',' + cy + ' ' + cx + ',' + (cy + rr) + ' ' + (cx - rr) + ',' + cy;
+              svg.appendChild(svgEl('polygon', { points: pts, fill: 'none', stroke: 'var(--svg-grid)', 'stroke-width': 1 }));
+            }
+            svg.appendChild(svgEl('line', { x1: cx, y1: cy - rMax, x2: cx, y2: cy + rMax, stroke: 'var(--outline-variant)', 'stroke-width': 1 }));
+            svg.appendChild(svgEl('line', { x1: cx - rMax, y1: cy, x2: cx + rMax, y2: cy, stroke: 'var(--outline-variant)', 'stroke-width': 1 }));
+
+            /* Étiquettes d'axes cliquables */
+            svg.appendChild(svgEl('text', { x: cx, y: cy - rMax - 12, 'text-anchor': 'middle', fill: 'var(--primary)', 'font-family': 'var(--font-label)', 'font-size': 11, 'font-weight': 600, style: 'cursor:pointer', onclick: "setB6Case('urb')" }, 'SPATIALE (Détail)'));
+            svg.appendChild(svgEl('text', { x: cx + rMax + 10, y: cy + 4, 'text-anchor': 'start', fill: 'var(--secondary)', 'font-family': 'var(--font-label)', 'font-size': 11, 'font-weight': 600, style: 'cursor:pointer', onclick: "setB6Case('rock')" }, 'SPECTRALE'));
+            svg.appendChild(svgEl('text', { x: cx, y: cy + rMax + 20, 'text-anchor': 'middle', fill: 'var(--amber)', 'font-family': 'var(--font-label)', 'font-size': 11, 'font-weight': 600, style: 'cursor:pointer', onclick: "setB6Case('rad')" }, 'RADIOMÉTRIQUE'));
+            svg.appendChild(svgEl('text', { x: cx - rMax - 10, y: cy + 4, 'text-anchor': 'end', fill: 'var(--tertiary)', 'font-family': 'var(--font-label)', 'font-size': 11, 'font-weight': 600, style: 'cursor:pointer', onclick: "setB6Case('veg')" }, 'TEMPORELLE'));
+
+            svgRefs.s6.poly = svgEl('polygon', { fill: 'var(--primary)', 'fill-opacity': 0.22, stroke: 'var(--primary)', 'stroke-width': 2.5 });
+            svgRefs.s6.pulse = svgEl('circle', { cx: cx, cy: cy, r: 6, fill: 'var(--amber)' });
+            svg.appendChild(svgRefs.s6.poly);
+            svg.appendChild(svgRefs.s6.pulse);
+
+            svg.appendChild(svgEl('text', { x: 445, y: 68, fill: 'var(--svg-ink)', 'font-family': 'var(--font-label)', 'font-size': 11, 'font-weight': 600 }, 'EFFET SUR LA FAUCHÉE & DONNÉES :'));
+            svg.appendChild(svgEl('rect', { x: 445, y: 86, width: 230, height: 170, rx: 4, fill: 'var(--surface-container)', stroke: 'var(--outline-variant)' }));
+            svgRefs.s6.swathBox = svgEl('rect', { x: 475, y: 110, width: 170, height: 110, fill: 'var(--primary-container)', stroke: 'var(--primary)', 'stroke-width': 1.5 });
+            svgRefs.s6.swathTxt = svgEl('text', { x: 560, y: 170, 'text-anchor': 'middle', fill: 'var(--on-primary-container)', 'font-family': 'var(--font-label)', 'font-size': 11, 'font-weight': 600 }, 'Fauchée');
+            svgRefs.s6.rightCap = svgEl('text', { x: 560, y: 244, 'text-anchor': 'middle', fill: 'var(--svg-muted)', 'font-family': 'var(--font-label)', 'font-size': 10 }, '');
+            svg.appendChild(svgRefs.s6.swathBox);
+            svg.appendChild(svgRefs.s6.swathTxt);
+            svg.appendChild(svgRefs.s6.rightCap);
+
+            svgRefs.s6.footer = svgEl('text', { x: 36, y: 318, fill: 'var(--svg-muted)', 'font-family': 'var(--font-label)', 'font-size': 11 }, '');
+            svg.appendChild(svgRefs.s6.footer);
+            svg.dataset.built = 'true';
+          }
+
+          var c = B6_CASES[appState.b6Case] || B6_CASES.urb;
+          for (var i = 0; i < 4; i++) {
+            b6CurrentVec[i] = b6CurrentVec[i] + (c.vec[i] - b6CurrentVec[i]) * 0.14;
+          }
+
+          var cx = 220;
+          var cy = 178;
+          var rMax = 104;
+          var coords = [
+            [cx, cy - b6CurrentVec[0] * rMax],
+            [cx + b6CurrentVec[1] * rMax, cy],
+            [cx, cy + b6CurrentVec[2] * rMax],
+            [cx - b6CurrentVec[3] * rMax, cy]
+          ];
+          if (svgRefs.s6.poly) {
+            svgRefs.s6.poly.setAttribute('points', coords.map(function (pt) { return safeNum(pt[0], cx).toFixed(1) + ',' + safeNum(pt[1], cy).toFixed(1); }).join(' '));
+          }
+
+          var prioIdx = (appState.b6Case === 'urb') ? 0 : (appState.b6Case === 'rock' ? 1 : (appState.b6Case === 'veg' ? 3 : 2));
+          if (svgRefs.s6.pulse) {
+            svgRefs.s6.pulse.setAttribute('cx', String(safeNum(coords[prioIdx][0], cx)));
+            svgRefs.s6.pulse.setAttribute('cy', String(safeNum(coords[prioIdx][1], cy)));
+            svgRefs.s6.pulse.setAttribute('r', String(safeNum(5.5 + Math.sin(t * 4) * 2, 6)));
+          }
+
+          var swScale = 1 - b6CurrentVec[0] * 0.52;
+          var wBox = clamp(180 * swScale, 68, 180);
+          var hBox = clamp(120 * swScale, 46, 120);
+          if (svgRefs.s6.swathBox) {
+            svgRefs.s6.swathBox.setAttribute('x', String(safeNum(560 - wBox / 2, 475)));
+            svgRefs.s6.swathBox.setAttribute('y', String(safeNum(166 - hBox / 2, 110)));
+            svgRefs.s6.swathBox.setAttribute('width', String(safeNum(wBox, 100)));
+            svgRefs.s6.swathBox.setAttribute('height', String(safeNum(hBox, 70)));
+          }
+          if (svgRefs.s6.swathTxt) svgRefs.s6.swathTxt.textContent = (b6CurrentVec[0] > 0.75) ? 'Surface réduite' : 'Surface étendue';
+          if (svgRefs.s6.rightCap) svgRefs.s6.rightCap.textContent = c.prio + ' prioritaire · ' + c.trade;
+          if (svgRefs.s6.footer) svgRefs.s6.footer.textContent = 'Compromis actif : ' + c.prio + ' maximale -> ' + c.trade + ' (risque évité : ' + c.risk + ')';
+        } catch (err) { /* garde */ }
+      }
+
+      var animClock = 0;
+      var lastTs = 0;
+      var rafId = null;
+
+      function drawAllSvgsOnce() {
+        drawSvg1(animClock);
+        drawSvg2(animClock);
+        drawSvg3(animClock);
+        drawSvg4(animClock);
+        drawSvg5(animClock);
+        drawSvg6(animClock);
+        validateSvgs();
+      }
+
+      function validateSvgs() {
+        var okCount = 0;
+        for (var i = 1; i <= 6; i++) {
+          var s = document.getElementById('svg-' + i);
+          if (s && s.getAttribute('viewBox') === '0 0 720 340' && s.childNodes.length > 0) {
+            var txt = s.innerHTML;
+            if (txt.indexOf('NaN') === -1 && txt.indexOf('undefined') === -1) {
+              okCount++;
+            }
+          }
+        }
+        var badge = document.getElementById('svg-health-badge');
+        if (badge) {
+          badge.textContent = okCount + '/6 SVG OK';
+          badge.classList.toggle('is-warn', okCount < 6);
+        }
+      }
+
+      function animLoop(ts) {
+        try {
+          if (!lastTs) lastTs = ts;
+          var dt = Math.min(0.1, Math.max(0, (ts - lastTs) / 1000));
+          lastTs = ts;
+
+          if (appState.globalPlaying) {
+            animClock += dt * safeNum(appState.globalSpeed, 1);
+            if (appState.blockPlaying[1]) drawSvg1(animClock);
+            if (appState.blockPlaying[2]) drawSvg2(animClock);
+            if (appState.blockPlaying[3]) drawSvg3(animClock);
+            if (appState.blockPlaying[4]) drawSvg4(animClock);
+            if (appState.blockPlaying[5]) drawSvg5(animClock);
+            if (appState.blockPlaying[6]) drawSvg6(animClock);
+          }
+        } catch (err) {
+          /* Jamais d'exception non attrapée dans rAF */
+        }
+        rafId = window.requestAnimationFrame(animLoop);
+      }
+
+      /* ================= EXERCICES (TOUT DÉPLIER / REPLIER) ================= */
+      window.toggleAllExerciseSteps = function (openFlag) {
+        var els = document.querySelectorAll('#panel-exercices details.step-drawer');
+        for (var i = 0; i < els.length; i++) {
+          els[i].open = !!openFlag;
+        }
+      };
+
+      /* ================= QCM (30 QUESTIONS) ================= */
+      window.renderQcmList = function () {
+        var container = document.getElementById('qcm-list');
+        var filterEl = document.getElementById('qcm-filter');
+        if (!container) return;
+        var filter = filterEl ? filterEl.value : 'all';
+
+        var html = '';
+        for (var i = 0; i < QCM_DATA.length; i++) {
+          var q = QCM_DATA[i];
+          var chosen = appState.qcmAnswers[q.id];
+          var hasAns = (typeof chosen === 'number');
+          var isOk = hasAns && (chosen === q.ans);
+
+          if (filter === 'unanswered' && hasAns) continue;
+          if (filter === 'wrong' && (!hasAns || isOk)) continue;
+
+          var cardCls = 'qcm-card' + (hasAns ? (isOk ? ' is-correct' : ' is-wrong') : '');
+          html += '<article class="' + cardCls + '">';
+          html += '<div class="qcm-q-head"><span class="qcm-tag">Q' + q.id + ' · ' + q.tag + '</span>';
+          if (hasAns) {
+            html += '<span class="mono-kicker" style="color:' + (isOk ? 'var(--tertiary)' : 'var(--error)') + '; font-weight:600;">' + (isOk ? 'Correct ✓' : 'À revoir ✕') + '</span>';
+          }
+          html += '</div>';
+          html += '<p class="qcm-stem">' + q.stem + '</p>';
+          html += '<div class="qcm-options">';
+          for (var o = 0; o < q.opts.length; o++) {
+            var optCls = 'qcm-opt';
+            if (hasAns) {
+              if (o === q.ans) optCls += ' opt-right';
+              else if (o === chosen) optCls += ' opt-wrong';
+            }
+            var disAttr = hasAns ? ' disabled' : '';
+            html += '<button type="button" class="' + optCls + '"' + disAttr + ' onclick="answerQcm(' + q.id + ',' + o + ')">';
+            html += '<span><strong>' + String.fromCharCode(65 + o) + '.</strong> ' + q.opts[o] + '</span></button>';
+          }
+          html += '</div>';
+          if (hasAns) {
+            html += '<div class="qcm-feedback ' + (isOk ? 'is-ok' : 'is-ko') + '">' + q.exp + '</div>';
+          }
+          html += '</article>';
+        }
+
+        if (!html) {
+          html = '<div class="exercise-card"><p style="margin:0;">Aucune question dans ce filtre. Changez le filtre ci-dessus pour afficher les 30 questions.</p></div>';
+        }
+        container.innerHTML = html;
+      };
+
+      window.answerQcm = function (qId, optIdx) {
+        if (typeof appState.qcmAnswers[qId] === 'number') return;
+        appState.qcmAnswers[qId] = optIdx;
+        updateProgressUI();
+        renderQcmList();
+        scheduleSave();
+      };
+
+      window.resetQcm = function (btn) {
+        if (!btn) return;
+        if (btn.dataset.armed !== 'true') {
+          btn.dataset.armed = 'true';
+          btn.textContent = 'Confirmer la remise à zéro';
+          return;
+        }
+        btn.dataset.armed = 'false';
+        btn.textContent = 'Réinitialiser';
+        appState.qcmAnswers = {};
+        updateProgressUI();
+        renderQcmList();
+        scheduleSave();
+      };
+
+      /* ================= EXAMENS BLANCS (ÉCRITS, CORRIGÉS MASQUÉS) ================= */
+      window.switchExamMode = function (mode) {
+        appState.activeExam = (mode === 'final') ? 'final' : 'ds';
+        var bDs = document.getElementById('exam-tab-ds');
+        var bFn = document.getElementById('exam-tab-final');
+        if (bDs) bDs.classList.toggle('is-active', appState.activeExam === 'ds');
+        if (bFn) bFn.classList.toggle('is-active', appState.activeExam === 'final');
+        renderExamView();
+        scheduleSave();
+      };
+
+      window.renderExamView = function () {
+        var key = appState.activeExam;
+        var examDef = EXAMS_DATA[key];
+        var examState = appState.exams[key];
+        var container = document.getElementById('exam-subjects-container');
+        var notice = document.getElementById('exam-lock-notice');
+        var submitBtn = document.getElementById('exam-submit-btn');
+        var statusMsg = document.getElementById('exam-status-msg');
+        if (!container || !examDef || !examState) return;
+
+        if (notice) {
+          if (examState.submitted) {
+            notice.innerHTML = '<strong>Copie soumise (' + examDef.title + ') :</strong> les corrigés détaillés sont désormais débloqués ci-dessous pour votre auto-évaluation.';
+          } else {
+            notice.innerHTML = '<strong>Corrigé strictement masqué (' + examDef.title + ') :</strong> les corrigés des 4 sujets restent verrouillés jusqu\'à la soumission de votre copie écrite.';
+          }
+        }
+
+        if (submitBtn) {
+          submitBtn.disabled = !!examState.submitted;
+          submitBtn.textContent = examState.submitted ? 'Copie soumise ✓' : 'Soumettre ma copie';
+        }
+        if (statusMsg) {
+          statusMsg.classList.toggle('is-ok', !!examState.submitted);
+          statusMsg.textContent = examState.submitted ? 'Corrigés débloqués.' : 'Rédigez vos 4 réponses puis cliquez sur « Soumettre ma copie ».';
+        }
+
+        var html = '';
+        for (var i = 0; i < examDef.subjects.length; i++) {
+          var sub = examDef.subjects[i];
+          var txt = examState.answers[i] || '';
+          var words = txt.trim() ? txt.trim().split(/\s+/).length : 0;
+          html += '<article class="exam-subject">';
+          html += '<div class="exam-subject-head"><h3 class="block-title">' + sub.title + '</h3>';
+          html += '<span class="qcm-tag">' + (examState.submitted ? 'Corrigé débloqué' : 'Corrigé verrouillé') + '</span></div>';
+          html += '<p class="exercise-prompt">' + sub.prompt + '</p>';
+          html += '<div class="control-group">';
+          html += '<label class="control-label" for="exam-ta-' + i + '"><span>Votre réponse rédigée (sujet ' + (i + 1) + ')</span><strong id="exam-wc-' + i + '">' + words + ' mots</strong></label>';
+          html += '<textarea id="exam-ta-' + i + '" class="exam-textarea"' + (examState.submitted ? ' disabled' : '') + ' oninput="updateExamDraft(' + i + ', this.value)">' + escapeHtml(txt) + '</textarea>';
+          html += '</div>';
+          /* Corrigé STRICTEMENT masqué jusqu'à soumission */
+          html += '<div class="exam-solution-box"' + (examState.submitted ? '' : ' hidden') + '>';
+          html += examState.submitted ? sub.solution : '';
+          html += '</div>';
+          html += '</article>';
+        }
+        container.innerHTML = html;
+        renderMathSafe(container);
+      };
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;');
+      }
+
+      window.updateExamDraft = function (idx, val) {
+        var examState = appState.exams[appState.activeExam];
+        if (!examState || examState.submitted) return;
+        examState.answers[idx] = String(val);
+        var words = val.trim() ? val.trim().split(/\s+/).length : 0;
+        var wc = document.getElementById('exam-wc-' + idx);
+        if (wc) wc.textContent = words + ' mots';
+        scheduleSave();
+      };
+
+      window.submitCurrentExam = function () {
+        var examState = appState.exams[appState.activeExam];
+        var statusMsg = document.getElementById('exam-status-msg');
+        if (!examState) return;
+        var missing = [];
+        for (var i = 0; i < 4; i++) {
+          if (!examState.answers[i] || examState.answers[i].trim().length < 10) {
+            missing.push(i + 1);
+          }
+        }
+        if (missing.length > 0) {
+          if (statusMsg) {
+            statusMsg.classList.remove('is-ok');
+            statusMsg.textContent = 'Complétez d\'abord les sujets ' + missing.join(', ') + ' (au moins quelques mots par sujet) avant de soumettre.';
+          }
+          return;
+        }
+        examState.submitted = true;
+        renderExamView();
+        scheduleSave();
+      };
+
+      window.resetCurrentExam = function (btn) {
+        if (!btn) return;
+        if (btn.dataset.armed !== 'true') {
+          btn.dataset.armed = 'true';
+          btn.textContent = 'Confirmer nouvel essai';
+          return;
+        }
+        btn.dataset.armed = 'false';
+        btn.textContent = 'Nouvel essai (re-verrouiller)';
+        appState.exams[appState.activeExam] = { answers: ['', '', '', ''], submitted: false };
+        renderExamView();
+        scheduleSave();
+      };
+
+      /* ================= INITIALISATION ================= */
+      async function initApp() {
+        try {
+          if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+            var saved = await window.notebookAppApi.getAppState();
+            if (saved && typeof saved === 'object') {
+              if (saved.theme) appState.theme = saved.theme;
+              if (saved.activeTab) appState.activeTab = saved.activeTab;
+              if (saved.mastery) appState.mastery = saved.mastery;
+              if (saved.globalSpeed) appState.globalSpeed = safeNum(saved.globalSpeed, 1);
+              if (typeof saved.b1Mode === 'string') appState.b1Mode = saved.b1Mode;
+              if (typeof saved.b1SelectedCell === 'number') appState.b1SelectedCell = saved.b1SelectedCell;
+              if (typeof saved.b2PixelSize === 'number') appState.b2PixelSize = saved.b2PixelSize;
+              if (typeof saved.b3Mode === 'string') appState.b3Mode = saved.b3Mode;
+              if (typeof saved.b4Bits === 'number') appState.b4Bits = saved.b4Bits;
+              if (typeof saved.b5Sat === 'string') appState.b5Sat = saved.b5Sat;
+              if (typeof saved.b6Case === 'string') appState.b6Case = saved.b6Case;
+              if (saved.qcmAnswers && typeof saved.qcmAnswers === 'object') appState.qcmAnswers = saved.qcmAnswers;
+              if (saved.activeExam) appState.activeExam = saved.activeExam;
+              if (saved.exams && saved.exams.ds && saved.exams.final) appState.exams = saved.exams;
+            }
+          }
+        } catch (e) {
+          /* Démarrage avec état par défaut */
+        }
+
+        applyTheme(appState.theme);
+        window.setGlobalSpeed(appState.globalSpeed);
+        window.setB1Mode(appState.b1Mode);
+        updateB1Readouts();
+        var b2Slider = document.getElementById('b2-pixel-slider');
+        if (b2Slider) b2Slider.value = String(appState.b2PixelSize);
+        updateB2UI();
+        window.setB3Mode(appState.b3Mode);
+        window.setB4Bits(appState.b4Bits);
+        window.setB5Sat(appState.b5Sat);
+        window.setB6Case(appState.b6Case);
+
+        updateProgressUI();
+        renderQcmList();
+        window.switchExamMode(appState.activeExam);
+        window.switchTab(appState.activeTab);
+
+        drawAllSvgsOnce();
+        if (rafId) cancelAnimationFrame(rafId);
+        rafId = window.requestAnimationFrame(animLoop);
+
+        setTimeout(function () {
+          renderMathSafe(document.body);
+        }, 180);
+
+        try {
+          if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+            window.notebookAppApi.notifyAppReady();
+          }
+        } catch (e) {
+          /* Hors hôte */
+        }
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initApp);
+      } else {
+        initApp();
+      }
+      window.addEventListener('load', function () {
+        renderMathSafe(document.body);
+      });
+    })();
+  </script>
+</body>
+</html>
