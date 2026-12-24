@@ -1,0 +1,3141 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="carbon">
+  <title>Capteurs et Plate-forme — Types de plate-formes et caractéristiques des orbites</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/contrib/auto-render.min.js"></script>
+
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS — ORBITAL & RESOLUTION STUDIO (MODE JOUR & MODE NUIT)
+       ========================================================================== */
+    :root {
+      color-scheme: light;
+
+      /* Surfaces & fond (Mode Jour) */
+      --background: #F3F6FA;
+      --surface-container: #FFFFFF;
+      --surface-container-low: #EBF0F7;
+      --surface-container-high: #E2E9F3;
+
+      /* Encre & texte */
+      --on-surface: #0F172A;
+      --on-surface-variant: #475569;
+
+      /* Bordures & règles */
+      --outline: #94A3B8;
+      --outline-variant: #D8E1EC;
+
+      /* Accents sémantiques */
+      --primary: #0F4C81;
+      --on-primary: #FFFFFF;
+      --primary-container: #E0EEF9;
+      --on-primary-container: #0F172A;
+
+      --accent-violet: #6D28D9;
+      --violet-container: #EDE9FE;
+      --on-violet-container: #3B0764;
+
+      --warning: #B45309;
+      --warning-container: #FEF3C7;
+      --on-warning-container: #78350F;
+
+      --positive: #15803D;
+      --positive-container: #DCFCE7;
+      --on-positive-container: #14532D;
+
+      --error: #B91C1C;
+      --error-container: #FEE2E2;
+      --on-error: #FFFFFF;
+
+      --secondary: #475569;
+      --tertiary: #15803D;
+      --focus: #0F4C81;
+
+      /* Séries de données & schémas SVG */
+      --data-1: #0F4C81;
+      --data-2: #6D28D9;
+      --data-3: #B45309;
+      --data-4: #15803D;
+      --data-context: #64748B;
+      --svg-bg: #F8FAFC;
+      --svg-earth: #DBEAFE;
+      --svg-earth-land: #BBF7D0;
+      --svg-grid: #CBD5E1;
+      --svg-sun: #D97706;
+
+      /* Typographie */
+      --font-headline: 'IBM Plex Sans', sans-serif;
+      --font-body: 'IBM Plex Sans', sans-serif;
+      --font-label: 'IBM Plex Mono', monospace;
+
+      --display-size: clamp(1.5rem, 1.25rem + 1vw, 2rem);
+      --headline-size: clamp(1.2rem, 1.05rem + 0.45vw, 1.45rem);
+      --subhead-size: clamp(1.025rem, 0.98rem + 0.2vw, 1.15rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Rayons & effets */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.5rem;
+      --rounded-full: 9999px;
+      --rule: 1px solid var(--outline-variant);
+      --field-rule: 1px solid var(--outline);
+      --indicator: 2px solid var(--primary);
+      --shadow-1: 0 2px 6px rgba(15, 23, 42, 0.08);
+
+      /* Espacements */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.25rem;
+      --space-2xl: 3.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+    }
+
+    [data-theme="dark"] {
+      color-scheme: dark;
+
+      --background: #090E16;
+      --surface-container: #111827;
+      --surface-container-low: #172033;
+      --surface-container-high: #1E293B;
+
+      --on-surface: #F1F5F9;
+      --on-surface-variant: #94A3B8;
+
+      --outline: #475569;
+      --outline-variant: #1E293B;
+
+      --primary: #60A5FA;
+      --on-primary: #090E16;
+      --primary-container: #1E3A5F;
+      --on-primary-container: #E0F2FE;
+
+      --accent-violet: #A78BFA;
+      --violet-container: #2E1065;
+      --on-violet-container: #EDE9FE;
+
+      --warning: #FBBF24;
+      --warning-container: #451A03;
+      --on-warning-container: #FEF3C7;
+
+      --positive: #4ADE80;
+      --positive-container: #052E16;
+      --on-positive-container: #DCFCE7;
+
+      --error: #F87171;
+      --error-container: #450A0A;
+      --on-error: #090E16;
+
+      --secondary: #94A3B8;
+      --tertiary: #4ADE80;
+      --focus: #60A5FA;
+
+      --data-1: #60A5FA;
+      --data-2: #A78BFA;
+      --data-3: #FBBF24;
+      --data-4: #4ADE80;
+      --data-context: #94A3B8;
+      --svg-bg: #0D1422;
+      --svg-earth: #172554;
+      --svg-earth-land: #14532D;
+      --svg-grid: #334155;
+      --svg-sun: #FBBF24;
+
+      --shadow-1: 0 4px 12px rgba(0, 0, 0, 0.35);
+    }
+
+    /* ==========================================================================
+       2. RESET & BASE LAYOUT
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    header {
+      position: static !important;
+      background-color: var(--surface-container);
+      border-bottom: var(--rule);
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-shell {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .page-shell * {
+      min-width: 0;
+    }
+
+    /* ==========================================================================
+       3. COMPACT HEADER, TABS & PROGRESS BAR
+       ========================================================================== */
+    .header-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: var(--space-md) var(--space-lg) 0 var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .brand-block {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--primary);
+      font-weight: 500;
+    }
+
+    .site-title {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 300;
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+    }
+    .site-title strong {
+      font-weight: 600;
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      border: var(--rule);
+      background-color: var(--positive-container);
+      color: var(--on-positive-container);
+    }
+    .status-pill.is-error {
+      background-color: var(--error-container);
+      color: var(--error);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--rule);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      font-weight: 500;
+      font-size: 0.875rem;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover {
+      background-color: var(--surface-container-high);
+    }
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-primary:hover {
+      background-color: color-mix(in srgb, var(--primary) 85%, var(--on-surface));
+    }
+
+    .btn-sm {
+      min-height: 36px;
+      padding: var(--space-xs) var(--space-sm);
+      font-size: 0.8125rem;
+    }
+
+    .btn-tab-chip {
+      min-height: 38px;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      border: var(--rule);
+      background-color: var(--surface-container);
+      color: var(--on-surface-variant);
+      font-size: 0.8125rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .btn-tab-chip:hover {
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+    }
+    .btn-tab-chip.is-active {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .nav-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      border-top: var(--rule);
+      padding-top: var(--space-xs);
+    }
+
+    .tab-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    .nav-tab {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border: 0;
+      border-bottom: 2px solid transparent;
+      background: transparent;
+      color: var(--on-surface-variant);
+      font-weight: 500;
+      font-size: 0.9375rem;
+      cursor: pointer;
+      transition: color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .nav-tab:hover {
+      color: var(--on-surface);
+    }
+    .nav-tab.is-active {
+      color: var(--primary);
+      font-weight: 600;
+      border-bottom: var(--indicator);
+    }
+
+    .progress-meta {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      padding-bottom: var(--space-xs);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 4px;
+      background-color: var(--surface-container-high);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background-color: var(--primary);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    /* ==========================================================================
+       4. PANELS & COURSE BLOCKS (STRICT 5-PART INTERNAL STRUCTURE)
+       ========================================================================== */
+    .tab-panel {
+      display: none;
+      gap: var(--space-xl);
+    }
+    .tab-panel.is-active {
+      display: grid;
+    }
+
+    .summary-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .metric-tile {
+      background-color: var(--surface-container);
+      border: var(--rule);
+      border-bottom: var(--indicator);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .metric-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--on-surface-variant);
+    }
+
+    .metric-value {
+      font-family: var(--font-label);
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+
+    .metric-sub {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+    }
+
+    .course-toc {
+      background-color: var(--surface-container);
+      border: var(--rule);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .toc-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    .course-block {
+      background-color: var(--surface-container);
+      border: var(--rule);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .block-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--rule);
+      padding-bottom: var(--space-md);
+    }
+
+    .block-num {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .block-title {
+      margin: var(--space-xs) 0 0 0;
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 600;
+      line-height: 1.25;
+      color: var(--on-surface);
+    }
+
+    .page-tag {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      white-space: nowrap;
+    }
+
+    /* 5-step internal block items */
+    .callout-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .callout-box {
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      border: var(--rule);
+      border-left-width: 4px;
+      display: grid;
+      gap: var(--space-xs);
+      align-content: start;
+    }
+
+    .callout-def {
+      background-color: var(--primary-container);
+      border-left-color: var(--primary);
+      color: var(--on-primary-container);
+    }
+
+    .callout-exam {
+      background-color: var(--warning-container);
+      border-left-color: var(--warning);
+      color: var(--on-warning-container);
+    }
+
+    .callout-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-weight: 600;
+    }
+
+    .callout-box p {
+      margin: 0;
+      font-size: 0.9375rem;
+    }
+
+    .simple-explain {
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      border: var(--rule);
+    }
+    .simple-explain h3 {
+      margin: 0 0 var(--space-xs) 0;
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+    .simple-explain p {
+      margin: 0;
+      max-width: 70ch;
+      color: var(--on-surface);
+    }
+
+    .course-details {
+      border: var(--rule);
+      border-radius: var(--rounded);
+      background-color: var(--surface-container);
+    }
+
+    .course-details summary {
+      padding: var(--space-sm) var(--space-md);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      color: var(--primary);
+      min-height: 44px;
+    }
+    .course-details summary::-webkit-details-marker {
+      display: none;
+    }
+    .course-details[open] summary {
+      border-bottom: var(--rule);
+      background-color: var(--surface-container-low);
+    }
+
+    .details-body {
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .details-body ul {
+      margin: 0;
+      padding-left: var(--space-lg);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .formula-strip {
+      background-color: var(--surface-container-low);
+      border: var(--rule);
+      border-left: 3px solid var(--accent-violet);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      overflow-x: auto;
+    }
+
+    /* ==========================================================================
+       5. INTERACTIVE SVG STAGE + INSPECTOR PANEL
+       ========================================================================== */
+    .diagram-studio {
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: start;
+      border-top: var(--rule);
+      padding-top: var(--space-md);
+    }
+
+    @media (max-width: 900px) {
+      .diagram-studio {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .svg-stage {
+      background-color: var(--svg-bg);
+      border: var(--rule);
+      border-radius: var(--rounded);
+      overflow: hidden;
+      display: grid;
+    }
+
+    .svg-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-sm);
+      background-color: var(--surface-container-low);
+      border-bottom: var(--rule);
+    }
+
+    .svg-title-bar {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+
+    .anim-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .svg-frame {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .inspector-panel {
+      background-color: var(--surface-container-low);
+      border: var(--rule);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .inspector-head {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent-violet);
+      font-weight: 600;
+      border-bottom: var(--rule);
+      padding-bottom: var(--space-xs);
+    }
+
+    .control-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .control-label {
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--on-surface);
+      display: flex;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .control-val {
+      font-family: var(--font-label);
+      color: var(--primary);
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    .inspector-readout {
+      background-color: var(--surface-container);
+      border: var(--rule);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+      display: grid;
+      gap: var(--space-xs);
+      font-size: 0.875rem;
+    }
+
+    .readout-row {
+      display: flex;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--rule);
+      padding-bottom: var(--space-xs);
+    }
+    .readout-row:last-child {
+      border-bottom: 0;
+      padding-bottom: 0;
+    }
+    .readout-key {
+      color: var(--on-surface-variant);
+      font-size: 0.8125rem;
+    }
+    .readout-val {
+      font-family: var(--font-label);
+      font-weight: 600;
+      color: var(--on-surface);
+      text-align: right;
+    }
+
+    .inspector-note {
+      margin: 0;
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      line-height: 1.45;
+    }
+
+    /* SVG semantic CSS classes (no inline hex in HTML body) */
+    .svg-text {
+      font-family: var(--font-body);
+      fill: var(--on-surface);
+    }
+    .svg-mono {
+      font-family: var(--font-label);
+      fill: var(--on-surface);
+    }
+    .svg-muted {
+      font-family: var(--font-label);
+      fill: var(--on-surface-variant);
+    }
+    .svg-card-bg {
+      fill: var(--surface-container);
+      stroke: var(--outline-variant);
+      stroke-width: 1;
+    }
+    .svg-band-low {
+      fill: var(--surface-container-low);
+      stroke: var(--outline-variant);
+      stroke-width: 1;
+    }
+    .svg-earth-fill {
+      fill: var(--svg-earth);
+      stroke: var(--primary);
+      stroke-width: 1.5;
+    }
+    .svg-land-fill {
+      fill: var(--svg-earth-land);
+      opacity: 0.85;
+    }
+    .svg-grid-line {
+      stroke: var(--svg-grid);
+      stroke-width: 1;
+    }
+    .svg-primary-stroke {
+      stroke: var(--primary);
+      fill: none;
+    }
+    .svg-primary-fill {
+      fill: var(--primary);
+    }
+    .svg-violet-stroke {
+      stroke: var(--accent-violet);
+      fill: none;
+    }
+    .svg-violet-fill {
+      fill: var(--accent-violet);
+    }
+    .svg-amber-stroke {
+      stroke: var(--warning);
+      fill: none;
+    }
+    .svg-amber-fill {
+      fill: var(--warning);
+    }
+    .svg-green-stroke {
+      stroke: var(--positive);
+      fill: none;
+    }
+    .svg-green-fill {
+      fill: var(--positive);
+    }
+    .svg-error-stroke {
+      stroke: var(--error);
+      fill: none;
+    }
+    .svg-error-fill {
+      fill: var(--error);
+    }
+
+    /* ==========================================================================
+       6. EXERCICES, QCM & EXAMENS BLANCS
+       ========================================================================== */
+    .section-intro {
+      background-color: var(--surface-container);
+      border: var(--rule);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .exercise-card {
+      background-color: var(--surface-container);
+      border: var(--rule);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .step-list {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .step-item {
+      border: var(--rule);
+      border-radius: var(--rounded);
+      background-color: var(--surface-container-low);
+      overflow: hidden;
+    }
+
+    .step-btn {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border: 0;
+      background: transparent;
+      text-align: left;
+      font-weight: 600;
+      color: var(--primary);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .step-btn:hover {
+      background-color: var(--surface-container-high);
+    }
+
+    .step-content {
+      display: none;
+      padding: var(--space-md);
+      border-top: var(--rule);
+      background-color: var(--surface-container);
+    }
+    .step-content.is-open {
+      display: block;
+    }
+
+    /* QCM */
+    .qcm-list {
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .qcm-card {
+      background-color: var(--surface-container);
+      border: var(--rule);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .qcm-card.is-correct {
+      border-left: 4px solid var(--positive);
+    }
+    .qcm-card.is-wrong {
+      border-left: 4px solid var(--error);
+    }
+
+    .qcm-options {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .qcm-option {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border: var(--rule);
+      border-radius: var(--rounded);
+      background-color: var(--surface-container-low);
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .qcm-option:hover:not(:disabled) {
+      background-color: var(--surface-container-high);
+    }
+    .qcm-option.opt-correct {
+      background-color: var(--positive-container);
+      color: var(--on-positive-container);
+      border-color: var(--positive);
+      font-weight: 600;
+    }
+    .qcm-option.opt-wrong {
+      background-color: var(--error-container);
+      color: var(--error);
+      border-color: var(--error);
+    }
+
+    .qcm-feedback {
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.875rem;
+      background-color: var(--surface-container-low);
+      border: var(--rule);
+    }
+
+    /* Examens Blancs */
+    .exam-grid {
+      display: grid;
+      gap: var(--space-xl);
+    }
+
+    .exam-card {
+      background-color: var(--surface-container);
+      border: var(--rule);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .exam-subject {
+      border: var(--rule);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      background-color: var(--surface-container-low);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .field-label {
+      display: block;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+
+    .exam-textarea {
+      width: 100%;
+      min-height: 110px;
+      padding: var(--space-sm) var(--space-md);
+      border: var(--rule);
+      border-bottom: 2px solid var(--outline);
+      border-radius: var(--rounded);
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+      resize: vertical;
+      line-height: 1.5;
+    }
+
+    .exam-correction {
+      margin-top: var(--space-xs);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--rule);
+      border-left: 4px solid var(--positive);
+      background-color: var(--positive-container);
+      color: var(--on-positive-container);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .inline-msg {
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.875rem;
+      background-color: var(--warning-container);
+      color: var(--on-warning-container);
+      border: var(--rule);
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.875rem;
+    }
+    table.data-table th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      text-align: left;
+      padding: var(--space-sm);
+      background-color: var(--surface-container-high);
+      border-bottom: var(--rule);
+    }
+    table.data-table td {
+      padding: var(--space-sm);
+      border-bottom: var(--rule);
+      vertical-align: top;
+    }
+    table.data-table tr:nth-child(even) td {
+      background-color: var(--surface-container-low);
+    }
+
+    .source-footer {
+      max-width: 1180px;
+      margin: 0 auto var(--space-xl) auto;
+      padding: var(--space-md) var(--space-lg);
+      border-top: var(--rule);
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    @media (max-width: 640px) {
+      .header-inner {
+        padding: var(--space-sm) var(--space-md) 0 var(--space-md);
+      }
+      .page-shell {
+        padding: var(--space-md);
+      }
+      .course-block, .exam-card, .exercise-card {
+        padding: var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="header-top">
+        <div class="brand-block">
+          <span class="kicker">Télédétection spatiale · SIE / EEIA (FSA Taroudant) · Pages 117–132</span>
+          <h1 class="site-title">Capteurs et Plate-forme — <strong>Types de plate-formes et caractéristiques des orbites</strong></h1>
+        </div>
+        <div class="header-actions">
+          <span id="svg-health-badge" class="status-pill" aria-live="polite">Vérification SVG…</span>
+          <button type="button" id="theme-toggle-btn" class="btn btn-sm" onclick="toggleTheme()">Mode Nuit</button>
+        </div>
+      </div>
+
+      <div class="nav-bar">
+        <nav class="tab-list" aria-label="Sections principales">
+          <button type="button" class="nav-tab is-active" data-tab="cours" onclick="switchTab('cours')">Cours &amp; Schémas</button>
+          <button type="button" class="nav-tab" data-tab="exercices" onclick="switchTab('exercices')">Exercices Corrigés</button>
+          <button type="button" class="nav-tab" data-tab="qcm" onclick="switchTab('qcm')">QCM Entraînement</button>
+          <button type="button" class="nav-tab" data-tab="examens" onclick="switchTab('examens')">Examens Blancs</button>
+        </nav>
+        <div class="progress-meta">
+          <span id="progress-label">Progression : 0 %</span>
+        </div>
+      </div>
+    </div>
+    <div class="progress-track" aria-hidden="true">
+      <div id="global-progress-fill" class="progress-fill"></div>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <!-- =====================================================================
+         ONGLET 1 : COURS & SCHÉMAS (6 BLOCS DANS L'ORDRE STRICT DU COURS)
+         ===================================================================== -->
+    <section id="panel-cours" class="tab-panel is-active" aria-label="Cours et schémas animés">
+      <div class="summary-strip">
+        <div class="metric-tile">
+          <span class="metric-label">Plates-formes aériennes</span>
+          <span class="metric-value">10 m – 100 km</span>
+          <span class="metric-sub">Hélicoptères, avions, ballons</span>
+        </div>
+        <div class="metric-tile">
+          <span class="metric-label">Orbite à défilement</span>
+          <span class="metric-value">300 – 1500 km</span>
+          <span class="metric-sub">Période 90 – 120 min · 12 – 16 rév/j</span>
+        </div>
+        <div class="metric-tile">
+          <span class="metric-label">Orbite géostationnaire</span>
+          <span class="metric-value">81,3° N – 81,3° S</span>
+          <span class="metric-sub">Équatoriale (i = 0°) · Météosat 1/2 h</span>
+        </div>
+        <div class="metric-tile">
+          <span class="metric-label">Quasi-polaire &amp; Solaire</span>
+          <span class="metric-value">i proche de 90°</span>
+          <span class="metric-sub">Même heure solaire locale (héliosynchrone)</span>
+        </div>
+      </div>
+
+      <div class="course-toc">
+        <span class="metric-label">Ordre du cours (p. 117–132)</span>
+        <div class="toc-links">
+          <button type="button" class="btn-tab-chip" onclick="jumpToBlock('bloc-1')">1. Plates-formes</button>
+          <button type="button" class="btn-tab-chip" onclick="jumpToBlock('bloc-2')">2. Caractéristiques des orbites</button>
+          <button type="button" class="btn-tab-chip" onclick="jumpToBlock('bloc-3')">3. Défilement &amp; Héliosynchrone</button>
+          <button type="button" class="btn-tab-chip" onclick="jumpToBlock('bloc-4')">4. Géostationnaire</button>
+          <button type="button" class="btn-tab-chip" onclick="jumpToBlock('bloc-5')">5. Comparaison</button>
+          <button type="button" class="btn-tab-chip" onclick="jumpToBlock('bloc-6')">6. Synthèse d'examen</button>
+        </div>
+      </div>
+
+      <!-- BLOC 1 -->
+      <article id="bloc-1" class="course-block">
+        <div class="block-head">
+          <div>
+            <span class="block-num">Partie 01</span>
+            <h2 class="block-title">Vue d'ensemble des plate-formes : rôles et limites</h2>
+          </div>
+          <span class="page-tag">Terrestres · Aériennes · Ballons · Spatiales</span>
+        </div>
+
+        <div class="callout-grid">
+          <div class="callout-box callout-def">
+            <span class="callout-label">Définition courte</span>
+            <p>Une <strong>plate-forme</strong> est une structure capable de porter un capteur dans des conditions d'opération souhaitées. On classe les plates-formes selon leur <strong>altitude d'opération</strong> : terrestres (voisinage du sol), aériennes (10 m à 100 km : hélicoptères, avions, ballons) et spatiales (satellites).</p>
+          </div>
+          <div class="callout-box callout-exam">
+            <span class="callout-label">Repère examen</span>
+            <p>Retenir par cœur la plage aérienne (<strong>10 m à 100 km</strong>), le mécanisme terrestre (bras télescopique fixé à un camion, grue ou véhicule) et le contraste <strong>Avion</strong> (poids considérables, contrôle précis, emploi souple) vs <strong>Ballon</strong> (peu coûteux, bonne résolution spatiale, trace au sol importante, mais trajectoire incertaine et faible vitesse).</p>
+          </div>
+        </div>
+
+        <div class="simple-explain">
+          <h3>Explication simple</h3>
+          <p>Plus la plate-forme est proche du sol, plus l'image est locale et détaillée, mais plus la zone couverte à chaque instant est petite. Un camion à bras télescopique sert à des mesures ponctuelles près du sol. L'avion et l'hélicoptère volent entre 10 m et 100 km : ils portent des capteurs lourds et suivent une trajectoire précise. Le ballon coûte peu cher et offre une bonne résolution spatiale avec une trace au sol plus importante, mais le vent rend sa trajectoire incertaine et sa vitesse faible. Le satellite observe depuis l'espace sur de vastes régions.</p>
+        </div>
+
+        <details class="course-details" ontoggle="markBlockSeen(1)">
+          <summary>Étapes et repères clés du support (déplier)</summary>
+          <div class="details-body">
+            <ul>
+              <li><strong>Plates-formes terrestres :</strong> opèrent au voisinage du sol à l'aide d'un bras télescopique fixé à un camion, une grue ou un véhicule pour positionner le capteur.</li>
+              <li><strong>Plates-formes aériennes (10 m à 100 km) :</strong> regroupent les hélicoptères, les avions et les ballons.</li>
+              <li><strong>Avions / hélicoptères :</strong> emploi très souple, embarquement de poids considérables, contrôle précis des capteurs en vol ; utilisation fréquente pour recueillir des images détaillées de la surface terrestre.</li>
+              <li><strong>Ballons — Avantages :</strong> bonne résolution spatiale, trace au sol plus importante, fonctionnement peu coûteux.</li>
+              <li><strong>Ballons — Inconvénients :</strong> trajectoire incertaine et faible vitesse.</li>
+              <li><strong>Plates-formes spatiales :</strong> satellites placés sur orbite (observation de la Terre comme SPOT, LANDSAT, NOAA ; météorologie comme Météosat).</li>
+            </ul>
+          </div>
+        </details>
+
+        <div class="diagram-studio">
+          <div class="svg-stage">
+            <div class="svg-toolbar">
+              <span class="svg-title-bar">Schéma 1 — Niveaux d'altitude des plates-formes</span>
+              <div class="anim-controls">
+                <button type="button" class="btn btn-sm" id="btn-play-1" onclick="toggleSvgPlay(1)">Pause</button>
+                <button type="button" class="btn-tab-chip" data-speed-svg="1" data-val="0.5" onclick="setSvgSpeed(1, 0.5)">0.5×</button>
+                <button type="button" class="btn-tab-chip is-active" data-speed-svg="1" data-val="1" onclick="setSvgSpeed(1, 1)">1×</button>
+                <button type="button" class="btn-tab-chip" data-speed-svg="1" data-val="2" onclick="setSvgSpeed(1, 2)">2×</button>
+              </div>
+            </div>
+            <svg id="svg-1" class="svg-frame" viewBox="0 0 720 340" role="img" aria-label="Niveaux des plates-formes : terrestre, aérienne, ballon, spatiale">
+              <defs>
+                <marker id="arrow-1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" class="svg-primary-fill"></path>
+                </marker>
+              </defs>
+              <rect x="0" y="0" width="720" height="340" class="svg-card-bg"></rect>
+              <!-- Altitude zones -->
+              <rect x="24" y="20" width="672" height="72" rx="6" class="svg-band-low"></rect>
+              <text x="36" y="42" class="svg-mono" font-size="11" font-weight="600">SPATIALE (SATELLITES)</text>
+              <text x="36" y="58" class="svg-muted" font-size="10">En orbite autour de la Terre (300–1500 km ou géostationnaire)</text>
+
+              <rect x="24" y="102" width="672" height="122" rx="6" class="svg-band-low"></rect>
+              <text x="36" y="122" class="svg-mono" font-size="11" font-weight="600">AÉRIENNE : 10 m à 100 km</text>
+              <text x="36" y="138" class="svg-muted" font-size="10">Hélicoptères, avions (contrôle précis) &amp; ballons (peu coûteux, trajectoire incertaine)</text>
+
+              <rect x="24" y="234" width="672" height="86" rx="6" class="svg-band-low"></rect>
+              <text x="36" y="254" class="svg-mono" font-size="11" font-weight="600">TERRESTRE (VOISINAGE DU SOL)</text>
+              <text x="36" y="270" class="svg-muted" font-size="10">Bras télescopique sur camion, grue ou véhicule</text>
+
+              <!-- Ground strip -->
+              <line x1="24" y1="304" x2="696" y2="304" class="svg-green-stroke" stroke-width="3"></line>
+
+              <!-- Spatial Satellite group -->
+              <g id="s1-group-spatial">
+                <path d="M 220 76 Q 440 36 660 76" class="svg-primary-stroke" stroke-width="1.5" stroke-dasharray="5 4"></path>
+                <g id="s1-sat" transform="translate(420, 56)">
+                  <rect x="-12" y="-8" width="24" height="16" rx="2" class="svg-primary-fill"></rect>
+                  <rect x="-32" y="-5" width="18" height="10" class="svg-violet-fill"></rect>
+                  <rect x="14" y="-5" width="18" height="10" class="svg-violet-fill"></rect>
+                  <polygon points="0,8 -18,34 18,34" class="svg-primary-fill" opacity="0.18"></polygon>
+                </g>
+              </g>
+
+              <!-- Aerial Plane group -->
+              <g id="s1-group-avion">
+                <g id="s1-plane" transform="translate(320, 170)">
+                  <polygon points="-18,0 16,-4 22,0 16,4" class="svg-primary-fill"></polygon>
+                  <polygon points="-4,-14 6,0 -4,14 -8,0" class="svg-primary-fill"></polygon>
+                  <polygon points="0,4 -24,132 24,132" class="svg-primary-fill" opacity="0.12"></polygon>
+                  <text x="28" y="4" class="svg-mono" font-size="10">Avion</text>
+                </g>
+              </g>
+
+              <!-- Aerial Balloon group -->
+              <g id="s1-group-ballon">
+                <g id="s1-balloon" transform="translate(540, 158)">
+                  <circle cx="0" cy="-12" r="16" class="svg-amber-fill" opacity="0.85"></circle>
+                  <line x1="-6" y1="2" x2="-3" y2="14" class="svg-amber-stroke" stroke-width="1.5"></line>
+                  <line x1="6" y1="2" x2="3" y2="14" class="svg-amber-stroke" stroke-width="1.5"></line>
+                  <rect x="-5" y="14" width="10" height="7" class="svg-amber-fill"></rect>
+                  <polygon points="0,21 -34,144 34,144" class="svg-amber-fill" opacity="0.12"></polygon>
+                  <text x="22" y="-8" class="svg-mono" font-size="10">Ballon</text>
+                </g>
+              </g>
+
+              <!-- Ground Truck & Telescopic arm -->
+              <g id="s1-group-terrestre">
+                <g transform="translate(115, 286)">
+                  <rect x="-22" y="2" width="44" height="14" rx="2" class="svg-green-fill"></rect>
+                  <circle cx="-12" cy="17" r="4" class="svg-primary-fill"></circle>
+                  <circle cx="12" cy="17" r="4" class="svg-primary-fill"></circle>
+                  <line id="s1-arm" x1="4" y1="2" x2="22" y2="-22" class="svg-green-stroke" stroke-width="3"></line>
+                  <circle id="s1-sensor" cx="22" cy="-22" r="4" class="svg-violet-fill"></circle>
+                  <text x="34" y="12" class="svg-mono" font-size="10">Bras télescopique</text>
+                </g>
+              </g>
+            </svg>
+          </div>
+
+          <aside class="inspector-panel" aria-label="Inspecteur des plates-formes">
+            <div class="inspector-head">Panneau d'inspection — Plates-formes</div>
+            <div class="control-group">
+              <span class="control-label">Filtrer une plate-forme</span>
+              <div class="chip-row">
+                <button type="button" class="btn-tab-chip is-active" data-s1-filter="all" onclick="setS1Filter('all')">Toutes</button>
+                <button type="button" class="btn-tab-chip" data-s1-filter="terrestre" onclick="setS1Filter('terrestre')">Terrestre</button>
+                <button type="button" class="btn-tab-chip" data-s1-filter="avion" onclick="setS1Filter('avion')">Avion / Hélico</button>
+                <button type="button" class="btn-tab-chip" data-s1-filter="ballon" onclick="setS1Filter('ballon')">Ballon</button>
+                <button type="button" class="btn-tab-chip" data-s1-filter="spatial" onclick="setS1Filter('spatial')">Spatiale</button>
+              </div>
+            </div>
+            <div class="control-group">
+              <button type="button" class="btn btn-sm" id="btn-s1-wind" onclick="toggleS1Wind()">Vent sur ballon : Modéré</button>
+            </div>
+            <div class="inspector-readout" id="s1-readout">
+              <div class="readout-row"><span class="readout-key">Sélection</span><span class="readout-val">Vue globale (4 niveaux)</span></div>
+              <div class="readout-row"><span class="readout-key">Plage aérienne</span><span class="readout-val">10 m à 100 km</span></div>
+              <div class="readout-row"><span class="readout-key">Atout ballon</span><span class="readout-val">Peu coûteux, trace importante</span></div>
+              <div class="readout-row"><span class="readout-key">Limite ballon</span><span class="readout-val">Trajectoire incertaine</span></div>
+            </div>
+            <p class="inspector-note" id="s1-note">Cliquez sur un type de plate-forme pour isoler son altitude, ses atouts et ses limites d'utilisation selon le support.</p>
+          </aside>
+        </div>
+      </article>
+
+      <!-- BLOC 2 -->
+      <article id="bloc-2" class="course-block">
+        <div class="block-head">
+          <div>
+            <span class="block-num">Partie 02</span>
+            <h2 class="block-title">Caractéristiques des orbites</h2>
+          </div>
+          <span class="page-tag">Altitude · Inclinaison · Trace au sol · Rotation</span>
+        </div>
+
+        <div class="callout-grid">
+          <div class="callout-box callout-def">
+            <span class="callout-label">Définition courte</span>
+            <p>Le choix d'une orbite est déterminé par <strong>l'altitude</strong>, <strong>l'orientation</strong> et la <strong>rotation du satellite par rapport à la Terre</strong>. L'<strong>angle d'inclinaison</strong> est l'angle formé entre le plan orbital du satellite et le plan de l'équateur.</p>
+          </div>
+          <div class="callout-box callout-exam">
+            <span class="callout-label">Repère examen</span>
+            <p>Deux grands types d'orbites sont à retenir : <strong>orbite géostationnaire</strong> (inclinaison nulle, plan orbital confondu avec l'équateur) et <strong>orbite héliosynchrone / à défilement</strong> (quasi-polaire, inclinaison proche de 90°). La rotation de la Terre d'<strong>Ouest en Est</strong> décale la trace au sol vers l'Ouest à chaque passage.</p>
+          </div>
+        </div>
+
+        <div class="simple-explain">
+          <h3>Explication simple</h3>
+          <p>Imaginez la Terre qui tourne sur elle-même d'Ouest en Est pendant que le satellite parcourt sa boucle autour d'elle. Si le plan de l'orbite est couché sur l'équateur, l'inclinaison vaut 0°. S'il passe près des pôles Nord et Sud, l'inclinaison est proche de 90° (quasi-polaire). Comme la Terre tourne sous le satellite pendant qu'il vole, le satellite ne repasse pas exactement au-dessus du même endroit à la révolution suivante : sa trace au sol se décale progressivement, ce qui permet de couvrir la planète.</p>
+        </div>
+
+        <details class="course-details" ontoggle="markBlockSeen(2)">
+          <summary>Étapes et repères clés du support (déplier)</summary>
+          <div class="details-body">
+            <ul>
+              <li><strong>Critères de choix d'une orbite :</strong> altitude, orientation et rotation du satellite par rapport à la Terre.</li>
+              <li><strong>Angle d'inclinaison ($i$) :</strong> angle entre le plan orbital et le plan de l'équateur.</li>
+              <li><strong>Inclinaison nulle ($i = 0^\circ$) :</strong> orbite équatoriale (cas de l'orbite géostationnaire).</li>
+              <li><strong>Inclinaison proche de $90^\circ$ ($i \approx 90^\circ$) :</strong> orbite quasi-polaire allant pratiquement du Nord au Sud ou vice versa.</li>
+              <li><strong>Effet de la rotation terrestre (Ouest $\rightarrow$ Est) :</strong> combinée au déplacement du satellite, elle décale la trace au sol et permet d'observer des régions variées puis la presque totalité de la Terre.</li>
+            </ul>
+          </div>
+        </details>
+
+        <div class="diagram-studio">
+          <div class="svg-stage">
+            <div class="svg-toolbar">
+              <span class="svg-title-bar">Schéma 2 — Plan orbital, inclinaison et trace au sol</span>
+              <div class="anim-controls">
+                <button type="button" class="btn btn-sm" id="btn-play-2" onclick="toggleSvgPlay(2)">Pause</button>
+                <button type="button" class="btn-tab-chip" data-speed-svg="2" data-val="0.5" onclick="setSvgSpeed(2, 0.5)">0.5×</button>
+                <button type="button" class="btn-tab-chip is-active" data-speed-svg="2" data-val="1" onclick="setSvgSpeed(2, 1)">1×</button>
+                <button type="button" class="btn-tab-chip" data-speed-svg="2" data-val="2" onclick="setSvgSpeed(2, 2)">2×</button>
+              </div>
+            </div>
+            <svg id="svg-2" class="svg-frame" viewBox="0 0 720 340" role="img" aria-label="Angle d'inclinaison orbital et décalage de la trace au sol">
+              <defs>
+                <marker id="arrow-2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                  <path d="M 0 1 L 10 5 L 0 9 z" class="svg-amber-fill"></path>
+                </marker>
+              </defs>
+              <rect x="0" y="0" width="720" height="340" class="svg-card-bg"></rect>
+
+              <!-- Left: 3D Orbital Geometry -->
+              <rect x="20" y="20" width="330" height="300" rx="6" class="svg-band-low"></rect>
+              <text x="34" y="42" class="svg-mono" font-size="11" font-weight="600">GÉOMÉTRIE ORBITALE</text>
+
+              <!-- Polar axis -->
+              <line x1="185" y1="62" x2="185" y2="288" class="svg-grid-line" stroke-dasharray="4 3"></line>
+              <text x="185" y="56" text-anchor="middle" class="svg-mono" font-size="10">N</text>
+              <text x="185" y="302" text-anchor="middle" class="svg-mono" font-size="10">S</text>
+
+              <!-- Earth circle -->
+              <circle cx="185" cy="175" r="56" class="svg-earth-fill"></circle>
+              <ellipse cx="185" cy="175" rx="56" ry="14" class="svg-grid-line" fill="none"></ellipse>
+              <!-- Equatorial plane line -->
+              <line x1="58" y1="175" x2="312" y2="175" class="svg-amber-stroke" stroke-width="1.5" stroke-dasharray="5 3"></line>
+              <text x="275" y="168" class="svg-amber-fill svg-mono" font-size="9">Équateur</text>
+
+              <!-- Earth rotation arrow -->
+              <path d="M 155 204 Q 185 218 215 204" class="svg-amber-stroke" stroke-width="1.5" marker-end="url(#arrow-2)"></path>
+              <text x="185" y="226" text-anchor="middle" class="svg-muted" font-size="9">Rotation Ouest → Est</text>
+
+              <!-- Tilted orbital ring & satellite -->
+              <g id="s2-orbit-group" transform="translate(185, 175) rotate(-85)">
+                <ellipse cx="0" cy="0" rx="105" ry="34" class="svg-primary-stroke" stroke-width="2"></ellipse>
+                <circle id="s2-sat-dot" cx="105" cy="0" r="6" class="svg-violet-fill"></circle>
+              </g>
+
+              <!-- Inclination angle readout -->
+              <text id="s2-angle-label" x="34" y="294" class="svg-mono" font-size="11" font-weight="600">Inclinaison i = 85° (Quasi-polaire)</text>
+
+              <!-- Right: Ground track shift -->
+              <rect x="366" y="20" width="334" height="300" rx="6" class="svg-band-low"></rect>
+              <text x="380" y="42" class="svg-mono" font-size="11" font-weight="600">TRACE AU SOL (PASSAGES SUCCESSIFS)</text>
+
+              <!-- Map box -->
+              <rect x="384" y="60" width="298" height="200" rx="4" class="svg-card-bg"></rect>
+              <line x1="384" y1="160" x2="682" y2="160" class="svg-amber-stroke" stroke-width="1" stroke-dasharray="4 3"></line>
+              <text x="390" y="155" class="svg-muted" font-size="9">0° Équateur</text>
+              <text x="390" y="74" class="svg-muted" font-size="9">Hautes lat. N</text>
+              <text x="390" y="252" class="svg-muted" font-size="9">Hautes lat. S</text>
+
+              <!-- Pass 1 & Pass 2 paths updated dynamically by JS -->
+              <path id="s2-track-1" d="M 410 160 L 660 160" class="svg-primary-stroke" stroke-width="2"></path>
+              <path id="s2-track-2" d="M 410 160 L 660 160" class="svg-violet-stroke" stroke-width="2" stroke-dasharray="6 4"></path>
+              <circle id="s2-ground-dot" cx="533" cy="160" r="5" class="svg-primary-fill"></circle>
+
+              <text x="384" y="280" class="svg-mono" font-size="10">Passage 1 (bleu) → Passage 2 (violet, décalé Ouest)</text>
+              <text id="s2-shift-label" x="384" y="298" class="svg-muted" font-size="10">La Terre tourne : de nouvelles régions sont survolées.</text>
+            </svg>
+          </div>
+
+          <aside class="inspector-panel" aria-label="Inspecteur des orbites">
+            <div class="inspector-head">Panneau d'inspection — Paramètres d'orbite</div>
+            <div class="control-group">
+              <label for="s2-incl-slider" class="control-label">
+                <span>Angle d'inclinaison $i$</span>
+                <span id="s2-incl-val" class="control-val">85°</span>
+              </label>
+              <input id="s2-incl-slider" type="range" min="0" max="90" step="1" value="85" oninput="updateS2Incl(this.value)">
+            </div>
+            <div class="control-group">
+              <button type="button" class="btn btn-sm" id="btn-s2-rot" onclick="toggleS2Rotation()">Rotation Terre (Ouest → Est) : ACTIVÉE</button>
+            </div>
+            <div class="inspector-readout" id="s2-readout">
+              <div class="readout-row"><span class="readout-key">Type d'orbite</span><span class="readout-val" id="s2-type-val">Quasi-polaire</span></div>
+              <div class="readout-row"><span class="readout-key">Plan orbital</span><span class="readout-val" id="s2-plane-val">Proche des pôles (N–S)</span></div>
+              <div class="readout-row"><span class="readout-key">Décalage trace</span><span class="readout-val" id="s2-shift-val">Actif (couverture globale)</span></div>
+            </div>
+            <p class="inspector-note">Baissez l'inclinaison à <strong>0°</strong> pour observer une orbite équatoriale, ou montez vers <strong>90°</strong> pour une orbite quasi-polaire.</p>
+          </aside>
+        </div>
+      </article>
+
+      <!-- BLOC 3 -->
+      <article id="bloc-3" class="course-block">
+        <div class="block-head">
+          <div>
+            <span class="block-num">Partie 03</span>
+            <h2 class="block-title">Orbite à défilement &amp; héliosynchrone</h2>
+          </div>
+          <span class="page-tag">300–1500 km · 90–120 min · 12–16 rév/j</span>
+        </div>
+
+        <div class="callout-grid">
+          <div class="callout-box callout-def">
+            <span class="callout-label">Définition courte</span>
+            <p>L'orbite d'un satellite « à défilement » est une <strong>orbite basse (300 à 1500 km)</strong> avec une période de <strong>90 à 120 min</strong> et <strong>12 à 16 révolutions/jour</strong>. En orbite <strong>héliosynchrone</strong>, le plan orbital garde un angle constant avec la direction Terre-Soleil pour passer toujours à la <strong>même heure solaire locale</strong>.</p>
+          </div>
+          <div class="callout-box callout-exam">
+            <span class="callout-label">Repère examen</span>
+            <p>Chiffres incontournables : <strong>300–1500 km</strong>, <strong>90–120 min</strong>, <strong>12–16 révolutions/jour</strong>, inclinaison <strong>quasi-polaire (proche de 90°)</strong>. Attention au piège : la couverture est <strong>plus fréquente aux hautes latitudes</strong> qu'à l'équateur à cause du resserrement des traces près des pôles.</p>
+          </div>
+        </div>
+
+        <div class="simple-explain">
+          <h3>Explication simple</h3>
+          <p>Comme ce satellite vole bas (300 à 1500 km), il fait le tour de la Terre rapidement, en 90 à 120 minutes, soit 12 à 16 tours par jour. Pendant ce temps, la Terre tourne d'Ouest en Est : il survole donc des régions très variées chaque jour, et finit par couvrir presque toute la planète. De plus, comme l'orbite est héliosynchrone, elle suit l'orientation du Soleil : à une latitude donnée, le satellite passe toujours à la même heure solaire locale, garantissant des ombres et un éclairement comparables d'une date à l'autre.</p>
+        </div>
+
+        <details class="course-details" ontoggle="markBlockSeen(3)">
+          <summary>Étapes et relations du cours (déplier)</summary>
+          <div class="details-body">
+            <div class="formula-strip">
+              <p><strong>Lien période et révolutions par jour (1 jour = 24 h = 1440 min) :</strong></p>
+              <p>$$T \in [90\text{ min},\, 120\text{ min}] \implies N_{\text{rév/j}} = \frac{1440\text{ min}}{T} \in [12,\, 16]\text{ révolutions/jour}$$</p>
+              <p>Vérification : $\frac{1440}{120} = 12\text{ rév/j}$ et $\frac{1440}{90} = 16\text{ rév/j}$.</p>
+            </div>
+            <ul>
+              <li><strong>Orbite quasi-polaire :</strong> inclinaison proche de $90^\circ$ (trajet pratiquement Nord-Sud ou Sud-Nord).</li>
+              <li><strong>Angle constant avec le Soleil (héliosynchrone) :</strong> passage à la même heure solaire locale ; pour une latitude et une saison données, la position du Soleil dans le ciel au moment du survol reste la même.</li>
+              <li><strong>Période de revisite :</strong> temps nécessaire pour que le satellite revienne au-dessus d'un même point sur Terre (utile pour suivre une inondation ou un déversement d'hydrocarbures).</li>
+              <li><strong>Latitudes élevées vs Équateur :</strong> les satellites quasi-polaires couvrent plus fréquemment les régions de latitude élevée que les zones équatoriales.</li>
+            </ul>
+          </div>
+        </details>
+
+        <div class="diagram-studio">
+          <div class="svg-stage">
+            <div class="svg-toolbar">
+              <span class="svg-title-bar">Schéma 3 — Angle solaire constant &amp; couverture polaire</span>
+              <div class="anim-controls">
+                <button type="button" class="btn btn-sm" id="btn-play-3" onclick="toggleSvgPlay(3)">Pause</button>
+                <button type="button" class="btn-tab-chip" data-speed-svg="3" data-val="0.5" onclick="setSvgSpeed(3, 0.5)">0.5×</button>
+                <button type="button" class="btn-tab-chip is-active" data-speed-svg="3" data-val="1" onclick="setSvgSpeed(3, 1)">1×</button>
+                <button type="button" class="btn-tab-chip" data-speed-svg="3" data-val="2" onclick="setSvgSpeed(3, 2)">2×</button>
+              </div>
+            </div>
+            <svg id="svg-3" class="svg-frame" viewBox="0 0 720 340" role="img" aria-label="Orbite héliosynchrone conservant un angle constant avec le Soleil">
+              <defs>
+                <marker id="arrow-3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                  <path d="M 0 1 L 10 5 L 0 9 z" class="svg-amber-fill"></path>
+                </marker>
+              </defs>
+              <rect x="0" y="0" width="720" height="340" class="svg-card-bg"></rect>
+
+              <!-- Sun direction rays on left -->
+              <rect x="20" y="20" width="420" height="300" rx="6" class="svg-band-low"></rect>
+              <text x="34" y="42" class="svg-mono" font-size="11" font-weight="600">SYNCHRONISATION SOLAIRE (ANGLE CONSTANT)</text>
+
+              <circle cx="52" cy="175" r="18" class="svg-amber-fill"></circle>
+              <text x="52" y="210" text-anchor="middle" class="svg-mono" font-size="10">Soleil</text>
+              <line x1="78" y1="145" x2="170" y2="145" class="svg-amber-stroke" stroke-width="1.5" marker-end="url(#arrow-3)"></line>
+              <line x1="78" y1="175" x2="170" y2="175" class="svg-amber-stroke" stroke-width="1.5" marker-end="url(#arrow-3)"></line>
+              <line x1="78" y1="205" x2="170" y2="205" class="svg-amber-stroke" stroke-width="1.5" marker-end="url(#arrow-3)"></line>
+
+              <!-- Earth & Helisynchronous ring -->
+              <g id="s3-earth-system" transform="translate(290, 175)">
+                <circle cx="0" cy="0" r="56" class="svg-earth-fill"></circle>
+                <!-- Night half shading -->
+                <path d="M 0 -56 A 56 56 0 0 1 0 56 Z" class="svg-primary-fill" opacity="0.2"></path>
+                <line x1="-88" y1="0" x2="88" y2="0" class="svg-amber-stroke" stroke-width="1" stroke-dasharray="4 3"></line>
+
+                <!-- Orbit plane rotated according to season, keeping constant angle to sun -->
+                <g id="s3-orbit-ring" transform="rotate(-20)">
+                  <ellipse cx="0" cy="0" rx="28" ry="92" class="svg-violet-stroke" stroke-width="2"></ellipse>
+                  <circle id="s3-sat" cx="0" cy="-92" r="6" class="svg-violet-fill"></circle>
+                </g>
+
+                <text x="0" y="114" text-anchor="middle" class="svg-mono" font-size="10">Même heure solaire locale à chaque survol</text>
+              </g>
+
+              <!-- Right panel: High latitude convergence + period calculator -->
+              <rect x="454" y="20" width="246" height="300" rx="6" class="svg-band-low"></rect>
+              <text x="468" y="42" class="svg-mono" font-size="11" font-weight="600">FRÉQUENCE SELON LATITUDE</text>
+
+              <!-- Polar cap convergence illustration -->
+              <circle cx="577" cy="145" r="68" class="svg-earth-fill"></circle>
+              <!-- Meridian-like tracks converging near pole -->
+              <path d="M 525 190 Q 565 135 577 82" class="svg-primary-stroke" stroke-width="1.5"></path>
+              <path d="M 548 205 Q 570 140 577 82" class="svg-primary-stroke" stroke-width="1.5"></path>
+              <path d="M 577 212 Q 577 145 577 82" class="svg-primary-stroke" stroke-width="1.5"></path>
+              <path d="M 606 205 Q 584 140 577 82" class="svg-primary-stroke" stroke-width="1.5"></path>
+              <path d="M 629 190 Q 589 135 577 82" class="svg-primary-stroke" stroke-width="1.5"></path>
+              <circle cx="577" cy="88" r="16" class="svg-green-fill" opacity="0.28"></circle>
+              <text x="577" y="72" text-anchor="middle" class="svg-mono" font-size="9" font-weight="600">Pôle : recouvrement fréquent</text>
+              <text x="577" y="228" text-anchor="middle" class="svg-muted" font-size="9">Équateur : traces espacées</text>
+
+              <rect x="468" y="246" width="218" height="58" rx="4" class="svg-card-bg"></rect>
+              <text id="s3-rev-text" x="480" y="270" class="svg-mono" font-size="11" font-weight="600">Période : 100 min → 14,4 rév/j</text>
+              <text x="480" y="290" class="svg-muted" font-size="10">Orbite basse : 300 à 1500 km</text>
+            </svg>
+          </div>
+
+          <aside class="inspector-panel" aria-label="Inspecteur orbite héliosynchrone">
+            <div class="inspector-head">Panneau d'inspection — Héliosynchrone</div>
+            <div class="control-group">
+              <span class="control-label">Saison (angle constant Soleil–Orbite)</span>
+              <div class="chip-row">
+                <button type="button" class="btn-tab-chip is-active" data-s3-season="equinoxe" onclick="setS3Season('equinoxe')">Équinoxe</button>
+                <button type="button" class="btn-tab-chip" data-s3-season="ete" onclick="setS3Season('ete')">Solstice été</button>
+                <button type="button" class="btn-tab-chip" data-s3-season="hiver" onclick="setS3Season('hiver')">Solstice hiver</button>
+              </div>
+            </div>
+            <div class="control-group">
+              <label for="s3-period-slider" class="control-label">
+                <span>Période orbitale $T$</span>
+                <span id="s3-period-val" class="control-val">100 min</span>
+              </label>
+              <input id="s3-period-slider" type="range" min="90" max="120" step="1" value="100" oninput="updateS3Period(this.value)">
+            </div>
+            <div class="inspector-readout">
+              <div class="readout-row"><span class="readout-key">Révolutions / jour</span><span class="readout-val" id="s3-revs-val">14,4 rév/j</span></div>
+              <div class="readout-row"><span class="readout-key">Altitude de référence</span><span class="readout-val">300 – 1500 km</span></div>
+              <div class="readout-row"><span class="readout-key">Heure solaire locale</span><span class="readout-val">Constante</span></div>
+              <div class="readout-row"><span class="readout-key">Zone la plus visitée</span><span class="readout-val">Hautes latitudes</span></div>
+            </div>
+            <p class="inspector-note">Modifiez la période entre 90 et 120 min pour vérifier l'intervalle du cours : 12 à 16 révolutions par jour.</p>
+          </aside>
+        </div>
+      </article>
+
+      <!-- BLOC 4 -->
+      <article id="bloc-4" class="course-block">
+        <div class="block-head">
+          <div>
+            <span class="block-num">Partie 04</span>
+            <h2 class="block-title">Orbite géostationnaire</h2>
+          </div>
+          <span class="page-tag">Équatoriale (i = 0°) · 81,3° N/S · Météosat 1/2 h</span>
+        </div>
+
+        <div class="callout-grid">
+          <div class="callout-box callout-def">
+            <span class="callout-label">Définition courte</span>
+            <p>L'orbite <strong>géostationnaire</strong> est une orbite <strong>équatoriale</strong> (inclinaison nulle, plan orbital confondu avec le plan équatorial) et <strong>circulaire</strong>, à une <strong>altitude très élevée</strong>, avec une vitesse égale à celle de la rotation de la Terre, donnant l'impression que le satellite est immobile (« stationnaire »).</p>
+          </div>
+          <div class="callout-box callout-exam">
+            <span class="callout-label">Repère examen</span>
+            <p>Retenir trois bornes clés : surveillance constante entre <strong>81,3° nord et 81,3° sud</strong> (pôles exclus), répétitivité de <strong>1/2 heure (30 min)</strong> pour <strong>Météosat</strong>, mais <strong>résolution spatiale plus faible</strong> à cause de la très grande altitude. Utilisée pour la météorologie et les télécommunications.</p>
+          </div>
+        </div>
+
+        <div class="simple-explain">
+          <h3>Explication simple</h3>
+          <p>En tournant exactement au même rythme que la Terre et pile au-dessus de l'équateur, le satellite géostationnaire semble figé dans le ciel au-dessus d'un même point. Il observe donc toujours la même face de la Terre en continu (très grande répétitivité : toutes les demi-heures pour Météosat). En revanche, comme il est placé à une altitude très élevée, les détails fins au sol sont moins nets (résolution spatiale plus faible), et la courbure de la Terre l'empêche de voir au-delà de 81,3° nord et 81,3° sud.</p>
+        </div>
+
+        <details class="course-details" ontoggle="markBlockSeen(4)">
+          <summary>Étapes et repères clés du support (déplier)</summary>
+          <div class="details-body">
+            <ul>
+              <li><strong>Géométrie :</strong> orbite équatoriale (inclinaison nulle $i = 0^\circ$) et circulaire.</li>
+              <li><strong>Synchronisation :</strong> vitesse de déplacement correspondant à la rotation terrestre $\rightarrow$ satellite « stationnaire » dans le référentiel terrestre.</li>
+              <li><strong>Zone de couverture continue :</strong> entre les parallèles <strong>81,3° Nord</strong> et <strong>81,3° Sud</strong>.</li>
+              <li><strong>Conséquence de la grande altitude :</strong> résolution spatiale plus faible, mais images globales d'une vaste portion.</li>
+              <li><strong>Applications principales :</strong> satellites météorologiques (ex. Météosat, image toutes les 1/2 heures) et satellites de télécommunications (retransmission téléphone et télévision d'un continent à l'autre).</li>
+            </ul>
+          </div>
+        </details>
+
+        <div class="diagram-studio">
+          <div class="svg-stage">
+            <div class="svg-toolbar">
+              <span class="svg-title-bar">Schéma 4 — Synchronisation équatoriale &amp; limite 81,3° N/S</span>
+              <div class="anim-controls">
+                <button type="button" class="btn btn-sm" id="btn-play-4" onclick="toggleSvgPlay(4)">Pause</button>
+                <button type="button" class="btn-tab-chip" data-speed-svg="4" data-val="0.5" onclick="setSvgSpeed(4, 0.5)">0.5×</button>
+                <button type="button" class="btn-tab-chip is-active" data-speed-svg="4" data-val="1" onclick="setSvgSpeed(4, 1)">1×</button>
+                <button type="button" class="btn-tab-chip" data-speed-svg="4" data-val="2" onclick="setSvgSpeed(4, 2)">2×</button>
+              </div>
+            </div>
+            <svg id="svg-4" class="svg-frame" viewBox="0 0 720 340" role="img" aria-label="Orbite géostationnaire équatoriale et limite de visibilité à 81,3 degrés">
+              <rect x="0" y="0" width="720" height="340" class="svg-card-bg"></rect>
+
+              <!-- Left: Equatorial view (North Pole looking down) -->
+              <rect x="20" y="20" width="320" height="300" rx="6" class="svg-band-low"></rect>
+              <text x="34" y="42" class="svg-mono" font-size="11" font-weight="600">VUE ÉQUATORIALE (PÔLE NORD)</text>
+
+              <g id="s4-polar-view" transform="translate(180, 172)">
+                <circle cx="0" cy="0" r="108" class="svg-primary-stroke" stroke-width="1.5" stroke-dasharray="5 4"></circle>
+                <circle cx="0" cy="0" r="44" class="svg-earth-fill"></circle>
+                <g id="s4-sync-arm" transform="rotate(0)">
+                  <line x1="0" y1="0" x2="108" y2="0" class="svg-amber-stroke" stroke-width="1.5" stroke-dasharray="3 3"></line>
+                  <circle cx="44" cy="0" r="4" class="svg-green-fill"></circle>
+                  <rect x="101" y="-7" width="14" height="14" rx="2" class="svg-primary-fill"></rect>
+                </g>
+              </g>
+              <text id="s4-ref-label" x="34" y="302" class="svg-mono" font-size="10">Référentiel spatial : rotation synchronisée</text>
+
+              <!-- Right: Meridian cut showing 81.3° N/S limit -->
+              <rect x="356" y="20" width="344" height="300" rx="6" class="svg-band-low"></rect>
+              <text x="370" y="42" class="svg-mono" font-size="11" font-weight="600">COUPE MÉRIDIENNE (81,3° N / 81,3° S)</text>
+
+              <circle cx="465" cy="175" r="76" class="svg-earth-fill"></circle>
+              <line x1="382" y1="175" x2="660" y2="175" class="svg-amber-stroke" stroke-width="1" stroke-dasharray="4 3"></line>
+              <text x="465" y="92" text-anchor="middle" class="svg-mono" font-size="10">Pôle N (90°)</text>
+              <text x="465" y="268" text-anchor="middle" class="svg-mono" font-size="10">Pôle S (90°)</text>
+
+              <!-- Satellite on equator plane -->
+              <rect x="646" y="167" width="16" height="16" rx="2" class="svg-primary-fill"></rect>
+              <text x="654" y="156" text-anchor="middle" class="svg-mono" font-size="9">Satellite</text>
+
+              <!-- Tangent cone to 81.3 N and 81.3 S -->
+              <polygon points="646,175 476,100 476,250" class="svg-primary-fill" opacity="0.14"></polygon>
+              <line x1="646" y1="175" x2="476" y2="100" class="svg-primary-stroke" stroke-width="1.5"></line>
+              <line x1="646" y1="175" x2="476" y2="250" class="svg-primary-stroke" stroke-width="1.5"></line>
+
+              <!-- Blind polar caps -->
+              <path d="M 448 101 A 76 76 0 0 1 482 101 Z" class="svg-error-fill" opacity="0.55"></path>
+              <path d="M 448 249 A 76 76 0 0 0 482 249 Z" class="svg-error-fill" opacity="0.55"></path>
+              <text x="530" y="96" class="svg-error-fill svg-mono" font-size="9" font-weight="600">&gt; 81,3° non couvert</text>
+              <text x="530" y="262" class="svg-error-fill svg-mono" font-size="9" font-weight="600">&gt; 81,3° non couvert</text>
+
+              <!-- Latitude target probe -->
+              <circle id="s4-lat-probe" cx="530" cy="137" r="6" class="svg-green-fill"></circle>
+              <text id="s4-lat-status" x="370" y="302" class="svg-mono" font-size="10" font-weight="600">Latitude 30° : OBSERVATION CONTINUE</text>
+            </svg>
+          </div>
+
+          <aside class="inspector-panel" aria-label="Inspecteur orbite géostationnaire">
+            <div class="inspector-head">Panneau d'inspection — Géostationnaire</div>
+            <div class="control-group">
+              <span class="control-label">Référentiel d'observation</span>
+              <div class="chip-row">
+                <button type="button" class="btn-tab-chip is-active" data-s4-ref="spatial" onclick="setS4Ref('spatial')">Spatial (rotation synchro)</button>
+                <button type="button" class="btn-tab-chip" data-s4-ref="terrestre" onclick="setS4Ref('terrestre')">Terrestre (fixe)</button>
+              </div>
+            </div>
+            <div class="control-group">
+              <label for="s4-lat-slider" class="control-label">
+                <span>Tester une latitude cible</span>
+                <span id="s4-lat-val" class="control-val">30°</span>
+              </label>
+              <input id="s4-lat-slider" type="range" min="0" max="90" step="1" value="30" oninput="updateS4Lat(this.value)">
+            </div>
+            <div class="inspector-readout">
+              <div class="readout-row"><span class="readout-key">Statut visibilité</span><span class="readout-val" id="s4-vis-val">Visible en continu</span></div>
+              <div class="readout-row"><span class="readout-key">Inclinaison</span><span class="readout-val">0° (équatoriale)</span></div>
+              <div class="readout-row"><span class="readout-key">Répétitivité Météosat</span><span class="readout-val">Toutes les 1/2 h (30 min)</span></div>
+              <div class="readout-row"><span class="readout-key">Limite géométrique</span><span class="readout-val">81,3° N à 81,3° S</span></div>
+            </div>
+            <p class="inspector-note">Glissez la latitude au-dessus de <strong>81,3°</strong> pour constater l'angle mort polaire de l'orbite géostationnaire.</p>
+          </aside>
+        </div>
+      </article>
+
+      <!-- BLOC 5 -->
+      <article id="bloc-5" class="course-block">
+        <div class="block-head">
+          <div>
+            <span class="block-num">Partie 05</span>
+            <h2 class="block-title">Comparaison des plate-formes &amp; orbites</h2>
+          </div>
+          <span class="page-tag">Météo vs Observation de la Terre · Fauchée · Répétitivité</span>
+        </div>
+
+        <div class="callout-grid">
+          <div class="callout-box callout-def">
+            <span class="callout-label">Définition courte</span>
+            <p>La <strong>période de revisite</strong> (répétitivité) est le temps nécessaire pour que le satellite revienne au-dessus d'un même point sur Terre. On oppose l'orbite <strong>géostationnaire</strong> (météo, vaste couverture, haute répétitivité, résolution spatiale plus faible) à l'orbite <strong>à défilement / héliosynchrone</strong> (observation de la Terre, meilleure résolution spatiale, couverture progressive).</p>
+          </div>
+          <div class="callout-box callout-exam">
+            <span class="callout-label">Repère examen</span>
+            <p>Exemples du support : <strong>Météosat</strong> (géostationnaire, images globales toutes les <strong>1/2 heures</strong>) vs <strong>SPOT, LANDSAT, NOAA</strong> (observation de la Terre en orbite basse quasi-polaire). La série <strong>SPOT</strong> (CNES : 5 premiers 1985–2002, SPOT 6 en 2012, SPOT 7 en 2014) permet la <strong>stéréoscopie</strong> (topographie) et le suivi de crises (inondations, hydrocarbures).</p>
+          </div>
+        </div>
+
+        <div class="simple-explain">
+          <h3>Explication simple</h3>
+          <p>En télédétection spatiale, on fait un compromis : soit on veut voir une immense région tout le temps (Météosat en géostationnaire, toutes les 30 minutes, avec des détails plus grossiers), soit on veut des images précises de la surface terrestre (satellites à défilement héliosynchrones comme SPOT ou LANDSAT en orbite basse 300–1500 km, avec une fauchée plus étroite et un retour périodique sur le même site).</p>
+        </div>
+
+        <details class="course-details" ontoggle="markBlockSeen(5)">
+          <summary>Tableau comparatif du cours (déplier)</summary>
+          <div class="details-body">
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Critère</th>
+                    <th>Orbite géostationnaire</th>
+                    <th>Orbite à défilement / héliosynchrone</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Altitude</strong></td>
+                    <td>Très élevée</td>
+                    <td>Orbite basse : 300 à 1500 km</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Inclinaison</strong></td>
+                    <td>Nulle (0°, équatoriale, circulaire)</td>
+                    <td>Quasi-polaire (proche de 90°)</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Répétitivité / période</strong></td>
+                    <td>Très grande répétitivité (1/2 h pour Météosat)</td>
+                    <td>Période 90–120 min (12–16 rév/j) ; revisite selon fauchée</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Résolution &amp; fauchée</strong></td>
+                    <td>Vaste portion en continu, résolution spatiale plus faible</td>
+                    <td>Fauchée plus étroite, meilleure résolution spatiale</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Couverture latitudinale</strong></td>
+                    <td>81,3° Nord à 81,3° Sud uniquement</td>
+                    <td>Presque toute la Terre ; plus fréquente aux hautes latitudes</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Applications</strong></td>
+                    <td>Météorologie (Météosat), télécommunications</td>
+                    <td>Observation de la Terre (SPOT, LANDSAT, NOAA), stéréoscopie (SPOT), inondations, hydrocarbures</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </details>
+
+        <div class="diagram-studio">
+          <div class="svg-stage">
+            <div class="svg-toolbar">
+              <span class="svg-title-bar">Schéma 5 — Météosat (Géostationnaire) vs Observation Terre (Défilante)</span>
+              <div class="anim-controls">
+                <button type="button" class="btn btn-sm" id="btn-play-5" onclick="toggleSvgPlay(5)">Pause</button>
+                <button type="button" class="btn-tab-chip" data-speed-svg="5" data-val="0.5" onclick="setSvgSpeed(5, 0.5)">0.5×</button>
+                <button type="button" class="btn-tab-chip is-active" data-speed-svg="5" data-val="1" onclick="setSvgSpeed(5, 1)">1×</button>
+                <button type="button" class="btn-tab-chip" data-speed-svg="5" data-val="2" onclick="setSvgSpeed(5, 2)">2×</button>
+              </div>
+            </div>
+            <svg id="svg-5" class="svg-frame" viewBox="0 0 720 340" role="img" aria-label="Comparaison entre orbite géostationnaire météo et orbite basse d'observation de la Terre">
+              <rect x="0" y="0" width="720" height="340" class="svg-card-bg"></rect>
+
+              <!-- Left: Geostationary Meteosat -->
+              <g id="s5-left-group">
+                <rect x="20" y="20" width="330" height="300" rx="6" class="svg-band-low"></rect>
+                <text x="34" y="42" class="svg-mono" font-size="11" font-weight="600">GÉOSTATIONNAIRE (MÉTÉOSAT)</text>
+                <text x="34" y="58" class="svg-muted" font-size="10">Altitude très élevée · Vaste portion · 1/2 h</text>
+
+                <!-- Satellite high up -->
+                <rect x="175" y="76" width="20" height="12" rx="2" class="svg-amber-fill"></rect>
+                <polygon points="185,88 100,224 270,224" class="svg-amber-fill" opacity="0.16"></polygon>
+                <ellipse cx="185" cy="236" rx="110" ry="38" class="svg-earth-fill"></ellipse>
+                <path id="s5-geo-pulse" d="M 105 224 Q 185 205 265 224" class="svg-amber-stroke" stroke-width="2" fill="none"></path>
+                <text x="185" y="294" text-anchor="middle" class="svg-mono" font-size="10">Résolution spatiale plus faible · Disque fixe</text>
+              </g>
+
+              <!-- Right: LEO Earth Observation -->
+              <g id="s5-right-group">
+                <rect x="370" y="20" width="330" height="300" rx="6" class="svg-band-low"></rect>
+                <text x="384" y="42" class="svg-mono" font-size="11" font-weight="600">DÉFILANTE (SPOT / LANDSAT / NOAA)</text>
+                <text x="384" y="58" class="svg-muted" font-size="10">Orbite basse 300–1500 km · 90–120 min · 12–16 rév/j</text>
+
+                <ellipse cx="535" cy="236" rx="110" ry="38" class="svg-earth-fill"></ellipse>
+                <!-- Swath grid representing high spatial detail -->
+                <rect x="495" y="218" width="80" height="26" class="svg-green-fill" opacity="0.22"></rect>
+                <g id="s5-leo-sat" transform="translate(535, 130)">
+                  <rect x="-10" y="-6" width="20" height="12" rx="2" class="svg-primary-fill"></rect>
+                  <polygon points="0,6 -22,94 22,94" class="svg-primary-fill" opacity="0.2"></polygon>
+                </g>
+                <text id="s5-leo-caption" x="535" y="294" text-anchor="middle" class="svg-mono" font-size="10">Fauchée ciblée · Meilleure résolution spatiale</text>
+              </g>
+            </svg>
+          </div>
+
+          <aside class="inspector-panel" aria-label="Inspecteur comparaison">
+            <div class="inspector-head">Panneau d'inspection — Compromis orbital</div>
+            <div class="control-group">
+              <span class="control-label">Mode d'accentuation</span>
+              <div class="chip-row">
+                <button type="button" class="btn-tab-chip is-active" data-s5-mode="both" onclick="setS5Mode('both')">Côte à côte</button>
+                <button type="button" class="btn-tab-chip" data-s5-mode="geo" onclick="setS5Mode('geo')">Focus Météosat</button>
+                <button type="button" class="btn-tab-chip" data-s5-mode="leo" onclick="setS5Mode('leo')">Focus Obs. Terre</button>
+              </div>
+            </div>
+            <div class="control-group">
+              <span class="control-label">Zone observée (quasipolaire)</span>
+              <div class="chip-row">
+                <button type="button" class="btn-tab-chip is-active" data-s5-lat="eq" onclick="setS5Lat('eq')">Équateur</button>
+                <button type="button" class="btn-tab-chip" data-s5-lat="high" onclick="setS5Lat('high')">Hautes latitudes</button>
+              </div>
+            </div>
+            <div class="inspector-readout" id="s5-readout">
+              <div class="readout-row"><span class="readout-key">Météosat</span><span class="readout-val">1/2 h (30 min), vaste vue</span></div>
+              <div class="readout-row"><span class="readout-key">SPOT / LANDSAT</span><span class="readout-val">Orbite basse, détail fin</span></div>
+              <div class="readout-row"><span class="readout-key">Hautes latitudes</span><span class="readout-val" id="s5-lat-val">Revisite standard (Équateur)</span></div>
+            </div>
+            <p class="inspector-note">Passez sur « Hautes latitudes » pour comparer le recouvrement fréquent en orbite quasi-polaire face à la limite 81,3° du géostationnaire.</p>
+          </aside>
+        </div>
+      </article>
+
+      <!-- BLOC 6 -->
+      <article id="bloc-6" class="course-block">
+        <div class="block-head">
+          <div>
+            <span class="block-num">Partie 06</span>
+            <h2 class="block-title">Synthèse d'examen : choisir la bonne plate-forme / orbite</h2>
+          </div>
+          <span class="page-tag">Méthode décisionnelle &amp; pièges classiques</span>
+        </div>
+
+        <div class="callout-grid">
+          <div class="callout-box callout-def">
+            <span class="callout-label">Définition courte</span>
+            <p>Le choix de la plate-forme et de l'orbite dépend toujours de l'objectif de la mission : <strong>fréquence temporelle</strong> (répétitivité), <strong>détail spatial</strong>, <strong>latitude de la cible</strong>, <strong>constance d'éclairement</strong> et <strong>coût / souplesse d'emploi</strong>.</p>
+          </div>
+          <div class="callout-box callout-exam">
+            <span class="callout-label">Pièges classiques à éviter</span>
+            <p>1) Confondre <strong>10 m–100 km</strong> (aérien) et <strong>300–1500 km</strong> (orbite basse). 2) Croire qu'un géostationnaire voit les pôles (max <strong>81,3° N/S</strong>) ou offre la meilleure résolution spatiale. 3) Oublier que la couverture quasi-polaire est <strong>plus fréquente aux hautes latitudes</strong> qu'à l'équateur.</p>
+          </div>
+        </div>
+
+        <div class="simple-explain">
+          <h3>Méthode rapide le jour de l'examen</h3>
+          <p>Lisez trois indices dans l'énoncé : (1) <em>« suivi météo continu toutes les 30 min / télécommunications »</em> $\rightarrow$ géostationnaire ; (2) <em>« comparaison multi-dates à éclairement constant / cartographie / stéréoscopie SPOT / inondation / hydrocarbures »</em> $\rightarrow$ orbite basse à défilement héliosynchrone quasi-polaire ; (3) <em>« images très détaillées locales / poids lourd / coût réduit »</em> $\rightarrow$ avion (contrôle précis) ou ballon (peu coûteux mais trajectoire incertaine).</p>
+        </div>
+
+        <details class="course-details" ontoggle="markBlockSeen(6)">
+          <summary>Checklist anti-pièges avant de rendre sa copie (déplier)</summary>
+          <div class="details-body">
+            <ul>
+              <li><strong>Piège 1 (Géostationnaire aux pôles) :</strong> Impossible au-delà de $81{,}3^\circ$ N/S $\rightarrow$ utiliser une orbite quasi-polaire.</li>
+              <li><strong>Piège 2 (Ballon vs Avion) :</strong> Les deux sont aériens ($10\text{ m}$ à $100\text{ km}$), mais seul l'avion permet le contrôle précis et l'embarquement de poids considérables ; le ballon a une trajectoire incertaine et une faible vitesse.</li>
+              <li><strong>Piège 3 (Héliosynchrone) :</strong> L'angle constant concerne la direction <strong>Terre–Soleil</strong> (même heure solaire locale), pas un point fixe au-dessus de l'équateur.</li>
+              <li><strong>Piège 4 (Fréquence quasi-polaire) :</strong> Les zones de latitude élevée sont couvertes <strong>plus fréquemment</strong> que les zones équatoriales.</li>
+            </ul>
+          </div>
+        </details>
+
+        <div class="diagram-studio">
+          <div class="svg-stage">
+            <div class="svg-toolbar">
+              <span class="svg-title-bar">Schéma 6 — Arbre de décision d'examen</span>
+              <div class="anim-controls">
+                <button type="button" class="btn btn-sm" id="btn-play-6" onclick="toggleSvgPlay(6)">Pause</button>
+                <button type="button" class="btn-tab-chip" data-speed-svg="6" data-val="0.5" onclick="setSvgSpeed(6, 0.5)">0.5×</button>
+                <button type="button" class="btn-tab-chip is-active" data-speed-svg="6" data-val="1" onclick="setSvgSpeed(6, 1)">1×</button>
+                <button type="button" class="btn-tab-chip" data-speed-svg="6" data-val="2" onclick="setSvgSpeed(6, 2)">2×</button>
+              </div>
+            </div>
+            <svg id="svg-6" class="svg-frame" viewBox="0 0 720 340" role="img" aria-label="Arbre de décision pour choisir la plate-forme et l'orbite à l'examen">
+              <defs>
+                <marker id="arrow-6" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                  <path d="M 0 1 L 10 5 L 0 9 z" class="svg-primary-fill"></path>
+                </marker>
+              </defs>
+              <rect x="0" y="0" width="720" height="340" class="svg-card-bg"></rect>
+
+              <!-- 4 pipeline nodes -->
+              <rect x="26" y="42" width="150" height="92" rx="6" class="svg-band-low"></rect>
+              <text x="38" y="64" class="svg-mono" font-size="10" font-weight="600">1. ÉNONCÉ</text>
+              <text id="s6-n1-a" x="38" y="88" class="svg-text" font-size="11">Météo continue</text>
+              <text id="s6-n1-b" x="38" y="106" class="svg-muted" font-size="10">toutes les 1/2 h</text>
+
+              <line x1="176" y1="88" x2="210" y2="88" class="svg-primary-stroke" stroke-width="2" marker-end="url(#arrow-6)"></line>
+
+              <rect x="214" y="42" width="146" height="92" rx="6" class="svg-band-low"></rect>
+              <text x="226" y="64" class="svg-mono" font-size="10" font-weight="600">2. PLATE-FORME</text>
+              <text id="s6-n2-a" x="226" y="88" class="svg-text" font-size="11">Satellite</text>
+              <text id="s6-n2-b" x="226" y="106" class="svg-muted" font-size="10">Spatiale (Météosat)</text>
+
+              <line x1="360" y1="88" x2="394" y2="88" class="svg-primary-stroke" stroke-width="2" marker-end="url(#arrow-6)"></line>
+
+              <rect x="398" y="42" width="148" height="92" rx="6" class="svg-band-low"></rect>
+              <text x="410" y="64" class="svg-mono" font-size="10" font-weight="600">3. ORBITE</text>
+              <text id="s6-n3-a" x="410" y="88" class="svg-text" font-size="11">Géostationnaire</text>
+              <text id="s6-n3-b" x="410" y="106" class="svg-muted" font-size="10">Équatoriale, i = 0°</text>
+
+              <line x1="546" y1="88" x2="574" y2="88" class="svg-primary-stroke" stroke-width="2" marker-end="url(#arrow-6)"></line>
+
+              <rect x="578" y="42" width="118" height="92" rx="6" class="svg-band-low"></rect>
+              <text x="590" y="64" class="svg-mono" font-size="10" font-weight="600">4. VERDICT</text>
+              <text id="s6-n4-a" x="590" y="88" class="svg-green-fill svg-mono" font-size="11" font-weight="600">VALIDÉ</text>
+              <text id="s6-n4-b" x="590" y="106" class="svg-muted" font-size="10">81,3° N/S max</text>
+
+              <!-- Animated pulse dot running across pipeline -->
+              <circle id="s6-pulse-dot" cx="100" cy="88" r="5" class="svg-violet-fill"></circle>
+
+              <!-- Bottom trap summary box -->
+              <rect x="26" y="168" width="670" height="146" rx="6" class="svg-band-low"></rect>
+              <text x="42" y="194" class="svg-mono" font-size="11" font-weight="600">PIÈGE CLASSIQUE À VÉRIFIER SUR CE CAS :</text>
+              <text id="s6-trap-1" x="42" y="224" class="svg-text" font-size="12">• Résolution spatiale plus faible à cause de la très grande altitude.</text>
+              <text id="s6-trap-2" x="42" y="250" class="svg-text" font-size="12">• Impossible d'observer les pôles au-delà de 81,3° Nord et Sud.</text>
+              <text id="s6-trap-3" x="42" y="276" class="svg-muted" font-size="11">Règle : vérifier toujours l'altitude, l'inclinaison et la répétitivité demandée.</text>
+            </svg>
+          </div>
+
+          <aside class="inspector-panel" aria-label="Inspecteur cas d'examen">
+            <div class="inspector-head">Panneau d'inspection — Scénarios d'examen</div>
+            <div class="control-group">
+              <span class="control-label">Choisir un cas d'énoncé</span>
+              <div class="chip-row">
+                <button type="button" class="btn-tab-chip is-active" data-s6-case="meteo" onclick="setS6Case('meteo')">Météo 1/2 h</button>
+                <button type="button" class="btn-tab-chip" data-s6-case="spot" onclick="setS6Case('spot')">SPOT / Topo</button>
+                <button type="button" class="btn-tab-chip" data-s6-case="crise" onclick="setS6Case('crise')">Inondation</button>
+                <button type="button" class="btn-tab-chip" data-s6-case="pole" onclick="setS6Case('pole')">Zone &gt; 82° N</button>
+                <button type="button" class="btn-tab-chip" data-s6-case="ballon" onclick="setS6Case('ballon')">Levé ballon</button>
+              </div>
+            </div>
+            <div class="inspector-readout" id="s6-readout">
+              <div class="readout-row"><span class="readout-key">Réponse attendue</span><span class="readout-val" id="s6-ans-val">Géostationnaire (Météosat)</span></div>
+              <div class="readout-row"><span class="readout-key">Repère chiffré</span><span class="readout-val" id="s6-num-val">1/2 h · 81,3° N/S · i = 0°</span></div>
+            </div>
+            <p class="inspector-note" id="s6-note">Testez les 5 scénarios classiques pour mémoriser le réflexe de sélection exact.</p>
+          </aside>
+        </div>
+      </article>
+    </section>
+
+    <!-- =====================================================================
+         ONGLET 2 : 4 EXERCICES CORRIGÉS PAS À PAS DÉPLIABLES
+         ===================================================================== -->
+    <section id="panel-exercices" class="tab-panel" aria-label="Exercices corrigés pas à pas">
+      <div class="section-intro">
+        <div>
+          <span class="kicker">Entraînement guidé · Pages 117–132</span>
+          <h2 class="block-title">4 Exercices corrigés pas à pas</h2>
+        </div>
+        <span class="metric-label" id="ex-progress-badge">0 / 4 exercices explorés</span>
+      </div>
+      <div id="exercices-container" class="exam-grid"></div>
+    </section>
+
+    <!-- =====================================================================
+         ONGLET 3 : QCM ENTRAÎNEMENT (30 QUESTIONS, SCORE /30)
+         ===================================================================== -->
+    <section id="panel-qcm" class="tab-panel" aria-label="QCM d'entraînement">
+      <div class="section-intro">
+        <div>
+          <span class="kicker">Auto-évaluation immédiate · 30 questions</span>
+          <h2 class="block-title">QCM Entraînement (Pages 117–132 &amp; pièges)</h2>
+        </div>
+        <div class="header-actions">
+          <span class="status-pill" id="qcm-score-pill">Score : 0 / 30</span>
+          <button type="button" class="btn btn-sm" id="qcm-reset-btn" onclick="resetQcm(this)">Réinitialiser le QCM</button>
+        </div>
+      </div>
+
+      <div class="course-toc">
+        <span class="metric-label">Filtrer les questions</span>
+        <div class="toc-links">
+          <button type="button" class="btn-tab-chip is-active" data-qcm-filter="all" onclick="setQcmFilter('all')">Toutes (30)</button>
+          <button type="button" class="btn-tab-chip" data-qcm-filter="unanswered" onclick="setQcmFilter('unanswered')">Non répondues</button>
+          <button type="button" class="btn-tab-chip" data-qcm-filter="wrong" onclick="setQcmFilter('wrong')">Erreurs à revoir</button>
+        </div>
+      </div>
+
+      <div id="qcm-container" class="qcm-list"></div>
+    </section>
+
+    <!-- =====================================================================
+         ONGLET 4 : EXAMENS BLANCS 1 (DS) ET 2 (FINAL) — ÉCRITS, CORRIGÉS MASQUÉS
+         ===================================================================== -->
+    <section id="panel-examens" class="tab-panel" aria-label="Examens blancs écrits">
+      <div class="section-intro">
+        <div>
+          <span class="kicker">Épreuves rédactionnelles (sans QCM)</span>
+          <h2 class="block-title">Examens Blancs 1 (DS) &amp; 2 (Final)</h2>
+          <p class="inspector-note">Rédigez vos réponses aux 4 sujets de chaque épreuve. Les corrigés restent strictement masqués jusqu'à la soumission.</p>
+        </div>
+      </div>
+
+      <div id="examens-container" class="exam-grid"></div>
+    </section>
+  </main>
+
+  <footer class="source-footer">
+    <span>Source : Support de cours Télédétection Spatiale (SIE / EEIA, FSA Taroudant), pages 117 à 132.</span>
+    <span>Palette Orbital &amp; Resolution Studio · État sauvegardé automatiquement</span>
+  </footer>
+
+  <api-shim></api-shim>
+
+  <script>
+    /* ========================================================================
+       1. UTILITAIRES SÛRS (ANTI-NaN, COERCITION, ÉCHAPPEMENT)
+       ======================================================================== */
+    function safeNum(val, fallback) {
+      const n = Number(val);
+      return Number.isFinite(n) ? n : fallback;
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function triggerMathRender(rootEl) {
+      try {
+        if (typeof renderMathInElement === 'function' && rootEl) {
+          renderMathInElement(rootEl, {
+            delimiters: [
+              { left: '$$', right: '$$', display: true },
+              { left: '$', right: '$', display: false }
+            ],
+            throwOnError: false
+          });
+        }
+      } catch (err) {
+        /* KaTeX fallback non bloquant */
+      }
+    }
+
+    /* ========================================================================
+       2. DONNÉES PÉDAGOGIQUES (100 % PAGES 117–132 DU SUPPORT)
+       ======================================================================== */
+    const EXERCISES_DATA = [
+      {
+        id: 'ex1',
+        title: `Exercice 1 — Période, révolutions quotidiennes et balayage planétaire`,
+        statement: `Un satellite d'observation de la Terre est placé sur une orbite basse à défilement (entre 300 et 1500 km). Sa période orbitale est de 100 minutes et son inclinaison est proche de 90°.`,
+        steps: [
+          {
+            label: `Étape 1 — Vérifier que la période appartient bien à l'intervalle du cours`,
+            body: `Dans le support, une orbite à défilement possède une altitude de <strong>300 à 1500 km</strong> et une période comprise entre <strong>90 et 120 minutes</strong>. Ici, $T = 100\\text{ min}$ est bien dans cet intervalle.`
+          },
+          {
+            label: `Étape 2 — Calculer le nombre de révolutions par jour`,
+            body: `Une journée dure $24\\text{ h} = 1440\\text{ min}$. Le nombre de révolutions par jour vaut : $$N = \\frac{1440}{100} = 14{,}4\\text{ révolutions/jour}$$ Ce résultat est bien compris dans la plage du cours : <strong>12 à 16 révolutions/jour</strong>.`
+          },
+          {
+            label: `Étape 3 — Expliquer pourquoi le satellite survole des régions très variées`,
+            body: `Comme la Terre tourne sur elle-même d'<strong>Ouest en Est</strong> pendant que le satellite effectue ses 14,4 révolutions quasi-polaires (Nord–Sud ou Sud–Nord), chaque passage survole une bande décalée vers l'Ouest. Au bout d'une certaine période, la presque totalité de la surface terrestre est observée.`
+          }
+        ]
+      },
+      {
+        id: 'ex2',
+        title: `Exercice 2 — Choix d'une plate-forme non spatiale selon le besoin`,
+        statement: `Trois équipes souhaitent acquérir des données de télédétection : (A) mesurer une parcelle au voisinage immédiat du sol ; (B) réaliser une campagne détaillée avec un capteur lourd et une trajectoire parfaitement contrôlée ; (C) obtenir une trace au sol importante à faible coût sans exigence stricte sur la trajectoire.`,
+        steps: [
+          {
+            label: `Étape 1 — Cas (A) : Plate-forme terrestre`,
+            body: `Les <strong>plates-formes terrestres</strong> opèrent au voisinage du sol à l'aide d'un bras télescopique fixé à un camion, une grue ou un véhicule.`
+          },
+          {
+            label: `Étape 2 — Cas (B) : Avion (ou hélicoptère)`,
+            body: `Les <strong>plates-formes aériennes</strong> (10 m à 100 km) comme l'avion ont un emploi très souple : elles permettent d'<strong>embarquer des poids considérables</strong>, d'assurer un <strong>contrôle précis des capteurs en vol</strong> et d'obtenir des images détaillées.`
+          },
+          {
+            label: `Étape 3 — Cas (C) : Ballon`,
+            body: `Le <strong>ballon</strong> (également aérien, 10 m à 100 km) répond au besoin : il offre un <strong>fonctionnement peu coûteux</strong>, une <strong>bonne résolution spatiale</strong> et une <strong>trace au sol plus importante</strong>, en acceptant ses deux limites : <strong>trajectoire incertaine</strong> et <strong>faible vitesse</strong>.`
+          }
+        ]
+      },
+      {
+        id: 'ex3',
+        title: `Exercice 3 — Éclairement constant et couverture des hautes latitudes`,
+        statement: `Pour comparer des images agricoles prises au printemps et en été sans être gêné par des ombres très différentes, on choisit un satellite héliosynchrone quasi-polaire. Expliquez ce choix et précisez comment varie la fréquence de couverture entre l'équateur et les hautes latitudes.`,
+        steps: [
+          {
+            label: `Étape 1 — Rôle de l'orbite héliosynchrone`,
+            body: `Le plan d'une orbite <strong>héliosynchrone</strong> conserve un <strong>angle constant avec la direction Terre–Soleil</strong> tout au long de l'année. Le satellite passe donc toujours à la <strong>même heure solaire locale</strong> au-dessus d'un même point.`
+          },
+          {
+            label: `Étape 2 — Conséquence sur la comparabilité des images`,
+            body: `Pour une latitude donnée et une saison donnée, la position du Soleil dans le ciel lors du survol est toujours la même : les conditions d'éclairement restent homogènes pour comparer les images.`
+          },
+          {
+            label: `Étape 3 — Couverture selon la latitude`,
+            body: `Comme l'orbite est <strong>quasi-polaire</strong> (inclinaison proche de 90°), les traces au sol convergent et se chevauchent près des pôles : la couverture est donc <strong>plus fréquente dans les régions de latitude élevée</strong> que dans les zones équatoriales.`
+          }
+        ]
+      },
+      {
+        id: 'ex4',
+        title: `Exercice 4 — Météorologie continue vs suivi de crise et topographie`,
+        statement: `Comparez les solutions orbitales pour : (1) suivre l'évolution des nuages toutes les 30 minutes et relayer des télécommunications ; (2) extraire la topographie par stéréoscopie ; (3) surveiller la dispersion d'un déversement d'hydrocarbures ou l'ampleur d'une inondation.`,
+        steps: [
+          {
+            label: `Étape 1 — Besoin (1) : Orbite géostationnaire (ex. Météosat)`,
+            body: `L'<strong>orbite géostationnaire</strong> (équatoriale, inclinaison nulle, circulaire, altitude très élevée) maintient le satellite fixe par rapport à la Terre. Elle assure une <strong>très grande répétitivité</strong> (toutes les <strong>1/2 heures</strong> pour Météosat) entre <strong>81,3° N et 81,3° S</strong>, idéale pour la météo et les télécommunications, malgré une résolution spatiale plus faible.`
+          },
+          {
+            label: `Étape 2 — Besoin (2) : Satellite d'observation de la Terre SPOT`,
+            body: `Les satellites <strong>SPOT</strong> (CNES : 5 premiers lancés entre 1985 et 2002, SPOT 6 en 2012, SPOT 7 en 2014) sur orbite basse héliosynchrone permettent la <strong>stéréoscopie</strong> pour extraire la topographie avec précision.`
+          },
+          {
+            label: `Étape 3 — Besoin (3) : Répétitivité / période de revisite en orbite basse`,
+            body: `La <strong>période de revisite</strong> (temps pour revenir au-dessus d'un point) est déterminante pour obtenir des images fréquentes et détaillées afin de suivre un <strong>déversement d'hydrocarbures</strong> ou mesurer l'ampleur d'une <strong>inondation</strong>.`
+          }
+        ]
+      }
+    ];
+
+    const QCM_DATA = [
+      { q: `Quelle est la définition d'une plate-forme en télédétection ?`, opts: [`Un logiciel de traitement d'images satellitaires`, `Une structure capable de porter un capteur dans des conditions d'opération souhaitées`, `Un détecteur sensible à l'infrarouge thermique`, `Un miroir rotatif de radiomètre`], ans: 1, exp: `Le cours définit la plate-forme comme une structure capable de porter un capteur dans des conditions d'opération souhaitées.` },
+      { q: `Comment classe-t-on principalement les plates-formes selon le cours ?`, opts: [`Selon la masse du capteur uniquement`, `Selon leurs bandes spectrales`, `Selon leurs altitudes d'opération`, `Selon leur année de lancement`], ans: 2, exp: `On classe les plates-formes en fonction de leurs altitudes d'opération (terrestres, aériennes, spatiales).` },
+      { q: `Quel équipement caractérise les plates-formes terrestres ?`, opts: [`Un bras télescopique fixé à un camion, une grue ou un véhicule`, `Un ballon stratosphérique libre`, `Une orbite circulaire à inclinaison nulle`, `Un miroir rotatif spatial`], ans: 0, exp: `Les plates-formes terrestres opèrent au voisinage du sol avec un bras télescopique fixé à un camion, grue ou véhicule.` },
+      { q: `Quelle plage d'altitudes correspond aux plates-formes aériennes ?`, opts: [`300 à 1500 km`, `10 m à 100 km`, `0 à 10 m`, `1500 à 36000 km`], ans: 1, exp: `Les plates-formes aériennes (hélicoptères, avions, ballons) opèrent entre 10 m et 100 km.` },
+      { q: `Quelles plates-formes appartiennent à la catégorie aérienne ?`, opts: [`Camions à bras télescopique et grues`, `Hélicoptères, avions et ballons`, `SPOT, LANDSAT et Météosat`, `Uniquement les avions à réaction`], ans: 1, exp: `Le support cite explicitement les hélicoptères, les avions et les ballons.` },
+      { q: `Quel avantage majeur distingue l'avion des autres plates-formes aériennes ?`, opts: [`Embarquement de poids considérables et contrôle précis des capteurs en vol`, `Trajectoire aléatoire très économique`, `Altitude supérieure à 300 km`, `Absence totale de coût de fonctionnement`], ans: 0, exp: `L'avion est souple d'emploi, embarque des poids considérables et offre un contrôle précis des capteurs en vol.` },
+      { q: `Parmi les propositions suivantes, laquelle est un avantage du ballon ?`, opts: [`Vitesse très élevée`, `Trajectoire parfaitement fixe`, `Fonctionnement peu coûteux et bonne résolution spatiale`, `Embarquement de charges spatiales lourdes`], ans: 2, exp: `Les ballons offrent bonne résolution spatiale, trace au sol plus importante et fonctionnement peu coûteux.` },
+      { q: `Quels sont les deux inconvénients du ballon cités dans le support ?`, opts: [`Coût exorbitant et faible résolution`, `Trajectoire incertaine et faible vitesse`, `Absence de trace au sol et inclinaison nulle`, `Limitation à l'équateur uniquement`], ans: 1, exp: `Les inconvénients du ballon sont une trajectoire incertaine et une faible vitesse.` },
+      { q: `Quels trois paramètres déterminent le choix d'une orbite ?`, opts: [`La masse, la couleur et la largeur du capteur`, `L'altitude, l'orientation et la rotation du satellite par rapport à la Terre`, `Le nombre de bandes spectrales, le coût et le pays lanceur`, `La météo, le vent et le relief`], ans: 1, exp: `Le choix d'une orbite est déterminé par l'altitude, l'orientation et la rotation du satellite par rapport à la Terre.` },
+      { q: `Qu'est-ce que l'angle d'inclinaison d'une orbite ?`, opts: [`L'angle entre le capteur et le sol`, `L'angle entre le plan orbital et le plan de l'équateur`, `L'angle entre deux traces au sol successives`, `L'angle d'ouverture du champ de vision`], ans: 1, exp: `L'angle d'inclinaison est l'angle entre le plan orbital et le plan de l'équateur.` },
+      { q: `Quels sont les deux grands types d'orbites distingués dans le cours ?`, opts: [`Orbite terrestre et orbite aérienne`, `Orbite géostationnaire et orbite héliosynchrone (à défilement)`, `Orbite polaire stricte et orbite elliptique haute`, `Orbite lunaire et orbite solaire`], ans: 1, exp: `Le support distingue deux grands types : orbite géostationnaire et orbite héliosynchrone (à défilement).` },
+      { q: `Quelle est l'altitude d'une orbite à défilement ?`, opts: [`10 m à 100 km`, `300 à 1500 km`, `81,3 km à 120 km`, `Très élevée au-dessus de l'équateur`], ans: 1, exp: `L'orbite d'un satellite à défilement est une orbite basse comprise entre 300 et 1500 km.` },
+      { q: `Quelle est la période orbitale d'un satellite à défilement ?`, opts: [`30 minutes`, `90 à 120 minutes`, `12 à 16 heures`, `24 heures`], ans: 1, exp: `La période d'un satellite à défilement est comprise entre 90 et 120 minutes.` },
+      { q: `Combien de révolutions par jour effectue un satellite à défilement ?`, opts: [`1 à 2 révolutions/jour`, `12 à 16 révolutions/jour`, `90 à 120 révolutions/jour`, `48 révolutions/jour`], ans: 1, exp: `Le nombre de révolutions en une journée est compris entre 12 et 16.` },
+      { q: `Pourquoi un satellite à défilement survole-t-il des régions très variées en une journée ?`, opts: [`Parce qu'il change d'altitude toutes les heures`, `Parce que la Terre est en rotation (Ouest–Est)`, `Parce que son inclinaison est nulle`, `Parce qu'il s'arrête au-dessus de chaque continent`], ans: 1, exp: `Combinée à la rotation de la Terre (Ouest–Est), son orbite lui fait survoler des régions variées.` },
+      { q: `Quelle est l'inclinaison d'une orbite quasi-polaire ?`, opts: [`Nulle (0°)`, `Proche de 45°`, `Proche de 90°`, `Supérieure à 180°`], ans: 2, exp: `Une orbite quasi-polaire a une inclinaison proche de 90°, allant pratiquement du Nord au Sud ou vice versa.` },
+      { q: `Que signifie qu'un satellite est héliosynchrone ?`, opts: [`Il reste immobile face au Soleil sans tourner`, `Le plan de son orbite conserve un angle constant avec la direction Terre–Soleil`, `Il fonctionne uniquement la nuit`, `Il est situé à l'équateur avec une inclinaison nulle`], ans: 1, exp: `Le plan de l'orbite héliosynchrone fait un angle constant avec la direction de l'éclairement solaire tout au long de l'année.` },
+      { q: `Quel est l'avantage pratique de l'héliosynchronisme pour l'observation de la Terre ?`, opts: [`Le satellite passe toujours à la même heure solaire locale au-dessus d'un même point`, `Il produit une image toutes les 1/2 heures`, `Il a une résolution spatiale inférieure aux géostationnaires`, `Il évite toute couverture des pôles`], ans: 0, exp: `Le passage à la même heure solaire locale assure une position constante du Soleil pour une latitude et une saison données.` },
+      { q: `Qu'est-ce que la période de revisite ?`, opts: [`La durée de vie du satellite`, `Le temps nécessaire pour que le satellite revienne au-dessus d'un même point sur Terre`, `La durée d'une seule révolution autour de la Terre`, `Le temps d'envoi d'un signal radio`], ans: 1, exp: `C'est le temps nécessaire pour que le satellite revienne au-dessus d'un même point sur Terre.` },
+      { q: `Pour quelles applications une période de revisite courte est-elle particulièrement importante ?`, opts: [`Uniquement pour la télévision par satellite`, `Surveiller un déversement d'hydrocarbures ou mesurer l'ampleur d'une inondation`, `Observer uniquement la face cachée de la Lune`, `Remplacer les bras télescopiques de laboratoire`], ans: 1, exp: `Le cours cite explicitement la surveillance d'un déversement d'hydrocarbures et la mesure de l'ampleur d'une inondation.` },
+      { q: `En orbite quasi-polaire, quelles régions ont la couverture la plus fréquente ?`, opts: [`Les zones équatoriales uniquement`, `Les régions de latitude élevée`, `Uniquement les océans tropicaux`, `Aucune différence selon la latitude`], ans: 1, exp: `Les satellites à orbite quasi-polaire ont une couverture plus fréquente des régions de latitude élevée que des zones équatoriales.` },
+      { q: `Quelle est la forme et l'orientation de l'orbite géostationnaire ?`, opts: [`Elliptique et quasi-polaire (90°)`, `Équatoriale (inclinaison nulle) et circulaire`, `Basse et héliosynchrone`, `Aléatoire entre 10 m et 100 km`], ans: 1, exp: `L'orbite géostationnaire est équatoriale (inclinaison nulle) et circulaire.` },
+      { q: `Pourquoi le satellite géostationnaire paraît-il immobile depuis la Terre ?`, opts: [`Il est posé sur une tour terrestre`, `Sa vitesse correspond à celle de la rotation de la Terre`, `Il vole à 300 km d'altitude`, `Il fait 16 révolutions par jour`], ans: 1, exp: `Sa vitesse correspond à celle de la rotation de la Terre, le rendant « stationnaire » dans le référentiel terrestre.` },
+      { q: `Entre quels parallèles un satellite géostationnaire assure-t-il une surveillance constante ?`, opts: [`Entre 30° N et 30° S`, `Entre 81,3° Nord et 81,3° Sud`, `Entre 90° N et 90° S sans limite`, `Uniquement sur l'hémisphère Nord`], ans: 1, exp: `Le support indique exactement : entre les parallèles de 81,3° nord et sud.` },
+      { q: `Quelle conséquence a la très grande altitude de l'orbite géostationnaire sur les images ?`, opts: [`Une résolution spatiale plus faible`, `Une résolution supérieure à celle de l'avion`, `Une incapacité à voir l'équateur`, `Une période de 90 minutes`], ans: 0, exp: `En raison de la grande altitude, les capteurs géostationnaires ont une résolution spatiale plus faible.` },
+      { q: `À quelle fréquence Météosat fournit-il des images globales ?`, opts: [`Toutes les 1/2 heures (30 min)`, `Une fois par semaine`, `12 à 16 fois par heure`, `Uniquement aux solstices`], ans: 0, exp: `Météosat obtient des images globales avec une très grande répétitivité : toutes les 1/2 heures.` },
+      { q: `Outre la météorologie, quel grand domaine utilise les satellites géostationnaires ?`, opts: [`La photographie terrestre par bras télescopique`, `Les télécommunications (téléphone, télévision entre continents)`, `L'aérologie par ballons lents`, `La stéréoscopie basse altitude`], ans: 1, exp: `Ils sont aussi utilisés pour les télécommunications retransmettant téléphone et télévision d'un continent à l'autre.` },
+      { q: `Parmi ces satellites d'observation de la Terre, lequel est développé par le CNES et permet la stéréoscopie ?`, opts: [`Météosat`, `SPOT`, `Un ballon stratosphérique`, `Un camion à grue`], ans: 1, exp: `Le cours précise que SPOT (CNES) offre la possibilité de stéréoscopie pour extraire la topographie avec précision.` },
+      { q: `Piège d'examen : On veut observer une zone située à 85° Nord. Peut-on utiliser un satellite géostationnaire ?`, opts: [`Oui, car il couvre toute la Terre`, `Non, car la surveillance géostationnaire est limitée entre 81,3° N et 81,3° S`, `Oui, si on augmente sa répétitivité à 1/2 h`, `Oui, avec un ballon à 1500 km`], ans: 1, exp: `85° Nord dépasse la limite géométrique de 81,3° Nord/Sud du géostationnaire ; il faut une orbite quasi-polaire.` },
+      { q: `Piège d'examen : Un satellite parcourt son orbite en 90 minutes. Combien de révolutions réalise-t-il en 24 heures ?`, opts: [`12 révolutions/jour`, `16 révolutions/jour`, `30 révolutions/jour`, `90 révolutions/jour`], ans: 1, exp: `24 h = 1440 min ; 1440 / 90 = 16 révolutions/jour (borne haute du cours : 12 à 16).` }
+    ];
+
+    const EXAMS_DATA = [
+      {
+        id: 'ds1',
+        title: `Examen Blanc 1 — Devoir Surveillé (DS · 20 points)`,
+        subtitle: `Épreuve écrite · 4 sujets rédactionnels · Aucun QCM`,
+        subjects: [
+          {
+            id: 'ds1-s1',
+            prompt: `Sujet 1 (5 pts) — Classez les plates-formes selon leur altitude d'opération. Comparez précisément l'avion et le ballon en citant leurs avantages et inconvénients respectifs.`,
+            correction: `<strong>Éléments attendus (5 pts) :</strong><br>1. Classement par altitude : plates-formes terrestres (voisinage du sol : bras télescopique sur camion/grue/véhicule), plates-formes aériennes (<strong>10 m à 100 km</strong> : hélicoptères, avions, ballons) et plates-formes spatiales (satellites).<br>2. <strong>Avion :</strong> emploi très souple, embarquement de poids considérables, contrôle précis des capteurs en vol, images détaillées.<br>3. <strong>Ballon :</strong> avantages = bonne résolution spatiale, trace au sol plus importante, fonctionnement peu coûteux ; inconvénients = trajectoire incertaine, faible vitesse.`
+          },
+          {
+            id: 'ds1-s2',
+            prompt: `Sujet 2 (5 pts) — Quels sont les trois paramètres qui déterminent le choix d'une orbite ? Définissez l'angle d'inclinaison et expliquez le rôle de la rotation terrestre (Ouest–Est) pour un satellite à défilement.`,
+            correction: `<strong>Éléments attendus (5 pts) :</strong><br>1. Paramètres : <strong>altitude</strong>, <strong>orientation</strong> et <strong>rotation du satellite par rapport à la Terre</strong>.<br>2. <strong>Angle d'inclinaison :</strong> angle entre le plan orbital et le plan de l'équateur.<br>3. <strong>Rotation terrestre (Ouest–Est) :</strong> pendant que le satellite effectue ses révolutions (quasi-polaires, proche de 90°), la Terre tourne dessous ; il survole ainsi des régions variées chaque jour et couvre presque toute la Terre sur une certaine période.`
+          },
+          {
+            id: 'ds1-s3',
+            prompt: `Sujet 3 (5 pts) — Donnez toutes les caractéristiques chiffrées d'une orbite à défilement et expliquez l'intérêt spécifique du caractère héliosynchrone pour l'observation de la Terre.`,
+            correction: `<strong>Éléments attendus (5 pts) :</strong><br>1. Repères chiffrés : orbite basse <strong>300 à 1500 km</strong>, période <strong>90 à 120 min</strong>, <strong>12 à 16 révolutions/jour</strong>, inclinaison quasi-polaire (proche de <strong>90°</strong>).<br>2. <strong>Héliosynchrone :</strong> le plan orbital conserve un <strong>angle constant</strong> avec la direction Terre–Soleil toute l'année ; le satellite passe toujours à la <strong>même heure solaire locale</strong> au-dessus d'un même point, offrant des conditions d'éclairement identiques pour une latitude et une saison données.`
+          },
+          {
+            id: 'ds1-s4',
+            prompt: `Sujet 4 (5 pts) — Un exercice d'examen propose d'utiliser un satellite géostationnaire pour cartographier en détail une zone située à 84° Nord. Relevez les deux erreurs de ce choix et proposez l'orbite adaptée.`,
+            correction: `<strong>Éléments attendus (5 pts) :</strong><br>1. Erreur 1 (couverture latitudinale) : l'orbite géostationnaire ne surveille qu'entre <strong>81,3° Nord et 81,3° Sud</strong> ; 84° Nord est hors champ.<br>2. Erreur 2 (résolution spatiale) : à cause de la très grande altitude, la résolution spatiale géostationnaire est plus faible (inadaptée à une cartographie détaillée).<br>3. Solution : choisir une orbite <strong>à défilement héliosynchrone quasi-polaire</strong> (300–1500 km), dont la couverture est justement plus fréquente aux hautes latitudes.`
+          }
+        ]
+      },
+      {
+        id: 'final2',
+        title: `Examen Blanc 2 — Épreuve Finale (Final · 20 points)`,
+        subtitle: `Épreuve écrite · 4 sujets de synthèse · Aucun QCM`,
+        subjects: [
+          {
+            id: 'f2-s1',
+            prompt: `Sujet 1 (5 pts) — Décrivez l'orbite géostationnaire (forme, inclinaison, altitude relative, vitesse) et expliquez pourquoi elle convient à Météosat et aux télécommunications.`,
+            correction: `<strong>Éléments attendus (5 pts) :</strong><br>1. Caractéristiques : orbite <strong>équatoriale</strong> (inclinaison nulle, plan orbital confondu avec le plan équatorial), <strong>circulaire</strong>, à <strong>altitude très élevée</strong>, vitesse correspondant à la rotation terrestre (« stationnaire »).<br>2. Météorologie (<strong>Météosat</strong>) : surveillance constante entre 81,3° N et 81,3° S avec très grande répétitivité (toutes les <strong>1/2 heures</strong>) sur une vaste portion.<br>3. <strong>Télécommunications :</strong> retransmission continue d'un continent à l'autre (téléphone, télévision).`
+          },
+          {
+            id: 'f2-s2',
+            prompt: `Sujet 2 (5 pts) — Définissez la période de revisite. Expliquez pourquoi elle est cruciale lors d'une crise environnementale (donnez les deux exemples du cours) et comparez la fréquence de couverture entre équateur et hautes latitudes en orbite quasi-polaire.`,
+            correction: `<strong>Éléments attendus (5 pts) :</strong><br>1. <strong>Période de revisite :</strong> temps nécessaire pour que le satellite revienne au-dessus d'un même point sur Terre.<br>2. Exemples du cours : surveiller la dispersion lors d'un <strong>déversement d'hydrocarbures</strong> ou mesurer l'ampleur d'une <strong>inondation</strong>.<br>3. Contraste latitudinal : en orbite quasi-polaire, la couverture des régions de <strong>latitude élevée est plus fréquente</strong> que celle des zones équatoriales.`
+          },
+          {
+            id: 'f2-s3',
+            prompt: `Sujet 3 (5 pts) — Présentez l'intérêt du programme SPOT cité dans le cours (organisme, grandes étapes de lancement, apport géométrique spécifique et domaines d'application).`,
+            correction: `<strong>Éléments attendus (5 pts) :</strong><br>1. Programme du <strong>CNES</strong> : 5 premiers exemplaires lancés entre <strong>1985 et 2002</strong>, SPOT 6 en <strong>2012</strong> et SPOT 7 en <strong>2014</strong>.<br>2. Apport spécifique : possibilité de <strong>stéréoscopie</strong> pour extraire la topographie avec précision.<br>3. Applications : agriculture, cartographie, cadastre, environnement, planification urbaine, surveillance, forêts, occupation des sols, risques naturels (inondation), ressources en eau.`
+          },
+          {
+            id: 'f2-s4',
+            prompt: `Sujet 4 (5 pts) — Synthèse décisionnelle : rédigez un comparatif structuré entre orbite géostationnaire et orbite à défilement héliosynchrone portant sur 5 critères : altitude, inclinaison, répétitivité, résolution spatiale et couverture géographique.`,
+            correction: `<strong>Éléments attendus (5 pts — 1 pt par critère) :</strong><br>• <strong>Altitude :</strong> très élevée (géo) vs basse 300–1500 km (défilante).<br>• <strong>Inclinaison :</strong> nulle 0° équatoriale (géo) vs quasi-polaire proche de 90° (défilante).<br>• <strong>Répétitivité :</strong> continue / 1/2 h pour Météosat (géo) vs période 90–120 min, 12–16 rév/j et revisite périodique (défilante).<br>• <strong>Résolution spatiale :</strong> plus faible (géo) vs meilleure/plus fine (défilante).<br>• <strong>Couverture :</strong> portion fixe 81,3° N–S (géo) vs quasi-totale avec rotation terrestre, plus fréquente aux hautes latitudes (défilante).`
+          }
+        ]
+      }
+    ];
+
+    /* ========================================================================
+       3. ÉTAT GLOBAL PERSISTANT (NOTEBOOK APP API)
+       ======================================================================== */
+    const appState = {
+      theme: 'light',
+      activeTab: 'cours',
+      blocksSeen: [],
+      exercisesOpened: [],
+      qcmAnswers: {},
+      qcmFilter: 'all',
+      exams: {
+        ds1: { drafts: {}, submitted: false },
+        final2: { drafts: {}, submitted: false }
+      }
+    };
+
+    const svgEngineState = {
+      1: { playing: true, speed: 1, t: 0, filter: 'all', windHigh: false },
+      2: { playing: true, speed: 1, t: 0, incl: 85, earthRot: true },
+      3: { playing: true, speed: 1, t: 0, season: 'equinoxe', period: 100 },
+      4: { playing: true, speed: 1, t: 0, ref: 'spatial', lat: 30 },
+      5: { playing: true, speed: 1, t: 0, mode: 'both', latZone: 'eq' },
+      6: { playing: true, speed: 1, t: 0, scenario: 'meteo' }
+    };
+
+    let rafId = null;
+    let lastTimestamp = 0;
+
+    async function persistState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (err) {
+        /* Persistance silencieuse si hors hôte */
+      }
+    }
+
+    function applyTheme(theme) {
+      appState.theme = theme === 'dark' ? 'dark' : 'light';
+      if (appState.theme === 'dark') {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      } else {
+        document.documentElement.removeAttribute('data-theme');
+      }
+      const btn = document.getElementById('theme-toggle-btn');
+      if (btn) {
+        btn.textContent = appState.theme === 'dark' ? 'Mode Jour' : 'Mode Nuit';
+      }
+    }
+
+    function toggleTheme() {
+      applyTheme(appState.theme === 'dark' ? 'light' : 'dark');
+      persistState();
+    }
+
+    function switchTab(tabName) {
+      const valid = ['cours', 'exercices', 'qcm', 'examens'];
+      const target = valid.indexOf(tabName) >= 0 ? tabName : 'cours';
+      appState.activeTab = target;
+
+      const tabs = document.querySelectorAll('.nav-tab');
+      tabs.forEach(function (btn) {
+        btn.classList.toggle('is-active', btn.dataset.tab === target);
+      });
+
+      const panels = document.querySelectorAll('.tab-panel');
+      panels.forEach(function (panel) {
+        panel.classList.toggle('is-active', panel.id === 'panel-' + target);
+      });
+
+      persistState();
+    }
+
+    function jumpToBlock(blockId) {
+      const el = document.getElementById(blockId);
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    function markBlockSeen(num) {
+      const idx = safeNum(num, 0);
+      if (idx >= 1 && idx <= 6 && appState.blocksSeen.indexOf(idx) === -1) {
+        appState.blocksSeen.push(idx);
+        updateProgressBar();
+        persistState();
+      }
+    }
+
+    function updateProgressBar() {
+      const blocksScore = Math.min(6, appState.blocksSeen.length) / 6;
+      const exScore = Math.min(4, appState.exercisesOpened.length) / 4;
+      const qcmCount = Object.keys(appState.qcmAnswers).length / QCM_DATA.length;
+      const examCount = ((appState.exams.ds1.submitted ? 1 : 0) + (appState.exams.final2.submitted ? 1 : 0)) / 2;
+
+      const pct = Math.round((blocksScore * 0.30 + exScore * 0.20 + qcmCount * 0.30 + examCount * 0.20) * 100);
+      const fill = document.getElementById('global-progress-fill');
+      const label = document.getElementById('progress-label');
+      if (fill) fill.style.width = pct + '%';
+      if (label) label.textContent = 'Progression : ' + pct + ' %';
+    }
+
+    /* ========================================================================
+       4. PANNEAUX D'INSPECTION & CONTRÔLES DES 6 SCHÉMAS SVG
+       ======================================================================== */
+    function toggleSvgPlay(id) {
+      const st = svgEngineState[id];
+      if (!st) return;
+      st.playing = !st.playing;
+      const btn = document.getElementById('btn-play-' + id);
+      if (btn) btn.textContent = st.playing ? 'Pause' : 'Lecture';
+    }
+
+    function setSvgSpeed(id, speed) {
+      const st = svgEngineState[id];
+      if (!st) return;
+      st.speed = safeNum(speed, 1);
+      const chips = document.querySelectorAll('[data-speed-svg="' + id + '"]');
+      chips.forEach(function (c) {
+        c.classList.toggle('is-active', safeNum(c.dataset.val, 1) === st.speed);
+      });
+    }
+
+    /* SVG 1 handlers */
+    function setS1Filter(mode) {
+      svgEngineState[1].filter = mode;
+      document.querySelectorAll('[data-s1-filter]').forEach(function (b) {
+        b.classList.toggle('is-active', b.dataset.s1Filter === mode);
+      });
+
+      const groups = {
+        terrestre: document.getElementById('s1-group-terrestre'),
+        avion: document.getElementById('s1-group-avion'),
+        ballon: document.getElementById('s1-group-ballon'),
+        spatial: document.getElementById('s1-group-spatial')
+      };
+      Object.keys(groups).forEach(function (k) {
+        if (groups[k]) {
+          groups[k].style.opacity = (mode === 'all' || mode === k) ? '1' : '0.2';
+        }
+      });
+
+      const readout = document.getElementById('s1-readout');
+      const note = document.getElementById('s1-note');
+      if (!readout || !note) return;
+
+      const info = {
+        all: {
+          rows: [
+            [`Sélection`, `Vue globale (4 niveaux)`],
+            [`Plage aérienne`, `10 m à 100 km`],
+            [`Atout ballon`, `Peu coûteux, trace importante`],
+            [`Limite ballon`, `Trajectoire incertaine`]
+          ],
+          note: `Cliquez sur un type de plate-forme pour isoler son altitude, ses atouts et ses limites d'utilisation selon le support.`
+        },
+        terrestre: {
+          rows: [
+            [`Catégorie`, `Plate-forme terrestre`],
+            [`Altitude`, `Voisinage du sol`],
+            [`Dispositif`, `Bras télescopique (camion/grue)`],
+            [`Usage`, `Mesures très locales au sol`]
+          ],
+          note: `Opère au voisinage immédiat du sol grâce à un bras télescopique fixé à un camion, une grue ou un véhicule.`
+        },
+        avion: {
+          rows: [
+            [`Catégorie`, `Aérienne (avion / hélicoptère)`],
+            [`Altitude`, `10 m à 100 km`],
+            [`Atouts`, `Emploi souple, poids lourds`],
+            [`Pilotage`, `Contrôle précis des capteurs`]
+          ],
+          note: `Facilite la cueillette de données ou d'images détaillées de la surface terrestre avec contrôle précis en vol.`
+        },
+        ballon: {
+          rows: [
+            [`Catégorie`, `Aérienne (ballon)`],
+            [`Altitude`, `10 m à 100 km`],
+            [`Avantages`, `Peu coûteux, bonne résolution, trace large`],
+            [`Inconvénients`, `Trajectoire incertaine, faible vitesse`]
+          ],
+          note: `Testez le bouton « Vent sur ballon » pour visualiser la dérive qui rend sa trajectoire incertaine.`
+        },
+        spatial: {
+          rows: [
+            [`Catégorie`, `Plate-forme spatiale (satellite)`],
+            [`Orbites`, `Défilante (300–1500 km) ou Géostationnaire`],
+            [`Exemples`, `SPOT, LANDSAT, NOAA, Météosat`],
+            [`Portée`, `Observation globale / récurrente`]
+          ],
+          note: `Les satellites assurent soit une surveillance continue (géostationnaire), soit un balayage planétaire périodique.`
+        }
+      }[mode];
+
+      if (info) {
+        readout.innerHTML = info.rows.map(function (r) {
+          return `<div class="readout-row"><span class="readout-key">${escapeHtml(r[0])}</span><span class="readout-val">${escapeHtml(r[1])}</span></div>`;
+        }).join('');
+        note.textContent = info.note;
+      }
+    }
+
+    function toggleS1Wind() {
+      svgEngineState[1].windHigh = !svgEngineState[1].windHigh;
+      const btn = document.getElementById('btn-s1-wind');
+      if (btn) {
+        btn.textContent = 'Vent sur ballon : ' + (svgEngineState[1].windHigh ? 'Fort (dérive marquée)' : 'Modéré');
+      }
+    }
+
+    /* SVG 2 handlers */
+    function updateS2Incl(val) {
+      const i = Math.max(0, Math.min(90, safeNum(val, 85)));
+      svgEngineState[2].incl = i;
+      const valEl = document.getElementById('s2-incl-val');
+      if (valEl) valEl.textContent = i + '°';
+
+      const orbitGroup = document.getElementById('s2-orbit-group');
+      if (orbitGroup) {
+        orbitGroup.setAttribute('transform', 'translate(185, 175) rotate(' + (-i) + ')');
+      }
+
+      const angleLbl = document.getElementById('s2-angle-label');
+      const typeVal = document.getElementById('s2-type-val');
+      const planeVal = document.getElementById('s2-plane-val');
+
+      let typeStr = 'Oblique';
+      let planeStr = 'Incliné à ' + i + '°';
+      if (i <= 5) {
+        typeStr = 'Équatoriale (i ≈ 0°)';
+        planeStr = 'Confondu avec l\'équateur';
+      } else if (i >= 80) {
+        typeStr = 'Quasi-polaire';
+        planeStr = 'Proche des pôles (N–S)';
+      }
+
+      if (angleLbl) angleLbl.textContent = 'Inclinaison i = ' + i + '° (' + typeStr + ')';
+      if (typeVal) typeVal.textContent = typeStr;
+      if (planeVal) planeVal.textContent = planeStr;
+
+      redrawS2Tracks();
+    }
+
+    function toggleS2Rotation() {
+      svgEngineState[2].earthRot = !svgEngineState[2].earthRot;
+      const btn = document.getElementById('btn-s2-rot');
+      const shiftVal = document.getElementById('s2-shift-val');
+      const shiftLbl = document.getElementById('s2-shift-label');
+      if (btn) {
+        btn.textContent = 'Rotation Terre (Ouest → Est) : ' + (svgEngineState[2].earthRot ? 'ACTIVÉE' : 'ARRÊTÉE');
+      }
+      if (shiftVal) {
+        shiftVal.textContent = svgEngineState[2].earthRot ? 'Actif (couverture globale)' : 'Nul (même trace répétée)';
+      }
+      if (shiftLbl) {
+        shiftLbl.textContent = svgEngineState[2].earthRot
+          ? 'La Terre tourne : de nouvelles régions sont survolées.'
+          : 'Sans rotation terrestre, le satellite repasse sur la même trace.';
+      }
+      redrawS2Tracks();
+    }
+
+    function redrawS2Tracks() {
+      const i = safeNum(svgEngineState[2].incl, 85);
+      const amp = (i / 90) * 85;
+      const shiftX = svgEngineState[2].earthRot ? -26 : 0;
+
+      let d1 = '';
+      let d2 = '';
+      for (let step = 0; step <= 40; step++) {
+        const u = step / 40;
+        const x1 = 400 + u * 265;
+        const y = 160 - amp * Math.sin(u * Math.PI * 2);
+        const x2 = x1 + shiftX;
+        d1 += (step === 0 ? 'M ' : ' L ') + x1.toFixed(1) + ' ' + y.toFixed(1);
+        d2 += (step === 0 ? 'M ' : ' L ') + x2.toFixed(1) + ' ' + y.toFixed(1);
+      }
+
+      const p1 = document.getElementById('s2-track-1');
+      const p2 = document.getElementById('s2-track-2');
+      if (p1) p1.setAttribute('d', d1);
+      if (p2) p2.setAttribute('d', d2);
+    }
+
+    /* SVG 3 handlers */
+    function setS3Season(season) {
+      svgEngineState[3].season = season;
+      document.querySelectorAll('[data-s3-season]').forEach(function (b) {
+        b.classList.toggle('is-active', b.dataset.s3Season === season);
+      });
+      const ring = document.getElementById('s3-orbit-ring');
+      const angles = { equinoxe: -20, ete: -32, hiver: -8 };
+      if (ring) {
+        ring.setAttribute('transform', 'rotate(' + safeNum(angles[season], -20) + ')');
+      }
+    }
+
+    function updateS3Period(val) {
+      const T = Math.max(90, Math.min(120, safeNum(val, 100)));
+      svgEngineState[3].period = T;
+      const rev = 1440 / T;
+      const pVal = document.getElementById('s3-period-val');
+      const rVal = document.getElementById('s3-revs-val');
+      const rTxt = document.getElementById('s3-rev-text');
+      const revStr = rev.toFixed(1).replace('.', ',');
+      if (pVal) pVal.textContent = T + ' min';
+      if (rVal) rVal.textContent = revStr + ' rév/j';
+      if (rTxt) rTxt.textContent = 'Période : ' + T + ' min → ' + revStr + ' rév/j';
+    }
+
+    /* SVG 4 handlers */
+    function setS4Ref(ref) {
+      svgEngineState[4].ref = ref;
+      document.querySelectorAll('[data-s4-ref]').forEach(function (b) {
+        b.classList.toggle('is-active', b.dataset.s4Ref === ref);
+      });
+      const lbl = document.getElementById('s4-ref-label');
+      if (lbl) {
+        lbl.textContent = ref === 'spatial'
+          ? 'Référentiel spatial : rotation synchronisée'
+          : 'Référentiel terrestre : satellite fixe au-dessus d\'un point';
+      }
+    }
+
+    function updateS4Lat(val) {
+      const lat = Math.max(0, Math.min(90, safeNum(val, 30)));
+      svgEngineState[4].lat = lat;
+      const lbl = document.getElementById('s4-lat-val');
+      const status = document.getElementById('s4-lat-status');
+      const visVal = document.getElementById('s4-vis-val');
+      const probe = document.getElementById('s4-lat-probe');
+      if (lbl) lbl.textContent = lat + '°';
+
+      const rad = (lat * Math.PI) / 180;
+      const px = 465 + 76 * Math.cos(rad);
+      const py = 175 - 76 * Math.sin(rad);
+      const isVisible = lat <= 81.3;
+
+      if (probe) {
+        probe.setAttribute('cx', px.toFixed(1));
+        probe.setAttribute('cy', py.toFixed(1));
+        probe.setAttribute('class', isVisible ? 'svg-green-fill' : 'svg-error-fill');
+      }
+      if (status) {
+        status.textContent = 'Latitude ' + lat + '° : ' + (isVisible ? 'OBSERVATION CONTINUE' : 'HORS CHAMP (> 81,3°)');
+        status.setAttribute('class', isVisible ? 'svg-green-fill svg-mono' : 'svg-error-fill svg-mono');
+      }
+      if (visVal) {
+        visVal.textContent = isVisible ? 'Visible en continu' : 'Non couverte (> 81,3°)';
+      }
+    }
+
+    /* SVG 5 handlers */
+    function setS5Mode(mode) {
+      svgEngineState[5].mode = mode;
+      document.querySelectorAll('[data-s5-mode]').forEach(function (b) {
+        b.classList.toggle('is-active', b.dataset.s5Mode === mode);
+      });
+      const leftG = document.getElementById('s5-left-group');
+      const rightG = document.getElementById('s5-right-group');
+      if (leftG) leftG.style.opacity = (mode === 'leo') ? '0.25' : '1';
+      if (rightG) rightG.style.opacity = (mode === 'geo') ? '0.25' : '1';
+    }
+
+    function setS5Lat(zone) {
+      svgEngineState[5].latZone = zone;
+      document.querySelectorAll('[data-s5-lat]').forEach(function (b) {
+        b.classList.toggle('is-active', b.dataset.s5Lat === zone);
+      });
+      const cap = document.getElementById('s5-leo-caption');
+      const val = document.getElementById('s5-lat-val');
+      if (zone === 'high') {
+        if (cap) cap.textContent = 'Hautes latitudes : couverture plus fréquente';
+        if (val) val.textContent = 'Fréquente (quasi-polaire) / Hors champ > 81,3° (géo)';
+      } else {
+        if (cap) cap.textContent = 'Fauchée ciblée · Meilleure résolution spatiale';
+        if (val) val.textContent = 'Revisite standard (Équateur)';
+      }
+    }
+
+    /* SVG 6 handlers */
+    function setS6Case(key) {
+      svgEngineState[6].scenario = key;
+      document.querySelectorAll('[data-s6-case]').forEach(function (b) {
+        b.classList.toggle('is-active', b.dataset.s6Case === key);
+      });
+
+      const scenarios = {
+        meteo: {
+          n1a: `Météo continue`, n1b: `toutes les 1/2 h`,
+          n2a: `Satellite`, n2b: `Spatiale (Météosat)`,
+          n3a: `Géostationnaire`, n3b: `Équatoriale, i = 0°`,
+          n4a: `VALIDÉ`, n4b: `81,3° N/S max`,
+          t1: `• Résolution spatiale plus faible à cause de la très grande altitude.`,
+          t2: `• Impossible d'observer les pôles au-delà de 81,3° Nord et Sud.`,
+          ans: `Géostationnaire (Météosat)`, num: `1/2 h · 81,3° N/S · i = 0°`,
+          note: `Idéal pour la météorologie globale et les télécommunications entre continents.`
+        },
+        spot: {
+          n1a: `Cartographie / Topo`, n1b: `Stéréoscopie précise`,
+          n2a: `Satellite`, n2b: `Spatiale (SPOT / CNES)`,
+          n3a: `Héliosynchrone`, n3b: `300–1500 km · i ≈ 90°`,
+          n4a: `VALIDÉ`, n4b: `Éclairement fixe`,
+          t1: `• Ne reste pas fixe au-dessus d'un point (12 à 16 rév/j, 90 à 120 min).`,
+          t2: `• Même heure solaire locale : ombres comparables entre deux dates.`,
+          ans: `Défilante héliosynchrone (SPOT)`, num: `300–1500 km · 90–120 min`,
+          note: `SPOT permet la stéréoscopie pour extraire la topographie avec précision.`
+        },
+        crise: {
+          n1a: `Inondation / Hydrocarb.`, n1b: `Suivi rapide ciblé`,
+          n2a: `Satellite`, n2b: `Observation Terre`,
+          n3a: `Défilante (revisite)`, n3b: `Orbite basse quasi-pol.`,
+          n4a: `VALIDÉ`, n4b: `Revisite courte`,
+          t1: `• La période de revisite conditionne la rapidité de suivi de la catastrophe.`,
+          t2: `• Un géostationnaire a une résolution spatiale plus faible pour le détail local.`,
+          ans: `Défilante à courte revisite`, num: `12–16 rév/j · 300–1500 km`,
+          note: `Exemples cités dans le support : dispersion d'hydrocarbures et ampleur d'inondation.`
+        },
+        pole: {
+          n1a: `Latitude > 82° N`, n1b: `Région polaire`,
+          n2a: `Satellite`, n2b: `Spatiale`,
+          n3a: `Quasi-polaire`, n3b: `i proche de 90°`,
+          n4a: `VALIDÉ`, n4b: `Haute fréquence`,
+          t1: `• PIÈGE : le géostationnaire s'arrête à 81,3° Nord et Sud.`,
+          t2: `• En quasi-polaire, les hautes latitudes sont couvertes plus fréquemment.`,
+          ans: `Quasi-polaire (hors géo)`, num: `i ≈ 90° (> 81,3° exclu géo)`,
+          note: `Au-delà de 81,3°, seule une orbite quasi-polaire couvre la région régulièrement.`
+        },
+        ballon: {
+          n1a: `Levé peu coûteux`, n1b: `Trace sol importante`,
+          n2a: `Ballon`, n2b: `Aérienne (10 m–100 km)`,
+          n3a: `Vol libre`, n3b: `Sans orbite spatiale`,
+          n4a: `VALIDÉ`, n4b: `Bonne résol. sp.`,
+          t1: `• PIÈGE : trajectoire incertaine et faible vitesse (préférer avion si contrôle requis).`,
+          t2: `• Plage aérienne 10 m–100 km, à ne pas confondre avec 300–1500 km (spatial).`,
+          ans: `Ballon (plate-forme aérienne)`, num: `10 m – 100 km · Faible coût`,
+          note: `Si le cahier des charges exige poids lourd et contrôle précis, basculez vers l'avion.`
+        }
+      }[key];
+
+      if (!scenarios) return;
+      const mapIds = {
+        's6-n1-a': scenarios.n1a, 's6-n1-b': scenarios.n1b,
+        's6-n2-a': scenarios.n2a, 's6-n2-b': scenarios.n2b,
+        's6-n3-a': scenarios.n3a, 's6-n3-b': scenarios.n3b,
+        's6-n4-a': scenarios.n4a, 's6-n4-b': scenarios.n4b,
+        's6-trap-1': scenarios.t1, 's6-trap-2': scenarios.t2,
+        's6-ans-val': scenarios.ans, 's6-num-val': scenarios.num,
+        's6-note': scenarios.note
+      };
+      Object.keys(mapIds).forEach(function (id) {
+        const el = document.getElementById(id);
+        if (el) el.textContent = mapIds[id];
+      });
+    }
+
+    /* ========================================================================
+       5. MOTEUR D'ANIMATION SVG UNIFIÉ (RAF + GARDE ANTI-NaN + 6/6 SVG OK)
+       ======================================================================== */
+    function animateSvgs(timestamp) {
+      try {
+        if (!lastTimestamp) lastTimestamp = timestamp;
+        const dt = Math.min(0.08, Math.max(0, (timestamp - lastTimestamp) / 1000));
+        lastTimestamp = timestamp;
+
+        Object.keys(svgEngineState).forEach(function (k) {
+          const id = safeNum(k, 1);
+          const st = svgEngineState[id];
+          if (st && st.playing) {
+            st.t = safeNum(st.t + dt * st.speed, 0);
+          }
+        });
+
+        /* SVG 1 : Sat arc + plane + balloon drift + telescopic arm */
+        const t1 = safeNum(svgEngineState[1].t, 0);
+        const uSat1 = (t1 * 0.14) % 1;
+        const sx1 = 220 + uSat1 * 440;
+        const sy1 = 76 - 40 * Math.sin(uSat1 * Math.PI);
+        const sat1 = document.getElementById('s1-sat');
+        if (sat1) sat1.setAttribute('transform', 'translate(' + sx1.toFixed(1) + ',' + sy1.toFixed(1) + ')');
+
+        const uPlane = (t1 * 0.18) % 1;
+        const px1 = 90 + uPlane * 540;
+        const plane1 = document.getElementById('s1-plane');
+        if (plane1) plane1.setAttribute('transform', 'translate(' + px1.toFixed(1) + ', 170)');
+
+        const driftAmp = svgEngineState[1].windHigh ? 42 : 14;
+        const bx1 = 540 + Math.sin(t1 * 1.1) * driftAmp;
+        const by1 = 158 + Math.cos(t1 * 0.9) * 6;
+        const bal1 = document.getElementById('s1-balloon');
+        if (bal1) bal1.setAttribute('transform', 'translate(' + bx1.toFixed(1) + ',' + by1.toFixed(1) + ')');
+
+        const armX = 20 + Math.sin(t1 * 1.4) * 5;
+        const armEl = document.getElementById('s1-arm');
+        const sensEl = document.getElementById('s1-sensor');
+        if (armEl && sensEl) {
+          armEl.setAttribute('x2', armX.toFixed(1));
+          sensEl.setAttribute('cx', armX.toFixed(1));
+        }
+
+        /* SVG 2 : Satellite on tilted orbit & ground dot */
+        const t2 = safeNum(svgEngineState[2].t, 0);
+        const th2 = t2 * 1.1;
+        const sx2 = 105 * Math.cos(th2);
+        const sy2 = 34 * Math.sin(th2);
+        const dot2 = document.getElementById('s2-sat-dot');
+        if (dot2) {
+          dot2.setAttribute('cx', sx2.toFixed(1));
+          dot2.setAttribute('cy', sy2.toFixed(1));
+        }
+        const u2 = (t2 * 0.18) % 1;
+        const amp2 = (safeNum(svgEngineState[2].incl, 85) / 90) * 85;
+        const gx2 = 400 + u2 * 265;
+        const gy2 = 160 - amp2 * Math.sin(u2 * Math.PI * 2);
+        const gdot2 = document.getElementById('s2-ground-dot');
+        if (gdot2) {
+          gdot2.setAttribute('cx', gx2.toFixed(1));
+          gdot2.setAttribute('cy', gy2.toFixed(1));
+        }
+
+        /* SVG 3 : Helisynchronous satellite orbiting */
+        const t3 = safeNum(svgEngineState[3].t, 0);
+        const speedFactor3 = 100 / Math.max(90, safeNum(svgEngineState[3].period, 100));
+        const th3 = t3 * 1.3 * speedFactor3;
+        const sx3 = 28 * Math.cos(th3);
+        const sy3 = 92 * Math.sin(th3);
+        const sat3 = document.getElementById('s3-sat');
+        if (sat3) {
+          sat3.setAttribute('cx', sx3.toFixed(1));
+          sat3.setAttribute('cy', sy3.toFixed(1));
+        }
+
+        /* SVG 4 : Geostationary sync arm */
+        const t4 = safeNum(svgEngineState[4].t, 0);
+        const arm4 = document.getElementById('s4-sync-arm');
+        if (arm4) {
+          const deg4 = svgEngineState[4].ref === 'spatial' ? ((t4 * 28) % 360) : 0;
+          arm4.setAttribute('transform', 'rotate(' + deg4.toFixed(1) + ')');
+        }
+
+        /* SVG 5 : Meteosat pulse & LEO satellite pass */
+        const t5 = safeNum(svgEngineState[5].t, 0);
+        const leoSat = document.getElementById('s5-leo-sat');
+        if (leoSat) {
+          const lx = 445 + ((t5 * 0.22) % 1) * 180;
+          leoSat.setAttribute('transform', 'translate(' + lx.toFixed(1) + ', 130)');
+        }
+        const geoPulse = document.getElementById('s5-geo-pulse');
+        if (geoPulse) {
+          geoPulse.style.opacity = (0.4 + 0.6 * Math.abs(Math.sin(t5 * 2))).toFixed(2);
+        }
+
+        /* SVG 6 : Decision pulse dot */
+        const t6 = safeNum(svgEngineState[6].t, 0);
+        const p6 = document.getElementById('s6-pulse-dot');
+        if (p6) {
+          const px6 = 100 + ((t6 * 0.26) % 1) * 536;
+          p6.setAttribute('cx', px6.toFixed(1));
+        }
+      } catch (err) {
+        /* Garde anti-crash de boucle RAF */
+      }
+      rafId = window.requestAnimationFrame(animateSvgs);
+    }
+
+    function verifySvgHealth() {
+      let okCount = 0;
+      for (let i = 1; i <= 6; i++) {
+        const svg = document.getElementById('svg-' + i);
+        if (!svg) continue;
+        const vb = svg.getAttribute('viewBox');
+        const html = svg.innerHTML || '';
+        const hasNaN = /\bNaN\b/.test(html);
+        if (vb === '0 0 720 340' && !hasNaN) {
+          okCount++;
+        }
+      }
+      const badge = document.getElementById('svg-health-badge');
+      if (badge) {
+        badge.textContent = okCount + '/6 SVG OK';
+        badge.classList.toggle('is-error', okCount !== 6);
+      }
+    }
+
+    /* ========================================================================
+       6. RENDU DES EXERCICES, QCM ET EXAMENS BLANCS
+       ======================================================================== */
+    function renderExercises() {
+      const container = document.getElementById('exercices-container');
+      if (!container) return;
+
+      container.innerHTML = EXERCISES_DATA.map(function (ex, idx) {
+        const stepsHtml = ex.steps.map(function (st, sIdx) {
+          const stepKey = ex.id + '-s' + sIdx;
+          const isOpen = appState.exercisesOpened.indexOf(stepKey) >= 0;
+          return `
+            <div class="step-item">
+              <button type="button" class="step-btn" onclick="toggleExerciseStep('${stepKey}', '${ex.id}')">
+                <span>${escapeHtml(st.label)}</span>
+                <span>${isOpen ? 'Masquer' : 'Afficher'}</span>
+              </button>
+              <div id="step-body-${stepKey}" class="step-content ${isOpen ? 'is-open' : ''}">
+                ${st.body}
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        return `
+          <article class="exercise-card">
+            <div class="block-head">
+              <div>
+                <span class="block-num">Exercice 0${idx + 1}</span>
+                <h3 class="block-title">${escapeHtml(ex.title)}</h3>
+              </div>
+            </div>
+            <p>${escapeHtml(ex.statement)}</p>
+            <div class="step-list">${stepsHtml}</div>
+          </article>
+        `;
+      }).join('');
+
+      updateExerciseCounter();
+      triggerMathRender(container);
+    }
+
+    function toggleExerciseStep(stepKey, exId) {
+      const body = document.getElementById('step-body-' + stepKey);
+      if (!body) return;
+      const open = body.classList.toggle('is-open');
+      if (open && appState.exercisesOpened.indexOf(exId) === -1) {
+        appState.exercisesOpened.push(exId);
+      }
+      if (open && appState.exercisesOpened.indexOf(stepKey) === -1) {
+        appState.exercisesOpened.push(stepKey);
+      }
+      const btn = body.previousElementSibling;
+      if (btn && btn.lastElementChild) {
+        btn.lastElementChild.textContent = open ? 'Masquer' : 'Afficher';
+      }
+      updateExerciseCounter();
+      updateProgressBar();
+      persistState();
+    }
+
+    function updateExerciseCounter() {
+      const badge = document.getElementById('ex-progress-badge');
+      if (!badge) return;
+      let count = 0;
+      EXERCISES_DATA.forEach(function (ex) {
+        if (appState.exercisesOpened.indexOf(ex.id) >= 0) count++;
+      });
+      badge.textContent = count + ' / ' + EXERCISES_DATA.length + ' exercices explorés';
+    }
+
+    /* QCM */
+    function renderQcm() {
+      const container = document.getElementById('qcm-container');
+      if (!container) return;
+
+      let score = 0;
+      QCM_DATA.forEach(function (item, idx) {
+        if (appState.qcmAnswers[idx] === item.ans) score++;
+      });
+      const pill = document.getElementById('qcm-score-pill');
+      if (pill) pill.textContent = 'Score : ' + score + ' / ' + QCM_DATA.length;
+
+      const filter = appState.qcmFilter || 'all';
+      const cardsHtml = QCM_DATA.map(function (item, idx) {
+        const chosen = appState.qcmAnswers[idx];
+        const hasChosen = typeof chosen === 'number';
+        const isCorrect = hasChosen && chosen === item.ans;
+
+        if (filter === 'unanswered' && hasChosen) return '';
+        if (filter === 'wrong' && (!hasChosen || isCorrect)) return '';
+
+        const optsHtml = item.opts.map(function (optText, oIdx) {
+          let cls = 'qcm-option';
+          if (hasChosen) {
+            if (oIdx === item.ans) cls += ' opt-correct';
+            else if (oIdx === chosen) cls += ' opt-wrong';
+          }
+          const letter = ['A', 'B', 'C', 'D'][oIdx];
+          return `
+            <button type="button" class="${cls}" ${hasChosen ? 'disabled' : ''} onclick="answerQcm(${idx}, ${oIdx})">
+              <span class="svg-mono">${letter}.</span>
+              <span>${escapeHtml(optText)}</span>
+            </button>
+          `;
+        }).join('');
+
+        const fbHtml = hasChosen
+          ? `<div class="qcm-feedback"><strong>${isCorrect ? 'Correct :' : 'À corriger :'}</strong> ${escapeHtml(item.exp)}</div>`
+          : '';
+
+        return `
+          <article class="qcm-card ${hasChosen ? (isCorrect ? 'is-correct' : 'is-wrong') : ''}">
+            <div class="block-head">
+              <span class="block-num">Question ${idx + 1} / ${QCM_DATA.length}</span>
+            </div>
+            <strong>${escapeHtml(item.q)}</strong>
+            <div class="qcm-options">${optsHtml}</div>
+            ${fbHtml}
+          </article>
+        `;
+      }).join('');
+
+      container.innerHTML = cardsHtml || `<div class="inline-msg">Aucune question ne correspond au filtre sélectionné.</div>`;
+    }
+
+    function answerQcm(qIdx, optIdx) {
+      if (typeof appState.qcmAnswers[qIdx] === 'number') return;
+      appState.qcmAnswers[qIdx] = safeNum(optIdx, 0);
+      renderQcm();
+      updateProgressBar();
+      persistState();
+    }
+
+    function setQcmFilter(filter) {
+      appState.qcmFilter = filter;
+      document.querySelectorAll('[data-qcm-filter]').forEach(function (b) {
+        b.classList.toggle('is-active', b.dataset.qcmFilter === filter);
+      });
+      renderQcm();
+      persistState();
+    }
+
+    function resetQcm(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = 'Cliquer encore pour confirmer';
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.textContent = 'Réinitialiser le QCM';
+      appState.qcmAnswers = {};
+      appState.qcmFilter = 'all';
+      setQcmFilter('all');
+      updateProgressBar();
+      persistState();
+    }
+
+    /* EXAMENS BLANCS (CORRIGÉS STRICTEMENT ABSENTS DU DOM JUSQU'À SOUMISSION) */
+    function renderExams() {
+      const container = document.getElementById('examens-container');
+      if (!container) return;
+
+      container.innerHTML = EXAMS_DATA.map(function (exam) {
+        const exState = appState.exams[exam.id] || { drafts: {}, submitted: false };
+
+        const subjectsHtml = exam.subjects.map(function (subj) {
+          const val = (exState.drafts && exState.drafts[subj.id]) ? exState.drafts[subj.id] : '';
+          const correctionHtml = exState.submitted
+            ? `<div class="exam-correction"><strong>Corrigé officiel (débloqué après soumission) :</strong><div>${subj.correction}</div></div>`
+            : `<div class="inspector-note">Corrigé verrouillé jusqu'à soumission de cette épreuve.</div>`;
+
+          return `
+            <div class="exam-subject">
+              <p><strong>${escapeHtml(subj.prompt)}</strong></p>
+              <div>
+                <label class="field-label" for="ta-${subj.id}">Votre réponse rédigée</label>
+                <textarea id="ta-${subj.id}" class="exam-textarea" ${exState.submitted ? 'readonly' : ''} oninput="saveExamDraft('${exam.id}', '${subj.id}', this.value)">${escapeHtml(val)}</textarea>
+              </div>
+              ${correctionHtml}
+            </div>
+          `;
+        }).join('');
+
+        const actionBar = exState.submitted
+          ? `<div class="header-actions">
+               <span class="status-pill">Épreuve soumise — Corrigés débloqués</span>
+               <button type="button" class="btn btn-sm" onclick="resetExam('${exam.id}', this)">Recommencer cette épreuve</button>
+             </div>`
+          : `<div class="header-actions">
+               <button type="button" class="btn btn-primary" onclick="submitExam('${exam.id}')">Soumettre l'examen pour débloquer les corrigés</button>
+               <span id="exam-msg-${exam.id}" class="inspector-note"></span>
+             </div>`;
+
+        return `
+          <article class="exam-card">
+            <div class="block-head">
+              <div>
+                <span class="block-num">${escapeHtml(exam.subtitle)}</span>
+                <h3 class="block-title">${escapeHtml(exam.title)}</h3>
+              </div>
+            </div>
+            ${subjectsHtml}
+            ${actionBar}
+          </article>
+        `;
+      }).join('');
+    }
+
+    function saveExamDraft(examId, subjId, value) {
+      if (!appState.exams[examId]) appState.exams[examId] = { drafts: {}, submitted: false };
+      appState.exams[examId].drafts[subjId] = value;
+      persistState();
+    }
+
+    function submitExam(examId) {
+      const exam = EXAMS_DATA.find(function (e) { return e.id === examId; });
+      if (!exam) return;
+      const drafts = (appState.exams[examId] && appState.exams[examId].drafts) || {};
+      const filledCount = exam.subjects.filter(function (s) {
+        return (drafts[s.id] || '').trim().length >= 5;
+      }).length;
+
+      const msgEl = document.getElementById('exam-msg-' + examId);
+      if (filledCount < exam.subjects.length) {
+        if (msgEl) {
+          msgEl.textContent = 'Veuillez rédiger au moins quelques mots pour chaque sujet (' + filledCount + '/' + exam.subjects.length + ' complétés).';
+        }
+        return;
+      }
+
+      appState.exams[examId].submitted = true;
+      renderExams();
+      updateProgressBar();
+      persistState();
+    }
+
+    function resetExam(examId, btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = 'Cliquer encore pour réinitialiser';
+        return;
+      }
+      appState.exams[examId] = { drafts: {}, submitted: false };
+      renderExams();
+      updateProgressBar();
+      persistState();
+    }
+
+    /* ========================================================================
+       7. INITIALISATION & RESTAURATION D'ÉTAT
+       ======================================================================== */
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            if (saved.theme) appState.theme = saved.theme;
+            if (saved.activeTab) appState.activeTab = saved.activeTab;
+            if (Array.isArray(saved.blocksSeen)) appState.blocksSeen = saved.blocksSeen;
+            if (Array.isArray(saved.exercisesOpened)) appState.exercisesOpened = saved.exercisesOpened;
+            if (saved.qcmAnswers && typeof saved.qcmAnswers === 'object') appState.qcmAnswers = saved.qcmAnswers;
+            if (saved.qcmFilter) appState.qcmFilter = saved.qcmFilter;
+            if (saved.exams && typeof saved.exams === 'object') appState.exams = saved.exams;
+          }
+        }
+      } catch (err) {
+        /* Démarrage avec état par défaut */
+      }
+
+      applyTheme(appState.theme);
+      switchTab(appState.activeTab);
+      redrawS2Tracks();
+      setS1Filter('all');
+      setS3Season('equinoxe');
+      updateS3Period(100);
+      updateS4Lat(30);
+      setS6Case('meteo');
+
+      renderExercises();
+      renderQcm();
+      renderExams();
+      updateProgressBar();
+      verifySvgHealth();
+
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        Object.keys(svgEngineState).forEach(function (k) {
+          svgEngineState[k].playing = false;
+          const b = document.getElementById('btn-play-' + k);
+          if (b) b.textContent = 'Lecture';
+        });
+      }
+
+      triggerMathRender(document.body);
+      if (rafId) window.cancelAnimationFrame(rafId);
+      rafId = window.requestAnimationFrame(animateSvgs);
+
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+          window.notebookAppApi.notifyAppReady();
+        }
+      } catch (err) {
+        /* Ignorer hors hôte */
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>

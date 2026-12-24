@@ -54,6 +54,13 @@ const CHAPTERS = [
     "desc": "Image numérique et résolutions spatiale, spectrale, radiométrique et temporelle (pages 100–116).",
     "color": "#0f4c81",
     "short": "img num et résolutions"
+  },
+  {
+    "file": "chapitres/plateformes.html",
+    "title": "Plateformes",
+    "desc": "Types de plateformes et leurs caractéristiques.",
+    "color": "#7a3b69",
+    "short": "Plateformes"
   }
 ];
 
