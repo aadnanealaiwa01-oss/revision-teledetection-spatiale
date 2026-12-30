@@ -1,0 +1,3110 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="dashboard">
+  <meta name="design-style" content="briefing">
+  <title>Formulaire &amp; Glossaire Master — Télédétection Spatiale</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/katex.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/katex.min.js"></script>
+
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Palette Codex Académique — Mode Jour */
+      --background: #F8F7F4;
+      --surface-container-low: #FFFFFF;
+      --surface-container: #F1EFE9;
+      --surface-container-high: #E7E4DC;
+
+      --on-surface: #17181A;
+      --on-surface-variant: #4B5058;
+
+      --outline: #1E293B;
+      --outline-variant: #E2E0D8;
+
+      /* Accents sémantiques demandés */
+      --primary: #1E3A8A;               /* Bleu relations */
+      --on-primary: #FFFFFF;
+      --primary-soft: #EFF4FF;
+      --primary-border: #BFDBFE;
+
+      --secondary: #166534;             /* Vert définitions */
+      --on-secondary: #FFFFFF;
+      --secondary-soft: #ECFDF3;
+      --secondary-border: #BBF7D0;
+
+      --tertiary: #B45309;              /* Ambre pièges & constantes */
+      --on-tertiary: #FFFFFF;
+      --tertiary-soft: #FFFBEB;
+      --tertiary-border: #FDE68A;
+
+      --error: #B91C1C;
+      --on-error: #FFFFFF;
+      --error-soft: #FEF2F2;
+      --error-border: #FECACA;
+
+      --positive: #166534;
+      --warning: #B45309;
+      --focus: #1E3A8A;
+
+      /* Data & SVG palette */
+      --data-1: #1E3A8A;
+      --data-2: #B45309;
+      --data-3: #166534;
+      --data-4: #B91C1C;
+      --data-context: #94A3B8;
+
+      /* Print tokens */
+      --print-bg: #FFFFFF;
+      --print-ink: #000000;
+      --print-border: #CCCCCC;
+
+      /* Typographie */
+      --font-headline: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-label: 'JetBrains Mono', monospace;
+
+      --display-size: clamp(1.45rem, 1.2rem + 1vw, 1.9rem);
+      --headline-size: clamp(1.15rem, 1.05rem + 0.4vw, 1.375rem);
+      --subhead-size: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+      --body-size: clamp(0.9375rem, 0.91rem + 0.12vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Espacement */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Formes & Effets */
+      --rounded: 0.375rem;
+      --rounded-lg: 0.5rem;
+      --rounded-pill: 9999px;
+      --card-border: 1px solid var(--outline-variant);
+      --section-rule: 1.5px solid var(--outline-variant);
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    html[data-theme="dark"] {
+      color-scheme: dark;
+
+      --background: #0C1117;
+      --surface-container-low: #151B23;
+      --surface-container: #1B232E;
+      --surface-container-high: #242E3D;
+
+      --on-surface: #F1F5F9;
+      --on-surface-variant: #94A3B8;
+
+      --outline: #CBD5E1;
+      --outline-variant: #2A3442;
+
+      --primary: #60A5FA;
+      --on-primary: #0C1117;
+      --primary-soft: #13223A;
+      --primary-border: #1E3A8A;
+
+      --secondary: #4ADE80;
+      --on-secondary: #0C1117;
+      --secondary-soft: #0F291E;
+      --secondary-border: #166534;
+
+      --tertiary: #FBBF24;
+      --on-tertiary: #0C1117;
+      --tertiary-soft: #2A1F0D;
+      --tertiary-border: #92400E;
+
+      --error: #F87171;
+      --on-error: #0C1117;
+      --error-soft: #2C1215;
+      --error-border: #991B1B;
+
+      --positive: #4ADE80;
+      --warning: #FBBF24;
+      --focus: #60A5FA;
+
+      --data-1: #60A5FA;
+      --data-2: #FBBF24;
+      --data-3: #4ADE80;
+      --data-4: #F87171;
+      --data-context: #64748B;
+
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 2.5px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Masthead */
+    .masthead {
+      background-color: var(--surface-container-low);
+      border-bottom: 1px solid var(--outline-variant);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .masthead-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm) var(--space-lg);
+    }
+    .dossier-line {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 0.18rem 0.55rem;
+      border-radius: var(--rounded);
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      letter-spacing: 0.02em;
+    }
+    .masthead h1 {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      margin: var(--space-xs) 0 0 0;
+      color: var(--on-surface);
+    }
+
+    /* Sticky Toolbar & Navigation */
+    .sticky-toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background-color: var(--surface-container-low);
+      border-bottom: 1px solid var(--outline-variant);
+      box-shadow: var(--shadow-sm);
+    }
+    .toolbar-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: var(--space-sm) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .nav-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .tabs-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .tab-btn {
+      appearance: none;
+      border: 1px solid transparent;
+      background-color: transparent;
+      color: var(--on-surface-variant);
+      font-weight: 600;
+      font-size: 0.875rem;
+      padding: 0.55rem 0.85rem;
+      min-height: 44px;
+      border-radius: var(--rounded);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .tab-btn:hover {
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .tab-btn.active {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .action-btn {
+      appearance: none;
+      border: 1px solid var(--outline-variant);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      padding: 0.5rem 0.75rem;
+      min-height: 44px;
+      border-radius: var(--rounded);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .action-btn:hover {
+      background-color: var(--surface-container);
+    }
+    .action-btn[aria-pressed="true"] {
+      background-color: var(--tertiary-soft);
+      color: var(--tertiary);
+      border-color: var(--tertiary-border);
+      box-shadow: inset 0 0 0 1px var(--tertiary-border);
+    }
+
+    /* Filter & Search Bar */
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: end;
+      gap: var(--space-sm) var(--space-md);
+      padding-top: var(--space-xs);
+      border-top: 1px solid var(--outline-variant);
+    }
+    .search-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+      flex: 1 1 240px;
+      max-width: 360px;
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface-variant);
+    }
+    .search-input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .search-input {
+      width: 100%;
+      min-height: 40px;
+      padding: 0.45rem 2.25rem 0.45rem 0.75rem;
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-size: 0.875rem;
+    }
+    .search-clear {
+      position: absolute;
+      right: 0.35rem;
+      background: transparent;
+      border: none;
+      color: var(--on-surface-variant);
+      cursor: pointer;
+      padding: 0.25rem 0.4rem;
+      font-size: 0.875rem;
+      border-radius: var(--rounded);
+    }
+    .search-clear:hover {
+      background-color: var(--surface-container-high);
+      color: var(--on-surface);
+    }
+
+    .chapter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      align-items: center;
+    }
+    .chap-pill {
+      appearance: none;
+      border: 1px solid var(--outline-variant);
+      background-color: var(--surface-container);
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      padding: 0.35rem 0.65rem;
+      min-height: 36px;
+      border-radius: var(--rounded);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .chap-pill:hover {
+      background-color: var(--surface-container-high);
+      color: var(--on-surface);
+    }
+    .chap-pill.active {
+      background-color: var(--on-surface);
+      color: var(--surface-container-low);
+      border-color: var(--on-surface);
+    }
+
+    .progress-box {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      background-color: var(--surface-container);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: 0.35rem 0.7rem;
+      min-height: 40px;
+    }
+    .progress-text {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface);
+      white-space: nowrap;
+    }
+    .progress-track {
+      width: 90px;
+      height: 7px;
+      background-color: var(--surface-container-high);
+      border-radius: var(--rounded-pill);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background-color: var(--secondary);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    /* Main Grid Container (No right sidebar) */
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .page-grid * { min-width: 0; }
+
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    /* Section Headers & KPI Row */
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-lg);
+      border-bottom: 1.5px solid var(--outline-variant);
+    }
+    .section-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      margin: 0;
+    }
+    .section-sub {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+    .kpi-card {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+    .kpi-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface-variant);
+    }
+    .kpi-value {
+      font-family: var(--font-label);
+      font-size: 1.375rem;
+      font-weight: 700;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Card Grids */
+    .formula-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(480px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .glossary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(330px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    /* Formula Card (Blue Relation Accent) */
+    .codex-card {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      box-shadow: var(--shadow-sm);
+    }
+    .codex-card.relation-card {
+      border-top: 3.5px solid var(--primary);
+    }
+    .codex-card.definition-card {
+      border-top: 3.5px solid var(--secondary);
+    }
+    .codex-card.exercise-card {
+      border-left: 4px solid var(--primary);
+    }
+    .codex-card.mastered {
+      background-color: var(--surface-container);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-sm);
+    }
+    .card-title-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+    .chap-badge {
+      display: inline-flex;
+      align-items: center;
+      width: fit-content;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      padding: 0.15rem 0.5rem;
+      border-radius: var(--rounded);
+      letter-spacing: 0.03em;
+    }
+    .chap-badge.blue {
+      background-color: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid var(--primary-border);
+    }
+    .chap-badge.green {
+      background-color: var(--secondary-soft);
+      color: var(--secondary);
+      border: 1px solid var(--secondary-border);
+    }
+    .chap-badge.amber {
+      background-color: var(--tertiary-soft);
+      color: var(--tertiary);
+      border: 1px solid var(--tertiary-border);
+    }
+    .card-title {
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      margin: 0;
+      color: var(--on-surface);
+      line-height: 1.3;
+    }
+
+    .card-tools {
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+      flex-shrink: 0;
+    }
+    .mini-btn {
+      appearance: none;
+      border: 1px solid var(--outline-variant);
+      background-color: var(--background);
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      padding: 0.35rem 0.6rem;
+      min-height: 36px;
+      border-radius: var(--rounded);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .mini-btn:hover {
+      background-color: var(--surface-container-high);
+      color: var(--on-surface);
+    }
+    .mini-btn.done {
+      background-color: var(--secondary-soft);
+      color: var(--secondary);
+      border-color: var(--secondary-border);
+    }
+
+    /* Math Box & Active Recall Mask */
+    .math-box {
+      background-color: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      overflow-x: auto;
+    }
+    .math-main {
+      font-size: 1.05rem;
+      text-align: center;
+      color: var(--on-surface);
+    }
+    .math-rearranged {
+      margin-top: var(--space-sm);
+      padding-top: var(--space-sm);
+      border-top: 1px dashed var(--primary-border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: var(--space-sm) var(--space-lg);
+      font-size: 0.9rem;
+    }
+    .katex-display { margin: 0.35rem 0 !important; overflow-x: auto; overflow-y: hidden; }
+
+    .recall-mask {
+      position: relative;
+      cursor: pointer;
+      border-radius: var(--rounded);
+    }
+    body.active-recall .recall-mask:not(.revealed) > * {
+      filter: blur(7px);
+      opacity: 0.2;
+      user-select: none;
+      pointer-events: none;
+    }
+    body.active-recall .recall-mask:not(.revealed)::after {
+      content: "Cliquer pour révéler (Rappel actif)";
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--tertiary);
+      background-color: var(--tertiary-soft);
+      border: 1px dashed var(--tertiary-border);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+      text-align: center;
+    }
+
+    /* Variables Table */
+    .vars-list {
+      display: grid;
+      gap: 0.35rem;
+      font-size: 0.875rem;
+    }
+    .var-row {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: var(--space-sm);
+      align-items: baseline;
+      padding: 0.25rem 0;
+      border-bottom: 1px solid var(--surface-container);
+    }
+    .var-sym {
+      font-family: var(--font-label);
+      font-weight: 600;
+      color: var(--primary);
+      white-space: nowrap;
+    }
+    .var-desc {
+      color: var(--on-surface-variant);
+    }
+
+    /* Trap / Alert Callout */
+    .trap-box {
+      background-color: var(--tertiary-soft);
+      border-left: 3.5px solid var(--tertiary);
+      border-radius: 0 var(--rounded) var(--rounded) 0;
+      padding: 0.65rem 0.85rem;
+      font-size: 0.875rem;
+      color: var(--on-surface);
+    }
+    .trap-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--tertiary);
+      margin-right: 0.4rem;
+    }
+
+    .def-body {
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+      padding: var(--space-xs) 0;
+    }
+    .def-body ul {
+      margin: 0.4rem 0 0 0;
+      padding-left: 1.25rem;
+    }
+    .def-body li {
+      margin-bottom: 0.25rem;
+    }
+
+    /* Constantes, SVG & Simulator */
+    .svg-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-bottom: var(--space-xl);
+    }
+    .svg-card {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .svg-card h3 {
+      margin: 0;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+    .svg-card svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      background-color: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+    }
+    .svg-caption {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    /* Simulator */
+    .sim-box {
+      background-color: var(--surface-container-low);
+      border: 1px solid var(--primary-border);
+      border-top: 3.5px solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      margin-bottom: var(--space-xl);
+    }
+    .sim-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-md);
+    }
+    .sim-tab {
+      appearance: none;
+      border: 1px solid var(--outline-variant);
+      background-color: var(--surface-container);
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      padding: 0.45rem 0.75rem;
+      min-height: 40px;
+      border-radius: var(--rounded);
+      cursor: pointer;
+    }
+    .sim-tab.active {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .sim-panel { display: none; }
+    .sim-panel.active { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: var(--space-lg); }
+
+    .sim-inputs {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .input-row {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+    .input-ctrl {
+      width: 100%;
+      min-height: 42px;
+      padding: 0.45rem 0.75rem;
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+    }
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      margin-top: var(--space-xs);
+    }
+    .sim-results {
+      background-color: var(--surface-container);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: var(--space-sm);
+    }
+    .res-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+      padding-bottom: 0.35rem;
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .res-line:last-child { border-bottom: none; padding-bottom: 0; }
+    .res-key {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+    }
+    .res-val {
+      font-family: var(--font-label);
+      font-weight: 700;
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+      text-align: right;
+    }
+    .sim-error {
+      color: var(--error);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      min-height: 1.2em;
+    }
+
+    /* Sortable Tables */
+    .table-wrap {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      overflow-x: auto;
+      margin-bottom: var(--space-xl);
+    }
+    .table-header-bar {
+      padding: var(--space-md) var(--space-lg);
+      border-bottom: 1px solid var(--outline-variant);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .table-header-bar h3 {
+      margin: 0;
+      font-size: var(--subhead-size);
+      font-weight: 700;
+    }
+    table.codex-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.875rem;
+    }
+    table.codex-table th {
+      background-color: var(--surface-container);
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      text-align: left;
+      padding: 0.7rem 0.9rem;
+      border-bottom: 1.5px solid var(--outline-variant);
+      cursor: pointer;
+      user-select: none;
+      white-space: nowrap;
+    }
+    table.codex-table th:hover {
+      background-color: var(--surface-container-high);
+      color: var(--on-surface);
+    }
+    table.codex-table td {
+      padding: 0.65rem 0.9rem;
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+    table.codex-table tbody tr:last-child td { border-bottom: none; }
+    .mono-cell {
+      font-family: var(--font-label);
+      font-weight: 600;
+      color: var(--tertiary);
+      white-space: nowrap;
+    }
+
+    /* Exercises */
+    .exercises-list {
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .ex-solution {
+      margin-top: var(--space-sm);
+      background-color: var(--secondary-soft);
+      border: 1px solid var(--secondary-border);
+      border-left: 4px solid var(--secondary);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      font-size: 0.9375rem;
+    }
+    .ex-solution[hidden] { display: none; }
+    .ex-step {
+      margin-bottom: var(--space-xs);
+    }
+
+    /* QCM */
+    .qcm-controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      margin-bottom: var(--space-lg);
+    }
+    .qcm-list {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .qcm-card {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .qcm-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .qcm-opt {
+      appearance: none;
+      text-align: left;
+      border: 1px solid var(--outline-variant);
+      background-color: var(--background);
+      color: var(--on-surface);
+      padding: 0.7rem 0.9rem;
+      min-height: 44px;
+      border-radius: var(--rounded);
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.55rem;
+      font-size: 0.9rem;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .qcm-opt:hover:not(:disabled) {
+      background-color: var(--surface-container);
+      border-color: var(--primary);
+    }
+    .qcm-opt.correct {
+      background-color: var(--secondary-soft);
+      border-color: var(--secondary);
+      color: var(--on-surface);
+      font-weight: 600;
+    }
+    .qcm-opt.wrong {
+      background-color: var(--error-soft);
+      border-color: var(--error);
+      color: var(--on-surface);
+    }
+    .qcm-opt-letter {
+      font-family: var(--font-label);
+      font-weight: 700;
+      color: var(--primary);
+      flex-shrink: 0;
+    }
+    .qcm-feedback {
+      padding: 0.7rem 0.9rem;
+      border-radius: var(--rounded);
+      font-size: 0.875rem;
+    }
+    .qcm-feedback.ok {
+      background-color: var(--secondary-soft);
+      border: 1px solid var(--secondary-border);
+      color: var(--on-surface);
+    }
+    .qcm-feedback.ko {
+      background-color: var(--error-soft);
+      border: 1px solid var(--error-border);
+      color: var(--on-surface);
+    }
+
+    .empty-state {
+      background-color: var(--surface-container-low);
+      border: 1px dashed var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      text-align: center;
+      color: var(--on-surface-variant);
+    }
+
+    .footer-note {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 var(--space-lg) var(--space-xl);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    /* Mobile Breakpoint */
+    @media (max-width: 640px) {
+      .masthead, .toolbar-inner, .page-grid {
+        padding-left: var(--space-md);
+        padding-right: var(--space-md);
+      }
+      .formula-grid, .glossary-grid {
+        grid-template-columns: 1fr;
+      }
+      .tab-btn {
+        font-size: 0.8125rem;
+        padding: 0.45rem 0.65rem;
+      }
+    }
+
+    /* Reduced Motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    /* Print Mode — Compact 2 Columns */
+    @media print {
+      @page { margin: 1cm; }
+      html, body {
+        background: var(--print-bg) !important;
+        color: var(--print-ink) !important;
+        font-size: 9pt !important;
+        line-height: 1.35 !important;
+      }
+      .sticky-toolbar, .actions-row, .filter-row, .card-tools, .sim-box, .kpi-strip, .mini-btn, .qcm-controls {
+        display: none !important;
+      }
+      .masthead {
+        padding: 0 0 0.4rem 0 !important;
+        border-bottom: 1.5px solid var(--print-ink) !important;
+      }
+      .page-grid {
+        padding: 0.5rem 0 !important;
+        max-width: 100% !important;
+      }
+      .formula-grid, .glossary-grid {
+        display: block !important;
+        column-count: 2 !important;
+        column-gap: 0.8rem !important;
+      }
+      .codex-card {
+        break-inside: avoid !important;
+        margin-bottom: 0.6rem !important;
+        padding: 0.55rem !important;
+        box-shadow: none !important;
+        border: 1px solid var(--print-border) !important;
+      }
+      body.active-recall .recall-mask > * {
+        filter: none !important;
+        opacity: 1 !important;
+      }
+      body.active-recall .recall-mask::after {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="masthead">
+    <div class="masthead-inner">
+      <div>
+        <div class="dossier-line">
+          <span class="dossier-pill">Codex Académique</span>
+          <span class="dossier-meta">Master SIE / EEIA · Pr. Z. El Morjani (FSA Taroudant, p. 1–145)</span>
+        </div>
+        <h1>Formulaire &amp; Glossaire Master — Télédétection Spatiale</h1>
+      </div>
+    </div>
+  </header>
+
+  <nav class="sticky-toolbar" aria-label="Navigation principale et outils de révision">
+    <div class="toolbar-inner">
+      <div class="nav-row">
+        <div class="tabs-list" role="tablist">
+          <button type="button" class="tab-btn active" role="tab" aria-selected="true" id="tab-btn-formulaire" onclick="switchTab('formulaire')">Formulaire</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" id="tab-btn-definitions" onclick="switchTab('definitions')">Définitions</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" id="tab-btn-constantes" onclick="switchTab('constantes')">Constantes &amp; Repères</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" id="tab-btn-exercices" onclick="switchTab('exercices')">Exercices</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" id="tab-btn-qcm" onclick="switchTab('qcm')">QCM (30 Q.)</button>
+        </div>
+
+        <div class="actions-row">
+          <button type="button" class="action-btn" id="btn-recall" aria-pressed="false" onclick="toggleActiveRecall()">
+            <span id="recall-label">Rappel actif : OFF</span>
+          </button>
+          <button type="button" class="action-btn" id="btn-theme" aria-pressed="false" onclick="toggleTheme()">
+            <span id="theme-label">Mode Nuit</span>
+          </button>
+          <button type="button" class="action-btn" onclick="printSheet()">Imprimer</button>
+        </div>
+      </div>
+
+      <div class="filter-row">
+        <div class="search-group">
+          <label class="field-label" for="global-search">Recherche instantanée</label>
+          <div class="search-input-wrap">
+            <input type="text" id="global-search" class="search-input" placeholder="Ex. Wien, Rayleigh, 35 800, NDVI, CCD..." oninput="handleSearch(this.value)">
+            <button type="button" class="search-clear" id="btn-clear-search" aria-label="Effacer la recherche" onclick="clearSearch()">✕</button>
+          </div>
+        </div>
+
+        <div class="chapter-pills" role="group" aria-label="Filtrer par chapitre">
+          <button type="button" class="chap-pill active" data-chap="all" onclick="setChapterFilter('all')">Tous</button>
+          <button type="button" class="chap-pill" data-chap="1" onclick="setChapterFilter('1')">Ch. 1</button>
+          <button type="button" class="chap-pill" data-chap="2" onclick="setChapterFilter('2')">Ch. 2</button>
+          <button type="button" class="chap-pill" data-chap="3" onclick="setChapterFilter('3')">Ch. 3</button>
+          <button type="button" class="chap-pill" data-chap="4" onclick="setChapterFilter('4')">Ch. 4</button>
+          <button type="button" class="chap-pill" data-chap="5" onclick="setChapterFilter('5')">Ch. 5</button>
+          <button type="button" class="chap-pill" data-chap="6" onclick="setChapterFilter('6')">Ch. 6</button>
+          <button type="button" class="chap-pill" data-chap="7" onclick="setChapterFilter('7')">Ch. 7</button>
+        </div>
+
+        <div class="progress-box" aria-live="polite">
+          <span class="progress-text" id="global-progress-text">Révision : 0%</span>
+          <div class="progress-track">
+            <div class="progress-fill" id="global-progress-fill"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main class="page-grid">
+
+    <!-- ONGLET 1 : FORMULAIRE -->
+    <section id="panel-formulaire" class="tab-panel active" aria-labelledby="tab-btn-formulaire">
+      <div class="section-head">
+        <h2 class="section-title">Formulaire intégral du cours (Ch. 2 à 7)</h2>
+        <span class="section-sub" id="formula-count-label">16 relations fondamentales</span>
+      </div>
+      <div class="kpi-strip">
+        <div class="kpi-card">
+          <span class="kpi-label">Relations maîtrisées</span>
+          <span class="kpi-value" id="kpi-formulas">0 / 16</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Définitions maîtrisées</span>
+          <span class="kpi-value" id="kpi-defs">0 / 24</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Exercices résolus</span>
+          <span class="kpi-value" id="kpi-ex">0 / 6</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Score QCM</span>
+          <span class="kpi-value" id="kpi-qcm">0 / 30</span>
+        </div>
+      </div>
+      <div id="formula-container" class="formula-grid"></div>
+    </section>
+
+    <!-- ONGLET 2 : DÉFINITIONS -->
+    <section id="panel-definitions" class="tab-panel" aria-labelledby="tab-btn-definitions">
+      <div class="section-head">
+        <h2 class="section-title">Glossaire des définitions &amp; concepts clés (Ch. 1 à 7)</h2>
+        <span class="section-sub" id="def-count-label">24 notions essentielles</span>
+      </div>
+      <div id="definitions-container" class="glossary-grid"></div>
+    </section>
+
+    <!-- ONGLET 3 : CONSTANTES, REPÈRES, SVG & SIMULATEUR -->
+    <section id="panel-constantes" class="tab-panel" aria-labelledby="tab-btn-constantes">
+      <div class="section-head">
+        <h2 class="section-title">Constantes, Repères spectraux, Schémas &amp; Calculateur</h2>
+        <span class="section-sub">Valeurs exactes du support de cours</span>
+      </div>
+
+      <!-- 3 Mini-SVG pédagogiques -->
+      <div class="svg-grid">
+        <div class="svg-card">
+          <h3>Bilan radiatif d'une cible : A + R + T = 1</h3>
+          <svg viewBox="0 0 360 190" aria-hidden="true">
+            <rect x="20" y="95" width="320" height="32" rx="4" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="1.5"/>
+            <text x="180" y="115" text-anchor="middle" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--on-surface)">CIBLE (si opaque : T = 0 ⇒ A + R = 1)</text>
+            <!-- Incident -->
+            <line x1="65" y1="20" x2="145" y2="92" stroke="var(--data-2)" stroke-width="3"/>
+            <polygon points="148,95 137,92 144,83" fill="var(--data-2)"/>
+            <text x="58" y="42" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--data-2)">E reçue (100%)</text>
+            <!-- Réfléchie -->
+            <line x1="152" y1="92" x2="245" y2="20" stroke="var(--data-1)" stroke-width="3"/>
+            <polygon points="248,17 237,20 243,29" fill="var(--data-1)"/>
+            <text x="235" y="42" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--data-1)">R (Réfléchie)</text>
+            <!-- Absorbée -->
+            <circle cx="150" cy="111" r="8" fill="var(--data-4)" opacity="0.85"/>
+            <text x="105" y="148" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--data-4)">A (Absorbée → ΔT)</text>
+            <!-- Transmise -->
+            <line x1="150" y1="127" x2="210" y2="176" stroke="var(--data-3)" stroke-width="2.5" stroke-dasharray="5,3"/>
+            <polygon points="214,179 203,176 210,168" fill="var(--data-3)"/>
+            <text x="220" y="172" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--data-3)">T (Transmise)</text>
+          </svg>
+          <p class="svg-caption">Sur une cible opaque (sol, roche, végétation épaisse), T = 0 donc A + R = 1.</p>
+        </div>
+
+        <div class="svg-card">
+          <h3>Résolution spatiale : p = CVI × d &amp; Pixel mixte</h3>
+          <svg viewBox="0 0 360 190" aria-hidden="true">
+            <!-- Capteur -->
+            <rect x="155" y="12" width="50" height="22" rx="3" fill="var(--data-1)"/>
+            <text x="180" y="27" text-anchor="middle" font-family="var(--font-label)" font-size="10" font-weight="700" fill="var(--on-primary)">Capteur</text>
+            <!-- Cône CVI -->
+            <line x1="180" y1="34" x2="95" y2="145" stroke="var(--data-1)" stroke-width="2"/>
+            <line x1="180" y1="34" x2="265" y2="145" stroke="var(--data-1)" stroke-width="2"/>
+            <path d="M 157 64 Q 180 73 203 64" fill="none" stroke="var(--data-2)" stroke-width="2"/>
+            <text x="180" y="84" text-anchor="middle" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--data-2)">CVI (rad)</text>
+            <!-- Distance d -->
+            <line x1="180" y1="34" x2="180" y2="145" stroke="var(--data-context)" stroke-width="1.5" stroke-dasharray="4,3"/>
+            <text x="196" y="114" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--on-surface)">d (m)</text>
+            <!-- Sol & Pixel -->
+            <rect x="95" y="145" width="170" height="18" fill="var(--primary-soft)" stroke="var(--data-1)" stroke-width="2"/>
+            <rect x="150" y="148" width="52" height="12" fill="var(--data-3)"/>
+            <text x="180" y="179" text-anchor="middle" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--data-1)">Pixel p = CVI × d (cible &lt; p ⇒ pixel mixte)</text>
+          </svg>
+          <p class="svg-caption">Un objet plus petit que p (ex. 12 m dans un pixel de 20 m ou 30 m) produit un pixel mixte.</p>
+        </div>
+
+        <div class="svg-card">
+          <h3>Orbite elliptique : Lois de Kepler (1re &amp; 2e)</h3>
+          <svg viewBox="0 0 360 190" aria-hidden="true">
+            <!-- Ellipse -->
+            <ellipse cx="180" cy="95" rx="135" ry="68" fill="none" stroke="var(--data-1)" stroke-width="2.2"/>
+            <!-- Grand axe -->
+            <line x1="45" y1="95" x2="315" y2="95" stroke="var(--data-context)" stroke-width="1.2" stroke-dasharray="4,3"/>
+            <!-- Aire égale au périgée -->
+            <path d="M 110,95 L 47,75 A 135 68 0 0 0 47,115 Z" fill="var(--primary-soft)" stroke="var(--data-1)" stroke-width="1"/>
+            <!-- Aire égale à l'apogée -->
+            <path d="M 110,95 L 312,86 A 135 68 0 0 1 312,104 Z" fill="var(--tertiary-soft)" stroke="var(--data-2)" stroke-width="1"/>
+            <!-- Terre au foyer F1 -->
+            <circle cx="110" cy="95" r="14" fill="var(--data-1)"/>
+            <text x="110" y="99" text-anchor="middle" font-family="var(--font-label)" font-size="9" font-weight="700" fill="var(--on-primary)">Terre</text>
+            <!-- Centre C & F2 -->
+            <circle cx="180" cy="95" r="3" fill="var(--on-surface)"/>
+            <text x="180" y="86" text-anchor="middle" font-family="var(--font-label)" font-size="10" fill="var(--on-surface-variant)">C</text>
+            <circle cx="250" cy="95" r="3" fill="var(--data-context)"/>
+            <text x="250" y="86" text-anchor="middle" font-family="var(--font-label)" font-size="10" fill="var(--on-surface-variant)">F₂</text>
+            <!-- Périgée et Apogée -->
+            <circle cx="45" cy="95" r="4.5" fill="var(--data-3)"/>
+            <text x="38" y="64" text-anchor="middle" font-family="var(--font-label)" font-size="10" font-weight="700" fill="var(--data-3)">P (v max)</text>
+            <circle cx="315" cy="95" r="4.5" fill="var(--data-4)"/>
+            <text x="315" y="64" text-anchor="middle" font-family="var(--font-label)" font-size="10" font-weight="700" fill="var(--data-4)">A (v min)</text>
+            <text x="180" y="180" text-anchor="middle" font-family="var(--font-label)" font-size="10.5" font-weight="600" fill="var(--on-surface-variant)">e = CF₁ / a · Circulaire : e = 0, a = R + h</text>
+          </svg>
+          <p class="svg-caption">La vitesse orbitale est maximale au périgée P et minimale à l'apogée A (aires balayées égales).</p>
+        </div>
+      </div>
+
+      <!-- Mini-simulateur -->
+      <div class="sim-box">
+        <div class="section-head" style="margin-bottom: var(--space-md);">
+          <h3 class="section-title" style="font-size: var(--subhead-size);">Calculateur rapide d'entraînement</h3>
+          <span class="section-sub">Contrôle immédiat des ordres de grandeur et conversions</span>
+        </div>
+
+        <div class="sim-tabs" role="tablist">
+          <button type="button" class="sim-tab active" onclick="switchSim('rem', this)">λ ↔ f ↔ E</button>
+          <button type="button" class="sim-tab" onclick="switchSim('therm', this)">Stefan &amp; Wien</button>
+          <button type="button" class="sim-tab" onclick="switchSim('ndvi', this)">NDVI</button>
+          <button type="button" class="sim-tab" onclick="switchSim('raster', this)">Capteur &amp; Raster</button>
+          <button type="button" class="sim-tab" onclick="switchSim('kepler', this)">Kepler T ↔ h</button>
+        </div>
+
+        <!-- Sim 1: REM -->
+        <div id="sim-rem" class="sim-panel active">
+          <div class="sim-inputs">
+            <div class="input-row">
+              <label class="field-label" for="sim-rem-mode">Grandeur d'entrée</label>
+              <select id="sim-rem-mode" class="input-ctrl" onchange="calcRem()">
+                <option value="lambda">Longueur d'onde λ (µm)</option>
+                <option value="freq">Fréquence f (GHz)</option>
+              </select>
+            </div>
+            <div class="input-row">
+              <label class="field-label" for="sim-rem-val">Valeur numérique</label>
+              <input type="number" step="any" id="sim-rem-val" class="input-ctrl" value="0.6" oninput="calcRem()">
+            </div>
+            <div class="preset-row">
+              <button type="button" class="mini-btn" onclick="presetRem('freq', 500000)">Cours : 500 000 GHz</button>
+              <button type="button" class="mini-btn" onclick="presetRem('lambda', 0.55)">Vert : 0,55 µm</button>
+              <button type="button" class="mini-btn" onclick="presetRem('lambda', 10)">IRT Terre : 10 µm</button>
+            </div>
+            <div class="sim-error" id="sim-rem-err"></div>
+          </div>
+          <div class="sim-results">
+            <div class="res-line"><span class="res-key">Longueur d'onde λ</span><span class="res-val" id="res-rem-lambda">—</span></div>
+            <div class="res-line"><span class="res-key">Fréquence f</span><span class="res-val" id="res-rem-freq">—</span></div>
+            <div class="res-line"><span class="res-key">Énergie photon E = hf</span><span class="res-val" id="res-rem-energy">—</span></div>
+            <div class="res-line"><span class="res-key">Domaine spectral</span><span class="res-val" id="res-rem-band">—</span></div>
+          </div>
+        </div>
+
+        <!-- Sim 2: Stefan & Wien -->
+        <div id="sim-therm" class="sim-panel">
+          <div class="sim-inputs">
+            <div class="input-row">
+              <label class="field-label" for="sim-therm-t">Température T (K)</label>
+              <input type="number" step="any" id="sim-therm-t" class="input-ctrl" value="288" oninput="calcTherm()">
+            </div>
+            <div class="input-row">
+              <label class="field-label" for="sim-therm-eps">Émissivité ε ∈ [0, 1]</label>
+              <input type="number" step="0.01" min="0" max="1" id="sim-therm-eps" class="input-ctrl" value="0.98" oninput="calcTherm()">
+            </div>
+            <div class="preset-row">
+              <button type="button" class="mini-btn" onclick="presetTherm(5770, 1)">Soleil (5770 K, ε=1)</button>
+              <button type="button" class="mini-btn" onclick="presetTherm(288, 0.98)">Océan (288 K, ε=0,98)</button>
+              <button type="button" class="mini-btn" onclick="presetTherm(288, 0.6)">Terre globale (ε=0,6)</button>
+            </div>
+            <div class="sim-error" id="sim-therm-err"></div>
+          </div>
+          <div class="sim-results">
+            <div class="res-line"><span class="res-key">Température (°C)</span><span class="res-val" id="res-therm-c">—</span></div>
+            <div class="res-line"><span class="res-key">Wien λ_max = 2897 / T</span><span class="res-val" id="res-therm-wien">—</span></div>
+            <div class="res-line"><span class="res-key">Corps noir M = σ·T⁴</span><span class="res-val" id="res-therm-cn">—</span></div>
+            <div class="res-line"><span class="res-key">Corps gris M = ε·σ·T⁴</span><span class="res-val" id="res-therm-gris">—</span></div>
+          </div>
+        </div>
+
+        <!-- Sim 3: NDVI -->
+        <div id="sim-ndvi" class="sim-panel">
+          <div class="sim-inputs">
+            <div class="input-row">
+              <label class="field-label" for="sim-ndvi-pir">Réflectance PIR (0 à 1 ou %)</label>
+              <input type="number" step="0.01" min="0" id="sim-ndvi-pir" class="input-ctrl" value="0.48" oninput="calcNdvi()">
+            </div>
+            <div class="input-row">
+              <label class="field-label" for="sim-ndvi-r">Réflectance Rouge R (même unité)</label>
+              <input type="number" step="0.01" min="0" id="sim-ndvi-r" class="input-ctrl" value="0.06" oninput="calcNdvi()">
+            </div>
+            <div class="preset-row">
+              <button type="button" class="mini-btn" onclick="presetNdvi(0.48, 0.06)">Végétation saine</button>
+              <button type="button" class="mini-btn" onclick="presetNdvi(0.24, 0.20)">Sol nu</button>
+              <button type="button" class="mini-btn" onclick="presetNdvi(0.02, 0.05)">Eau claire</button>
+            </div>
+            <div class="sim-error" id="sim-ndvi-err"></div>
+          </div>
+          <div class="sim-results">
+            <div class="res-line"><span class="res-key">NDVI = (PIR − R)/(PIR + R)</span><span class="res-val" id="res-ndvi-val">—</span></div>
+            <div class="res-line"><span class="res-key">Interprétation indicative</span><span class="res-val" id="res-ndvi-class">—</span></div>
+          </div>
+        </div>
+
+        <!-- Sim 4: Capteur & Raster -->
+        <div id="sim-raster" class="sim-panel">
+          <div class="sim-inputs">
+            <div class="input-row">
+              <label class="field-label" for="sim-ras-L">Largeur scène L (km) × Hauteur l (km) / Pixel p (m)</label>
+              <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:var(--space-xs);">
+                <input type="number" step="any" id="sim-ras-L" class="input-ctrl" value="60" aria-label="Largeur km" oninput="calcRaster()">
+                <input type="number" step="any" id="sim-ras-l" class="input-ctrl" value="60" aria-label="Hauteur km" oninput="calcRaster()">
+                <input type="number" step="any" id="sim-ras-p" class="input-ctrl" value="20" aria-label="Pixel m" oninput="calcRaster()">
+              </div>
+            </div>
+            <div class="input-row">
+              <label class="field-label" for="sim-ras-b">Bandes / Bits (k) / Vitesse v (m/s) / Détecteurs n</label>
+              <div style="display:grid; grid-template-columns:1fr 1fr 1fr 1fr; gap:var(--space-xs);">
+                <input type="number" step="1" min="1" id="sim-ras-b" class="input-ctrl" value="4" aria-label="Bandes" oninput="calcRaster()">
+                <input type="number" step="1" min="1" id="sim-ras-k" class="input-ctrl" value="8" aria-label="Bits k" oninput="calcRaster()">
+                <input type="number" step="any" id="sim-ras-v" class="input-ctrl" value="7000" aria-label="Vitesse m/s" oninput="calcRaster()">
+                <input type="number" step="1" min="1" id="sim-ras-n" class="input-ctrl" value="3000" aria-label="Détecteurs n" oninput="calcRaster()">
+              </div>
+            </div>
+            <div class="preset-row">
+              <button type="button" class="mini-btn" onclick="presetRaster(60,60,20,4,8)">SPOT 20 m (60×60 km)</button>
+              <button type="button" class="mini-btn" onclick="presetRaster(60,60,30,7,8)">Landsat TM 30 m</button>
+            </div>
+            <div class="sim-error" id="sim-ras-err"></div>
+          </div>
+          <div class="sim-results">
+            <div class="res-line"><span class="res-key">Nombre de pixels N_px</span><span class="res-val" id="res-ras-npx">—</span></div>
+            <div class="res-line"><span class="res-key">Niveaux radiométriques (2^k)</span><span class="res-val" id="res-ras-levels">—</span></div>
+            <div class="res-line"><span class="res-key">Volume total</span><span class="res-val" id="res-ras-vol">—</span></div>
+            <div class="res-line"><span class="res-key">t_exp CCD (p/v) vs Méca (p/(n·v))</span><span class="res-val" id="res-ras-texp">—</span></div>
+          </div>
+        </div>
+
+        <!-- Sim 5: Kepler -->
+        <div id="sim-kepler" class="sim-panel">
+          <div class="sim-inputs">
+            <div class="input-row">
+              <label class="field-label" for="sim-kep-mode">Calculer à partir de</label>
+              <select id="sim-kep-mode" class="input-ctrl" onchange="calcKepler()">
+                <option value="h">Altitude h (km)</option>
+                <option value="T">Période T (minutes)</option>
+              </select>
+            </div>
+            <div class="input-row">
+              <label class="field-label" for="sim-kep-val">Valeur</label>
+              <input type="number" step="any" id="sim-kep-val" class="input-ctrl" value="35800" oninput="calcKepler()">
+            </div>
+            <div class="preset-row">
+              <button type="button" class="mini-btn" onclick="presetKepler('h', 35800)">Géostationnaire (35 800 km)</button>
+              <button type="button" class="mini-btn" onclick="presetKepler('T', 100)">Défilement (100 min)</button>
+            </div>
+            <div class="sim-error" id="sim-kep-err"></div>
+          </div>
+          <div class="sim-results">
+            <div class="res-line"><span class="res-key">Demi-grand axe a = R + h</span><span class="res-val" id="res-kep-a">—</span></div>
+            <div class="res-line"><span class="res-key">Altitude h (R = 6378 km)</span><span class="res-val" id="res-kep-h">—</span></div>
+            <div class="res-line"><span class="res-key">Période T</span><span class="res-val" id="res-kep-t">—</span></div>
+            <div class="res-line"><span class="res-key">Révolutions par jour (24 h)</span><span class="res-val" id="res-kep-rev">—</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tableaux triables -->
+      <div id="tables-container"></div>
+    </section>
+
+    <!-- ONGLET 4 : EXERCICES -->
+    <section id="panel-exercices" class="tab-panel" aria-labelledby="tab-btn-exercices">
+      <div class="section-head">
+        <h2 class="section-title">Exercices type examen (6 exercices gradués)</h2>
+        <span class="section-sub">Les corrigés restent strictement masqués jusqu'au clic</span>
+      </div>
+      <div id="exercises-container" class="exercises-list"></div>
+    </section>
+
+    <!-- ONGLET 5 : QCM -->
+    <section id="panel-qcm" class="tab-panel" aria-labelledby="tab-btn-qcm">
+      <div class="section-head">
+        <h2 class="section-title">Évaluation QCM (30 questions)</h2>
+        <span class="section-sub">15 relations/constantes/conversions + 15 définitions/pièges</span>
+      </div>
+
+      <div class="qcm-controls">
+        <div class="chapter-pills" role="group" aria-label="Filtrer les questions du QCM">
+          <button type="button" class="chap-pill active" id="qcm-filter-all" onclick="setQcmFilter('all')">Toutes (30)</button>
+          <button type="button" class="chap-pill" id="qcm-filter-calc" onclick="setQcmFilter('calc')">Relations &amp; Calculs (15)</button>
+          <button type="button" class="chap-pill" id="qcm-filter-def" onclick="setQcmFilter('def')">Définitions &amp; Pièges (15)</button>
+        </div>
+        <div class="actions-row">
+          <span class="progress-text" id="qcm-score-detail">Score : 0 / 30 (0 répondue)</span>
+          <button type="button" class="action-btn" id="btn-reset-qcm" data-armed="false" onclick="resetQcm(this)">Réinitialiser le QCM</button>
+        </div>
+      </div>
+
+      <div id="qcm-container" class="qcm-list"></div>
+    </section>
+
+  </main>
+
+  <footer class="footer-note">
+    Source unique : Support de cours « SIE_EEIA_Teledetection_Spatiale_2026_2027_ElMorjani_support.pdf », Pr. Z. El Morjani, FSA Taroudant (p. 1–145).
+  </footer>
+
+  <api-shim></api-shim>
+
+  <script>
+    /* ============================================================
+       1. DONNÉES DU COURS (Échappement via backticks & double \\ LaTeX)
+       ============================================================ */
+    const FORMULAS = [
+      {
+        id: `f-lambda`,
+        chap: `2`,
+        title: `Relation longueur d'onde / fréquence (REM)`,
+        latex: `\\lambda = \\frac{c}{f}`,
+        rearranged: [`f = \\frac{c}{\\lambda}`, `c = \\lambda \\cdot f`],
+        vars: [
+          [`\\lambda`, `Longueur d'onde (m) — souvent donnée en µm (1 µm = 10⁻⁶ m)`],
+          [`f`, `Fréquence de l'onde (Hz = s⁻¹) — parfois en GHz (1 GHz = 10⁹ Hz)`],
+          [`c`, `Vitesse de la lumière dans le vide : 3 × 10⁸ m·s⁻¹`]
+        ],
+        example: `Ex. du cours : f = 500 000 GHz = 5 × 10¹⁴ Hz ⇒ λ = 0,6 µm (visible).`,
+        trap: `Convertir obligatoirement les µm en m (×10⁻⁶) et les GHz en Hz (×10⁹) avant de diviser.`
+      },
+      {
+        id: `f-energy`,
+        chap: `2`,
+        title: `Énergie d'un photon (Quantum)`,
+        latex: `E = h \\cdot f = \\frac{h \\cdot c}{\\lambda}`,
+        rearranged: [`f = \\frac{E}{h}`, `\\lambda = \\frac{h \\cdot c}{E}`],
+        vars: [
+          [`E`, `Énergie d'un photon (J)`],
+          [`h`, `Constante de Planck : 6,625 × 10⁻³⁴ J·s`],
+          [`f, \\lambda`, `Fréquence (Hz) et longueur d'onde (m)`]
+        ],
+        example: `Plus λ est grande (ex. IRT 10 µm), plus l'énergie E du photon est faible.`,
+        trap: `E est inversement proportionnelle à λ : un photon visible (0,5 µm) est 20 fois plus énergétique qu'un photon IRT (10 µm).`
+      },
+      {
+        id: `f-solid-angle`,
+        chap: `2`,
+        title: `Angle solide & Luminance`,
+        latex: `d\\Omega = \\frac{S}{r^2} \\quad (\\text{sr})`,
+        rearranged: [`S = r^2 \\cdot d\\Omega`, `r = \\sqrt{\\frac{S}{d\\Omega}}`],
+        vars: [
+          [`d\\Omega`, `Angle solide élémentaire en stéradians (sr)`],
+          [`S`, `Surface découpée sur la sphère de rayon r (m²)`],
+          [`L`, `Luminance énergétique mesurée par le capteur (W·sr⁻¹·m⁻²)`]
+        ],
+        example: `La luminance quantifie le flux énergétique directionnel reçu par unité d'angle solide et de surface.`,
+        trap: `Ne pas confondre la luminance (grandeur directionnelle en W·sr⁻¹·m⁻²) avec la réflectance (rapport sans dimension).`
+      },
+      {
+        id: `f-rayleigh`,
+        chap: `3`,
+        title: `Diffusion de Rayleigh`,
+        latex: `I_{\\text{diff}} \\propto \\frac{1}{\\lambda^4} \\implies \\frac{I(\\lambda_1)}{I(\\lambda_2)} = \\left(\\frac{\\lambda_2}{\\lambda_1}\\right)^4`,
+        rearranged: [`I(\\lambda_1) = I(\\lambda_2) \\left(\\frac{\\lambda_2}{\\lambda_1}\\right)^4`],
+        vars: [
+          [`I_{\\text{diff}}`, `Intensité du rayonnement diffusé par les molécules gazeuses`],
+          [`\\lambda_1, \\lambda_2`, `Longueurs d'onde comparées (même unité, ex. µm)`]
+        ],
+        example: `Entre bleu (0,4 µm) et rouge (0,7 µm) : (0,7 / 0,4)⁴ ≈ 9,4 fois plus de diffusion dans le bleu.`,
+        trap: `L'exposant est 4 (et le rapport des λ est inversé) ! Valable uniquement si particule ≪ λ (molécules d'air), contrairement à Mie (particules ≈ λ).`
+      },
+      {
+        id: `f-absorption`,
+        chap: `3`,
+        title: `Absorption quantique atmosphérique`,
+        latex: `\\Delta E = E_2 - E_1 = h\\nu`,
+        rearranged: [`\\nu = \\frac{\\Delta E}{h}`, `\\lambda = \\frac{h \\cdot c}{\\Delta E}`],
+        vars: [
+          [`E_1, E_2`, `Niveaux d'énergie quantifiés de la molécule absorbante (J)`],
+          [`\\nu`, `Fréquence du photon absorbé (Hz, notée aussi f)`],
+          [`h`, `Constante de Planck (6,625 × 10⁻³⁴ J·s)`]
+        ],
+        example: `H₂O, CO₂ et O₃ absorbent des longueurs d'onde précises, créant par complémentarité les fenêtres atmosphériques.`,
+        trap: `L'absorption est sélective (raies/bandes précises), d'où l'impossibilité d'observer dans certaines bandes opaques.`
+      },
+      {
+        id: `f-bilan`,
+        chap: `4`,
+        title: `Bilan énergétique d'une cible (A + R + T = 1)`,
+        latex: `A + R + T = 1 \\quad \\text{(cible opaque : } T = 0 \\implies A + R = 1\\text{)}`,
+        rearranged: [`R = \\frac{E_{\\text{réfléchie}}}{E_{\\text{reçue}}}`, `A = \\frac{E_{\\text{absorbée}}}{E_{\\text{reçue}}}`, `T = \\frac{E_{\\text{transmise}}}{E_{\\text{reçue}}}`, `E = \\frac{E_{\\text{émise}}}{E_{\\text{reçue}}}`],
+        vars: [
+          [`A`, `Facteur d'absorption (sans unité)`],
+          [`R`, `Facteur de réflexion / réflectance (albédo si solaire sur Terre)`],
+          [`T`, `Facteur de transmission (nulle pour une surface opaque)`],
+          [`E`, `Facteur d'émittance = E_émise / E_reçue`]
+        ],
+        example: `Si une surface opaque réfléchit 30 % du flux incident (R = 0,30), elle absorbe A = 0,70.`,
+        trap: `Bien vérifier si la cible est opaque (T = 0) et ne pas confondre le facteur d'émittance E = E_émise/E_reçue avec R, A, T.`
+      },
+      {
+        id: `f-stefan`,
+        chap: `4`,
+        title: `Loi de Stefan-Boltzmann (Corps noir & Corps gris)`,
+        latex: `M_{\\text{CN}} = \\sigma \\cdot T^4 \\qquad M_{\\text{gris}} = \\varepsilon \\cdot \\sigma \\cdot T^4`,
+        rearranged: [`T = \\left(\\frac{M}{\\sigma}\\right)^{1/4}`, `T = \\left(\\frac{M}{\\varepsilon \\cdot \\sigma}\\right)^{1/4}`],
+        vars: [
+          [`M`, `Émittance énergétique totale (W·m⁻²)`],
+          [`\\sigma`, `Constante de Stefan-Boltzmann : 5,6698 × 10⁻⁸ W·m⁻²·K⁻⁴`],
+          [`T`, `Température absolue en Kelvin : T(K) = t(°C) + 273,15 (ou +273)`],
+          [`\\varepsilon`, `Émissivité de la surface ∈ [0, 1]`]
+        ],
+        example: `Soleil (5770 K) : M = 6,28 × 10⁷ W·m⁻² (constante solaire reçue = 1367 W·m⁻²).`,
+        trap: `Piège classique : laisser T en °C ! Il faut impérativement convertir en Kelvin avant d'élever à la puissance 4.`
+      },
+      {
+        id: `f-emissivity`,
+        chap: `4`,
+        title: `Émissivité d'une surface naturelle (ε)`,
+        latex: `\\varepsilon = \\frac{M(\\text{surface naturelle})}{M(\\text{corps noir à même } T)}`,
+        rearranged: [`M_{\\text{naturelle}} = \\varepsilon \\cdot M_{\\text{corps noir}}`, `\\varepsilon \\in [0, 1]`],
+        vars: [
+          [`\\varepsilon`, `Émissivité spectrale ou totale (sans dimension)`],
+          [`M_{\\text{surface}}`, `Émittance de la surface réelle (W·m⁻²)`],
+          [`M_{\\text{CN}}`, `Émittance d'un corps noir à la même température T`]
+        ],
+        example: `Terre globale : 1,23 × 10¹⁷ / 1,99 × 10¹⁷ W ≈ 0,6 ; Océan à 10 µm : ε ≈ 0,98.`,
+        trap: `ε vaut 1 uniquement pour un corps noir parfait et dépend de la longueur d'onde.`
+      },
+      {
+        id: `f-wien`,
+        chap: `4`,
+        title: `Loi de déplacement de Wien`,
+        latex: `\\lambda_{\\max} = \\frac{2897}{T} \\quad (\\mu\\text{m})`,
+        rearranged: [`T = \\frac{2897}{\\lambda_{\\max}}`],
+        vars: [
+          [`\\lambda_{\\max}`, `Longueur d'onde du maximum d'émission, directement en µm`],
+          [`T`, `Température absolue en Kelvin (K)`]
+        ],
+        example: `Soleil (5770 K) → λ_max ≈ 0,5 µm (visible) ; Terre (288 K / 15 °C) → λ_max ≈ 10 µm (IRT).`,
+        trap: `La constante 2897 donne λ_max directement en µm (ne pas convertir une seconde fois), et T doit être en Kelvin.`
+      },
+      {
+        id: `f-ndvi`,
+        chap: `4`,
+        title: `Indices de végétation : NDVI & LAI`,
+        latex: `\\text{NDVI} = \\frac{\\text{PIR} - \\text{R}}{\\text{PIR} + \\text{R}} \\in [-1, +1] \\qquad \\text{LAI} = \\frac{S_{\\text{foliaire}}}{S_{\\text{sol}}}`,
+        rearranged: [`\\frac{\\text{PIR}}{\\text{R}} = \\frac{1 + \\text{NDVI}}{1 - \\text{NDVI}}`],
+        vars: [
+          [`\\text{PIR}`, `Réflectance dans le Proche Infrarouge (0,7–1,6 µm)`],
+          [`\\text{R}`, `Réflectance dans le Rouge (absorption chlorophyllienne)`],
+          [`\\text{LAI}`, `Indice foliaire (Leaf Area Index), sans unité`]
+        ],
+        example: `Végétation saine : PIR élevé, R faible ⇒ NDVI élevé (> 0,4). Eau claire : PIR < R ⇒ NDVI < 0.`,
+        trap: `Respecter l'ordre PIR − R au numérateur ; vérifier que PIR et R sont exprimés dans la même unité (réflectance ou DN calibré).`
+      },
+      {
+        id: `f-texp`,
+        chap: `5`,
+        title: `Temps d'exposition des capteurs (CCD vs Mécanique)`,
+        latex: `t_{\\text{CCD}} = \\frac{p}{v} \\qquad t_{\\text{mécanique}} = \\frac{p}{n \\cdot v}`,
+        rearranged: [`p = v \\cdot t_{\\text{CCD}}`, `p = n \\cdot v \\cdot t_{\\text{méca}}`, `n = \\frac{p}{v \\cdot t_{\\text{méca}}}`],
+        vars: [
+          [`t`, `Temps d'exposition / d'intégration par pixel (s)`],
+          [`p`, `Taille du pixel au sol (m)`],
+          [`v`, `Vitesse de défilement de la trace au sol (m·s⁻¹)`],
+          [`n`, `Nombre de détecteurs (ou pixels par ligne balayée)`]
+        ],
+        example: `Pour p = 20 m, v = 7000 m/s et n = 3000 : t_CCD ≈ 2,86 ms contre t_méca ≈ 0,95 µs.`,
+        trap: `La barrette CCD acquiert toute une ligne simultanément : son temps d'exposition est n fois supérieur à celui du balayage mécanique.`
+      },
+      {
+        id: `f-cvi`,
+        chap: `6`,
+        title: `Résolution spatiale (CVI) & Pixel mixte`,
+        latex: `p = \\text{CVI} \\times d`,
+        rearranged: [`\\text{CVI} = \\frac{p}{d}`, `d = \\frac{p}{\\text{CVI}}`],
+        vars: [
+          [`p`, `Taille du pixel / résolution spatiale au sol (m)`],
+          [`\\text{CVI}`, `Champ de vision instantané en radians (rad)`],
+          [`d`, `Distance capteur–cible / altitude (m)`]
+        ],
+        example: `Repères du cours : SPOT = 20 m, Landsat TM = 30 m, Landsat MSS = 80 m.`,
+        trap: `CVI doit être en radians (pas en degrés). Si la taille d'une cible est < p, le pixel devient un pixel mixte.`
+      },
+      {
+        id: `f-raster`,
+        chap: `6`,
+        title: `Codage radiométrique, Matrice & Volume raster`,
+        latex: `N_{\\text{niv}} = 2^k \\quad (0 \\text{ à } 2^k - 1) \\qquad N_{\\text{px}} = \\left(\\frac{L}{p}\\right)\\!\\left(\\frac{l}{p}\\right) \\qquad V_{\\text{octets}} = N_{\\text{px}} \\times N_{\\text{bandes}} \\times \\frac{k}{8}`,
+        rearranged: [`k = \\log_2(N_{\\text{niv}})`, `N_{\\text{px}} = \\frac{V_{\\text{octets}}}{N_{\\text{bandes}} \\cdot (k/8)}`],
+        vars: [
+          [`k`, `Résolution radiométrique en bits (ex. 8 bits → 256 niveaux, DN de 0 à 255)`],
+          [`L, l`, `Dimensions au sol de la scène (m)`],
+          [`p`, `Taille du pixel au sol (m)`],
+          [`N_{\\text{bandes}}`, `Nombre de bandes spectrales`]
+        ],
+        example: `Scène 60×60 km à p = 20 m : (60000/20)² = 9 × 10⁶ pixels/bande ; en 8 bits (1 octet), 4 bandes = 36 × 10⁶ octets.`,
+        trap: `Les valeurs DN vont de 0 à 2^k − 1 (0 à 255 en 8 bits). Ne pas oublier de convertir L et l en mètres, puis k bits en octets (/8).`
+      },
+      {
+        id: `f-kepler1`,
+        chap: `7`,
+        title: `1re loi de Kepler (Loi des orbites)`,
+        latex: `e = \\frac{CF_1}{a} \\qquad \\text{Orbite circulaire : } e = 0, \\quad a = R + h`,
+        rearranged: [`CF_1 = e \\cdot a`, `r_P = a(1 - e)`, `r_A = a(1 + e)`],
+        vars: [
+          [`a`, `Demi-grand axe de l'ellipse (m)`],
+          [`F_1, F_2`, `Foyers de l'ellipse (la Terre occupe l'un des foyers)`],
+          [`e`, `Excentricité (0 pour un cercle, 0 < e < 1 pour une ellipse)`],
+          [`R, h`, `Rayon terrestre (6378 km) et altitude (km → m)`]
+        ],
+        example: `P = périgée (point le plus proche de la Terre), A = apogée (point le plus éloigné).`,
+        trap: `Ne jamais remplacer a par h seul ! Il faut impérativement ajouter le rayon terrestre R = 6378 km : a = R + h.`
+      },
+      {
+        id: `f-kepler2`,
+        chap: `7`,
+        title: `2e loi de Kepler (Loi des aires)`,
+        latex: `\\frac{d\\mathcal{A}}{dt} = \\text{constante} \\implies v_{\\text{périgée}} > v_{\\text{apogée}}`,
+        rearranged: [`v_{\\max} \\text{ au périgée } P`, `v_{\\min} \\text{ à l'apogée } A`],
+        vars: [
+          [`d\\mathcal{A}/dt`, `Aire balayée par le rayon vecteur Terre–satellite par unité de temps`],
+          [`v`, `Vitesse orbitale du satellite (m·s⁻¹)`]
+        ],
+        example: `Sur une orbite elliptique, le satellite accélère en se rapprochant du périgée et ralentit vers l'apogée.`,
+        trap: `La vitesse n'est constante que si l'orbite est circulaire (e = 0) ; sinon v_max au périgée et v_min à l'apogée.`
+      },
+      {
+        id: `f-kepler3`,
+        chap: `7`,
+        title: `3e loi de Kepler (Loi des périodes)`,
+        latex: `\\frac{T^2}{a^3} = K = \\frac{4\\pi^2}{G \\cdot M_T}`,
+        rearranged: [`T = \\sqrt{K \\cdot a^3}`, `a = \\left(\\frac{T^2}{K}\\right)^{1/3}`, `h = a - R`],
+        vars: [
+          [`T`, `Période de révolution en secondes (géostationnaire : 24 h = 86 400 s)`],
+          [`a`, `Demi-grand axe en mètres (R + h)`],
+          [`K`, `1,0 × 10⁻¹³ s²·m⁻³`],
+          [`G, M_T`, `G = 6,67 × 10⁻¹¹ N·m²·kg⁻² [coquille m⁻² sur certains slides] ; M_T = 5,98 × 10²⁴ kg ; R = 6378 km`]
+        ],
+        example: `Orbite géostationnaire (T = 24 h) : a ≈ 42 178 km ⇒ h = a − 6378 ≈ 35 800 km.`,
+        trap: `Tout convertir en SI (T en s, a en m) et ne pas oublier de soustraire R = 6378 km pour obtenir l'altitude h.`
+      }
+    ];
+
+    const DEFINITIONS = [
+      {
+        id: `d-teledetection`,
+        chap: `1`,
+        term: `Télédétection (naturelle vs artificielle)`,
+        def: `Ensemble des techniques permettant d'obtenir des informations sur un objet, une surface ou un phénomène sans contact direct avec lui, par l'analyse du rayonnement électromagnétique. La télédétection naturelle correspond à nos sens (vision par l'œil), tandis que la télédétection artificielle utilise des capteurs embarqués (satellites, avions, drones).`,
+        trap: `Absence de contact direct avec la cible et utilisation d'un vecteur radiatif (REM).`
+      },
+      {
+        id: `d-6etapes`,
+        chap: `1`,
+        term: `Les 6 étapes de la télédétection`,
+        def: `Chaîne complète d'acquisition et d'exploitation : (1) Source d'énergie ou d'illumination, (2) Rayonnement et traversée de l'atmosphère, (3) Interaction avec la cible, (4) Enregistrement de l'énergie par le capteur, (5) Transmission, réception et traitement au sol, (6) Interprétation, analyse et application.`,
+        trap: `Ne pas oublier l'étape atmosphérique (aller et retour pour le passif solaire) ni la phase finale d'interprétation.`
+      },
+      {
+        id: `d-rem`,
+        chap: `2`,
+        term: `Rayonnement électromagnétique (REM)`,
+        def: `Mode de propagation de l'énergie dans le vide ou la matière associant un champ électrique et un champ magnétique oscillants et perpendiculaires entre eux, caractérisé à la fois par un aspect ondulatoire (λ, f) et un aspect corpusculaire (photons d'énergie E = hf).`,
+        trap: `Dans le vide, toutes les ondes EM se déplacent à la même célérité c = 3 × 10⁸ m·s⁻¹.`
+      },
+      {
+        id: `d-spectre`,
+        chap: `2`,
+        term: `Spectre électromagnétique`,
+        def: `Classement continu des rayonnements électromagnétiques selon leur longueur d'onde λ ou leur fréquence f : rayons gamma, X, ultraviolet, visible (0,4–0,7 µm), infrarouge (PIR, MIR, IRT), micro-ondes et ondes radio.`,
+        trap: `Plus λ augmente, plus la fréquence f et l'énergie E par photon diminuent.`
+      },
+      {
+        id: `d-angle-solide`,
+        chap: `2`,
+        term: `Angle solide (dΩ)`,
+        def: `Analogue tridimensionnel de l'angle plan, mesurant l'ouverture d'un cône issu d'un point (dΩ = S/r²), exprimé en stéradians (sr). Il définit le champ de vision instantané ou la direction d'émission/réception.`,
+        trap: `L'unité est le stéradian (sr), sans dimension géométrique (m²/m²), à ne pas confondre avec le radian (rad).`
+      },
+      {
+        id: `d-luminance`,
+        chap: `2`,
+        term: `Luminance (L)`,
+        def: `Flux énergétique émis ou réfléchi par une surface dans une direction donnée, par unité d'angle solide et par unité de surface apparente (W·sr⁻¹·m⁻²). C'est la grandeur physique directement mesurée par le capteur.`,
+        trap: `Dépend de l'éclairement incident et de l'atmosphère : elle n'est pas directement comparable d'une date à l'autre sans calibration.`
+      },
+      {
+        id: `d-reflectance`,
+        chap: `2`,
+        term: `Réflectance (R ou ρ)`,
+        def: `Rapport sans dimension (souvent exprimé en %) entre l'énergie réfléchie par une surface et l'énergie incidente reçue (R = E_réfléchie / E_reçue). Propriété intrinsèque de la surface indépendante de l'intensité de la source.`,
+        trap: `À la différence de la luminance, la réflectance permet de comparer des signatures spectrales et des dates différentes.`
+      },
+      {
+        id: `d-couches-atmo`,
+        chap: `3`,
+        term: `Couches atmosphériques`,
+        def: `Structure verticale de l'atmosphère traversée par le REM : troposphère (siège de la vapeur d'eau H₂O, nuages, aérosols), stratosphère (couche d'ozone O₃ absorbant l'UV), mésosphère et thermosphère.`,
+        trap: `L'essentiel de la diffusion de Mie et de l'absorption par H₂O se produit dans la troposphère.`
+      },
+      {
+        id: `d-rayleigh-mie`,
+        chap: `3`,
+        term: `Diffusion de Rayleigh vs Diffusion de Mie`,
+        def: `Rayleigh : particules très petites devant λ (molécules N₂, O₂) ⇒ diffusion en 1/λ⁴ affectant surtout les courtes λ (ciel bleu). Mie : particules de taille ≈ λ (poussières, fumées, aérosols) ⇒ peu sélective, affecte le visible et le PIR. (Diffusion non sélective si particules ≫ λ : gouttelettes de nuages blancs).`,
+        trap: `Rayleigh est fortement dépendante de λ (1/λ⁴), Mie affecte les plus grandes particules de la basse atmosphère.`
+      },
+      {
+        id: `d-fenetre-atmo`,
+        chap: `3`,
+        term: `Absorption & Fenêtre atmosphérique`,
+        def: `L'absorption quantique (H₂O, CO₂, O₃) bloque le REM dans certaines bandes spectrales. Une fenêtre atmosphérique est un intervalle de λ où l'atmosphère est quasi transparente (ex. Visible 0,4–0,7 µm, PIR, MIR, IRT 3–5 et 8–14 µm, micro-ondes), rendant l'observation spatiale possible.`,
+        trap: `Les capteurs satellitaires sont conçus exclusivement à l'intérieur des fenêtres atmosphériques.`
+      },
+      {
+        id: `d-corps-noir-gris`,
+        chap: `4`,
+        term: `Corps noir vs Corps gris`,
+        def: `Le corps noir est un objet théorique idéal qui absorbe 100 % du rayonnement incident (A = 1, R = T = 0) et émet le flux maximal possible à une température T (M = σT⁴, ε = 1). Le corps gris émet une fraction constante ε < 1 du corps noir (M = εσT⁴).`,
+        trap: `Un corps noir n'est pas « noir visuellement » : le Soleil (5770 K) est modélisé comme un corps noir !`
+      },
+      {
+        id: `d-emissivite`,
+        chap: `4`,
+        term: `Émissivité (ε)`,
+        def: `Rapport entre l'émittance d'une surface naturelle et celle d'un corps noir à la même température (ε ∈ [0, 1]). Exemples : océan ε ≈ 0,98 à 10 µm ; Terre globale ≈ 0,6.`,
+        trap: `Deux surfaces à la même température T peuvent avoir des luminances thermiques différentes si leurs émissivités ε diffèrent.`
+      },
+      {
+        id: `d-albedo`,
+        chap: `4`,
+        term: `Albédo`,
+        def: `Pouvoir réfléchissant total d'une surface pour le rayonnement solaire incident (rapport énergie solaire réfléchie / énergie solaire reçue). Élevé pour la neige fraîche, faible pour l'océan ou les roches sombres.`,
+        trap: `L'albédo est un facteur de réflexion intégré sur le spectre solaire (à ne pas confondre avec la réflectance d'une bande précise).`
+      },
+      {
+        id: `d-speculaire-diffuse`,
+        chap: `4`,
+        term: `Réflexion spéculaire vs Réflexion diffuse`,
+        def: `Spéculaire : surface lisse (rugosité < λ, eau calme) renvoyant le faisceau dans une seule direction (angle d'incidence = angle de réflexion, effet miroir). Diffuse (lambertienne) : surface rugueuse renvoyant l'énergie uniformément dans toutes les directions.`,
+        trap: `Une eau calme peut paraître sombre hors axe spéculaire ou très brillante (glint) dans l'axe spéculaire.`
+      },
+      {
+        id: `d-signature`,
+        chap: `4`,
+        term: `Signature spectrale`,
+        def: `Courbe caractéristique de la réflectance (ou émittance) d'un matériau en fonction de la longueur d'onde λ, permettant d'identifier et de discriminer les cibles (végétation, sol, eau, roches).`,
+        trap: `Une signature spectrale varie avec l'état phénologique, l'humidité, la rugosité et l'angle d'éclairement.`
+      },
+      {
+        id: `d-veg-eau-roche`,
+        chap: `4`,
+        term: `NDVI, LAI, Sénescence, Turbidité & Patine`,
+        def: `NDVI : indice de vigueur végétale (PIR−R)/(PIR+R). LAI : surface foliaire / surface du sol. Sénescence : vieillissement de la feuille faisant chuter la chlorophylle (augmentation du rouge) et baisser le PIR (⇒ baisse du NDVI). Turbidité : matières en suspension augmentant la réflectance de l'eau dans le visible/rouge. Patine : altération superficielle des roches modifiant leur signature minérale.`,
+        trap: `L'eau foliaire absorbe à 1,45, 1,95 et 2,5 µm (pics de réflectance à 1,65 et 2,2 µm) ; la silice des roches se repère en IRT (3–5 et 8–14 µm).`
+      },
+      {
+        id: `d-passif-actif`,
+        chap: `5`,
+        term: `Capteur passif vs Capteur actif (Radar / Lidar)`,
+        def: `Capteur passif : mesure l'énergie naturelle réfléchie (Soleil, de jour uniquement) ou émise (IRT, jour et nuit). Capteur actif : émet son propre signal et mesure le retour (Radar en micro-ondes : insensible aux nuages, jour/nuit ; Lidar par laser).`,
+        trap: `Un capteur thermique (IRT) est un capteur PASSIF qui fonctionne aussi la nuit (émission propre de la Terre).`
+      },
+      {
+        id: `d-ccd-meca`,
+        chap: `5`,
+        term: `Barrette CCD (push-broom) vs Balayage mécanique (whisk-broom)`,
+        def: `Balayage mécanique : un miroir oscillant/tournant balaie la scène perpendiculairement à la trajectoire vers un ou quelques détecteurs (t = p/(n·v)). Barrette CCD : ligne complète de détecteurs sans pièce mobile enregistrant simultanément toute la largeur de fauchée (t = p/v).`,
+        trap: `La barrette CCD offre un temps d'intégration plus long et une meilleure géométrie interne (pas de distorsion de miroir).`
+      },
+      {
+        id: `d-stereo-mnt`,
+        chap: `5`,
+        term: `Stéréoscopie & MNT (Modèle Numérique de Terrain)`,
+        def: `Acquisition d'une même zone sous deux angles de prise de vue différents (parallaxe) permettant de restituer le relief en 3D et de générer un MNT (grille d'altitudes Z du terrain).`,
+        trap: `Nécessite un recouvrement de deux images acquises selon des angles distincts (stéréoscopie longitudinale ou latérale).`
+      },
+      {
+        id: `d-raster-dn`,
+        chap: `6`,
+        term: `Raster, DN, Pixel mixte & Composition colorée`,
+        def: `Raster : matrice régulière de pixels. DN (Digital Number) : valeur numérique entière codée sur k bits (0 à 2^k−1). Pixel mixte : pixel contenant plusieurs types d'occupation du sol (signature moyennée). Composition colorée : attribution de 3 bandes spectrales aux canaux Rouge-Vert-Bleu (vraies couleurs : R, V, B ; fausses couleurs : ex. PIR→Rouge, R→Vert, V→Bleu où la végétation apparaît rouge).`,
+        trap: `Dans une composition fausse couleur classique (PIR en Rouge), la végétation saine est rouge vif !`
+      },
+      {
+        id: `d-4resolutions`,
+        chap: `6`,
+        term: `Les 4 résolutions d'un système`,
+        def: `Spatiale : taille du plus petit élément discernable (pixel p). Spectrale : nombre et finesse (largeur Δλ) des bandes spectrales. Radiométrique : sensibilité de codage en bits (2^k niveaux). Temporelle : fréquence de revisite d'un même lieu par le satellite.`,
+        trap: `Plus les bandes sont étroites et nombreuses (hyperspectral), plus la résolution spectrale est fine.`
+      },
+      {
+        id: `d-fauchee`,
+        chap: `6`,
+        term: `Fauchée (Swath)`,
+        def: `Largeur de la bande de terrain observée au sol perpendiculairement à la trace du satellite lors d'un passage.`,
+        trap: `Il existe souvent un compromis entre haute résolution spatiale (pixel petit) et large fauchée.`
+      },
+      {
+        id: `d-orbites`,
+        chap: `7`,
+        term: `Orbite géostationnaire vs Défilement / Héliosynchrone`,
+        def: `Géostationnaire : plan équatorial, altitude ≈ 35 800 km, période 24 h (reste fixe au-dessus d'un point, météo). Défilement / Héliosynchrone : orbite quasi polaire basse (300–1500 km), période 90–120 min, 12–16 révolutions/jour ; passe toujours à la même heure solaire locale (même angle d'éclairement).`,
+        trap: `L'orbite héliosynchrone conserve l'heure solaire locale de passage, essentielle pour comparer deux dates.`
+      },
+      {
+        id: `d-satellites`,
+        chap: `7`,
+        term: `Satellites de référence du cours`,
+        def: `Moyenne résolution optique : Landsat (MSS 80 m, TM 30 m), SPOT (20 m multispectral, barrette CCD). Très haute résolution optique : IKONOS, QuickBird. Radar / Multi-capteurs : ERS, Envisat.`,
+        trap: `Bien distinguer les séries optiques passives (Landsat, SPOT, IKONOS, QuickBird) des plateformes radar actives (ERS, Envisat).`
+      }
+    ];
+
+    const CONSTANTS_DATA = [
+      { sym: `c`, name: `Vitesse de la lumière dans le vide`, val: `3 × 10⁸`, unit: `m·s⁻¹`, chap: `Ch. 2`, note: `Utilisée dans λ = c/f` },
+      { sym: `h`, name: `Constante de Planck`, val: `6,625 × 10⁻³⁴`, unit: `J·s`, chap: `Ch. 2–3`, note: `Utilisée dans E = hf` },
+      { sym: `σ`, name: `Constante de Stefan-Boltzmann`, val: `5,6698 × 10⁻⁸`, unit: `W·m⁻²·K⁻⁴`, chap: `Ch. 4`, note: `T obligatoirement en K` },
+      { sym: `C_Wien`, name: `Constante de Wien`, val: `2897`, unit: `µm·K`, chap: `Ch. 4`, note: `Donne λ_max en µm` },
+      { sym: `C_sol`, name: `Constante solaire`, val: `1367`, unit: `W·m⁻²`, chap: `Ch. 4`, note: `Flux solaire hors atmosphère` },
+      { sym: `T_Soleil`, name: `Température de surface solaire`, val: `5770`, unit: `K`, chap: `Ch. 4`, note: `λ_max ≈ 0,5 µm ; M = 6,28×10⁷ W·m⁻²` },
+      { sym: `T_Terre`, name: `Température moyenne terrestre`, val: `288`, unit: `K (15 °C)`, chap: `Ch. 4`, note: `λ_max ≈ 10 µm` },
+      { sym: `ε_Terre`, name: `Émissivité globale de la Terre`, val: `≈ 0,6`, unit: `sans unité`, chap: `Ch. 4`, note: `1,23×10¹⁷ / 1,99×10¹⁷ W` },
+      { sym: `ε_océan`, name: `Émissivité de l'océan à 10 µm`, val: `≈ 0,98`, unit: `sans unité`, chap: `Ch. 4`, note: `Quasi corps noir en IRT` },
+      { sym: `K`, name: `Constante de la 3e loi de Kepler`, val: `1,0 × 10⁻¹³`, unit: `s²·m⁻³`, chap: `Ch. 7`, note: `K = 4π² / (G·M_T)` },
+      { sym: `G`, name: `Constante gravitationnelle`, val: `6,67 × 10⁻¹¹`, unit: `N·m²·kg⁻²`, chap: `Ch. 7`, note: `Coquille m⁻² dans le slide` },
+      { sym: `M_T`, name: `Masse de la Terre`, val: `5,98 × 10²⁴`, unit: `kg`, chap: `Ch. 7`, note: `Pour T²/a³ = 4π²/(G·M_T)` },
+      { sym: `R`, name: `Rayon terrestre`, val: `6378`, unit: `km`, chap: `Ch. 7`, note: `6,378 × 10⁶ m ; a = R + h` },
+      { sym: `h_geo`, name: `Altitude orbite géostationnaire`, val: `35 800`, unit: `km`, chap: `Ch. 7`, note: `Pour T = 24 h = 86 400 s` }
+    ];
+
+    const CONVERSIONS_DATA = [
+      { kind: `Longueur d'onde`, from: `1 µm (micromètre)`, to: `10⁻⁶ m`, trap: `Ne pas diviser par 1000 (mm) mais par 10⁶` },
+      { kind: `Fréquence`, from: `1 GHz`, to: `10⁹ Hz`, trap: `500 000 GHz = 5 × 10¹⁴ Hz` },
+      { kind: `Température`, from: `t (°C)`, to: `T(K) = t + 273,15 (ou +273)`, trap: `Obligatoire pour Stefan (T⁴) et Wien` },
+      { kind: `Distance orbitale`, from: `1 km`, to: `10³ m`, trap: `Convertir R et h en m avant d'élever a au cube` },
+      { kind: `Temps orbital`, from: `24 h`, to: `86 400 s`, trap: `1 h = 3600 s ; 1 min = 60 s` },
+      { kind: `Stockage numérique`, from: `k bits`, to: `k / 8 octets`, trap: `1 octet = 8 bits ; DN de 0 à 2^k − 1` }
+    ];
+
+    const BANDS_DATA = [
+      { band: `Visible`, range: `0,4 – 0,7 µm`, window: `Fenêtre principale`, sig: `Chlorophylle : pic réflexion ~0,55 µm (vert), absorption bleu & rouge ; turbidité eau` },
+      { band: `PIR (Proche IR)`, range: `0,7 – 1,6 µm`, window: `Fenêtre (avec raies H₂O)`, sig: `Forte réflectance végétation saine (structure foliaire) ; eau absorbante ; NDVI` },
+      { band: `MIR (Moyen IR)`, range: `1,3 – 2,5 µm`, window: `Fenêtre entre bandes H₂O`, sig: `Absorption eau foliaire : 1,45 / 1,95 / 2,5 µm ; pics de réflectance : 1,65 & 2,2 µm` },
+      { band: `IRT (IR Thermique)`, range: `3 – 5 & 8 – 14 µm`, window: `2 fenêtres thermiques`, sig: `Émission propre Terre (~10 µm) ; identification silice (3–5 et 8–14 µm) ; océan ε ≈ 0,98` },
+      { band: `Micro-ondes`, range: `> 1 mm (cm–dm)`, window: `Tout temps (nuages)`, sig: `Capteurs actifs Radar (ERS, Envisat) et passifs ; sensible à la rugosité & humidité` }
+    ];
+
+    const EXERCISES = [
+      {
+        id: `ex-1`,
+        chap: `2`,
+        title: `Exercice 1 — Longueur d'onde, fréquence et énergie photonique (Visible vs IRT)`,
+        statement: `Un capteur optique enregistre un rayonnement vert à $\\lambda_1 = 0{,}55\\ \\mu\\text{m}$ et une onde solaire à $f_2 = 500\\,000\\text{ GHz}$, tandis qu'un canal thermique observe le pic d'émission terrestre à $\\lambda_3 = 10\\ \\mu\\text{m}$. Calculer $f_1$, $\\lambda_2$, puis les énergies $E_1$ et $E_3$ d'un photon, et le rapport $E_1 / E_3$.`,
+        steps: [
+          `Conversion : $\\lambda_1 = 0{,}55 \\times 10^{-6}\\text{ m}$, $f_2 = 5\\times 10^{14}\\text{ Hz}$, $\\lambda_3 = 10 \\times 10^{-6}\\text{ m} = 10^{-5}\\text{ m}$.`,
+          `Fréquence $f_1 = \\frac{c}{\\lambda_1} = \\frac{3\\times 10^8}{0{,}55\\times 10^{-6}} \\approx 5{,}45 \\times 10^{14}\\text{ Hz}$ ($545\\,000\\text{ GHz}$).`,
+          `Longueur d'onde $\\lambda_2 = \\frac{c}{f_2} = \\frac{3\\times 10^8}{5\\times 10^{14}} = 0{,}6 \\times 10^{-6}\\text{ m} = 0{,}6\\ \\mu\\text{m}$ (rouge-orangé visible).`,
+          `Énergie photon visible : $E_1 = \\frac{h\\cdot c}{\\lambda_1} = \\frac{6{,}625\\times 10^{-34} \\times 3\\times 10^8}{0{,}55\\times 10^{-6}} \\approx 3{,}61 \\times 10^{-19}\\text{ J}$.`,
+          `Énergie photon IRT : $E_3 = \\frac{h\\cdot c}{\\lambda_3} = \\frac{6{,}625\\times 10^{-34} \\times 3\\times 10^8}{10^{-5}} \\approx 1{,}99 \\times 10^{-20}\\text{ J}$.`,
+          `Rapport : $\\frac{E_1}{E_3} = \\frac{\\lambda_3}{\\lambda_1} = \\frac{10}{0{,}55} \\approx 18{,}2$ (un photon visible porte ~18 fois plus d'énergie qu'un photon IRT à 10 µm).`
+        ]
+      },
+      {
+        id: `ex-2`,
+        chap: `3`,
+        title: `Exercice 2 — Diffusion de Rayleigh (Bleu vs Rouge) & Luminance vs Réflectance`,
+        statement: `1) En supposant une diffusion purement de Rayleigh, calculer le rapport d'intensité diffusée entre le bleu ($\\lambda_1 = 0{,}4\\ \\mu\\text{m}$) et le rouge ($\\lambda_2 = 0{,}7\\ \\mu\\text{m}$), puis entre le bleu ($0{,}4\\ \\mu\\text{m}$) et le PIR ($0{,}8\\ \\mu\\text{m}$). 2) Expliquer pourquoi un capteur mesure une luminance et pourquoi l'analyse multi-dates exige la réflectance.`,
+        steps: [
+          `1) Loi de Rayleigh : $\\frac{I(\\lambda_1)}{I(\\lambda_2)} = \\left(\\frac{\\lambda_2}{\\lambda_1}\\right)^4$.`,
+          `Bleu / Rouge : $\\left(\\frac{0{,}7}{0{,}4}\\right)^4 = (1{,}75)^4 \\approx 9{,}38$ (le bleu est diffusé près de 9,4 fois plus que le rouge).`,
+          `Bleu / PIR : $\\left(\\frac{0{,}8}{0{,}4}\\right)^4 = 2^4 = 16$ (16 fois plus diffusé que le PIR à 0,8 µm).`,
+          `2) Le capteur enregistre une luminance ($\\text{W}\\cdot\\text{sr}^{-1}\\cdot\\text{m}^{-2}$) qui dépend de l'éclairement solaire (heure, saison) et de l'atmosphère. La réflectance ($R = E_{\\text{réfléchie}}/E_{\\text{reçue}}$, sans dimension) est une propriété intrinsèque de la cible permettant de comparer des scènes acquises à des dates différentes.`
+        ]
+      },
+      {
+        id: `ex-3`,
+        chap: `4`,
+        title: `Exercice 3 — Stefan-Boltzmann, Wien et émissivité d'un corps gris`,
+        statement: `Une étendue océanique est à la température de $15\\,^\\circ\\text{C}$ ($T = 288\\text{ K}$) et possède une émissivité $\\varepsilon = 0{,}98$ à $10\\ \\mu\\text{m}$. Calculer : 1) la longueur d'onde du maximum d'émission $\\lambda_{\\max}$ ; 2) l'émittance d'un corps noir à $288\\text{ K}$ ; 3) l'émittance réelle (corps gris) de l'océan. Comparer avec l'émissivité globale terrestre ($\\approx 0{,}6$).`,
+        steps: [
+          `1) Loi de Wien : $\\lambda_{\\max} = \\frac{2897}{288} \\approx 10{,}06\\ \\mu\\text{m}$ (dans la fenêtre IRT 8–14 µm).`,
+          `2) Corps noir (Stefan-Boltzmann) : $M_{\\text{CN}} = \\sigma T^4 = 5{,}6698\\times 10^{-8} \\times (288)^4$. Comme $288^4 = 6{,}8797\\times 10^9\\text{ K}^4$, on obtient $M_{\\text{CN}} \\approx 390{,}1\\text{ W}\\cdot\\text{m}^{-2}$.`,
+          `3) Corps gris (océan) : $M_{\\text{océan}} = \\varepsilon \\cdot M_{\\text{CN}} = 0{,}98 \\times 390{,}1 \\approx 382{,}3\\text{ W}\\cdot\\text{m}^{-2}$.`,
+          `Comparaison : L'océan ($\\varepsilon \\approx 0{,}98$) rayonne presque comme un corps noir dans l'IRT, alors qu'à l'échelle planétaire la Terre intégrée présente une émissivité effective plus faible ($1{,}23\\times 10^{17}/1{,}99\\times 10^{17} \\approx 0{,}6$) due à l'effet radiatif de l'atmosphère et des surfaces.`
+        ]
+      },
+      {
+        id: `ex-4`,
+        chap: `4`,
+        title: `Exercice 4 — Bilan A + R + T = 1 et calcul de NDVI sur 4 pixels`,
+        statement: `1) Une feuille reçoit $800\\text{ W}\\cdot\\text{m}^{-2}$ ; elle réfléchit $320\\text{ W}\\cdot\\text{m}^{-2}$ et transmet $160\\text{ W}\\cdot\\text{m}^{-2}$. Calculer $R$, $T$ et $A$. Que devient $A$ si la cible était opaque avec le même $R$ ? 2) Calculer le NDVI des 4 pixels : P1 (PIR = 0,50 ; R = 0,05), P2 (PIR = 0,30 ; R = 0,18), P3 (PIR = 0,24 ; R = 0,20), P4 (PIR = 0,03 ; R = 0,07) et identifier leur nature probable.`,
+        steps: [
+          `1) $R = 320/800 = 0{,}40$ ; $T = 160/800 = 0{,}20$ ; $A = 1 - (R + T) = 1 - 0{,}60 = 0{,}40$ (soit $320\\text{ W}\\cdot\\text{m}^{-2}$ absorbés). Si opaque ($T = 0$), alors $A = 1 - R = 0{,}60$.`,
+          `2) P1 : $\\text{NDVI} = (0{,}50 - 0{,}05)/(0{,}50 + 0{,}05) = 0{,}45 / 0{,}55 \\approx +0{,}82$ ⇒ végétation dense et saine.`,
+          `P2 : $\\text{NDVI} = (0{,}30 - 0{,}18)/(0{,}30 + 0{,}18) = 0{,}12 / 0{,}48 = +0{,}25$ ⇒ végétation claire / sénescente (baisse du PIR et hausse du Rouge).`,
+          `P3 : $\\text{NDVI} = (0{,}24 - 0{,}20)/(0{,}24 + 0{,}20) = 0{,}04 / 0{,}44 \\approx +0{,}09$ ⇒ sol nu.`,
+          `P4 : $\\text{NDVI} = (0{,}03 - 0{,}07)/(0{,}03 + 0{,}07) = -0{,}04 / 0{,}10 = -0{,}40$ ⇒ eau (forte absorption dans le PIR).`
+        ]
+      },
+      {
+        id: `ex-5`,
+        chap: `5`,
+        title: `Exercice 5 — Temps d'exposition (CCD vs Mécanique), Volume raster & Pixel mixte`,
+        statement: `Une scène carrée de $60\\text{ km} \\times 60\\text{ km}$ est acquise à une vitesse au sol $v = 7000\\text{ m}\\cdot\\text{s}^{-1}$ en $4$ bandes codées sur $8\\text{ bits}$ ($0$ à $255$). Comparer le scénario A (SPOT $p = 20\\text{ m}$, barrette CCD, $n = 3000$ détecteurs) et le scénario B (Landsat TM $p = 30\\text{ m}$, balayage mécanique à $n = 16$ détecteurs) : 1) Temps d'exposition $t$ ; 2) Nombre de pixels et volume total en octets (et Mo) ; 3) Peut-on identifier isolément une parcelle de $12\\text{ m}$ ?`,
+        steps: [
+          `1) Scénario A (CCD) : $t_{\\text{CCD}} = \\frac{p}{v} = \\frac{20}{7000} \\approx 2{,}86 \\times 10^{-3}\\text{ s}$ ($2{,}86\\text{ ms}$). Scénario B (mécanique, $n=16$) : $t_{\\text{méca}} = \\frac{p}{n\\cdot v} = \\frac{30}{16 \\times 7000} \\approx 2{,}68 \\times 10^{-4}\\text{ s}$ ($0{,}268\\text{ ms}$).`,
+          `2) Pixels par bande : SPOT ($p=20\\text{ m}$) : $N_{\\text{px}} = (60\\,000 / 20)^2 = 3000^2 = 9 \\times 10^6$ pixels. Volume ($4$ bandes, $8\\text{ bits} = 1\\text{ octet}$) : $V = 9\\times 10^6 \\times 4 \\times 1 = 36\\,000\\,000\\text{ octets}$ ($36\\text{ Mo}$ décimaux, ou $\\approx 34{,}33\\text{ Mio}$).`,
+          `Landsat TM ($p=30\\text{ m}$) : $N_{\\text{px}} = (60\\,000 / 30)^2 = 2000^2 = 4 \\times 10^6$ pixels. Volume ($4$ bandes, $1\\text{ octet}$) : $V = 4\\times 10^6 \\times 4 \\times 1 = 16\\,000\\,000\\text{ octets}$ ($16\\text{ Mo}$ décimaux).`,
+          `3) Cible de $12\\text{ m}$ : comme $12\\text{ m} < 20\\text{ m}$ et $12\\text{ m} < 30\\text{ m}$, l'objet est inférieur à la taille du pixel dans les deux cas ⇒ il forme un **pixel mixte** (signature mélangée avec son environnement).`
+        ]
+      },
+      {
+        id: `ex-6`,
+        chap: `7`,
+        title: `Exercice 6 — 3e loi de Kepler (Orbite géostationnaire) & 2e loi (Aires)`,
+        statement: `1) À l'aide de la 3e loi de Kepler ($T^2/a^3 = K = 1{,}0\\times 10^{-13}\\text{ s}^2\\cdot\\text{m}^{-3}$) et $R = 6378\\text{ km}$, retrouver l'altitude $h$ d'un satellite géostationnaire de période $T = 24\\text{ h}$. 2) Expliquer comment varie la vitesse d'un satellite sur une orbite fortement elliptique entre son périgée et son apogée.`,
+        steps: [
+          `1) Conversion de la période : $T = 24 \\times 3600 = 86\\,400\\text{ s}$.`,
+          `Calcul du demi-grand axe : $a^3 = \\frac{T^2}{K} = \\frac{(86\\,400)^2}{1{,}0\\times 10^{-13}} = \\frac{7{,}46496 \\times 10^9}{10^{-13}} = 7{,}46496 \\times 10^{22}\\text{ m}^3$.`,
+          `Extraction de la racine cubique : $a = (7{,}46496 \\times 10^{22})^{1/3} \\approx 4{,}2105 \\times 10^7\\text{ m} \\approx 42\\,105\\text{ km}$ (avec le jour sidéral exact $86\\,164\\text{ s}$ et $K$ précis, $a \\approx 42\\,164\\text{ km}$).`,
+          `Altitude : $h = a - R \\approx 42\\,164 - 6378 \\approx 35\\,786\\text{ km} \\approx 35\\,800\\text{ km}$ (repère exact du cours).`,
+          `2) D'après la 2e loi de Kepler (loi des aires), le rayon vecteur balaie des aires égales en des temps égaux : la vitesse est donc maximale au périgée (plus proche de la Terre) et minimale à l'apogée (plus loin).`
+        ]
+      }
+    ];
+
+    const QCM_DATA = [
+      /* 15 Questions Relations, Constantes & Conversions */
+      {
+        id: `q1`, type: `calc`, chap: `2`,
+        q: `Quelle est la longueur d'onde correspondant à une fréquence $f = 500\\,000\\text{ GHz}$ ($c = 3\\times 10^8\\text{ m}\\cdot\\text{s}^{-1}$) ?`,
+        opts: [`$0{,}6\\ \\mu\\text{m}$`, `$6{,}0\\ \\mu\\text{m}$`, `$0{,}06\\ \\mu\\text{m}$`, `$1{,}67\\ \\mu\\text{m}$`],
+        ans: 0,
+        exp: `$\\lambda = c/f = 3\\times 10^8 / (5\\times 10^{14}) = 0{,}6\\times 10^{-6}\\text{ m} = 0{,}6\\ \\mu\\text{m}$ (exemple exact du cours).`
+      },
+      {
+        id: `q2`, type: `calc`, chap: `2`,
+        q: `Comment s'exprime l'énergie $E$ d'un photon en fonction de sa longueur d'onde $\\lambda$ ?`,
+        opts: [`$E = h \\cdot \\lambda / c$`, `$E = h \\cdot c / \\lambda$`, `$E = c / (h \\cdot \\lambda)$`, `$E = h \\cdot \\lambda^2$`],
+        ans: 1,
+        exp: `$E = h\\cdot f = h\\cdot c / \\lambda$ avec $h = 6{,}625\\times 10^{-34}\\text{ J}\\cdot\\text{s}$.`
+      },
+      {
+        id: `q3`, type: `calc`, chap: `2`,
+        q: `Quelle est l'unité de la luminance énergétique $L$ ?`,
+        opts: [`$\\text{W}\\cdot\\text{m}^{-2}$`, `$\\text{W}\\cdot\\text{sr}^{-1}\\cdot\\text{m}^{-2}$`, `$\\text{J}\\cdot\\text{s}^{-1}$`, `Sans unité (en %)`],
+        ans: 1,
+        exp: `La luminance s'exprime en $\\text{W}\\cdot\\text{sr}^{-1}\\cdot\\text{m}^{-2}$ (par unité d'angle solide en stéradians et de surface).`
+      },
+      {
+        id: `q4`, type: `calc`, chap: `3`,
+        q: `Selon la loi de diffusion de Rayleigh, quel est le rapport $I(0{,}4\\ \\mu\\text{m}) / I(0{,}8\\ \\mu\\text{m})$ ?`,
+        opts: [`$2$`, `$4$`, `$8$`, `$16$`],
+        ans: 3,
+        exp: `$I(\\lambda_1)/I(\\lambda_2) = (\\lambda_2/\\lambda_1)^4 = (0{,}8/0{,}4)^4 = 2^4 = 16$.`
+      },
+      {
+        id: `q5`, type: `calc`, chap: `4`,
+        q: `Pour une cible opaque ($T = 0$) recevant un flux avec un facteur de réflexion $R = 0{,}35$, que vaut son facteur d'absorption $A$ ?`,
+        opts: [`$0{,}35$`, `$0{,}65$`, `$1{,}35$`, `$0$ `],
+        ans: 1,
+        exp: `Puisque $A + R + T = 1$ et $T = 0$, on a $A = 1 - R = 1 - 0{,}35 = 0{,}65$.`
+      },
+      {
+        id: `q6`, type: `calc`, chap: `4`,
+        q: `Quelle est la valeur de la constante de Stefan-Boltzmann $\\sigma$ ?`,
+        opts: [`$5{,}6698 \\times 10^{-8}\\text{ W}\\cdot\\text{m}^{-2}\\cdot\\text{K}^{-4}$`, `$6{,}625 \\times 10^{-34}\\text{ J}\\cdot\\text{s}$`, `$6{,}67 \\times 10^{-11}\\text{ N}\\cdot\\text{m}^2\\cdot\\text{kg}^{-2}$`, `$1{,}0 \\times 10^{-13}\\text{ s}^2\\cdot\\text{m}^{-3}$`],
+        ans: 0,
+        exp: `$\\sigma = 5{,}6698 \\times 10^{-8}\\text{ W}\\cdot\\text{m}^{-2}\\cdot\\text{K}^{-4}$.`
+      },
+      {
+        id: `q7`, type: `calc`, chap: `4`,
+        q: `À l'aide de la loi de Wien ($\\lambda_{\\max} = 2897 / T$), quel est le pic d'émission de la Terre à $15\\,^\\circ\\text{C}$ ?`,
+        opts: [`$193\\ \\mu\\text{m}$`, `$0{,}5\\ \\mu\\text{m}$`, `$\\approx 10\\ \\mu\\text{m}$`, `$28{,}97\\ \\mu\\text{m}$`],
+        ans: 2,
+        exp: `Conversion indispensable : $T = 15 + 273 = 288\\text{ K} \\implies \\lambda_{\\max} = 2897 / 288 \\approx 10\\ \\mu\\text{m}$ (IRT).`
+      },
+      {
+        id: `q8`, type: `calc`, chap: `4`,
+        q: `Que vaut le NDVI d'un couvert dont la réflectance vaut $\\text{PIR} = 0{,}45$ et $\\text{R} = 0{,}05$ ?`,
+        opts: [`$+0{,}80$`, `$+0{,}40$`, `$-0{,}80$`, `$+0{,}90$`],
+        ans: 0,
+        exp: `$\\text{NDVI} = (0{,}45 - 0{,}05)/(0{,}45 + 0{,}05) = 0{,}40 / 0{,}50 = +0{,}80$.`
+      },
+      {
+        id: `q9`, type: `calc`, chap: `4`,
+        q: `Quelle est l'émissivité approximative de l'océan à $10\\ \\mu\\text{m}$ et celle de la Terre globale dans le cours ?`,
+        opts: [`Océan $0{,}60$ ; Terre $0{,}98$`, `Océan $0{,}98$ ; Terre $0{,}60$`, `Océan $0{,}50$ ; Terre $1{,}00$`, `Océan $0{,}30$ ; Terre $0{,}70$`],
+        ans: 1,
+        exp: `Océan $\\varepsilon \\approx 0{,}98$ à $10\\ \\mu\\text{m}$ ; Terre globale : $1{,}23\\times 10^{17}/1{,}99\\times 10^{17} \\approx 0{,}6$.`
+      },
+      {
+        id: `q10`, type: `calc`, chap: `5`,
+        q: `Quelle formule donne le temps d'exposition $t$ d'un capteur à balayage mécanique comportant $n$ détecteurs ?`,
+        opts: [`$t = p / v$`, `$t = p \\cdot n / v$`, `$t = p / (n \\cdot v)$`, `$t = v / (n \\cdot p)$`],
+        ans: 2,
+        exp: `Barrette CCD : $t = p/v$ ; Balayage mécanique à $n$ détecteurs : $t = p/(n\\cdot v)$.`
+      },
+      {
+        id: `q11`, type: `calc`, chap: `6`,
+        q: `Si une image a un codage radiométrique de $k = 8\\text{ bits}$, quel est l'intervalle exact des valeurs DN possibles ?`,
+        opts: [`$1$ à $256$`, `$0$ à $255$`, `$0$ à $127$`, `$-128$ à $+128$`],
+        ans: 1,
+        exp: `Avec $k$ bits, il y a $2^k$ niveaux codés de $0$ à $2^k - 1$, soit de $0$ à $255$ pour $k = 8$.`
+      },
+      {
+        id: `q12`, type: `calc`, chap: `6`,
+        q: `Quel est le volume total d'une image de $1000 \\times 1000$ pixels, $4$ bandes, codée en $8\\text{ bits}$ ?`,
+        opts: [`$32\\,000\\,000$ octets`, `$4\\,000\\,000$ octets`, `$1\\,000\\,000$ octets`, `$500\\,000$ octets`],
+        ans: 1,
+        exp: `$V = 10^6 \\times 4 \\times (8/8) = 4\\,000\\,000$ octets ($4\\text{ Mo}$ décimaux).`
+      },
+      {
+        id: `q13`, type: `calc`, chap: `6`,
+        q: `Comment calcule-t-on la résolution spatiale $p$ à partir du champ de vision instantané $\\text{CVI}$ (en rad) et de la distance $d$ ?`,
+        opts: [`$p = \\text{CVI} / d$`, `$p = d / \\text{CVI}$`, `$p = \\text{CVI} \\times d$`, `$p = \\text{CVI} \\times d^2$`],
+        ans: 2,
+        exp: `La taille du pixel au sol est $p = \\text{CVI} \\times d$ (avec $\\text{CVI}$ en radians et $d$ en mètres).`
+      },
+      {
+        id: `q14`, type: `calc`, chap: `7`,
+        q: `Pour une orbite circulaire à l'altitude $h$, que vaut le demi-grand axe $a$ dans la 3e loi de Kepler ($R = 6378\\text{ km}$) ?`,
+        opts: [`$a = h$`, `$a = R - h$`, `$a = R + h$`, `$a = 2(R + h)$`],
+        ans: 2,
+        exp: `La Terre est au foyer de l'orbite ($e = 0$ pour un cercle) : la distance au centre vaut $a = R + h$.`
+      },
+      {
+        id: `q15`, type: `calc`, chap: `7`,
+        q: `Quelle constante $K$ et quelle altitude géostationnaire $h$ figurent dans le cours ?`,
+        opts: [`$K = 1{,}0\\times 10^{-13}\\text{ s}^2\\cdot\\text{m}^{-3}$ et $h = 35\\,800\\text{ km}$`, `$K = 6{,}67\\times 10^{-11}$ et $h = 800\\text{ km}$`, `$K = 1{,}0\\times 10^{-13}$ et $h = 6378\\text{ km}$`, `$K = 5{,}98\\times 10^{24}$ et $h = 35\\,800\\text{ km}$`],
+        ans: 0,
+        exp: `$K = 4\\pi^2/(G\\cdot M_T) = 1{,}0\\times 10^{-13}\\text{ s}^2\\cdot\\text{m}^{-3}$ et l'orbite géostationnaire se situe à $h = 35\\,800\\text{ km}$.`
+      },
+
+      /* 15 Questions Définitions & Pièges */
+      {
+        id: `q16`, type: `def`, chap: `1`,
+        q: `Parmi les 6 étapes de la télédétection, laquelle précède immédiatement l'enregistrement par le capteur ?`,
+        opts: [`La transmission au sol`, `L'interaction avec la cible (et retraversée atmosphérique)`, `L'interprétation finale`, `Le codage radiométrique`],
+        ans: 1,
+        exp: `Ordre des étapes : Source → Atmosphère → Cible (→ Atmosphère) → Capteur → Transmission/Traitement → Interprétation.`
+      },
+      {
+        id: `q17`, type: `def`, chap: `2`,
+        q: `Quelle grandeur est sans dimension et intrinsèque à la cible observée ?`,
+        opts: [`La luminance`, `L'émittance`, `La réflectance`, `L'angle solide`],
+        ans: 2,
+        exp: `La réflectance $R = E_{\\text{réfléchie}} / E_{\\text{reçue}}$ est sans unité (ou en %), indépendante de l'éclairement.`
+      },
+      {
+        id: `q18`, type: `def`, chap: `3`,
+        q: `Quelle diffusion atmosphérique est causée par des particules de taille comparable à $\\lambda$ (aérosols, poussières) ?`,
+        opts: [`Diffusion de Rayleigh`, `Diffusion de Mie`, `Absorption quantique`, `Réflexion spéculaire`],
+        ans: 1,
+        exp: `Rayleigh concerne les molécules ($\\ll \\lambda$) ; Mie concerne les aérosols et poussières ($\\approx \\lambda$).`
+      },
+      {
+        id: `q19`, type: `def`, chap: `3`,
+        q: `Quelles sont les deux fenêtres atmosphériques majeures dans l'infrarouge thermique (IRT) ?`,
+        opts: [`$0{,}4\\text{–}0{,}7\\ \\mu\\text{m}$ et $0{,}7\\text{–}1{,}6\\ \\mu\\text{m}$`, `$1{,}45\\ \\mu\\text{m}$ et $1{,}95\\ \\mu\\text{m}$`, `$3\\text{–}5\\ \\mu\\text{m}$ et $8\\text{–}14\\ \\mu\\text{m}$`, `$1{,}3\\text{–}2{,}5\\ \\mu\\text{m}$ uniquement`],
+        ans: 2,
+        exp: `L'IRT utilise les fenêtres $3\\text{–}5\\ \\mu\\text{m}$ et $8\\text{–}14\\ \\mu\\text{m}$ (où l'on détecte aussi les roches silicatées).`
+      },
+      {
+        id: `q20`, type: `def`, chap: `4`,
+        q: `À quelles longueurs d'onde l'eau foliaire présente-t-elle ses principales bandes d'absorption ?`,
+        opts: [`$0{,}55\\ \\mu\\text{m}$ et $0{,}65\\ \\mu\\text{m}$`, `$1{,}45\\ \\mu\\text{m}$, $1{,}95\\ \\mu\\text{m}$ et $2{,}5\\ \\mu\\text{m}$`, `$1{,}65\\ \\mu\\text{m}$ et $2{,}2\\ \\mu\\text{m}$`, `$8\\text{–}14\\ \\mu\\text{m}$`],
+        ans: 1,
+        exp: `L'eau foliaire absorbe à $1{,}45$, $1{,}95$ et $2{,}5\\ \\mu\\text{m}$ ; les pics de réflectance entre ces bandes sont à $1{,}65$ et $2{,}2\\ \\mu\\text{m}$.`
+      },
+      {
+        id: `q21`, type: `def`, chap: `4`,
+        q: `Quel est l'effet de la sénescence végétale sur la signature spectrale d'une feuille ?`,
+        opts: [`Hausse du PIR et baisse du Rouge`, `Baisse de la chlorophylle (hausse du Rouge) et baisse du PIR ⇒ NDVI diminue`, `Absorption totale à $0{,}55\\ \\mu\\text{m}$`, `Passage en réflexion spéculaire`],
+        ans: 1,
+        exp: `Lors de la sénescence, la chlorophylle disparaît (le Rouge n'est plus absorbé) et la structure cellulaire se dégrade (baisse du PIR).`
+      },
+      {
+        id: `q22`, type: `def`, chap: `4`,
+        q: `Quelle assertion concernant la réflexion spéculaire est exacte ?`,
+        opts: [`Elle se produit sur les surfaces très rugueuses`, `Elle renvoie l'énergie uniformément dans toutes les directions`, `Elle se produit sur les surfaces lisses (rugosité $< \\lambda$) avec un angle de réflexion égal à l'angle d'incidence`, `Elle caractérise uniquement l'IRT`],
+        ans: 2,
+        exp: `Sur une surface lisse (eau calme), la réflexion est spéculaire (effet miroir), à l'inverse de la réflexion diffuse (lambertienne).`
+      },
+      {
+        id: `q23`, type: `def`, chap: `5`,
+        q: `Quel capteur est un capteur PASSIF capable d'opérer de jour comme de nuit ?`,
+        opts: [`Le capteur visible`, `Le capteur infrarouge thermique (IRT)`, `Le radar à synthèse d'ouverture (ERS)`, `Le Lidar`],
+        ans: 1,
+        exp: `L'IRT mesure l'émission thermique propre de la Terre (passif, sans source propre) et fonctionne donc jour et nuit. Radar et Lidar sont actifs.`
+      },
+      {
+        id: `q24`, type: `def`, chap: `5`,
+        q: `Quel est l'avantage radiométrique majeur de la barrette CCD (push-broom) par rapport au balayage mécanique ?`,
+        opts: [`Elle ne nécessite pas de lentille`, `Chaque détecteur dispose d'un temps d'exposition n fois plus long`, `Elle fonctionne uniquement en micro-ondes`, `Elle réduit la fauchée à 1 pixel`],
+        ans: 1,
+        exp: `En barrette CCD ($t = p/v$), toute la ligne est exposée simultanément, contrairement au balayage séquentiel ($t = p/(n\\cdot v)$).`
+      },
+      {
+        id: `q25`, type: `def`, chap: `5`,
+        q: `Quelle technique permet de produire un Modèle Numérique de Terrain (MNT) à partir d'images satellitaires optiques ?`,
+        opts: [`La stéréoscopie (deux vues sous angles différents)`, `La diffusion de Rayleigh`, `L'augmentation des bits de codage`, `La composition colorée vraie couleur`],
+        ans: 0,
+        exp: `La stéréoscopie exploite la parallaxe entre deux prises de vue sous angles distincts pour restituer le relief (MNT).`
+      },
+      {
+        id: `q26`, type: `def`, chap: `6`,
+        q: `Qu'est-ce qu'un pixel mixte ?`,
+        opts: [`Un pixel codé à la fois en 8 et 16 bits`, `Un pixel dont l'emprise au sol englobe plusieurs cibles de nature différente (cible $< p$)`, `Un pixel situé en bordure d'orbite géostationnaire`, `Un pixel sans valeur DN`],
+        ans: 1,
+        exp: `Si une cible est plus petite que la résolution spatiale $p$ (ex. cible de 12 m dans un pixel de 20 m ou 30 m), sa signature se mélange.`
+      },
+      {
+        id: `q27`, type: `def`, chap: `6`,
+        q: `Quelles sont les résolutions spatiales respectives de SPOT (multispectral), Landsat TM et Landsat MSS ?`,
+        opts: [`$10\\text{ m}$, $20\\text{ m}$, $30\\text{ m}$`, `$20\\text{ m}$, $30\\text{ m}$, $80\\text{ m}$`, `$30\\text{ m}$, $80\\text{ m}$, $20\\text{ m}$`, `$1\\text{ m}$, $10\\text{ m}$, $30\\text{ m}$`],
+        ans: 1,
+        exp: `Repères exacts du cours : SPOT = $20\\text{ m}$, Landsat TM = $30\\text{ m}$, Landsat MSS = $80\\text{ m}$.`
+      },
+      {
+        id: `q28`, type: `def`, chap: `7`,
+        q: `Quelles sont les caractéristiques typiques d'une orbite à défilement / héliosynchrone ?`,
+        opts: [`$35\\,800\\text{ km}$, équatoriale, $1$ rév./jour`, `$300\\text{–}1500\\text{ km}$, période $90\\text{–}120\\text{ min}$, $12\\text{–}16$ rév./jour`, `$100\\text{ km}$, $24\\text{ h}$`, `$35\\,800\\text{ km}$, polaire, $12$ rév./jour`],
+        ans: 1,
+        exp: `Orbite basse quasi polaire ($300\\text{–}1500\\text{ km}$), période $90\\text{–}120\\text{ min}$, $12\\text{–}16$ révolutions/j, heure solaire locale constante.`
+      },
+      {
+        id: `q29`, type: `def`, chap: `7`,
+        q: `D'après la 2e loi de Kepler, où la vitesse d'un satellite sur une orbite elliptique est-elle maximale ?`,
+        opts: [`À l'apogée`, `Au périgée`, `Constante sur toute l'ellipse`, `Aux deux foyers`],
+        ans: 1,
+        exp: `La loi des aires impose une vitesse maximale au périgée (au plus près de la Terre) et minimale à l'apogée.`
+      },
+      {
+        id: `q30`, type: `def`, chap: `7`,
+        q: `Quelle coquille d'unité sur la constante gravitationnelle $G$ est à corriger par rapport à certains slides ?`,
+        opts: [`$\\text{N}\\cdot\\text{m}^{-2}\\cdot\\text{kg}^{-2}$ au lieu de $\\text{N}\\cdot\\text{m}^2\\cdot\\text{kg}^{-2}$`, `$\\text{kg}\\cdot\\text{m}^{-3}$ au lieu de $\\text{s}^2\\cdot\\text{m}^{-3}$`, `$\\text{W}\\cdot\\text{m}^{-2}$ au lieu de $\\text{J}\\cdot\\text{s}$`, `$\\text{km}$ au lieu de $\\text{sr}$`],
+        ans: 0,
+        exp: `Certains slides écrivent $\\text{N}\\cdot\\text{m}^{-2}\\cdot\\text{kg}^{-2}$ alors que la loi de Newton ($F = G m_1 m_2 / r^2$) donne $\\text{N}\\cdot\\text{m}^2\\cdot\\text{kg}^{-2}$.`
+      }
+    ];
+
+    /* ============================================================
+       2. ÉTAT APPLICATIF & PERSISTANCE SHIM API
+       ============================================================ */
+    const TOTAL_ITEMS_PROGRESS = FORMULAS.length + DEFINITIONS.length + EXERCISES.length + QCM_DATA.length;
+
+    let appState = {
+      activeTab: `formulaire`,
+      chapterFilter: `all`,
+      searchQuery: ``,
+      theme: `light`,
+      activeRecall: false,
+      masteredFormulas: [],
+      masteredDefs: [],
+      solvedExercises: [],
+      qcmAnswers: {},
+      qcmFilter: `all`,
+      sortState: { table: ``, col: -1, asc: true }
+    };
+
+    /* ============================================================
+       3. RENDU KATEX SÛR & HELPERS
+       ============================================================ */
+    function renderMathInText(text) {
+      if (!text) return ``;
+      // Remplace $...$ par span data-tex pour rendu KaTeX fiable
+      return text.replace(/\$([^\$]+)\$/g, function(_, tex) {
+        const escaped = tex.replace(/"/g, `&quot;`);
+        return `<span class="katex-inline" data-tex="${escaped}" data-display="false"></span>`;
+      });
+    }
+
+    function hydrateKatex(rootEl) {
+      if (!rootEl) return;
+      const targets = rootEl.querySelectorAll(`[data-tex]`);
+      for (let i = 0; i < targets.length; i++) {
+        const el = targets[i];
+        const tex = el.getAttribute(`data-tex`) || ``;
+        const displayMode = el.getAttribute(`data-display`) === `true`;
+        if (typeof window.katex !== `undefined`) {
+          try {
+            window.katex.render(tex, el, { displayMode: displayMode, throwOnError: false });
+          } catch (e) {
+            el.textContent = tex;
+          }
+        } else {
+          el.textContent = tex;
+        }
+      }
+    }
+
+    async function saveAppState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (e) {
+          // Ignore silently if host unavailable
+        }
+      }
+    }
+
+    /* ============================================================
+       4. NAVIGATION, THÈME, RAPPEL ACTIF, RECHERCHE, PROGRESSION
+       ============================================================ */
+    function switchTab(tabId) {
+      appState.activeTab = tabId;
+      const tabs = [`formulaire`, `definitions`, `constantes`, `exercices`, `qcm`];
+      for (let i = 0; i < tabs.length; i++) {
+        const id = tabs[i];
+        const btn = document.getElementById(`tab-btn-${id}`);
+        const panel = document.getElementById(`panel-${id}`);
+        const isActive = id === tabId;
+        if (btn) {
+          btn.classList.toggle(`active`, isActive);
+          btn.setAttribute(`aria-selected`, isActive ? `true` : `false`);
+        }
+        if (panel) {
+          panel.classList.toggle(`active`, isActive);
+        }
+      }
+      saveAppState();
+    }
+
+    function toggleTheme() {
+      appState.theme = appState.theme === `dark` ? `light` : `dark`;
+      applyTheme();
+      saveAppState();
+    }
+
+    function applyTheme() {
+      const isDark = appState.theme === `dark`;
+      document.documentElement.setAttribute(`data-theme`, isDark ? `dark` : `light`);
+      const btn = document.getElementById(`btn-theme`);
+      const label = document.getElementById(`theme-label`);
+      if (btn) btn.setAttribute(`aria-pressed`, isDark ? `true` : `false`);
+      if (label) label.textContent = isDark ? `Mode Jour` : `Mode Nuit`;
+    }
+
+    function toggleActiveRecall() {
+      appState.activeRecall = !appState.activeRecall;
+      applyActiveRecall();
+      saveAppState();
+    }
+
+    function applyActiveRecall() {
+      const on = appState.activeRecall;
+      document.body.classList.toggle(`active-recall`, on);
+      const btn = document.getElementById(`btn-recall`);
+      const label = document.getElementById(`recall-label`);
+      if (btn) btn.setAttribute(`aria-pressed`, on ? `true` : `false`);
+      if (label) label.textContent = on ? `Rappel actif : ON` : `Rappel actif : OFF`;
+      const masked = document.querySelectorAll(`.recall-mask.revealed`);
+      if (!on) {
+        for (let i = 0; i < masked.length; i++) {
+          masked[i].classList.remove(`revealed`);
+        }
+      }
+    }
+
+    function revealMask(el) {
+      if (!document.body.classList.contains(`active-recall`)) return;
+      el.classList.toggle(`revealed`);
+    }
+
+    function printSheet() {
+      window.print();
+    }
+
+    function setChapterFilter(chap) {
+      appState.chapterFilter = chap;
+      const pills = document.querySelectorAll(`.chapter-pills [data-chap]`);
+      for (let i = 0; i < pills.length; i++) {
+        pills[i].classList.toggle(`active`, pills[i].getAttribute(`data-chap`) === chap);
+      }
+      renderAllFiltered();
+      saveAppState();
+    }
+
+    function handleSearch(val) {
+      appState.searchQuery = val.trim().toLowerCase();
+      renderAllFiltered();
+    }
+
+    function clearSearch() {
+      const input = document.getElementById(`global-search`);
+      if (input) input.value = ``;
+      appState.searchQuery = ``;
+      renderAllFiltered();
+    }
+
+    function matchesFilter(chap, textParts) {
+      if (appState.chapterFilter !== `all` && String(chap) !== appState.chapterFilter) {
+        return false;
+      }
+      if (!appState.searchQuery) return true;
+      const hay = textParts.join(` `).toLowerCase();
+      return hay.indexOf(appState.searchQuery) !== -1;
+    }
+
+    function updateProgress() {
+      const fCount = appState.masteredFormulas.length;
+      const dCount = appState.masteredDefs.length;
+      const eCount = appState.solvedExercises.length;
+      const qKeys = Object.keys(appState.qcmAnswers);
+      let qScore = 0;
+      for (let i = 0; i < qKeys.length; i++) {
+        const qId = qKeys[i];
+        const qObj = QCM_DATA.find(function(item) { return item.id === qId; });
+        if (qObj && appState.qcmAnswers[qId] === qObj.ans) qScore++;
+      }
+
+      const doneTotal = fCount + dCount + eCount + qKeys.length;
+      const pct = Math.round((doneTotal / TOTAL_ITEMS_PROGRESS) * 100);
+
+      const kf = document.getElementById(`kpi-formulas`);
+      const kd = document.getElementById(`kpi-defs`);
+      const ke = document.getElementById(`kpi-ex`);
+      const kq = document.getElementById(`kpi-qcm`);
+      const pt = document.getElementById(`global-progress-text`);
+      const pf = document.getElementById(`global-progress-fill`);
+      const qs = document.getElementById(`qcm-score-detail`);
+
+      if (kf) kf.textContent = `${fCount} / ${FORMULAS.length}`;
+      if (kd) kd.textContent = `${dCount} / ${DEFINITIONS.length}`;
+      if (ke) ke.textContent = `${eCount} / ${EXERCISES.length}`;
+      if (kq) kq.textContent = `${qScore} / ${QCM_DATA.length}`;
+      if (pt) pt.textContent = `Révision : ${pct}%`;
+      if (pf) pf.style.width = `${pct}%`;
+      if (qs) qs.textContent = `Score : ${qScore} / ${QCM_DATA.length} (${qKeys.length} répondue${qKeys.length > 1 ? `s` : ``})`;
+    }
+
+    /* ============================================================
+       5. RENDU FORMULAIRE
+       ============================================================ */
+    function renderFormulas() {
+      const container = document.getElementById(`formula-container`);
+      const countLbl = document.getElementById(`formula-count-label`);
+      if (!container) return;
+
+      const list = FORMULAS.filter(function(f) {
+        return matchesFilter(f.chap, [f.title, f.latex, f.example, f.trap, f.vars.map(function(v){ return v.join(` `); }).join(` `)]);
+      });
+
+      if (countLbl) countLbl.textContent = `${list.length} relation${list.length > 1 ? `s` : ``} affichée${list.length > 1 ? `s` : ``}`;
+
+      if (list.length === 0) {
+        container.innerHTML = `<div class="empty-state">Aucune formule ne correspond à ce filtre. <button type="button" class="mini-btn" onclick="resetFilters()">Réinitialiser les filtres</button></div>`;
+        return;
+      }
+
+      let html = ``;
+      for (let i = 0; i < list.length; i++) {
+        const f = list[i];
+        const isMastered = appState.masteredFormulas.indexOf(f.id) !== -1;
+        const safeLatex = f.latex.replace(/"/g, `&quot;`);
+        let rearrHtml = ``;
+        if (f.rearranged && f.rearranged.length > 0) {
+          rearrHtml = `<div class="math-rearranged">` + f.rearranged.map(function(r) {
+            return `<span data-tex="${r.replace(/"/g, `&quot;`)}" data-display="false"></span>`;
+          }).join(``) + `</div>`;
+        }
+        const varsHtml = f.vars.map(function(v) {
+          return `<div class="var-row"><span class="var-sym" data-tex="${v[0].replace(/"/g, `&quot;`)}" data-display="false"></span><span class="var-desc">${v[1]}</span></div>`;
+        }).join(``);
+
+        html += `
+          <article class="codex-card relation-card ${isMastered ? `mastered` : ``}">
+            <div class="card-top">
+              <div class="card-title-group">
+                <span class="chap-badge blue">Chapitre ${f.chap}</span>
+                <h3 class="card-title">${f.title}</h3>
+              </div>
+              <div class="card-tools">
+                <button type="button" class="mini-btn" id="copy-${f.id}" onclick="copyLatex('${f.id}', this)">Copier LaTeX</button>
+                <button type="button" class="mini-btn ${isMastered ? `done` : ``}" onclick="toggleMastered('formula', '${f.id}')">${isMastered ? `✓ Maîtrisé` : `Maîtriser`}</button>
+              </div>
+            </div>
+
+            <div class="math-box recall-mask" onclick="revealMask(this)" title="Cliquer pour révéler en mode Rappel actif">
+              <div class="math-main" data-tex="${safeLatex}" data-display="true"></div>
+              ${rearrHtml}
+            </div>
+
+            <div class="vars-list">${varsHtml}</div>
+
+            <div style="font-size:0.875rem; color:var(--on-surface-variant);">${f.example}</div>
+
+            <div class="trap-box">
+              <span class="trap-label">Piège / Condition</span>${f.trap}
+            </div>
+          </article>
+        `;
+      }
+      container.innerHTML = html;
+      hydrateKatex(container);
+    }
+
+    function copyLatex(id, btn) {
+      const f = FORMULAS.find(function(item) { return item.id === id; });
+      if (!f || !btn) return;
+      const text = f.latex;
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === `function`) {
+        navigator.clipboard.writeText(text).then(function() {
+          btn.textContent = `Copié !`;
+          setTimeout(function() { btn.textContent = `Copier LaTeX`; }, 1500);
+        }).catch(function() {
+          btn.textContent = text.slice(0, 18) + `…`;
+          setTimeout(function() { btn.textContent = `Copier LaTeX`; }, 2000);
+        });
+      } else {
+        btn.textContent = `LaTeX prêt`;
+        setTimeout(function() { btn.textContent = `Copier LaTeX`; }, 1500);
+      }
+    }
+
+    function toggleMastered(kind, id) {
+      const arr = kind === `formula` ? appState.masteredFormulas : kind === `def` ? appState.masteredDefs : appState.solvedExercises;
+      const idx = arr.indexOf(id);
+      if (idx === -1) arr.push(id);
+      else arr.splice(idx, 1);
+
+      if (kind === `formula`) renderFormulas();
+      else if (kind === `def`) renderDefinitions();
+      else renderExercises();
+      updateProgress();
+      saveAppState();
+    }
+
+    function resetFilters() {
+      appState.chapterFilter = `all`;
+      appState.searchQuery = ``;
+      const input = document.getElementById(`global-search`);
+      if (input) input.value = ``;
+      const pills = document.querySelectorAll(`.chapter-pills [data-chap]`);
+      for (let i = 0; i < pills.length; i++) {
+        pills[i].classList.toggle(`active`, pills[i].getAttribute(`data-chap`) === `all`);
+      }
+      renderAllFiltered();
+      saveAppState();
+    }
+
+    /* ============================================================
+       6. RENDU DÉFINITIONS
+       ============================================================ */
+    function renderDefinitions() {
+      const container = document.getElementById(`definitions-container`);
+      const countLbl = document.getElementById(`def-count-label`);
+      if (!container) return;
+
+      const list = DEFINITIONS.filter(function(d) {
+        return matchesFilter(d.chap, [d.term, d.def, d.trap]);
+      });
+
+      if (countLbl) countLbl.textContent = `${list.length} notion${list.length > 1 ? `s` : ``} affichée${list.length > 1 ? `s` : ``}`;
+
+      if (list.length === 0) {
+        container.innerHTML = `<div class="empty-state">Aucune définition ne correspond à ce filtre. <button type="button" class="mini-btn" onclick="resetFilters()">Réinitialiser les filtres</button></div>`;
+        return;
+      }
+
+      let html = ``;
+      for (let i = 0; i < list.length; i++) {
+        const d = list[i];
+        const isMastered = appState.masteredDefs.indexOf(d.id) !== -1;
+        html += `
+          <article class="codex-card definition-card ${isMastered ? `mastered` : ``}">
+            <div class="card-top">
+              <div class="card-title-group">
+                <span class="chap-badge green">Chapitre ${d.chap}</span>
+                <h3 class="card-title">${d.term}</h3>
+              </div>
+              <div class="card-tools">
+                <button type="button" class="mini-btn ${isMastered ? `done` : ``}" onclick="toggleMastered('def', '${d.id}')">${isMastered ? `✓ Maîtrisé` : `Maîtriser`}</button>
+              </div>
+            </div>
+
+            <div class="def-body recall-mask" onclick="revealMask(this)" title="Cliquer pour révéler en mode Rappel actif">
+              <div>${d.def}</div>
+            </div>
+
+            <div class="trap-box">
+              <span class="trap-label">Piège d'examen</span>${d.trap}
+            </div>
+          </article>
+        `;
+      }
+      container.innerHTML = html;
+    }
+
+    /* ============================================================
+       7. RENDU TABLEAUX TRIABLES & SIMULATEUR
+       ============================================================ */
+    function renderTables() {
+      const container = document.getElementById(`tables-container`);
+      if (!container) return;
+
+      const q = appState.searchQuery;
+      const cf = appState.chapterFilter;
+
+      function filterRows(rows, getChap, getText) {
+        return rows.filter(function(r) {
+          if (cf !== `all` && getChap(r).indexOf(cf) === -1) return false;
+          if (!q) return true;
+          return getText(r).toLowerCase().indexOf(q) !== -1;
+        });
+      }
+
+      let cRows = filterRows(CONSTANTS_DATA, function(r){ return r.chap; }, function(r){ return `${r.sym} ${r.name} ${r.val} ${r.unit} ${r.note}`; });
+      let convRows = filterRows(CONVERSIONS_DATA, function(){ return `1234567`; }, function(r){ return `${r.kind} ${r.from} ${r.to} ${r.trap}`; });
+      let bRows = filterRows(BANDS_DATA, function(){ return `2345`; }, function(r){ return `${r.band} ${r.range} ${r.window} ${r.sig}`; });
+
+      function sortList(list, tableId, cols) {
+        if (appState.sortState.table !== tableId || appState.sortState.col < 0) return list;
+        const key = cols[appState.sortState.col];
+        const asc = appState.sortState.asc ? 1 : -1;
+        return list.slice().sort(function(a, b) {
+          return String(a[key]).localeCompare(String(b[key]), `fr`) * asc;
+        });
+      }
+
+      cRows = sortList(cRows, `const`, [`sym`, `name`, `val`, `unit`, `chap`, `note`]);
+      convRows = sortList(convRows, `conv`, [`kind`, `from`, `to`, `trap`]);
+      bRows = sortList(bRows, `bands`, [`band`, `range`, `window`, `sig`]);
+
+      const arrow = function(t, idx) {
+        if (appState.sortState.table !== t || appState.sortState.col !== idx) return ` ↕`;
+        return appState.sortState.asc ? ` ↑` : ` ↓`;
+      };
+
+      container.innerHTML = `
+        <div class="table-wrap">
+          <div class="table-header-bar">
+            <h3>Constantes physiques &amp; orbitales du cours</h3>
+            <span class="chap-badge amber">${cRows.length} entrées</span>
+          </div>
+          <table class="codex-table">
+            <thead>
+              <tr>
+                <th onclick="sortTable('const', 0)">Symbole${arrow('const',0)}</th>
+                <th onclick="sortTable('const', 1)">Grandeur${arrow('const',1)}</th>
+                <th onclick="sortTable('const', 2)">Valeur${arrow('const',2)}</th>
+                <th onclick="sortTable('const', 3)">Unité${arrow('const',3)}</th>
+                <th onclick="sortTable('const', 4)">Chapitre${arrow('const',4)}</th>
+                <th onclick="sortTable('const', 5)">Remarque / Piège${arrow('const',5)}</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${cRows.map(function(r) {
+                return `<tr><td class="mono-cell">${r.sym}</td><td>${r.name}</td><td class="mono-cell">${r.val}</td><td>${r.unit}</td><td>${r.chap}</td><td>${r.note}</td></tr>`;
+              }).join(``) || `<tr><td colspan="6">Aucun résultat pour ce filtre.</td></tr>`}
+            </tbody>
+          </table>
+        </div>
+
+        <div class="table-wrap">
+          <div class="table-header-bar">
+            <h3>Conversions pièges d'examen</h3>
+            <span class="chap-badge amber">${convRows.length} repères</span>
+          </div>
+          <table class="codex-table">
+            <thead>
+              <tr>
+                <th onclick="sortTable('conv', 0)">Type${arrow('conv',0)}</th>
+                <th onclick="sortTable('conv', 1)">Donnée usuelle${arrow('conv',1)}</th>
+                <th onclick="sortTable('conv', 2)">Conversion SI / Formule${arrow('conv',2)}</th>
+                <th onclick="sortTable('conv', 3)">Piège fréquent${arrow('conv',3)}</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${convRows.map(function(r) {
+                return `<tr><td><strong>${r.kind}</strong></td><td class="mono-cell">${r.from}</td><td class="mono-cell">${r.to}</td><td>${r.trap}</td></tr>`;
+              }).join(``) || `<tr><td colspan="4">Aucun résultat.</td></tr>`}
+            </tbody>
+          </table>
+        </div>
+
+        <div class="table-wrap">
+          <div class="table-header-bar">
+            <h3>Bandes spectrales, Fenêtres atmosphériques &amp; Repères de signatures</h3>
+            <span class="chap-badge blue">${bRows.length} bandes</span>
+          </div>
+          <table class="codex-table">
+            <thead>
+              <tr>
+                <th onclick="sortTable('bands', 0)">Bande${arrow('bands',0)}</th>
+                <th onclick="sortTable('bands', 1)">Domaine λ${arrow('bands',1)}</th>
+                <th onclick="sortTable('bands', 2)">Atmosphère${arrow('bands',2)}</th>
+                <th onclick="sortTable('bands', 3)">Repères signatures du cours${arrow('bands',3)}</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${bRows.map(function(r) {
+                return `<tr><td><strong>${r.band}</strong></td><td class="mono-cell">${r.range}</td><td>${r.window}</td><td>${r.sig}</td></tr>`;
+              }).join(``) || `<tr><td colspan="4">Aucun résultat.</td></tr>`}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    function sortTable(tableId, colIdx) {
+      if (appState.sortState.table === tableId && appState.sortState.col === colIdx) {
+        appState.sortState.asc = !appState.sortState.asc;
+      } else {
+        appState.sortState = { table: tableId, col: colIdx, asc: true };
+      }
+      renderTables();
+    }
+
+    /* ============================================================
+       8. MINI-SIMULATEUR (Zéro NaN garanti)
+       ============================================================ */
+    function switchSim(simId, btn) {
+      const panels = document.querySelectorAll(`.sim-panel`);
+      const tabs = document.querySelectorAll(`.sim-tab`);
+      for (let i = 0; i < panels.length; i++) panels[i].classList.remove(`active`);
+      for (let i = 0; i < tabs.length; i++) tabs[i].classList.remove(`active`);
+      const target = document.getElementById(`sim-${simId}`);
+      if (target) target.classList.add(`active`);
+      if (btn) btn.classList.add(`active`);
+    }
+
+    function presetRem(mode, val) {
+      const m = document.getElementById(`sim-rem-mode`);
+      const v = document.getElementById(`sim-rem-val`);
+      if (m) m.value = mode;
+      if (v) v.value = val;
+      calcRem();
+    }
+
+    function calcRem() {
+      const modeEl = document.getElementById(`sim-rem-mode`);
+      const valEl = document.getElementById(`sim-rem-val`);
+      const errEl = document.getElementById(`sim-rem-err`);
+      if (!modeEl || !valEl || !errEl) return;
+
+      const raw = parseFloat(valEl.value);
+      if (!Number.isFinite(raw) || raw <= 0) {
+        errEl.textContent = `Saisir une valeur strictement positive (> 0).`;
+        return;
+      }
+      errEl.textContent = ``;
+      const c = 3e8;
+      const h = 6.625e-34;
+      let lambdaM = 0;
+      let freqHz = 0;
+      if (modeEl.value === `lambda`) {
+        lambdaM = raw * 1e-6;
+        freqHz = c / lambdaM;
+      } else {
+        freqHz = raw * 1e9;
+        lambdaM = c / freqHz;
+      }
+      const lambdaUm = lambdaM * 1e6;
+      const freqGhz = freqHz / 1e9;
+      const energy = h * freqHz;
+
+      let band = `Hors optique/IRT standard`;
+      if (lambdaUm < 0.4) band = `UV / Courtes λ`;
+      else if (lambdaUm <= 0.7) band = `Visible (0,4–0,7 µm)`;
+      else if (lambdaUm <= 1.6) band = `PIR (0,7–1,6 µm)`;
+      else if (lambdaUm <= 2.5) band = `MIR (1,3–2,5 µm)`;
+      else if (lambdaUm <= 14) band = `IRT (3–5 / 8–14 µm)`;
+      else if (lambdaUm > 1000) band = `Micro-ondes`;
+
+      document.getElementById(`res-rem-lambda`).textContent = `${lambdaUm.toPrecision(4)} µm`;
+      document.getElementById(`res-rem-freq`).textContent = `${freqGhz.toExponential(3)} GHz`;
+      document.getElementById(`res-rem-energy`).textContent = `${energy.toExponential(3)} J`;
+      document.getElementById(`res-rem-band`).textContent = band;
+    }
+
+    function presetTherm(T, eps) {
+      const tEl = document.getElementById(`sim-therm-t`);
+      const eEl = document.getElementById(`sim-therm-eps`);
+      if (tEl) tEl.value = T;
+      if (eEl) eEl.value = eps;
+      calcTherm();
+    }
+
+    function calcTherm() {
+      const tEl = document.getElementById(`sim-therm-t`);
+      const eEl = document.getElementById(`sim-therm-eps`);
+      const errEl = document.getElementById(`sim-therm-err`);
+      if (!tEl || !eEl || !errEl) return;
+
+      const T = parseFloat(tEl.value);
+      const eps = parseFloat(eEl.value);
+      if (!Number.isFinite(T) || T <= 0 || !Number.isFinite(eps) || eps < 0 || eps > 1) {
+        errEl.textContent = `T doit être > 0 K et ε compris entre 0 et 1.`;
+        return;
+      }
+      errEl.textContent = ``;
+      const sigma = 5.6698e-8;
+      const lMax = 2897 / T;
+      const mCN = sigma * Math.pow(T, 4);
+      const mGris = eps * mCN;
+      const tC = T - 273.15;
+
+      document.getElementById(`res-therm-c`).textContent = `${tC.toFixed(1)} °C`;
+      document.getElementById(`res-therm-wien`).textContent = `${lMax.toPrecision(4)} µm`;
+      document.getElementById(`res-therm-cn`).textContent = `${mCN.toExponential(3)} W·m⁻²`;
+      document.getElementById(`res-therm-gris`).textContent = `${mGris.toExponential(3)} W·m⁻²`;
+    }
+
+    function presetNdvi(pir, r) {
+      const pEl = document.getElementById(`sim-ndvi-pir`);
+      const rEl = document.getElementById(`sim-ndvi-r`);
+      if (pEl) pEl.value = pir;
+      if (rEl) rEl.value = r;
+      calcNdvi();
+    }
+
+    function calcNdvi() {
+      const pEl = document.getElementById(`sim-ndvi-pir`);
+      const rEl = document.getElementById(`sim-ndvi-r`);
+      const errEl = document.getElementById(`sim-ndvi-err`);
+      if (!pEl || !rEl || !errEl) return;
+
+      const pir = parseFloat(pEl.value);
+      const r = parseFloat(rEl.value);
+      if (!Number.isFinite(pir) || !Number.isFinite(r) || pir < 0 || r < 0 || (pir + r) === 0) {
+        errEl.textContent = `PIR et R doivent être ≥ 0 avec PIR + R > 0.`;
+        return;
+      }
+      errEl.textContent = ``;
+      const ndvi = (pir - r) / (pir + r);
+      let cls = `Sol nu / faible couvert`;
+      if (ndvi < 0) cls = `Eau / nuage (NDVI < 0)`;
+      else if (ndvi >= 0.4) cls = `Végétation active / dense`;
+      else if (ndvi >= 0.2) cls = `Végétation clairsemée / sénescente`;
+
+      document.getElementById(`res-ndvi-val`).textContent = `${ndvi >= 0 ? `+` : ``}${ndvi.toFixed(3)}`;
+      document.getElementById(`res-ndvi-class`).textContent = cls;
+    }
+
+    function presetRaster(L, l, p, b, k) {
+      document.getElementById(`sim-ras-L`).value = L;
+      document.getElementById(`sim-ras-l`).value = l;
+      document.getElementById(`sim-ras-p`).value = p;
+      document.getElementById(`sim-ras-b`).value = b;
+      document.getElementById(`sim-ras-k`).value = k;
+      calcRaster();
+    }
+
+    function calcRaster() {
+      const L = parseFloat(document.getElementById(`sim-ras-L`).value);
+      const l = parseFloat(document.getElementById(`sim-ras-l`).value);
+      const p = parseFloat(document.getElementById(`sim-ras-p`).value);
+      const b = parseFloat(document.getElementById(`sim-ras-b`).value);
+      const k = parseFloat(document.getElementById(`sim-ras-k`).value);
+      const v = parseFloat(document.getElementById(`sim-ras-v`).value);
+      const n = parseFloat(document.getElementById(`sim-ras-n`).value);
+      const errEl = document.getElementById(`sim-ras-err`);
+
+      if (![L, l, p, b, k, v, n].every(function(x){ return Number.isFinite(x) && x > 0; })) {
+        errEl.textContent = `Tous les paramètres doivent être > 0.`;
+        return;
+      }
+      errEl.textContent = ``;
+      const npx = ((L * 1000) / p) * ((l * 1000) / p);
+      const levels = Math.pow(2, k);
+      const octets = npx * b * (k / 8);
+      const mo = octets / 1e6;
+      const tCcdMs = (p / v) * 1000;
+      const tMecaMs = (p / (n * v)) * 1000;
+
+      document.getElementById(`res-ras-npx`).textContent = `${Math.round(npx).toLocaleString(`fr-FR`)} px`;
+      document.getElementById(`res-ras-levels`).textContent = `${levels.toLocaleString(`fr-FR`)} (0 à ${levels - 1})`;
+      document.getElementById(`res-ras-vol`).textContent = `${mo.toFixed(2)} Mo (${Math.round(octets).toLocaleString(`fr-FR`)} o)`;
+      document.getElementById(`res-ras-texp`).textContent = `${tCcdMs.toFixed(3)} ms vs ${tMecaMs.toExponential(2)} ms`;
+    }
+
+    function presetKepler(mode, val) {
+      document.getElementById(`sim-kep-mode`).value = mode;
+      document.getElementById(`sim-kep-val`).value = val;
+      calcKepler();
+    }
+
+    function calcKepler() {
+      const mode = document.getElementById(`sim-kep-mode`).value;
+      const val = parseFloat(document.getElementById(`sim-kep-val`).value);
+      const errEl = document.getElementById(`sim-kep-err`);
+      if (!Number.isFinite(val) || val <= 0) {
+        errEl.textContent = `Saisir une valeur strictement positive (> 0).`;
+        return;
+      }
+      const R_m = 6378e3;
+      const K = 1.0e-13;
+      let a_m = 0;
+      let T_s = 0;
+      if (mode === `h`) {
+        a_m = R_m + val * 1000;
+        T_s = Math.sqrt(K * Math.pow(a_m, 3));
+      } else {
+        T_s = val * 60;
+        a_m = Math.cbrt((T_s * T_s) / K);
+        if (a_m < R_m) {
+          errEl.textContent = `Période trop courte : l'orbite passe sous la surface terrestre !`;
+          return;
+        }
+      }
+      errEl.textContent = ``;
+      const h_km = (a_m - R_m) / 1000;
+      const a_km = a_m / 1000;
+      const T_min = T_s / 60;
+      const rev = 86400 / T_s;
+
+      document.getElementById(`res-kep-a`).textContent = `${Math.round(a_km).toLocaleString(`fr-FR`)} km`;
+      document.getElementById(`res-kep-h`).textContent = `${Math.round(h_km).toLocaleString(`fr-FR`)} km`;
+      document.getElementById(`res-kep-t`).textContent = `${T_min.toFixed(1)} min (${(T_s / 3600).toFixed(2)} h)`;
+      document.getElementById(`res-kep-rev`).textContent = `${rev.toFixed(2)} rév./jour`;
+    }
+
+    /* ============================================================
+       9. RENDU EXERCICES (Corrigés strictement masqués par défaut)
+       ============================================================ */
+    function renderExercises() {
+      const container = document.getElementById(`exercises-container`);
+      if (!container) return;
+
+      const list = EXERCISES.filter(function(ex) {
+        return matchesFilter(ex.chap, [ex.title, ex.statement, ex.steps.join(` `)]);
+      });
+
+      if (list.length === 0) {
+        container.innerHTML = `<div class="empty-state">Aucun exercice ne correspond à ce filtre. <button type="button" class="mini-btn" onclick="resetFilters()">Réinitialiser les filtres</button></div>`;
+        return;
+      }
+
+      let html = ``;
+      for (let i = 0; i < list.length; i++) {
+        const ex = list[i];
+        const isSolved = appState.solvedExercises.indexOf(ex.id) !== -1;
+        html += `
+          <article class="codex-card exercise-card ${isSolved ? `mastered` : ``}">
+            <div class="card-top">
+              <div class="card-title-group">
+                <span class="chap-badge blue">Chapitre ${ex.chap}</span>
+                <h3 class="card-title">${ex.title}</h3>
+              </div>
+              <div class="card-tools">
+                <button type="button" class="mini-btn ${isSolved ? `done` : ``}" onclick="toggleMastered('ex', '${ex.id}')">${isSolved ? `✓ Résolu` : `Marquer résolu`}</button>
+              </div>
+            </div>
+
+            <div class="def-body">${renderMathInText(ex.statement)}</div>
+
+            <div>
+              <button type="button" class="action-btn" id="btn-sol-${ex.id}" aria-expanded="false" onclick="toggleSolution('${ex.id}', this)">Afficher le corrigé détaillé</button>
+            </div>
+
+            <div class="ex-solution" id="sol-${ex.id}" hidden>
+              ${ex.steps.map(function(s, idx) {
+                return `<div class="ex-step"><strong>Étape ${idx + 1} :</strong> ${renderMathInText(s)}</div>`;
+              }).join(``)}
+            </div>
+          </article>
+        `;
+      }
+      container.innerHTML = html;
+      hydrateKatex(container);
+    }
+
+    function toggleSolution(exId, btn) {
+      const box = document.getElementById(`sol-${exId}`);
+      if (!box || !btn) return;
+      const isHidden = box.hasAttribute(`hidden`);
+      if (isHidden) {
+        box.removeAttribute(`hidden`);
+        btn.setAttribute(`aria-expanded`, `true`);
+        btn.textContent = `Masquer le corrigé`;
+        hydrateKatex(box);
+      } else {
+        box.setAttribute(`hidden`, ``);
+        btn.setAttribute(`aria-expanded`, `false`);
+        btn.textContent = `Afficher le corrigé détaillé`;
+      }
+    }
+
+    /* ============================================================
+       10. RENDU QCM (30 questions — correction immédiate)
+       ============================================================ */
+    function setQcmFilter(mode) {
+      appState.qcmFilter = mode;
+      document.getElementById(`qcm-filter-all`).classList.toggle(`active`, mode === `all`);
+      document.getElementById(`qcm-filter-calc`).classList.toggle(`active`, mode === `calc`);
+      document.getElementById(`qcm-filter-def`).classList.toggle(`active`, mode === `def`);
+      renderQcm();
+      saveAppState();
+    }
+
+    function renderQcm() {
+      const container = document.getElementById(`qcm-container`);
+      if (!container) return;
+
+      const list = QCM_DATA.filter(function(item, idx) {
+        if (appState.qcmFilter !== `all` && item.type !== appState.qcmFilter) return false;
+        return matchesFilter(item.chap, [item.q, item.opts.join(` `), item.exp, `Q${idx + 1}`]);
+      });
+
+      if (list.length === 0) {
+        container.innerHTML = `<div class="empty-state">Aucune question ne correspond à ce filtre. <button type="button" class="mini-btn" onclick="resetFilters()">Réinitialiser les filtres</button></div>`;
+        return;
+      }
+
+      const letters = [`A`, `B`, `C`, `D`];
+      let html = ``;
+      for (let i = 0; i < list.length; i++) {
+        const item = list[i];
+        const qNum = QCM_DATA.indexOf(item) + 1;
+        const chosen = appState.qcmAnswers[item.id];
+        const isAnswered = typeof chosen === `number`;
+
+        const optsHtml = item.opts.map(function(opt, idx) {
+          let cls = `qcm-opt`;
+          if (isAnswered) {
+            if (idx === item.ans) cls += ` correct`;
+            else if (idx === chosen) cls += ` wrong`;
+          }
+          return `<button type="button" class="${cls}" ${isAnswered ? `disabled` : ``} onclick="answerQcm('${item.id}', ${idx})"><span class="qcm-opt-letter">${letters[idx]}.</span><span>${renderMathInText(opt)}</span></button>`;
+        }).join(``);
+
+        let fbHtml = ``;
+        if (isAnswered) {
+          const ok = chosen === item.ans;
+          fbHtml = `<div class="qcm-feedback ${ok ? `ok` : `ko`}"><strong>${ok ? `✓ Bonne réponse !` : `✕ Réponse incorrecte (Réponse attendue : ${letters[item.ans]}).`}</strong> ${renderMathInText(item.exp)}</div>`;
+        }
+
+        html += `
+          <article class="qcm-card">
+            <div class="card-top">
+              <div class="card-title-group">
+                <div style="display:flex; gap:0.4rem; flex-wrap:wrap;">
+                  <span class="chap-badge ${item.type === `calc` ? `blue` : `green`}">${item.type === `calc` ? `Relations &amp; Calculs` : `Définitions &amp; Pièges`}</span>
+                  <span class="chap-badge amber">Chapitre ${item.chap} · Q${qNum}/30</span>
+                </div>
+                <h3 class="card-title">${renderMathInText(item.q)}</h3>
+              </div>
+            </div>
+            <div class="qcm-options">${optsHtml}</div>
+            ${fbHtml}
+          </article>
+        `;
+      }
+      container.innerHTML = html;
+      hydrateKatex(container);
+    }
+
+    function answerQcm(qId, optIdx) {
+      if (typeof appState.qcmAnswers[qId] === `number`) return;
+      appState.qcmAnswers[qId] = optIdx;
+      renderQcm();
+      updateProgress();
+      saveAppState();
+    }
+
+    function resetQcm(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Confirmer la réinitialisation ?`;
+        setTimeout(function() {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.textContent = `Réinitialiser le QCM`;
+          }
+        }, 3500);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Réinitialiser le QCM`;
+      appState.qcmAnswers = {};
+      renderQcm();
+      updateProgress();
+      saveAppState();
+    }
+
+    /* ============================================================
+       11. INITIALISATION GLOBALE
+       ============================================================ */
+    function renderAllFiltered() {
+      renderFormulas();
+      renderDefinitions();
+      renderTables();
+      renderExercises();
+      renderQcm();
+    }
+
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = Object.assign({}, appState, saved);
+          }
+        } catch (e) {
+          // Continue with default state
+        }
+      }
+
+      applyTheme();
+      applyActiveRecall();
+      switchTab(appState.activeTab || `formulaire`);
+
+      const pills = document.querySelectorAll(`.chapter-pills [data-chap]`);
+      for (let i = 0; i < pills.length; i++) {
+        pills[i].classList.toggle(`active`, pills[i].getAttribute(`data-chap`) === appState.chapterFilter);
+      }
+
+      renderAllFiltered();
+      updateProgress();
+
+      // Calculs initiaux du simulateur
+      calcRem();
+      calcTherm();
+      calcNdvi();
+      calcRaster();
+      calcKepler();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
