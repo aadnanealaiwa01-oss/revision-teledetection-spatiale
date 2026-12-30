@@ -61,6 +61,13 @@ const CHAPTERS = [
     "desc": "Types de plateformes et leurs caractéristiques.",
     "color": "#7a3b69",
     "short": "Plateformes"
+  },
+  {
+    "file": "chapitres/resume.html",
+    "title": "Résumé et révision finale",
+    "desc": "L’essentiel pour la dernière révision.",
+    "color": "#4a5568",
+    "short": "Résumé"
   }
 ];
 
